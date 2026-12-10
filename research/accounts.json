@@ -1,0 +1,139 @@
+{
+  "run": "2026-12-10T21:59",
+  "accounts": [
+    {
+      "username": "interstellarsciencee",
+      "followers": 296896,
+      "reels": 14,
+      "median_views": 40384.0
+    },
+    {
+      "username": "physicsloverz",
+      "followers": 356941,
+      "reels": 15,
+      "median_views": 17986
+    },
+    {
+      "username": "equationtoday",
+      "followers": 62412,
+      "reels": 18,
+      "median_views": 4268.5
+    },
+    {
+      "username": "science_gylym.kz",
+      "followers": 4341,
+      "reels": 50,
+      "median_views": 747.5
+    },
+    {
+      "username": "iflscience",
+      "followers": 704193,
+      "reels": 8,
+      "median_views": 18203.0
+    },
+    {
+      "username": "newscientist",
+      "followers": 1637384,
+      "reels": 26,
+      "median_views": 80357.5
+    },
+    {
+      "username": "sciencechannel",
+      "followers": 2645862,
+      "reels": 29,
+      "median_views": 61529
+    },
+    {
+      "username": "thephysicsgirl",
+      "followers": 571251,
+      "reels": 46,
+      "median_views": 168582.0
+    },
+    {
+      "username": "sciencemagazine",
+      "followers": 604287,
+      "reels": 16,
+      "median_views": 52445.5
+    },
+    {
+      "username": "interestingengineering",
+      "followers": 4348786,
+      "reels": 49,
+      "median_views": 127066
+    },
+    {
+      "username": "zackdfilms",
+      "followers": 11599830,
+      "reels": 50,
+      "median_views": 1986257.0
+    },
+    {
+      "username": "kurzgesagt",
+      "followers": 1611263,
+      "reels": 25,
+      "median_views": 229406
+    },
+    {
+      "username": "nasa",
+      "followers": 104296830,
+      "reels": 10,
+      "median_views": 4996490.5
+    },
+    {
+      "username": "natgeo",
+      "followers": 267076136,
+      "reels": 22,
+      "median_views": 1527218.0
+    }
+  ],
+  "missing": [
+    [
+      "physhistory",
+      "only 2 reels with view counts"
+    ],
+    [
+      "maths_and_physics_hub",
+      "Invalid user id"
+    ],
+    [
+      "science_fyi",
+      "Invalid user id"
+    ],
+    [
+      "the_astro_stud",
+      "only 0 reels with view counts"
+    ],
+    [
+      "sciencenaturepage",
+      "only 0 reels with view counts"
+    ],
+    [
+      "sciencealert",
+      "only 0 reels with view counts"
+    ],
+    [
+      "astro_alexandra",
+      "Invalid user id"
+    ],
+    [
+      "physicsworld",
+      "Invalid user id"
+    ],
+    [
+      "veritasium",
+      "Invalid user id"
+    ],
+    [
+      "vsauce",
+      "Invalid user id"
+    ],
+    [
+      "neildegrassetyson",
+      "Invalid user id"
+    ],
+    [
+      "historycoolkids",
+      "only 0 reels with view counts"
+    ]
+  ]
+}
