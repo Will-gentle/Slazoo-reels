@@ -114,7 +114,7 @@ def chatterbox():
     w = m.generate(SCRIPT, exaggeration=0.4, cfg_weight=0.5)
     save("chatterbox_default", w.cpu().numpy(), m.sr)
 
-for name, fn in (("kokoro", kokoro), ("qwen", qwen), ("maya", maya), ("chatterbox", chatterbox)):
+for name, fn in (("kokoro", kokoro), ("qwen", qwen), ("maya", maya)):
     attempt(name, fn)
 
 json.dump(log, open(f"{OUT}/audition_log.json", "w"), indent=2)

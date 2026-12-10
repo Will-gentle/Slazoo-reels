@@ -39,8 +39,14 @@ jobs:
         run: |
           mkdir -p audition/output
           kaggle kernels output "$KAGGLE_USERNAME/slazoo-voice-audition" -p audition/output || true
+          rm -f audition/output/*.log
           ls -la audition/output
           tail -c 4000 audition/output/*.log 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audition-clips
+          path: audition/output
       - name: Save them to the repo
         if: always()
         run: |
