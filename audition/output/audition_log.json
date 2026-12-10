@@ -1,0 +1,42 @@
+{
+  "kokoro_am_onyx": {
+    "ok": true,
+    "seconds": 12.63
+  },
+  "kokoro_am_michael": {
+    "ok": true,
+    "seconds": 15.83
+  },
+  "kokoro_bm_george": {
+    "ok": true,
+    "seconds": 15.45
+  },
+  "qwen_ryan_deadpan": {
+    "ok": true,
+    "seconds": 15.84
+  },
+  "qwen_design_deep_deadpan": {
+    "ok": true,
+    "seconds": 15.52
+  },
+  "qwen_design_british_story": {
+    "ok": true,
+    "seconds": 15.84
+  },
+  "maya_deep_deadpan": {
+    "ok": true,
+    "seconds": 17.92
+  },
+  "maya_british_story": {
+    "ok": true,
+    "seconds": 19.71
+  },
+  "maya_female_energetic": {
+    "ok": true,
+    "seconds": 16.21
+  },
+  "chatterbox": {
+    "ok": false,
+    "error": "ImportError(\"cannot import name 'PreTrainedConfig' from 'transformers.configuration_utils' (/usr/local/lib/python3.13/dist-packages/transformers/configuration_utils.py)\")"
+  }
+}
