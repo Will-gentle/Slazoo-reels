@@ -1,0 +1,29 @@
+name: research
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+  push:
+    paths:
+      - research/accounts.txt
+      - scripts/research.py
+permissions:
+  contents: write
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/research.py
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      - run: |
+          git config user.name "slazoo-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git pull --rebase -q || true
+          git add research
+          git commit -m "Research: outlier reels" || echo "nothing to commit"
+          git push

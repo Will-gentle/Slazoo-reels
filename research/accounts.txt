@@ -1,0 +1,29 @@
+# direct: science / physics / space explainers and fact pages
+interstellarsciencee
+physicsloverz
+physhistory
+equationtoday
+maths_and_physics_hub
+science_fyi
+the_astro_stud
+science_gylym.kz
+sciencenaturepage
+iflscience
+sciencealert
+newscientist
+sciencechannel
+thephysicsgirl
+astro_alexandra
+physicsworld
+sciencemagazine
+interestingengineering
+# adjacent: animated explainers / mind-blowing facts / history
+zackdfilms
+kurzgesagt
+veritasium
+vsauce
+neildegrassetyson
+historycoolkids
+# outsized: format only
+nasa
+natgeo
