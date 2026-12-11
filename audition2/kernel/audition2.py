@@ -37,7 +37,7 @@ def venv_run(name, install, code, timeout=2400, cwd=None, python="3.11"):
         sh(f"uv venv -q --python {python} {v}")
         for line in install:
             sh(f"uv pip install -q --python {v}/bin/python {line}", timeout=1500, cwd=cwd)
-        f = f"{W}/{name}.py"
+        f = f"{W}/run_{name}.py"
         open(f, "w").write("".join(f"{k} = {v!r}\n" for k, v in COMMON.items()) + textwrap.dedent(code))
         sh(f"{v}/bin/python {f}", timeout=timeout, cwd=cwd)
         log[name] = {"ok": True}
@@ -69,8 +69,8 @@ except Exception as e:
     print("turbo failed:", repr(e))
 """)
 
-# 2) F5-TTS
-venv_run("f5", ["torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0 --index-url https://download.pytorch.org/whl/cu126", "f5-tts"], """
+# 2) F5-TTS (done in run 1)
+if os.environ.get("RUN_F5"): venv_run("f5", ["torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0 --index-url https://download.pytorch.org/whl/cu126", "f5-tts"], """
 from f5_tts.api import F5TTS
 f = F5TTS(model="F5TTS_v1_Base")
 f.infer(ref_file=REF, ref_text=REF_TEXT, gen_text=TEXT, file_wave=f"{OUT}/f5_deep.wav", seed=1, remove_silence=False)
@@ -82,7 +82,7 @@ venv_run("orpheus", [TORCH26, "transformers==4.51.3 accelerate snac soundfile"],
 import torch, soundfile as sf
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from snac import SNAC
-name = "canopylabs/orpheus-3b-0.1-ft"
+name = "unsloth/orpheus-3b-0.1-ft"  # ungated mirror of canopylabs/orpheus-3b-0.1-ft (Apache-2.0)
 tok = AutoTokenizer.from_pretrained(name)
 model = AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.float16).to("cuda")
 snac = SNAC.from_pretrained("hubertsiuzdak/snac_24khz").eval().to("cuda")
@@ -113,7 +113,7 @@ try:
     sh("git clone -q --depth 1 https://github.com/index-tts/index-tts.git /tmp/index-tts")
     sh("uv sync -q", cwd="/tmp/index-tts", timeout=1500)
     sh("uv run --with huggingface-hub hf download IndexTeam/IndexTTS-2 --local-dir=checkpoints_2", cwd="/tmp/index-tts", timeout=1500)
-    f = f"{W}/indextts.py"
+    f = f"{W}/run_indextts.py"
     open(f, "w").write("".join(f"{k} = {v!r}\n" for k, v in COMMON.items()) + textwrap.dedent("""
     from indextts.infer_v2 import IndexTTS2
     tts = IndexTTS2(cfg_path="checkpoints_2/config.yaml", model_dir="checkpoints_2", use_fp16=True, use_cuda_kernel=False, use_deepspeed=False)
