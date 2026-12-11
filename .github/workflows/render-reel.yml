@@ -1,0 +1,87 @@
+name: render-reel
+# Renders a reel (and its hook variants) split across parallel runners, then joins, checks (QA) and commits.
+on:
+  workflow_dispatch:
+    inputs:
+      reel:
+        description: reel folder, e.g. 002-deep-time
+        required: true
+      variants:
+        description: comma-separated hook variants, e.g. A,B,C
+        required: false
+        default: A
+      chunks:
+        description: parallel chunks per variant
+        required: false
+        default: '6'
+permissions:
+  contents: write
+concurrency:
+  group: render-${{ inputs.reel }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      comp: ${{ steps.p.outputs.comp }}
+      matrix: ${{ steps.p.outputs.matrix }}
+      variants: ${{ steps.p.outputs.variants }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 scripts/render_plan.py reels/${{ inputs.reel }} "${{ inputs.variants }}" ${{ inputs.chunks }}
+
+  video:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - working-directory: remotion
+        run: npm ci
+      - run: scripts/stage_reel.sh reels/${{ inputs.reel }}
+      - working-directory: remotion
+        run: |
+          npx remotion render ${{ needs.plan.outputs.comp }} /tmp/chunk.mkv \
+            --props='{"reel":"${{ inputs.reel }}","variant":"${{ matrix.variant }}","music":"'"$(python3 -c "import json;print(json.load(open('../reels/${{ inputs.reel }}/reel.json')).get('music',''))")"'"}' \
+            --frames=${{ matrix.frames }} --codec=h264-mkv --crf=18 --pixel-format=yuv420p --gl=swangle --concurrency=4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v-${{ matrix.variant }}-${{ matrix.idx }}
+          path: /tmp/chunk.mkv
+
+  assemble:
+    needs: [plan, video]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/parts
+      - name: Join chunks, normalise loudness
+        run: |
+          d=reels/${{ inputs.reel }}
+          for v in $(python3 -c "import json;print(' '.join(json.loads('${{ needs.plan.outputs.variants }}')))"); do
+            ls -d /tmp/parts/v-$v-* | sort -t- -k3 -n | while read p; do echo "file '$p/chunk.mkv'"; done > /tmp/list_$v.txt
+            # h264-mkv chunks carry PCM audio, so they join without gaps or clicks
+            ffmpeg -v error -y -f concat -safe 0 -i /tmp/list_$v.txt -c copy /tmp/joined_$v.mkv
+            sfx=""; [ "$v" != "A" ] && sfx="_$v"
+            ffmpeg -v error -y -i /tmp/joined_$v.mkv -map 0:v -map 0:a -c:v copy \
+              -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart "$d/render$sfx.mp4"
+          done
+      - name: QA
+        id: qa
+        run: python3 scripts/qa.py reels/${{ inputs.reel }} $(python3 -c "import json;print(' '.join(json.loads('${{ needs.plan.outputs.variants }}')))") || echo "failed=1" >> $GITHUB_OUTPUT
+      - run: |
+          git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
+          git add reels/${{ inputs.reel }}
+          git commit -m "Render + QA ${{ inputs.reel }}" && git pull --rebase && git push

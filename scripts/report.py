@@ -7,7 +7,7 @@ import csv, random, statistics as st, collections, sys
 rows = list(csv.DictReader(open("stats/snapshots.csv"))) if len(sys.argv) < 2 else list(csv.DictReader(open(sys.argv[1])))
 latest = {}
 for r in rows:
-    if float(r["hours_live"] or 0) < 24: continue
+    if float(r["hours_live"] or 0) < 24 or r.get("kind", "main") != "main": continue
     if r["reel"] not in latest or r["taken_at"] > latest[r["reel"]]["taken_at"]: latest[r["reel"]] = r
 reels = list(latest.values())
 num = lambda r, k: float(r[k] or 0)

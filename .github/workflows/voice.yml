@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - reels/*/voice.json
+      - reels/*/reel.json
       - voice/transcribe.py
       - voice/engine.py
 concurrency: voice
@@ -34,7 +35,11 @@ jobs:
           done
           mkdir -p /tmp/out && kaggle kernels output "$KAGGLE_USERNAME/slazoo-voice" -p /tmp/out
           cat /tmp/out/report.json || true
-          for f in /tmp/out/*.wav; do id=$(basename "$f" .wav); cp "$f" "reels/$id/voice.wav"; rm -f "reels/$id/words.json"; done
+          for f in /tmp/out/*.wav; do
+            id=$(basename "$f" .wav); reel=${id%%__*}; v=${id#*__}
+            if [ "$reel" = "$id" ]; then cp "$f" "reels/$reel/voice.wav"; rm -f "reels/$reel/words.json"
+            else cp "$f" "reels/$reel/voice_$v.wav"; rm -f "reels/$reel/words_$v.json"; fi
+          done
           cp /tmp/out/report.json voice/last_report.json || true
       - name: Word timestamps (CPU)
         run: |

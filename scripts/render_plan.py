@@ -1,0 +1,17 @@
+"""Plan a chunked render: python scripts/render_plan.py reels/<id> "A,B" 6 -> GitHub outputs comp + matrix."""
+import json, math, os, sys
+d, variants, chunks = sys.argv[1].rstrip("/"), sys.argv[2].split(","), int(sys.argv[3])
+spec = json.load(open(f"{d}/reel.json"))
+jobs, total = [], {}
+for v in variants:
+    v = v.strip()
+    words = json.load(open(f"{d}/words{'' if v == 'A' else '_' + v}.json"))
+    n = math.ceil((words[-1]["e"] + 0.35 + 1.6) * 30)
+    total[v] = n
+    size = math.ceil(n / chunks)
+    for i in range(chunks):
+        a, b = i * size, min(n, (i + 1) * size) - 1
+        if a <= b: jobs.append({"variant": v, "idx": i, "frames": f"{a}-{b}"})
+out = {"comp": spec["comp"], "matrix": json.dumps({"include": jobs}), "variants": json.dumps([v.strip() for v in variants]), "frames": json.dumps(total)}
+with open(os.environ.get("GITHUB_OUTPUT", "/dev/stdout"), "a") as f:
+    for k, v in out.items(): f.write(f"{k}={v}\n")

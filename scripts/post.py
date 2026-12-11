@@ -1,16 +1,21 @@
-"""Post the next approved reel to @slazoo.official via the official Instagram Graph API.
+"""Post to @slazoo.official via the official Instagram Graph API. One action per run (5 slots a day).
 
-Only reels listed in queue/approved.json are ever posted. William approves a reel by
-having it added there; nothing else in the repo can trigger a post.
-"""
-import json, os, sys, time, urllib.parse, urllib.request, datetime
+Only reels in queue/approved.json are ever posted (William approves them in the daily review issue).
+  1. If a reel's hook-test trial reels have been live 24 h+, pick the variant that held viewers best
+     and post it to the main grid, then cross-post it to YouTube Shorts / TikTok.
+  2. Otherwise take the next approved reel: with several hook variants, post each as a trial reel
+     (shown to non-followers only); with one variant, post it straight to the grid and cross-post.
+If trial reels are refused for the account, it falls back to posting the main hook normally."""
+import datetime, json, os, sys, time, urllib.parse, urllib.request
 
 G = "https://graph.facebook.com/v21.0"
 TOKEN = os.environ["IG_ACCESS_TOKEN"]
 IG_ID = os.environ.get("IG_USER_ID", "17841475692331389")
 REPO = os.environ.get("GITHUB_REPOSITORY", "Will-gentle/Slazoo-reels")
-Q = "queue/approved.json"
-POSTED = "queue/posted.json"
+TRIAL_HOURS = float(os.environ.get("TRIAL_HOURS", "24"))
+now = lambda: datetime.datetime.utcnow()
+
+class ApiError(Exception): pass
 
 def call(method, path, **params):
     params["access_token"] = TOKEN
@@ -20,36 +25,101 @@ def call(method, path, **params):
     try:
         return json.load(urllib.request.urlopen(req, timeout=60))
     except urllib.error.HTTPError as e:
-        sys.exit(f"Graph API error on {path}: {e.read().decode()[:500]}")
+        raise ApiError(f"{path}: {e.read().decode()[:500]}")
 
-def load(p, default):
-    return json.load(open(p)) if os.path.exists(p) else default
+def load(p, d):
+    return json.load(open(p)) if os.path.exists(p) else d
 
-def main():
-    queue, posted = load(Q, []), load(POSTED, [])
-    done = {p["reel"] for p in posted}
-    todo = [q for q in queue if q["reel"] not in done]
-    if not todo:
-        print("Nothing approved and unposted."); return
-    item = todo[0]
-    video = f"https://raw.githubusercontent.com/{REPO}/main/reels/{item['reel']}/render.mp4"
-    print("Posting", item["reel"], video)
-    c = call("POST", f"{IG_ID}/media", media_type="REELS", video_url=video, caption=item["caption"], share_to_feed="true")
-    cid = c["id"]
-    for _ in range(60):
+def video_url(reel, v):
+    return f"https://raw.githubusercontent.com/{REPO}/main/reels/{reel}/render{'' if v == 'A' else '_' + v}.mp4"
+
+def caption(item):
+    return "\n\n".join(x for x in [item.get("caption", "").strip(), item.get("credits", "").strip()] if x)
+
+def publish(item, v, trial=False):
+    params = dict(media_type="REELS", video_url=video_url(item["reel"], v), caption=caption(item), share_to_feed="true")
+    if item.get("cover_s") is not None: params["thumb_offset"] = str(int(float(item["cover_s"]) * 1000))
+    if item.get("ai_label", True): params["is_ai_generated"] = "true"
+    if trial: params["trial_params"] = json.dumps({"graduation_strategy": "MANUAL"})
+    try:
+        cid = call("POST", f"{IG_ID}/media", **params)["id"]
+    except ApiError as e:
+        if "is_ai_generated" in str(e):  # older API version: drop the label field rather than fail
+            params.pop("is_ai_generated"); cid = call("POST", f"{IG_ID}/media", **params)["id"]
+        else: raise
+    for _ in range(90):
         st = call("GET", cid, fields="status_code,status")
         if st.get("status_code") == "FINISHED": break
-        if st.get("status_code") == "ERROR": sys.exit(f"Upload failed: {st}")
+        if st.get("status_code") == "ERROR": raise ApiError(f"upload failed: {st}")
         time.sleep(10)
     else:
-        sys.exit("Timed out waiting for Instagram to process the video")
-    pub = call("POST", f"{IG_ID}/media_publish", creation_id=cid)
-    link = call("GET", pub["id"], fields="permalink").get("permalink")
-    posted.append({"reel": item["reel"], "media_id": pub["id"], "permalink": link,
-                   "posted_at": datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z",
-                   **{k: v for k, v in item.items() if k not in ("reel", "caption")}})
-    json.dump(posted, open(POSTED, "w"), indent=2)
-    print("Posted:", link)
+        raise ApiError("timed out waiting for Instagram to process the video")
+    mid = call("POST", f"{IG_ID}/media_publish", creation_id=cid)["id"]
+    link = call("GET", mid, fields="permalink").get("permalink")
+    return mid, link
+
+def record(posted, item, v, kind, mid, link):
+    posted.append({"reel": item["reel"], "variant": v, "kind": kind, "media_id": mid, "permalink": link,
+                   "posted_at": now().isoformat(timespec="seconds") + "Z", "voice": item.get("voice", ""),
+                   "method": item.get("method", ""), "topic": item.get("topic", ""), "hook": v})
+
+def retention(mid, seconds):
+    try:
+        d = call("GET", f"{mid}/insights", metric="views,ig_reels_avg_watch_time,reach")
+        vals = {m["name"]: m["values"][0]["value"] for m in d.get("data", [])}
+        avg = vals.get("ig_reels_avg_watch_time", 0) / 1000.0
+        return (avg / max(seconds, 1), vals.get("views", 0))
+    except ApiError as e:
+        print("insights unavailable:", e); return (0, 0)
+
+def main():
+    queue, posted = load("queue/approved.json", []), load("queue/posted.json", [])
+    by_reel = {}
+    for p in posted: by_reel.setdefault(p["reel"], []).append(p)
+    # 1) finish hook tests whose trials have had long enough
+    for item in queue:
+        ps = by_reel.get(item["reel"], [])
+        trials = [p for p in ps if p["kind"] == "trial"]
+        if trials and not any(p["kind"] == "main" for p in ps):
+            age = min((now() - datetime.datetime.fromisoformat(p["posted_at"].rstrip("Z"))).total_seconds() / 3600 for p in trials)
+            if age < TRIAL_HOURS: continue
+            qa = load(f"reels/{item['reel']}/qa.json", {})
+            scores = {p["variant"]: retention(p["media_id"], qa.get("variants", {}).get(p["variant"], {}).get("seconds", 45)) for p in trials}
+            winner = max(scores, key=lambda v: scores[v])
+            print("hook test", item["reel"], scores, "->", winner)
+            mid, link = publish(item, winner)
+            record(posted, item, winner, "main", mid, link)
+            posted[-1]["hook_test"] = {v: {"retention": round(s[0], 3), "views": s[1]} for v, s in scores.items()}
+            json.dump(posted, open("queue/posted.json", "w"), indent=2)
+            print("Posted winner:", link); crosspost(item, winner); return
+    # 2) next approved reel not yet posted
+    for item in queue:
+        if item["reel"] in by_reel: continue
+        variants = item.get("variants") or ["A"]
+        if len(variants) > 1:
+            try:
+                for v in variants:
+                    mid, link = publish(item, v, trial=True)
+                    record(posted, item, v, "trial", mid, link); print("Trial reel", v, link)
+                json.dump(posted, open("queue/posted.json", "w"), indent=2); return
+            except ApiError as e:
+                print("Trial reels refused, posting the main hook instead:", e)
+                if any(p["reel"] == item["reel"] for p in posted):
+                    json.dump(posted, open("queue/posted.json", "w"), indent=2); return
+        mid, link = publish(item, "A")
+        record(posted, item, "A", "main", mid, link)
+        json.dump(posted, open("queue/posted.json", "w"), indent=2)
+        print("Posted:", link); crosspost(item, "A"); return
+    print("Nothing approved and unposted.")
+
+def crosspost(item, v):
+    sys.path.insert(0, os.path.dirname(__file__))
+    import crosspost as cp
+    path = f"reels/{item['reel']}/render{'' if v == 'A' else '_' + v}.mp4"
+    res = cp.all_platforms(item, path)
+    log = load("queue/crossposted.json", [])
+    log.append({"reel": item["reel"], "variant": v, "at": now().isoformat(timespec="seconds") + "Z", **res})
+    json.dump(log, open("queue/crossposted.json", "w"), indent=2)
 
 if __name__ == "__main__":
     main()

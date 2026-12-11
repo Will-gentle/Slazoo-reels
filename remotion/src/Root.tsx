@@ -3,10 +3,23 @@ import {Composition, staticFile} from 'remotion';
 import {SunVanished, type SunProps} from './reels/SunVanished';
 import {GlTest} from './test/GlTest';
 import {SunReel3D, type Sun3DProps} from './reels/SunReel3D';
+import {TemplateReel} from './reels/TemplateReel';
+import {reelMetadata, type ReelProps} from './lib/reel';
 
 export const RemotionRoot: React.FC = () => (
 	<>
 	<Composition id="GlTest" component={GlTest} width={1080} height={1920} fps={30} durationInFrames={60} />
+	{/* New reels: one Composition each, all using reelMetadata (props: reel folder + hook variant). */}
+	<Composition
+		id="TemplateReel"
+		component={TemplateReel}
+		width={1080}
+		height={1920}
+		fps={30}
+		durationInFrames={300}
+		defaultProps={{reel: '001-sun-vanished', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_lightless_dawn.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata}
+	/>
 	<Composition
 		id="SunReel3D"
 		component={SunReel3D}
