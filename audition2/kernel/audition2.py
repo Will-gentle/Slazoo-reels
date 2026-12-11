@@ -11,6 +11,7 @@ TEXT = ("Earth flies off in a straight line. Thirty kilometres every second. "
 REF_TEXT = ("The Sun just vanished. You'd have no idea. Its light takes eight minutes and "
             "twenty seconds to reach us. Gravity? Same speed.")
 log = {}
+RUN = {"chatterbox"}  # models to (re)run this time; finished ones stay in the repo
 
 def sh(cmd, timeout=None, cwd=None):
     print("$", cmd, flush=True)
@@ -44,12 +45,12 @@ def venv_run(name, install, code, timeout=2400, cwd=None, python="3.11"):
     except Exception as e:
         log[name] = {"ok": False, "error": repr(e)[-600:]}
     log[name]["minutes"] = round((time.time() - t) / 60, 1)
-    json.dump(log, open(f"{OUT}/audition2_log.json", "w"), indent=2)
+    json.dump(log, open(f"{OUT}/audition2_run_log.json", "w"), indent=2)
 
 TORCH26 = "torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124"
 
 # 1) Chatterbox (original + Turbo)
-venv_run("chatterbox", [TORCH26, "chatterbox-tts"], """
+if "chatterbox" in RUN: venv_run("chatterbox", [TORCH26, "chatterbox-tts 'setuptools<81'"], """
 import torch, torchaudio as ta
 from chatterbox.tts import ChatterboxTTS
 m = ChatterboxTTS.from_pretrained(device="cuda")
@@ -78,7 +79,7 @@ f.infer(ref_file=REF_B, ref_text="", gen_text=TEXT, file_wave=f"{OUT}/f5_british
 """)
 
 # 3) Orpheus 3B (transformers + SNAC, no vLLM)
-venv_run("orpheus", [TORCH26, "transformers==4.51.3 accelerate snac soundfile"], """
+if "orpheus" in RUN: venv_run("orpheus", [TORCH26, "transformers==4.51.3 accelerate snac soundfile"], """
 import torch, soundfile as sf
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from snac import SNAC
@@ -110,6 +111,7 @@ for voice in ("dan", "leo", "zac", "tara"):
 
 # 4) IndexTTS2 (its own lockfile via uv sync)
 try:
+    if "indextts2" not in RUN: raise StopIteration
     sh("git clone -q --depth 1 https://github.com/index-tts/index-tts.git /tmp/index-tts")
     sh("uv sync -q", cwd="/tmp/index-tts", timeout=1500)
     sh("uv run --with huggingface-hub hf download IndexTeam/IndexTTS-2 --local-dir=checkpoints_2", cwd="/tmp/index-tts", timeout=1500)
@@ -123,11 +125,13 @@ try:
     t = time.time()
     sh(f"PYTHONPATH=/tmp/index-tts uv run python {f}", cwd="/tmp/index-tts", timeout=2400)
     log["indextts2"] = {"ok": True, "minutes": round((time.time() - t) / 60, 1)}
+except StopIteration:
+    pass
 except Exception as e:
     log["indextts2"] = {"ok": False, "error": repr(e)[-600:]}
 
 for fn in sorted(os.listdir(OUT)):
     if fn.endswith(".wav"):
         a, sr = sf.read(f"{OUT}/{fn}"); log.setdefault("clips", {})[fn] = round(len(a) / sr, 2)
-json.dump(log, open(f"{OUT}/audition2_log.json", "w"), indent=2)
+json.dump(log, open(f"{OUT}/audition2_run_log.json", "w"), indent=2)
 print(json.dumps(log, indent=2))
