@@ -1,0 +1,48 @@
+name: voice
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - reels/*/voice.json
+      - voice/engine.py
+concurrency: voice
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet kaggle six
+      - id: build
+        run: python voice/build_kernel.py
+      - name: Run on a Kaggle GPU
+        if: steps.build.outputs.jobs != '0'
+        run: |
+          kaggle kernels push -p voice/kernel
+          for i in $(seq 1 170); do
+            s=$(kaggle kernels status "$KAGGLE_USERNAME/slazoo-voice" 2>&1 | tr 'A-Z' 'a-z'); echo "$(date +%T) $s"
+            case "$s" in *complete*|*error*|*cancel*) break;; esac; sleep 60
+          done
+          mkdir -p /tmp/out && kaggle kernels output "$KAGGLE_USERNAME/slazoo-voice" -p /tmp/out
+          cat /tmp/out/report.json || true
+          for f in /tmp/out/*.wav; do id=$(basename "$f" .wav); cp "$f" "reels/$id/voice.wav"; cp "/tmp/out/$id.words.json" "reels/$id/words.json"; done
+          cp /tmp/out/report.json voice/last_report.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-output
+          path: /tmp/out
+      - if: steps.build.outputs.jobs != '0'
+        run: |
+          git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
+          git add reels voice/last_report.json
+          git commit -m "Voiceovers" || echo "nothing to commit"
+          git pull --rebase && git push
