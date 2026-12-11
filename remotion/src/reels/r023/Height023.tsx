@@ -201,7 +201,7 @@ export const Height023: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 			<Push lt={lt} d={d} from={1.0} to={0.94}>
 				<Paper t={lt + 21} />
 				<Svg>
-					<Gravity p={1 - sm(0.3, d, lt)} t={lt} y={420} />
+					<Gravity p={1 - sm(0.3, d, lt)} t={lt} y={470} />
 					<Figure cx={540} base={BASE - 60 * sm(0.3, d, lt)} h={H} />
 					<Limb p={sm(0.2, d, lt)} />
 				</Svg>
@@ -271,7 +271,7 @@ export const Height023: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 				<Push lt={lt} d={d} from={1.04} to={1.0}>
 					<Paper t={lt + 29} />
 					<Svg>
-						<Gravity p={1} t={lt} y={420} x0={150} x1={330} />
+						<Gravity p={1} t={lt} y={620} x0={130} x1={300} />
 						<Figure cx={540} base={BASE} h={H} stroke={DIM} dash="10 10" />
 						<Figure cx={540} base={BASE} h={H - 12 * q} />
 						<line x1={120} x2={960} y1={BASE} y2={BASE} stroke={INK} strokeWidth="3" />
