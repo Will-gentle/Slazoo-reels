@@ -1,8 +1,31 @@
 import React from 'react';
 import {Composition, staticFile} from 'remotion';
 import {SunVanished, type SunProps} from './reels/SunVanished';
+import {GlTest} from './test/GlTest';
+import {SunReel3D, type Sun3DProps} from './reels/SunReel3D';
 
 export const RemotionRoot: React.FC = () => (
+	<>
+	<Composition id="GlTest" component={GlTest} width={1080} height={1920} fps={30} durationInFrames={60} />
+	<Composition
+		id="SunReel3D"
+		component={SunReel3D}
+		width={1080}
+		height={1920}
+		fps={30}
+		durationInFrames={60 * 30}
+		defaultProps={{words: [], voiceEnd: 46, music: 'assets/music_lightless_dawn.mp3'} as Sun3DProps}
+		calculateMetadata={async ({props}) => {
+			const fix: Record<string, string> = {sun: 'Sun', moon: 'Moon', kilometers: 'kilometres'};
+			const raw: {w: string; s: number; e: number}[] = await fetch(staticFile('reels/001/words.json')).then((r) => r.json());
+			const words = raw.map((x) => {
+				const m = x.w.match(/^([A-Za-z]+)(.*)$/);
+				return m && fix[m[1]] ? {...x, w: fix[m[1]] + m[2]} : x;
+			});
+			const voiceEnd = words[words.length - 1].e;
+			return {props: {...props, words, voiceEnd}, durationInFrames: Math.ceil((voiceEnd + 0.35 + 1.6) * 30)};
+		}}
+	/>
 	<Composition
 		id="SunVanished"
 		component={SunVanished}
@@ -22,4 +45,6 @@ export const RemotionRoot: React.FC = () => (
 			return {props: {...props, words, voiceEnd}, durationInFrames: Math.ceil((voiceEnd + 0.35 + 1.6) * 30)};
 		}}
 	/>
+
+	</>
 );
