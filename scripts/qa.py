@@ -27,8 +27,14 @@ def say(n):
     if n < 1000: return ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " and " + say(n % 100))
     if n < 1000000: return say(n // 1000) + " thousand" + ("" if n % 1000 == 0 else (" and " if n % 1000 < 100 else " ") + say(n % 1000))
     return str(n)
+def year(n):
+    # 1963 -> nineteen sixty three, 2020 -> twenty twenty, 2005 -> two thousand five
+    if 2000 <= n <= 2009: return say(n)
+    hi, lo = divmod(n, 100)
+    return say(hi) + (" hundred" if lo == 0 else (" oh " + ONES[lo] if lo < 10 else " " + say(lo)))
 def words_for_numbers(s):
-    s = re.sub(r"(\d),(\d{3})", r"\1\2", s)
+    s = re.sub(r"(\d)\s?,\s?(\d{3})", r"\1\2", s)
+    s = re.sub(r"\b(1[1-9]\d\d|20\d\d)\b(?!\s*(?:years|km|metres|meters|people|kg|miles))", lambda m: year(int(m.group())), s)
     s = re.sub(r"(\d+)\s*°?\s*C\b", lambda m: m.group(1) + " degrees", s)
     return re.sub(r"\d+", lambda m: say(int(m.group())), s.replace("-", " ").replace("−", " minus "))
 
@@ -36,7 +42,12 @@ def wer(ref, hyp):
     norm = lambda s: re.sub(r"[^a-z0-9' ]", " ", words_for_numbers(s).lower().replace(" and ", " ")).split()
     r, h = norm(ref), norm(hyp)
     sm = difflib.SequenceMatcher(a=r, b=h, autojunk=False)
-    errors = sum(max(i2 - i1, j2 - j1) for op, i1, i2, j1, j2 in sm.get_opcodes() if op != "equal")
+    errors = 0
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == "equal": continue
+        if op == "replace" and i2 - i1 == j2 - j1 and all(difflib.SequenceMatcher(a=x, b=y).ratio() >= 0.8 for x, y in zip(r[i1:i2], h[j1:j2])):
+            continue  # spelling variant of the same spoken word (Denis / Dennis)
+        errors += max(i2 - i1, j2 - j1)
     return errors / max(1, len(r))
 
 def video_checks(path, voice_text, words_path):
