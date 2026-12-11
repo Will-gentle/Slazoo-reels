@@ -13,3 +13,7 @@ NASA imagery: public domain (NASA Earth Observatory / Scientific Visualization S
 - music_ossuary_6_air.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ossuary%206%20-%20Air.mp3
 
 Credit line for reels using Lightless Dawn: "Music: Lightless Dawn by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Moon: NASA SVS."
+- music_ouroboros.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ouroboros.mp3
+- music_space_fighter_loop.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Space Fighter Loop.mp3
+- music_hyperfun.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hyperfun.mp3
+- music_ether_vox.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ether Vox.mp3
