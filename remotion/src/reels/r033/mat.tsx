@@ -10,7 +10,7 @@ export const Studio: React.FC<{bg?: string; env?: number}> = ({bg = '#05080c', e
 	const {gl, scene} = useThree();
 	const tex = useMemo(() => {
 		const pm = new THREE.PMREMGenerator(gl);
-		const t = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+		const t = pm.fromScene(new RoomEnvironment(), 0.35).texture;
 		pm.dispose();
 		return t;
 	}, [gl]);
@@ -62,7 +62,7 @@ export const Cup: React.FC<{position?: number[]; r?: number; h?: number; fill?: 
 			</mesh>
 			<mesh position={[0, 0.06 + (h * fill) / 2, 0]}>
 				<cylinderGeometry args={[lr, r * 0.9 - 0.045, h * fill - 0.02, 96, 1, true]} />
-				<meshPhysicalMaterial color={liquid} roughness={0.1} transmission={0.6} thickness={0.6} transparent opacity={0.55} depthWrite={false} envMapIntensity={0.25} />
+				<meshPhysicalMaterial color={liquid} roughness={0.06} transmission={0} transparent opacity={0.36} depthWrite={false} envMapIntensity={0.5} clearcoat={1} />
 			</mesh>
 			<IceTop position={[0, 0.06 + h * fill - 0.01, 0]} r={lr} p={frozen} t={t} seed={seed} />
 		</group>

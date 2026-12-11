@@ -178,10 +178,10 @@ export const Mpemba033: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 			<Studio bg="#06101a" env={0.35} />
 			<Freezer t={lt} light={1} />
 			<Key cool={0.9} />
-			<Cup position={[-0.62, 0, 0]} t={lt} liquid="#ffd9b0" frozen={freezeHot} frost={freezeHot * 0.6} seed={1} />
-			<Steam position={[-0.62, 0.9, 0]} t={lt} amount={Math.max(0, 1 - freezeHot * 1.4)} />
-			<Cup position={[0.62, 0, 0]} t={lt} liquid="#a8d8ff" frozen={freezeCold} frost={freezeCold * 0.6} seed={2} />
-			<Cam t={lt} pos={lerp3(cam.from, cam.to, sm(0, d, lt))} look={cam.look} fov={34} />
+			<Cup position={[-0.62, 0, 0]} t={lt} liquid="#f3d2b0" frozen={freezeHot} frost={freezeHot * 0.6} seed={1} />
+			<Steam position={[-0.62, 0.9, 0]} t={lt} amount={1.6 * Math.max(0, 1 - freezeHot * 1.4)} />
+			<Cup position={[0.62, 0, 0]} t={lt} liquid="#b9e2ff" frozen={freezeCold} frost={freezeCold * 0.6} seed={2} />
+			<Cam t={lt} pos={lerp3(cam.from, cam.to, sm(0, d, lt))} look={cam.look} fov={34} k={2.7} />
 		</>
 	);
 	const shots: Shot[] = [
@@ -269,7 +269,7 @@ export const Mpemba033: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 				<Backdrop />
 				<Table />
 				<Key cool={0.8} warm={0.4} />
-				<Cup t={lt} liquid="#ffd9b0" fill={0.62 - 0.08 * sm(0, d, lt)} />
+				<Cup t={lt} liquid="#f3d2b0" fill={0.62 - 0.08 * sm(0, d, lt)} />
 				<Steam position={[0, 0.8, 0]} t={lt * 1.4} amount={1.4} width={0.5} />
 				<Cam t={lt} pos={lerp3([0.9, 1.4, 1.4], [0.6, 1.6, 1.1], sm(0, d, lt))} look={[0, 1.0, 0]} fov={36} />
 			</>
@@ -280,7 +280,7 @@ export const Mpemba033: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 				<Backdrop />
 				<Table />
 				<Key cool={1} />
-				<Cup t={lt} liquid="#a8d8ff" />
+				<Cup t={lt} liquid="#b9e2ff" />
 				<Bubbles position={[0, 0, 0]} t={lt} r={0.44} h={0.75} n={90} />
 				<Cam t={lt} pos={lerp3([0.0, 0.5, 1.3], [0.1, 0.6, 1.0], sm(0, d, lt))} look={[0, 0.45, 0]} fov={36} />
 			</>
@@ -290,7 +290,7 @@ export const Mpemba033: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 				<Studio bg="#06101a" env={0.3} />
 				<Freezer t={lt} />
 				<Key cool={0.9} warm={0.3} />
-				<Cup t={lt} liquid="#ffd9b0" frost={0.15} />
+				<Cup t={lt} liquid="#f3d2b0" frost={0.15} />
 				{/* melted ring in the frost where the warm cup sits */}
 				<mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.002, 0]}>
 					<ringGeometry args={[0.42, 0.42 + 0.25 * sm(0, d, lt), 96]} />
