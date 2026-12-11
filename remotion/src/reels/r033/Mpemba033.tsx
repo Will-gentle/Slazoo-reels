@@ -211,7 +211,7 @@ export const Mpemba033: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 			</>
 		)},
 		// it freezes first: hot cup ices over, cold cup still liquid
-		{start: aFirst, end: aTeach, render: (lt, d) => twoCups(lt, d, 0.55 + 0.45 * sm(0, d, lt), 0.3, {from: [0, 2.6, 1.6], to: [0, 2.9, 0.9], look: [0, 0.7, 0]})},
+		{start: aFirst, end: aTeach, render: (lt, d) => twoCups(lt, d, 0.55 + 0.45 * sm(0, d, lt), 0.1, {from: [0, 2.6, 1.6], to: [0, 2.9, 0.9], look: [0, 0.7, 0]})},
 		{start: aTeach, end: a6, render: (lt, d) => (
 			<>
 				<Studio bg="#0c0d0c" env={0.2} />

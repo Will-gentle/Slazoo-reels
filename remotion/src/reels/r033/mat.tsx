@@ -192,10 +192,10 @@ export const Freezer: React.FC<{t: number; light?: number}> = ({light = 1}) => {
 	return (
 		<>
 			<mesh material={mat} position={[0, 2.6, 0]}>
-				<boxGeometry args={[12, 6, 16]} />
+				<boxGeometry args={[14, 7, 24]} />
 			</mesh>
 			<mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.001, 0]}>
-				<planeGeometry args={[12, 16]} />
+				<planeGeometry args={[14, 24]} />
 				<meshStandardMaterial color="#45596a" roughness={0.45} metalness={0.2} />
 			</mesh>
 		</>
