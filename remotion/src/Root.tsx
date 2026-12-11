@@ -5,11 +5,15 @@ import {GlTest} from './test/GlTest';
 import {SunReel3D, type Sun3DProps} from './reels/SunReel3D';
 import {TemplateReel} from './reels/TemplateReel';
 import {reelMetadata, type ReelProps} from './lib/reel';
+import {Jellyfish048} from './reels/r048/Jellyfish048';
 
 export const RemotionRoot: React.FC = () => (
 	<>
 	<Composition id="GlTest" component={GlTest} width={1080} height={1920} fps={30} durationInFrames={60} />
 	{/* New reels: one Composition each, all using reelMetadata (props: reel folder + hook variant). */}
+	<Composition id="Jellyfish048" component={Jellyfish048} width={1080} height={1920} fps={30} durationInFrames={300}
+		defaultProps={{reel: '048-immortal-jellyfish', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_ether_vox.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata} />
 	<Composition
 		id="TemplateReel"
 		component={TemplateReel}
