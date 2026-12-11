@@ -38,7 +38,7 @@ def maya(desc, text):
     parts = []
     for sent in sentences(text):
         a, sr = best_of(lambda t, seed: maya_one(desc, t, seed), sent)
-        parts += [np.asarray(a, dtype='float32'), np.zeros(int(sr * 0.14), dtype='float32')]
+        parts += [np.asarray(a, dtype='float32'), np.zeros(int(sr * pause(sent)), dtype='float32')]
     return np.concatenate(parts), 24000
 def maya_one(desc, text, seed=7):
     import torch
@@ -137,6 +137,10 @@ def best_of(gen, text, tries=4):
         if sc >= 0.97: break
     print(f"  [{best[0]:.2f}] {text[:60]}")
     return best[1], best[2]
+def pause(sent):
+    # natural gap after a sentence: longer after short punchy lines and questions
+    n = len(sent.split())
+    return 0.42 if n <= 3 or sent.rstrip().endswith("?") else 0.27
 def sentences(text):
     return [x for x in _re.split(r"(?<=[.?!:])\s+", text) if x.strip()]
 """
@@ -152,7 +156,7 @@ for j in JOBS:
     def gen(t, seed):
         torch.manual_seed(seed); return m.generate(t, **kw).squeeze().cpu().numpy(), m.sr
     for sent in sentences(j["text"]):   # sentence by sentence (Chatterbox is built for short clips), each take checked by Whisper
-        a, _ = best_of(gen, sent); parts += [torch.tensor(a).unsqueeze(0), torch.zeros(1, int(m.sr * 0.16))]
+        a, _ = best_of(gen, sent); parts += [torch.tensor(a).unsqueeze(0), torch.zeros(1, int(m.sr * pause(sent)))]
     ta.save(f"{OUT}/{j['id']}.wav", torch.cat(parts, dim=1), m.sr)
 """,
 "chatterbox_turbo": """
@@ -164,7 +168,7 @@ for j in JOBS:
     def gen(t, seed):
         torch.manual_seed(seed); return m.generate(t, audio_prompt_path=REFS[j["ref"]]).squeeze().cpu().numpy(), m.sr
     for sent in sentences(j["text"]):
-        a, _ = best_of(gen, sent); parts += [torch.tensor(a).unsqueeze(0), torch.zeros(1, int(m.sr * 0.16))]
+        a, _ = best_of(gen, sent); parts += [torch.tensor(a).unsqueeze(0), torch.zeros(1, int(m.sr * pause(sent)))]
     ta.save(f"{OUT}/{j['id']}.wav", torch.cat(parts, dim=1), m.sr)
 """,
 "orpheus": """
@@ -194,8 +198,16 @@ for j in JOBS:
 "indextts2": """
 from indextts.infer_v2 import IndexTTS2
 tts = IndexTTS2(cfg_path="checkpoints_2/config.yaml", model_dir="checkpoints_2", use_fp16=True, use_cuda_kernel=False, use_deepspeed=False)
+import torch, torchaudio as ta
 for j in JOBS:
-    tts.infer(spk_audio_prompt=REFS[j["ref"]], text=j["text"], output_path=f"{OUT}/{j['id']}.wav", use_random=False)
+    def gen(t, seed):
+        torch.manual_seed(seed); tmp = f"{OUT}/_tmp.wav"
+        tts.infer(spk_audio_prompt=REFS[j["ref"]], text=t, output_path=tmp, use_random=seed != 7)
+        a, sr = ta.load(tmp); return a.mean(0).numpy(), sr
+    parts, sr = [], 22050
+    for sent in sentences(j["text"]):   # sentence by sentence so full stops become real pauses
+        a, sr = best_of(gen, sent); parts += [torch.tensor(a).unsqueeze(0), torch.zeros(1, int(sr * pause(sent)))]
+    ta.save(f"{OUT}/{j['id']}.wav", torch.cat(parts, dim=1), sr)
 """,
 }
 def run_isolated(kind, jobs):
@@ -208,7 +220,7 @@ def run_isolated(kind, jobs):
             sh("git clone -q --depth 1 https://github.com/index-tts/index-tts.git /tmp/index-tts")
             sh("uv sync -q", cwd="/tmp/index-tts")
             sh("uv run --with huggingface-hub hf download IndexTeam/IndexTTS-2 --local-dir=checkpoints_2", cwd="/tmp/index-tts")
-        sh(f"PYTHONPATH=/tmp/index-tts uv run python {script}", cwd="/tmp/index-tts")
+        sh(f"PYTHONPATH=/tmp/index-tts uv run --with faster-whisper --with scipy python {script}", cwd="/tmp/index-tts")
         return
     v = f"/tmp/venv_{kind.split('_')[0]}"
     if not os.path.exists(v):

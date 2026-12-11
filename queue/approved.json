@@ -20,5 +20,23 @@
     "ai_label": true,
     "style_family": "cinematic-3d",
     "idea": 1
+  },
+  {
+    "reel": "048-immortal-jellyfish",
+    "title": "This jellyfish can't die of old age",
+    "caption": "Turritopsis dohrnii can turn itself back into a baby, again and again.\n\nIf you could do this once, at what age would you reset?\n\n#biology #nature #science",
+    "credits": "Music: Ether Vox by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+    "variants": [
+      "A",
+      "B",
+      "C"
+    ],
+    "cover_s": 0.6,
+    "voice": "chatterbox_deep",
+    "method": "remotion",
+    "topic": "Biology",
+    "ai_label": true,
+    "style_family": "illustrated",
+    "idea": 48
   }
 ]
