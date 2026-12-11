@@ -1,0 +1,33 @@
+{
+  "title": "Hot water can freeze first",
+  "idea": 33,
+  "topic": "Everyday physics",
+  "method": "remotion",
+  "style_family": "macro-material",
+  "voice": "maya_deep_deadpan",
+  "comp": "Mpemba033",
+  "music": "assets/music_ouroboros.mp3",
+  "long_beats_split": true,
+  "hooks": {
+    "A": "Hot freezes first. Sometimes. Nobody fully knows why.",
+    "B": "A 13-year-old broke physics with ice cream.",
+    "C": "Hot water can freeze faster than cold. Physicists still argue why."
+  },
+  "spoken_hooks": {
+    "B": "A thirteen-year-old broke physics with ice cream."
+  },
+  "titles": [
+    "Hot freezes first",
+    "1963, Tanzania",
+    "It froze first",
+    "That can't happen",
+    "Mpemba & Osborne, 1969",
+    "Aristotle saw it too",
+    "No agreed answer",
+    "2020: on demand"
+  ],
+  "cover_s": 0.8,
+  "caption": "Hot water can sometimes freeze before cold water. The kid who proved it was told he was confused.\n\nHave you ever tested this?\n\n#physics #science #mpembaeffect",
+  "credits": "Music: Ouroboros by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "ai_label": true
+}

@@ -1,0 +1,32 @@
+{
+  "title": "You're shorter by bedtime",
+  "idea": 23,
+  "topic": "Brain and body",
+  "method": "remotion",
+  "style_family": "blueprint",
+  "voice": "indextts2_british",
+  "comp": "Height023",
+  "music": "assets/music_space_fighter_loop.mp3",
+  "long_beats_split": true,
+  "hooks": {
+    "A": "By bedtime you've lost up to 2 centimetres.",
+    "B": "Measure yourself tonight. You've lost height since breakfast."
+  },
+  "spoken_hooks": {
+    "B": "Measure yourself tonight. You've lost height since breakfast."
+  },
+  "titles": [
+    "Up to 2 cm, gone",
+    "Not your legs",
+    "23 discs",
+    "Mostly water",
+    "First hour: half",
+    "Tallest at dawn",
+    "Up to 3% taller",
+    "171 \u2192 174 cm"
+  ],
+  "cover_s": 0.6,
+  "caption": "You're tallest the moment you wake up. Gravity spends the day squeezing your spine.\n\nTry it: measure yourself tonight and tomorrow morning. How much did you lose?\n\n#science #humanbody #space",
+  "credits": "Music: Space Fighter Loop by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "ai_label": true
+}

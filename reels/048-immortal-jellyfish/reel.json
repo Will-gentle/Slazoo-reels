@@ -1,0 +1,34 @@
+{
+  "title": "This jellyfish can't die of old age",
+  "idea": 48,
+  "topic": "Biology",
+  "method": "remotion",
+  "style_family": "illustrated",
+  "voice": "chatterbox_deep",
+  "comp": "Jellyfish048",
+  "music": "assets/music_ether_vox.mp3",
+  "long_beats_split": true,
+  "hooks": {
+    "A": "This 4-millimetre jellyfish can't die of old age.",
+    "B": "This jellyfish restarts its life in 36 hours. You can't.",
+    "C": "Your body can't undo ageing. This jellyfish can."
+  },
+  "spoken_hooks": {
+    "B": "This jellyfish restarts its life in thirty-six hours. You can't.",
+    "C": "Your body can't undo ageing. This jellyfish can."
+  },
+  "titles": [
+    "Can't die of old age",
+    "Smaller than your fingernail",
+    "Hurt. Starved. Old.",
+    "24-36 hours later",
+    "Over and over",
+    "Transdifferentiation",
+    "So why so rare?",
+    "Immortal, not invincible"
+  ],
+  "cover_s": 0.6,
+  "caption": "Turritopsis dohrnii can turn itself back into a baby, again and again.\n\nIf you could do this once, at what age would you reset?\n\n#biology #nature #science",
+  "credits": "Music: Ether Vox by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "ai_label": true
+}
