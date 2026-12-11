@@ -1,0 +1,12 @@
+{
+  "chatterbox": {
+    "ok": true,
+    "minutes": 3.2
+  },
+  "clips": {
+    "chatterbox_british.wav": 14.5,
+    "chatterbox_deep.wav": 14.94,
+    "chatterbox_default.wav": 10.16,
+    "chatterbox_turbo_deep.wav": 15.26
+  }
+}
