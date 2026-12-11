@@ -35,6 +35,12 @@ def qwen(kind, spk, ins, text):
         w, sr = m.generate_voice_design(text=text, language="English", instruct=ins)
     return w[0], sr
 def maya(desc, text):
+    parts = []
+    for sent in sentences(text):
+        a, sr = best_of(lambda t, seed: maya_one(desc, t, seed), sent)
+        parts += [np.asarray(a, dtype='float32'), np.zeros(int(sr * 0.14), dtype='float32')]
+    return np.concatenate(parts), 24000
+def maya_one(desc, text, seed=7):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from snac import SNAC
@@ -50,9 +56,9 @@ def maya(desc, text):
     prompt = (tok.decode([SOH]) + tok.decode([BOS]) + f'<description="{desc}"> {text}' + tok.decode([EOT])
               + tok.decode([EOH]) + tok.decode([SOA]) + tok.decode([CODE_START]))
     ids = tok(prompt, return_tensors="pt", add_special_tokens=False).to(model.device)
-    torch.manual_seed(7)
+    torch.manual_seed(seed)
     with torch.inference_mode():
-        out = model.generate(**ids, max_new_tokens=6000, min_new_tokens=28, do_sample=True, temperature=0.4,
+        out = model.generate(**ids, max_new_tokens=2500, min_new_tokens=28, do_sample=True, temperature=0.4,
                              top_p=0.9, repetition_penalty=1.1, eos_token_id=CODE_END)
     codes = []
     for t in out[0, ids["input_ids"].shape[1]:].tolist():
@@ -100,6 +106,41 @@ def refs():
             a, sr = sf.read(f + ".full.wav"); sf.write(f, a[: int(sr * secs)], sr)
         out[name] = f
     return out
+VERIFY = r"""
+import re as _re, numpy as _np
+_wm = []
+def _norm(x):
+    x = x.lower().replace("-", " ")
+    return _re.sub(r"[^a-z0-9 ]", "", x).split()
+def check(audio, sr, text):
+    # transcribe one sentence on CPU and score how many script words came back (0..1), plus a length guard
+    from faster_whisper import WhisperModel
+    if not _wm: _wm.append(WhisperModel("small.en", device="cpu", compute_type="int8"))
+    a = _np.asarray(audio, dtype="float32").squeeze()
+    if sr != 16000:
+        import scipy.signal as _ss; a = _ss.resample_poly(a, 16000, sr).astype("float32")
+    segs, _ = _wm[0].transcribe(a, language="en", beam_size=1, vad_filter=False)
+    heard = _norm(" ".join(s.text for s in segs)); want = _norm(text)
+    nums = {"0":"zero","1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine"}
+    hit = sum(1 for w in want if w in heard or nums.get(w, "#") in heard)
+    extra = max(0, len(heard) - len(want) - 2)
+    secs = len(a) / 16000; exp = 0.065 * len(text) + 0.25
+    ok_len = 0.45 * exp < secs < 1.7 * exp + 0.6
+    return (hit / max(1, len(want))) - 0.15 * extra - (0 if ok_len else 0.5)
+def best_of(gen, text, tries=4):
+    # generate a sentence up to `tries` times with different seeds, keep the best-scoring take
+    best = None
+    for k in range(tries):
+        a, sr = gen(text, 7 + k * 101)
+        sc = check(a, sr, text)
+        if best is None or sc > best[0]: best = (sc, a, sr)
+        if sc >= 0.97: break
+    print(f"  [{best[0]:.2f}] {text[:60]}")
+    return best[1], best[2]
+def sentences(text):
+    return [x for x in _re.split(r"(?<=[.?!:])\s+", text) if x.strip()]
+"""
+exec(VERIFY)
 ISO_CODE = {
 "chatterbox": """
 import re, torch, torchaudio as ta
@@ -108,8 +149,10 @@ m = ChatterboxTTS.from_pretrained(device="cuda")
 for j in JOBS:
     kw = dict(audio_prompt_path=REFS[j["ref"]], **(j["opts"] or {})) if j["ref"] else {}
     parts = []
-    for sent in [x for x in re.split(r"(?<=[.?!:])\\s+", j["text"]) if x.strip()]:   # sentence by sentence: Chatterbox is built for short clips
-        torch.manual_seed(7); parts += [m.generate(sent, **kw), torch.zeros(1, int(m.sr * 0.16))]
+    def gen(t, seed):
+        torch.manual_seed(seed); return m.generate(t, **kw).squeeze().cpu().numpy(), m.sr
+    for sent in sentences(j["text"]):   # sentence by sentence (Chatterbox is built for short clips), each take checked by Whisper
+        a, _ = best_of(gen, sent); parts += [torch.tensor(a).unsqueeze(0), torch.zeros(1, int(m.sr * 0.16))]
     ta.save(f"{OUT}/{j['id']}.wav", torch.cat(parts, dim=1), m.sr)
 """,
 "chatterbox_turbo": """
@@ -118,8 +161,10 @@ from chatterbox.tts_turbo import ChatterboxTurboTTS
 m = ChatterboxTurboTTS.from_pretrained(device="cuda")
 for j in JOBS:
     parts = []
-    for sent in [x for x in re.split(r"(?<=[.?!:])\\s+", j["text"]) if x.strip()]:
-        torch.manual_seed(7); parts += [m.generate(sent, audio_prompt_path=REFS[j["ref"]]), torch.zeros(1, int(m.sr * 0.16))]
+    def gen(t, seed):
+        torch.manual_seed(seed); return m.generate(t, audio_prompt_path=REFS[j["ref"]]).squeeze().cpu().numpy(), m.sr
+    for sent in sentences(j["text"]):
+        a, _ = best_of(gen, sent); parts += [torch.tensor(a).unsqueeze(0), torch.zeros(1, int(m.sr * 0.16))]
     ta.save(f"{OUT}/{j['id']}.wav", torch.cat(parts, dim=1), m.sr)
 """,
 "orpheus": """
@@ -157,7 +202,7 @@ def run_isolated(kind, jobs):
     R = refs()
     header = f"OUT = {OUT!r}\nREFS = {R!r}\nJOBS = {jobs!r}\n"
     script = f"{W}/run_{kind}.py"
-    open(script, "w").write(header + textwrap.dedent(ISO_CODE[kind]))
+    open(script, "w").write(header + VERIFY + textwrap.dedent(ISO_CODE[kind]))
     if kind == "indextts2":
         if not os.path.exists("/tmp/index-tts"):
             sh("git clone -q --depth 1 https://github.com/index-tts/index-tts.git /tmp/index-tts")
@@ -168,7 +213,7 @@ def run_isolated(kind, jobs):
     v = f"/tmp/venv_{kind.split('_')[0]}"
     if not os.path.exists(v):
         sh(f"uv venv -q --python 3.11 {v}")
-        pk = {"chatterbox": ["chatterbox-tts 'setuptools<81'"], "orpheus": ["transformers==4.51.3 accelerate snac soundfile"]}[kind.split("_")[0]]
+        pk = {"chatterbox": ["chatterbox-tts 'setuptools<81'", "faster-whisper scipy"], "orpheus": ["transformers==4.51.3 accelerate snac soundfile"]}[kind.split("_")[0]]
         for line in [TORCH26, *pk]: sh(f"uv pip install -q --python {v}/bin/python {line}")
     sh(f"{v}/bin/python {script}")
 

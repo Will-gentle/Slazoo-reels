@@ -20,7 +20,7 @@ const Cam: React.FC<{lt: number; d: number; from?: number; to?: number; dx?: num
 };
 const Svg: React.FC<{children: React.ReactNode}> = ({children}) => <svg width={1080} height={1920} style={{position: 'absolute'}}>{children}</svg>;
 
-const ANCHORS = ['Its name', 'Hurt it', 'Starve it', 'Let it get', "It doesn't die", 'It sinks', 'shrinks into', 'later that', 'Then it grows', 'Over and over', 'Biologists', 'one kind', 'Your cells', 'So why', 'Lunch', 'Most get', "It can't die"];
+const ANCHORS = ['Its name', 'Hurt it', 'Starve it', 'Let it get', "It doesn't die", 'It sinks', 'shrinks into', 'later that', 'Then it grows', 'Over and over', 'Biologists', 'one kind', 'Your cells', 'So why', "They're lunch", 'Most get', "It can't die"];
 
 export const Jellyfish048: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, beats}) => {
 	const raw = findAnchors(words, ANCHORS);
