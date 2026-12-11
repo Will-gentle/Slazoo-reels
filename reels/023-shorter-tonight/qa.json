@@ -32,7 +32,7 @@
       "checks": {
         "length": {
           "ok": true,
-          "detail": "39.0 s"
+          "detail": "43.3 s"
         },
         "frames": {
           "ok": true,
@@ -40,21 +40,21 @@
         },
         "audio": {
           "ok": true,
-          "detail": "-14.0 LUFS, true peak -1.3 dBTP"
+          "detail": "-14.0 LUFS, true peak -1.5 dBTP"
         },
         "speech": {
           "ok": true,
-          "detail": "word error rate 4.4%"
+          "detail": "word error rate 2.7%"
         }
       },
-      "seconds": 39.0
+      "seconds": 43.3
     },
     "B": {
       "ok": true,
       "checks": {
         "length": {
           "ok": true,
-          "detail": "37.3 s"
+          "detail": "44.8 s"
         },
         "frames": {
           "ok": true,
@@ -62,15 +62,16 @@
         },
         "audio": {
           "ok": true,
-          "detail": "-13.9 LUFS, true peak -1.4 dBTP"
+          "detail": "-14.0 LUFS, true peak -1.4 dBTP"
         },
         "speech": {
           "ok": true,
-          "detail": "word error rate 3.5%"
+          "detail": "word error rate 2.7%"
         }
       },
-      "seconds": 37.3
+      "seconds": 44.8
     }
   },
-  "ok": true
+  "ok": true,
+  "at": "2026-12-11T23:53:53Z"
 }

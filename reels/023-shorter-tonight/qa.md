@@ -8,13 +8,13 @@
 - ✅ facts: sources: 7, numbers not in facts.md: none
 
 ## Variant A: PASS
-- ✅ length: 39.0 s
+- ✅ length: 43.3 s
 - ✅ frames: black none, frozen from none
-- ✅ audio: -14.0 LUFS, true peak -1.3 dBTP
-- ✅ speech: word error rate 4.4%
+- ✅ audio: -14.0 LUFS, true peak -1.5 dBTP
+- ✅ speech: word error rate 2.7%
 
 ## Variant B: PASS
-- ✅ length: 37.3 s
+- ✅ length: 44.8 s
 - ✅ frames: black none, frozen from none
-- ✅ audio: -13.9 LUFS, true peak -1.4 dBTP
-- ✅ speech: word error rate 3.5%
+- ✅ audio: -14.0 LUFS, true peak -1.4 dBTP
+- ✅ speech: word error rate 2.7%
