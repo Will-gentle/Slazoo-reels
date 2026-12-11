@@ -23,6 +23,6 @@ for p in posted:
 path = "ideas/comment_inbox.md"
 old = open(path).read().split("\n", 2)[2] if os.path.exists(path) else ""
 note = f"\n> Could not read comments: {error}\n> Add the instagram_manage_comments permission and regenerate the token.\n" if error else ""
-open(path, "w").write("# Comment inbox (idea candidates)\n" + note + "\n" + "\n".join(new) + ("\n" if new else "") + old)
+open(path, "w").write("# Comment inbox: idea suggestions only. Nothing here is made unless William approves it on the slate.\n" + note + "\n" + "\n".join(new) + ("\n" if new else "") + old)
 json.dump(sorted(seen), open(seen_path, "w"))
 print(len(new), "new idea comments", "| error: " + error if error else "")
