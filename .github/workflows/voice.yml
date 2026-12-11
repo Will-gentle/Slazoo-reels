@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - reels/*/voice.json
+      - voice/transcribe.py
       - voice/engine.py
 concurrency: voice
 permissions:
@@ -33,15 +34,18 @@ jobs:
           done
           mkdir -p /tmp/out && kaggle kernels output "$KAGGLE_USERNAME/slazoo-voice" -p /tmp/out
           cat /tmp/out/report.json || true
-          for f in /tmp/out/*.wav; do id=$(basename "$f" .wav); cp "$f" "reels/$id/voice.wav"; cp "/tmp/out/$id.words.json" "reels/$id/words.json"; done
+          for f in /tmp/out/*.wav; do id=$(basename "$f" .wav); cp "$f" "reels/$id/voice.wav"; rm -f "reels/$id/words.json"; done
           cp /tmp/out/report.json voice/last_report.json || true
+      - name: Word timestamps (CPU)
+        run: |
+          pip install --quiet faster-whisper
+          python voice/transcribe.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: voice-output
           path: /tmp/out
-      - if: steps.build.outputs.jobs != '0'
-        run: |
+      - run: |
           git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
           git add reels voice/last_report.json
           git commit -m "Voiceovers" || echo "nothing to commit"

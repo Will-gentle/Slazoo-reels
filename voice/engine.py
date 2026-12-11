@@ -86,15 +86,7 @@ for j in sorted(JOBS, key=lambda j: VOICES[j["voice"]][0]):
         made.append(j["id"])
     except Exception as e:
         traceback.print_exc(); report[j["id"]] = {"ok": False, "error": repr(e)[:400]}
-# free every TTS model before loading whisper, or the GPU runs out of memory
-import gc, torch
-_m.clear(); gc.collect(); torch.cuda.empty_cache()
 for jid in made:
-    try:
-        wd = words(f"{OUT}/{jid}.wav")
-        json.dump(wd, open(f"{OUT}/{jid}.words.json", "w"))
-        report[jid].update(ok=True, heard=" ".join(x["w"] for x in wd)); report[jid].pop("error", None)
-    except Exception as e:
-        traceback.print_exc(); report[jid]["error"] = repr(e)[:400]
+    report[jid].update(ok=True); report[jid].pop("error", None)
 json.dump(report, open(f"{OUT}/report.json", "w"), indent=2)
 print(json.dumps(report, indent=2))
