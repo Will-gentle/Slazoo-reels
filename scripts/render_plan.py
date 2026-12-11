@@ -12,6 +12,6 @@ for v in variants:
     for i in range(chunks):
         a, b = i * size, min(n, (i + 1) * size) - 1
         if a <= b: jobs.append({"variant": v, "idx": i, "frames": f"{a}-{b}"})
-out = {"comp": spec["comp"], "matrix": json.dumps({"include": jobs}), "variants": json.dumps([v.strip() for v in variants]), "frames": json.dumps(total)}
+out = {"comp": spec["comp"], "matrix": json.dumps({"include": jobs}), "variants": json.dumps([v.strip() for v in variants]), "variant_list": " ".join(v.strip() for v in variants), "frames": json.dumps(total)}
 with open(os.environ.get("GITHUB_OUTPUT", "/dev/stdout"), "a") as f:
     for k, v in out.items(): f.write(f"{k}={v}\n")
