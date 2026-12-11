@@ -201,7 +201,7 @@ tts = IndexTTS2(cfg_path="checkpoints_2/config.yaml", model_dir="checkpoints_2",
 import torch, torchaudio as ta
 for j in JOBS:
     def gen(t, seed):
-        torch.manual_seed(seed); tmp = f"{OUT}/_tmp.wav"
+        torch.manual_seed(seed); tmp = "/tmp/_idx_tmp.wav"
         tts.infer(spk_audio_prompt=REFS[j["ref"]], text=t, output_path=tmp, use_random=seed != 7)
         a, sr = ta.load(tmp); return a.mean(0).numpy(), sr
     parts, sr = [], 22050
