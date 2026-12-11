@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "reel": "001-sun-vanished",
+    "title": "If the Sun vanished, you'd have no idea",
+    "caption": "If the Sun disappeared right now, you'd get 8 minutes and 20 seconds of normal life before anything changed.\n\nWhat would you do with them?\n\n#space #physics #science",
+    "credits": "Music: Lightless Dawn by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Moon: NASA SVS.",
+    "variants": [
+      "A"
+    ],
+    "cover_s": 0.4,
+    "voice": "maya_deep_deadpan_polished",
+    "method": "remotion-3d",
+    "topic": "space",
+    "style": {
+      "look": "cinematic 3D, real textures",
+      "palette": "dark space, warm sun, blue Earth",
+      "camera": "slow push, orbit, chase",
+      "type": "mono kicker + masked title + HUD readouts"
+    },
+    "ai_label": true
+  }
+]

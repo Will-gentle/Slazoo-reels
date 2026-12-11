@@ -1,0 +1,21 @@
+{
+  "title": "If the Sun vanished, you'd have no idea",
+  "comp": "SunReel3D",
+  "topic": "space",
+  "method": "remotion-3d",
+  "voice": "maya_deep_deadpan_polished",
+  "music": "assets/music_lightless_dawn.mp3",
+  "style": {
+    "look": "cinematic 3D, real textures",
+    "palette": "dark space, warm sun, blue Earth",
+    "camera": "slow push, orbit, chase",
+    "type": "mono kicker + masked title + HUD readouts"
+  },
+  "hooks": {
+    "A": "The Sun just vanished. You'd have no idea."
+  },
+  "cover_s": 0.4,
+  "caption": "If the Sun disappeared right now, you'd get 8 minutes and 20 seconds of normal life before anything changed.\n\nWhat would you do with them?\n\n#space #physics #science",
+  "credits": "Music: Lightless Dawn by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Moon: NASA SVS.",
+  "ai_label": true
+}
