@@ -1,8 +1,50 @@
 {
-  "001-sun-vanished": {
+  "048-immortal-jellyfish": {
     "ok": true,
-    "seconds": 47.36,
-    "heard": "The sun just vanished. You'd have no idea. Its light takes 8 minutes and 20 seconds to reach us. Gravity? Same speed. So Earth keeps circling nothing. Then the sky goes black. Seconds later, the moon goes dark too. Earth flies off in a straight line. 30 kilometers every second. A week later, it's colder than your freezer. A year later, minus 70 degrees. But under the ice, the oceans stay liquid for at least a thousand years. And down there, around volcanic vents where the water hits 400 degrees, life could keep going in total darkness. So when the sun vanishes, you get 8 minutes. And no idea.",
+    "seconds": 45.98,
+    "heard": "This four -millimeter jellyfish can't die of old age. Its name is Turritopsis dornii, and it's smaller than your little fingernail. Hurt it. Starve it. Let it get old. It doesn't die. It sinks to the seabed, shrinks into a blob, and 24 to 36 hours later, that blob has turned back into a polyp, the baby stage it started life as. Then it grows up again, over and over. However, biologists call this transdifferentiation. One kind of cell becoming a completely different kind. Your cells mostly can't do that. So why aren't the oceans full of them? Unch. Most get eaten long before. It can't die of old age. It can still be eaten.",
+    "transcribed": true
+  },
+  "048-immortal-jellyfish__B": {
+    "ok": true,
+    "seconds": 47.04,
+    "heard": "This jellyfish restarts its life in 36 hours. You can't. Its name is Turritopsis dornii, and it's smaller than your little fingernail. Hurt it. Starve it. Let it get old. It doesn't die. It sinks to the seabed, shrinks into a blob, and 24 to 36 hours later, that blob has turned back into a polyp. The baby stage it started life as. Then it grows up again. Over and over. Biologists call this transdifferentiation. One kind of cell becoming a completely different kind. Your cells mostly can't do that. So why aren't the oceans full of them? Unch. Most get eaten long before. It can't die of old age. It can still be eaten.",
+    "transcribed": true
+  },
+  "048-immortal-jellyfish__C": {
+    "ok": true,
+    "seconds": 46.32,
+    "heard": "your body can't undo aging this jellyfish can its name is turritopsis dornii and it's smaller than your little fingernail hurt it starve it let it get old it doesn't die it sinks to the seabed shrinks into a blob and 24 to 36 hours later that blob has turned back into a polyp the baby stage it started life as then it grows up again over and over biologists call this transdifferentiation one kind of cell becoming a completely different kind your cells mostly can't do that so why aren't the oceans full of them most get eaten long before it can't die of old age it can still be eaten",
+    "transcribed": true
+  },
+  "023-shorter-tonight": {
+    "ok": true,
+    "seconds": 37.44,
+    "heard": "By bedtime, you've lost up to 2 centimeters. Not from your legs, your spine. Between its bones sit 23 soft discs, and they're mostly water. Stand up, and your own weight slowly squeezes that water out, so over half of the day's loss is gone within your first hour out of bed. Lie down, and they soak it back up. You wake at your tallest every day. Now take gravity away. On the space station, astronauts grow up to 3 % taller. NASA astronaut Kate Rubins went from 171 to 174 centimeters. Then they come home, and gravity squeezes them back down, just like it will to you before bedtime.",
+    "transcribed": true
+  },
+  "023-shorter-tonight__B": {
+    "ok": true,
+    "seconds": 35.7,
+    "heard": "Measure yourself tonight. You've lost height since breakfast. Not from your legs, your spine. Between its bones sit 23 soft discs, and they're mostly water. Stand up, and your own weight slowly squeezes that water out. So over half of the day's loss is gone within your first hour out of bed. Lie down, and they soak it back up. You wake at your tallest every day. Now take gravity away. On the space station, astronauts grow up to 3 % taller. NASA astronaut Kate Rubins went from 171 to 174 centimeters. Then they come home, and gravity squeezes them back down, just like it will to you before bedtime.",
+    "transcribed": true
+  },
+  "033-hot-water-freezes": {
+    "ok": true,
+    "seconds": 58.11,
+    "heard": "Hot freezes first, sometimes. Nobody fully knows why. 1963, Tanzania. A 13 -year -old called Erasto Mpemba is making ice cream at school, and he's in such a rush that his mix goes into the freezer still hot. It freezes first. His teacher says he's confused. That can't happen. Six years later, he publishes it with a physicist, Dennis Osborne. Aristotle noticed it too. Two. Over 2 ,000 years ago. But when scientists test it, you'd expect a clear answer. You don't get one. Evaporation, dissolved gas, frost under the cup. Each theory explains some results and fails others. In 2020, a lab in Canada finally made it happen on demand. With glass beads. So yes, hot can freeze first. Just not every time. And not for one simple reason. I'm your host, David Garland Jr., and I hope you all enjoyed the fun.",
+    "transcribed": true
+  },
+  "033-hot-water-freezes__B": {
+    "ok": true,
+    "seconds": 54.44,
+    "heard": "A 13 -year -old broke physics with ice cream. 1963, Tanzania. A 13 -year -old called Erasto Mpemba is making ice cream at school, and he's in such a rush that his mix goes into the freezer still hot. It freezes first. His teacher says he's confused. That can't happen. Six years later, he publishes it with a physicist, Dennis Osborne. Aristotle noticed it too. Over 2 ,000 years ago. But when scientists test it, you'd expect a clear answer. You don't get one. Evaporation? Dissolved gas? Frost under the cup? Each theory explains some results and fails others. In 2020, a lab in Canada finally made it happen on demand. With glass beads. So yes, hot can freeze first. Just not every time, and not for one simple reason.",
+    "transcribed": true
+  },
+  "033-hot-water-freezes__C": {
+    "ok": true,
+    "seconds": 73.05,
+    "heard": "Hot water can freeze faster than cold. Physicists still argue why. 1963, Tanzania. A 13 -year -old called Erasto Mpemba is making ice cream at school. And he's in such a rush that his mix goes into the freezer still hot. It freezes first. His teacher says he's confused. That can't happen. Six years later, he publishes it with a physicist, Dennis Osborne. Aristotle noticed it too. Over 2 ,000 years ago. But when scientists test it, you'd expect a clear answer. You don't get one. Evaporation, dissolved gas. Frost under the cup. Each theory explains some results. And fails others. In 2020, a lab in Canada finally made it happen on demand. With glass beads. Today, everyone knows!",
     "transcribed": true
   }
 }
