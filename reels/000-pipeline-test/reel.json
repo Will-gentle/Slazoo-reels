@@ -1,0 +1,14 @@
+{
+  "title": "Pipeline test (not for posting)",
+  "comp": "TemplateReel",
+  "test": true,
+  "music": "assets/music_lightless_dawn.mp3",
+  "hooks": {
+    "A": "The Sun just vanished. You'd have no idea."
+  },
+  "long_beats_split": true,
+  "titles": [
+    "Shot one"
+  ],
+  "voice": "maya_deep_deadpan"
+}
