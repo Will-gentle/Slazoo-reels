@@ -216,7 +216,8 @@ export const Jellyfish048: React.FC<ReelProps> = ({reel, variant, words, voiceEn
 					<Title kicker="REPEATABLE" text="Over and over" at={aOver} until={aBio} accent="#7ce8ff" />
 					<Title kicker="THE TRICK" text="Transdifferentiation" at={aBio} until={aYours} accent="#ff8fc8" size={76} />
 					<Title kicker="YOUR CELLS" text="Mostly can't" at={aYours} until={aWhy} accent="#9aa3ad" />
-					<Title kicker="SO WHY SO RARE?" text="Lunch." at={aWhy} until={aEnd} accent="#ff8a6a" />
+					<Title kicker="SO WHY SO RARE?" text="Oceans full of them?" at={aWhy} until={aLunch} accent="#7ce8ff" />
+					<Title kicker="THE CATCH" text="They're lunch." at={aLunch} until={aEnd} accent="#ff8a6a" />
 					<Title kicker="IMMORTAL, NOT INVINCIBLE" text="Can't die of old age" at={aEnd} until={end} accent="#7ce8ff" />
 				</>
 			}
