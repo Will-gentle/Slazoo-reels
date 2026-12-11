@@ -48,11 +48,22 @@ def tiktok(item, path):
           headers={"Content-Type": "video/mp4", "Content-Length": str(size), "Content-Range": f"bytes 0-{size - 1}/{size}"})
     return {"tiktok_publish_id": init["publish_id"], "tiktok_mode": os.environ.get("TT_MODE", "inbox")}
 
+def manual_tiktok(item, path):
+    """Until a TikTok app is approved, list each posted reel (download link + caption) for posting by hand."""
+    repo = os.environ.get("GITHUB_REPOSITORY", "Will-gentle/Slazoo-reels")
+    line = (f"## {item['reel']} · {item.get('title', '')}\n\n[Download video](https://raw.githubusercontent.com/{repo}/main/{path})\n\n"
+            f"Caption:\n\n```\n{item.get('caption', '')}\n{item.get('credits', '')}\n```\n\nTip: add a trending sound at low volume in the TikTok editor.\n\n---\n\n")
+    p = "queue/tiktok_manual.md"
+    old = open(p).read().split("\n", 2)[2] if os.path.exists(p) else ""
+    open(p, "w").write("# Ready for TikTok (newest first)\n\n" + line + old)
+    return {"tiktok": "added to queue/tiktok_manual.md"}
+
 def all_platforms(item, path):
     out = {}
+    if not os.environ.get("TT_REFRESH_TOKEN"): out.update(manual_tiktok(item, path))
     for name, fn, need in (("youtube", youtube, "YT_REFRESH_TOKEN"), ("tiktok", tiktok, "TT_REFRESH_TOKEN")):
         if not os.environ.get(need):
-            out[name] = "not set up"; continue
+            out.setdefault(name, "not set up"); continue
         try:
             out.update(fn(item, path))
         except Exception as e:
