@@ -180,7 +180,7 @@
    "topic": "Brain and body",
    "fact_check": "Spinal discs compress through the day",
    "round": 1,
-   "status": "in_production",
+   "status": "in_review",
    "reel": "023-shorter-tonight",
    "voice": "indextts2_british",
    "style": "blueprint"
@@ -394,7 +394,7 @@
    "topic": "Biology",
    "fact_check": "Turritopsis dohrnii reverts to polyp stage",
    "round": 2,
-   "status": "in_production",
+   "status": "in_review",
    "reel": "048-immortal-jellyfish",
    "voice": "chatterbox_deep",
    "style": "illustrated"
