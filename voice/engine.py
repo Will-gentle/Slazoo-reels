@@ -68,16 +68,26 @@ if "maya" in need: pip("snac", "accelerate")
 if need & {"qwen_custom", "qwen_design"}: pip("qwen-tts")
 import soundfile as sf, numpy as np
 report = {}
+made = []
 for j in sorted(JOBS, key=lambda j: VOICES[j["voice"]][0]):
     try:
         kind, spk, ins = VOICES[j["voice"]]
         w, sr = maya(ins, j["text"]) if kind == "maya" else qwen(kind, spk, ins, j["text"])
         path = f"{OUT}/{j['id']}.wav"
         sf.write(path, np.asarray(w, dtype="float32").squeeze(), sr)
-        wd = words(path)
-        json.dump(wd, open(f"{OUT}/{j['id']}.words.json", "w"))
-        report[j["id"]] = {"ok": True, "seconds": round(len(np.asarray(w).squeeze()) / sr, 2), "heard": " ".join(x["w"] for x in wd)}
+        report[j["id"]] = {"ok": False, "seconds": round(len(np.asarray(w).squeeze()) / sr, 2), "error": "not transcribed"}
+        made.append(j["id"])
     except Exception as e:
         traceback.print_exc(); report[j["id"]] = {"ok": False, "error": repr(e)[:400]}
+# free every TTS model before loading whisper, or the GPU runs out of memory
+import gc, torch
+_m.clear(); gc.collect(); torch.cuda.empty_cache()
+for jid in made:
+    try:
+        wd = words(f"{OUT}/{jid}.wav")
+        json.dump(wd, open(f"{OUT}/{jid}.words.json", "w"))
+        report[jid].update(ok=True, heard=" ".join(x["w"] for x in wd)); report[jid].pop("error", None)
+    except Exception as e:
+        traceback.print_exc(); report[jid]["error"] = repr(e)[:400]
 json.dump(report, open(f"{OUT}/report.json", "w"), indent=2)
 print(json.dumps(report, indent=2))
