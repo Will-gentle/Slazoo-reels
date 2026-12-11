@@ -16,8 +16,10 @@ WANT = {
 MUSIC = ["Lightless Dawn", "Spacial Winds", "Echoes of Time v2", "Dark Times", "Ossuary 6 - Air"]
 log = {}
 def get(url, path):
-    req = urllib.request.Request(url.replace(" ", "%20"), headers=UA)
-    with urllib.request.urlopen(req, timeout=120) as r, open(path, "wb") as f: f.write(r.read())
+    # hard cap per file so one slow server can't stall the job
+    subprocess.run(["curl", "-fsSL", "--retry", "2", "--connect-timeout", "20", "--max-time", "150",
+                    "-A", UA["User-Agent"], "-o", path, url.replace(" ", "%20")], check=True)
+    print("got", url, os.path.getsize(path), flush=True)
 for name, urls in WANT.items():
     for u in urls:
         try:
@@ -26,7 +28,7 @@ for name, urls in WANT.items():
             subprocess.run(["convert", tmp, "-resize", "4096x4096>", "-quality", "92", f"{OUT}/{name}"], check=True)
             log[name] = u; break
         except Exception as e:
-            print("failed", u, e)
+            print("failed", u, e, flush=True)
 for t in MUSIC:
     u = f"https://incompetech.com/music/royalty-free/mp3-royaltyfree/{t}.mp3"
     fn = "music_" + t.lower().replace(" ", "_").replace("-", "").replace("__", "_") + ".mp3"
