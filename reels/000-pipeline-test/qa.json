@@ -24,14 +24,27 @@
   },
   "variants": {
     "A": {
-      "ok": false,
+      "ok": true,
       "checks": {
-        "video": {
-          "ok": false,
-          "detail": "missing reels/000-pipeline-test/render.mp4"
+        "length": {
+          "ok": true,
+          "detail": "48.7 s"
+        },
+        "frames": {
+          "ok": true,
+          "detail": "black none, frozen from none"
+        },
+        "audio": {
+          "ok": true,
+          "detail": "-14.0 LUFS, true peak -1.4 dBTP"
+        },
+        "speech": {
+          "ok": true,
+          "detail": "word error rate 0.9%"
         }
-      }
+      },
+      "seconds": 48.7
     }
   },
-  "ok": false
+  "ok": true
 }
