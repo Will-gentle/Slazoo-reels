@@ -1,24 +1,23 @@
 {
   "chatterbox": {
     "ok": false,
-    "error": "RuntimeError('exit 1: Traceback (most recent call last):\\n  File \"/tmp/a2/chatterbox.py\", line 8, in <module>\\n    from chatterbox.tts import ChatterboxTTS\\n  File \"/tmp/a2/chatterbox.py\", line 8, in <module>\\n    from chatterbox.tts import ChatterboxTTS\\nModuleNotFoundError: No module named \\'chatterbox.tts\\'; \\'chatterbox\\' is not a package\\n')",
-    "minutes": 0.9
-  },
-  "f5": {
-    "ok": true,
-    "minutes": 2.1
+    "error": ".from_local(Path(local_path).parent, device)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/tmp/venv_chatterbox/lib/python3.11/site-packages/chatterbox/tts.py\", line 165, in from_local\\n    return cls(t3, s3gen, ve, tokenizer, device, conds=conds)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/tmp/venv_chatterbox/lib/python3.11/site-packages/chatterbox/tts.py\", line 126, in __init__\\n    self.watermarker = perth.PerthImplicitWatermarker()\\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nTypeError: \\'NoneType\\' object is not callable\\n')",
+    "minutes": 1.7
   },
   "orpheus": {
-    "ok": false,
-    "error": "thon3.11/site-packages/transformers/utils/hub.py\", line 481, in cached_files\\n    raise OSError(\\nOSError: You are trying to access a gated repo.\\nMake sure to have access to it at https://huggingface.co/canopylabs/orpheus-3b-0.1-ft.\\n401 Client Error. (Request ID: Root=1-6b1bff0b-538e9e586821ae9c33918f17;870763d1-f09e-4a7b-8e06-347adf1786b9)\\n\\nCannot access gated repo for url https://huggingface.co/canopylabs/orpheus-3b-0.1-ft/resolve/main/config.json.\\nAccess to model canopylabs/orpheus-3b-0.1-ft is restricted. You must have access to it and be authenticated to access it. Please log in.\\n')",
-    "minutes": 0.1
+    "ok": true,
+    "minutes": 4.2
   },
   "indextts2": {
-    "ok": false,
-    "error": "RuntimeError('exit 1: Traceback (most recent call last):\\n  File \"/tmp/a2/indextts.py\", line 7, in <module>\\n    from indextts.infer_v2 import IndexTTS2\\n  File \"/tmp/a2/indextts.py\", line 7, in <module>\\n    from indextts.infer_v2 import IndexTTS2\\nModuleNotFoundError: No module named \\'indextts.infer_v2\\'; \\'indextts\\' is not a package\\n')"
+    "ok": true,
+    "minutes": 4.4
   },
   "clips": {
-    "f5_british.wav": 14.53,
-    "f5_deep.wav": 16.0
+    "indextts2_british.wav": 13.26,
+    "indextts2_deep.wav": 14.23,
+    "orpheus_dan.wav": 16.38,
+    "orpheus_leo.wav": 12.8,
+    "orpheus_tara.wav": 15.96,
+    "orpheus_zac.wav": 15.1
   }
 }
