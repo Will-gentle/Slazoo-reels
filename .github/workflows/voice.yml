@@ -38,14 +38,15 @@ jobs:
           cp /tmp/out/report.json voice/last_report.json || true
       - name: Word timestamps (CPU)
         run: |
-          pip install --quiet faster-whisper
+          pip install --quiet faster-whisper soundfile scipy
           python voice/transcribe.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: voice-output
           path: /tmp/out
-      - run: |
+      - if: always()
+        run: |
           git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
           git add reels voice/last_report.json
           git commit -m "Voiceovers" || echo "nothing to commit"
