@@ -1,0 +1,102 @@
+{
+  "reel": "033-hot-water-freezes",
+  "checks": {
+    "hook_A": {
+      "ok": true,
+      "detail": "66 (OK) 'Hot freezes first. Sometimes. Nobody fully knows why.'"
+    },
+    "hook_B": {
+      "ok": true,
+      "detail": "60 (OK) 'A 13-year-old broke physics with ice cream.'"
+    },
+    "hook_C": {
+      "ok": true,
+      "detail": "51 (OK) 'Hot water can freeze faster than cold. Physicists still argue why.'"
+    },
+    "beats": {
+      "ok": true,
+      "detail": "beats over 4.5 s: [3, 8, 13]; Beat(s) 3, 8, 11, 13 run past 4s. Either split the line or change what is on screen inside it. A static frame is where people leave.; Loops: the last beat repeats \"first, hot\" from the hook. Second watches are free reach."
+    },
+    "human": {
+      "ok": true,
+      "detail": "83.4 PASS"
+    },
+    "titles": {
+      "ok": true,
+      "detail": "over 6 words: none"
+    },
+    "facts": {
+      "ok": true,
+      "detail": "sources: 9, numbers not in facts.md: none"
+    }
+  },
+  "variants": {
+    "A": {
+      "ok": false,
+      "checks": {
+        "length": {
+          "ok": true,
+          "detail": "57.1 s"
+        },
+        "frames": {
+          "ok": true,
+          "detail": "black none, frozen from none"
+        },
+        "audio": {
+          "ok": true,
+          "detail": "-14.0 LUFS, true peak -1.1 dBTP"
+        },
+        "speech": {
+          "ok": false,
+          "detail": "word error rate 6.2%"
+        }
+      },
+      "seconds": 57.1
+    },
+    "B": {
+      "ok": false,
+      "checks": {
+        "length": {
+          "ok": true,
+          "detail": "55.9 s"
+        },
+        "frames": {
+          "ok": true,
+          "detail": "black none, frozen from none"
+        },
+        "audio": {
+          "ok": true,
+          "detail": "-14.0 LUFS, true peak -1.2 dBTP"
+        },
+        "speech": {
+          "ok": false,
+          "detail": "word error rate 6.2%"
+        }
+      },
+      "seconds": 55.9
+    },
+    "C": {
+      "ok": false,
+      "checks": {
+        "length": {
+          "ok": true,
+          "detail": "58.4 s"
+        },
+        "frames": {
+          "ok": true,
+          "detail": "black none, frozen from none"
+        },
+        "audio": {
+          "ok": true,
+          "detail": "-13.9 LUFS, true peak -1.2 dBTP"
+        },
+        "speech": {
+          "ok": false,
+          "detail": "word error rate 6.1%"
+        }
+      },
+      "seconds": 58.4
+    }
+  },
+  "ok": false
+}
