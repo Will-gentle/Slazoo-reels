@@ -2,8 +2,12 @@ name: render
 on:
   workflow_dispatch:
     inputs:
-      reel: {description: 'reel folder, e.g. 001-sun-vanished', required: true}
-      comp: {description: 'Remotion composition id', required: true}
+      reel:
+        description: reel folder, e.g. 001-sun-vanished
+        required: true
+      comp:
+        description: Remotion composition id
+        required: true
 permissions: {contents: write}
 jobs:
   render:
@@ -25,7 +29,9 @@ jobs:
         working-directory: remotion
         run: npx remotion render ${{ inputs.comp }} ../reels/${{ inputs.reel }}/render.mp4 --codec=h264 --crf=18 --audio-bitrate=192k --concurrency=4
       - uses: actions/upload-artifact@v4
-        with: {name: render, path: reels/${{ inputs.reel }}/render.mp4}
+        with:
+          name: render
+          path: reels/${{ inputs.reel }}/render.mp4
       - run: |
           git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
           git add reels/${{ inputs.reel }}/render.mp4
