@@ -1,0 +1,40 @@
+"""Download the free assets the reels use (NASA = public domain; Kevin MacLeod = CC BY 4.0),
+resize them for the renderer, and record where every file came from in remotion/public/assets/SOURCES.md."""
+import os, subprocess, urllib.request, json
+OUT = "remotion/public/assets"; os.makedirs(OUT, exist_ok=True)
+UA = {"User-Agent": "Mozilla/5.0 (slazoo-reels asset fetch)"}
+N = "https://eoimages.gsfc.nasa.gov/images/imagerecords/"
+S = "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/"
+T = "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/"
+WANT = {
+  "earth_day.jpg": [N + "74000/74393/world.topo.200407.3x5400x2700.jpg", N + "73000/73909/world.topo.bathy.200412.3x5400x2700.jpg"],
+  "earth_night.jpg": [N + "144000/144898/BlackMarble_2016_3km.jpg", N + "79000/79765/dnb_land_ocean_ice.2012.3600x1800.jpg"],
+  "earth_clouds.jpg": [N + "57000/57747/cloud_combined_2048.jpg", N + "57000/57747/cloud_combined_8192.tif"],
+  "moon.jpg": [S + "lroc_color_poles_2k.tif", S + "lroc_color_poles_4k.tif", T + "moon_1024.jpg"],
+  "earth_normal.jpg": [T + "earth_normal_2048.jpg"],
+}
+MUSIC = ["Lightless Dawn", "Spacial Winds", "Echoes of Time v2", "Dark Times", "Ossuary 6 - Air"]
+log = {}
+def get(url, path):
+    req = urllib.request.Request(url.replace(" ", "%20"), headers=UA)
+    with urllib.request.urlopen(req, timeout=120) as r, open(path, "wb") as f: f.write(r.read())
+for name, urls in WANT.items():
+    for u in urls:
+        try:
+            tmp = f"/tmp/{os.path.basename(u)}"; get(u, tmp)
+            # 4096 px wide max, high-quality JPEG
+            subprocess.run(["convert", tmp, "-resize", "4096x4096>", "-quality", "92", f"{OUT}/{name}"], check=True)
+            log[name] = u; break
+        except Exception as e:
+            print("failed", u, e)
+for t in MUSIC:
+    u = f"https://incompetech.com/music/royalty-free/mp3-royaltyfree/{t}.mp3"
+    fn = "music_" + t.lower().replace(" ", "_").replace("-", "").replace("__", "_") + ".mp3"
+    try: get(u, f"{OUT}/{fn}"); log[fn] = u
+    except Exception as e: print("failed", u, e)
+with open(f"{OUT}/SOURCES.md", "w") as f:
+    f.write("# Asset sources\n\nNASA imagery: public domain (NASA Earth Observatory / Scientific Visualization Studio). "
+            "Music: Kevin MacLeod (incompetech.com), Creative Commons Attribution 4.0; credit in the caption of any reel that uses it. "
+            "three.js textures: from the three.js repository (MIT).\n\n")
+    for k, v in log.items(): f.write(f"- {k}: {v}\n")
+print(json.dumps(log, indent=2))
