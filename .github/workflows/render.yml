@@ -27,7 +27,10 @@ jobs:
           cp reels/${{ inputs.reel }}/voice.wav reels/${{ inputs.reel }}/words.json remotion/public/reels/$id/
       - name: Render
         working-directory: remotion
-        run: npx remotion render ${{ inputs.comp }} ../reels/${{ inputs.reel }}/render.mp4 --codec=h264 --crf=18 --audio-bitrate=192k --concurrency=4
+        run: |
+          npx remotion render ${{ inputs.comp }} /tmp/raw.mp4 --codec=h264 --crf=18 --audio-bitrate=192k --concurrency=4
+          # loudness to the -14 LUFS that Instagram/TikTok normalise to; video stream copied untouched
+          ffmpeg -y -i /tmp/raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart ../reels/${{ inputs.reel }}/render.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: render

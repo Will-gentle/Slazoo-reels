@@ -12,7 +12,12 @@ export const RemotionRoot: React.FC = () => (
 		durationInFrames={60 * 30}
 		defaultProps={{words: [], voiceSrc: 'reels/001/voice.wav', voiceEnd: 38} as SunProps}
 		calculateMetadata={async ({props}) => {
-			const words = await fetch(staticFile('reels/001/words.json')).then((r) => r.json());
+			const fix: Record<string, string> = {sun: 'Sun', moon: 'Moon', kilometers: 'kilometres'};
+			const raw: {w: string; s: number; e: number}[] = await fetch(staticFile('reels/001/words.json')).then((r) => r.json());
+			const words = raw.map((x) => {
+				const m = x.w.match(/^([A-Za-z]+)(.*)$/);
+				return m && fix[m[1]] ? {...x, w: fix[m[1]] + m[2]} : x;
+			});
 			const voiceEnd = words[words.length - 1].e;
 			return {props: {...props, words, voiceEnd}, durationInFrames: Math.ceil((voiceEnd + 0.35 + 1.6) * 30)};
 		}}

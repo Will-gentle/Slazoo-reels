@@ -83,9 +83,9 @@ const SpaceHook: React.FC<{t: number; vanishAt: number; final?: boolean}> = ({t,
 
 const LightTravel: React.FC<{t: number; d: number; gravity?: boolean}> = ({t, d, gravity}) => {
 	const sx = 140, ex = 880;
-	const p = interpolate(t, [0.3, d - 0.2], [0, 0.82], clamp);
-	const fx = sx + (ex - sx) * p;
-	const secs = Math.round(p / 0.82 * 500 * (gravity ? 1 : 0.92));
+	const p = interpolate(t, [0.3, d - 0.25], [0, 1], {...clamp, easing: (x) => x});
+	const fx = sx + (ex - 50 - sx) * p;
+	const secs = Math.round(p * 500);
 	const mm = Math.floor(secs / 60), ss = secs % 60;
 	return (
 		<AbsoluteFill style={{transform: drift(t, 0.04)}}>
@@ -249,12 +249,12 @@ export const SunVanished: React.FC<SunProps> = ({words, voiceSrc, voiceEnd}) => 
 	const S: [number, number, (lt: number, d: number) => React.ReactNode][] = [
 		[0, A[1], (lt) => <SpaceHook t={lt} vanishAt={vanishAt} />],
 		[...scene(1), (lt, d) => <LightTravel t={lt} d={d} />],
-		[...scene(2), (lt, d) => <LightTravel t={lt} d={d + 0.6} gravity />],
+		[...scene(2), (lt, d) => <LightTravel t={lt} d={d} gravity />],
 		[...scene(3), (lt) => <OrbitNothing t={lt} />],
 		[A[4], A[6], (lt) => <SkyBlackout t={lt} moonAt={moonAt} />],
 		[...scene(6), (lt) => <OrbitNothing t={lt + 3} flyAt={3 + flyAt} />],
 		[...scene(7), (lt) => <Freeze t={lt} from={14} to={-18} frostFrom={0} frostTo={0.45} />],
-		[...scene(8), (lt) => <Freeze t={lt} from={-18} to={-73} frostFrom={0.45} frostTo={0.85} />],
+		[...scene(8), (lt) => <Freeze t={lt} from={-18} to={-70} frostFrom={0.45} frostTo={0.85} />],
 		[...scene(9), (lt) => <UnderIce t={lt} />],
 		[...scene(10), (lt) => <Vent t={lt} />],
 		[A[11], end + 2, (lt) => <SpaceHook t={lt} vanishAt={99} final />],
