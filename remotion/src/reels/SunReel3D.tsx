@@ -233,13 +233,17 @@ const LifeShot: React.FC<{lt: number; d: number}> = ({lt, d}) => {
 	);
 };
 
-const LeakAt: React.FC<{at: number; seed: number; hue: number; dur?: number}> = ({at, seed, hue, dur = 0.9}) => {
+const LeakAt: React.FC<{at: number; seed: number; hue: number; dur?: number; strength?: number}> = ({at, seed, hue, dur = 0.7, strength = 0.5}) => {
 	const {fps, width, height} = useVideoConfig();
 	const frame = useCurrentFrame();
 	const t = frame / fps;
 	if (t < at - dur / 2 || t > at + dur / 2) return null;
 	const p = interpolate(t, [at - dur / 2, at + dur / 2], [0, 1]);
-	return <Solid width={width} height={height} style={{position: 'absolute', mixBlendMode: 'screen'}} effects={[lightLeak({seed, hueShift: hue, progress: p})]} />;
+	return (
+		<div style={{position: 'absolute', inset: 0, opacity: strength * Math.sin(Math.PI * p), mixBlendMode: 'screen'}}>
+			<Solid width={width} height={height} effects={[lightLeak({seed, hueShift: hue, progress: p})]} />
+		</div>
+	);
 };
 
 export const SunReel3D: React.FC<Sun3DProps> = ({words, voiceEnd, music}) => {
@@ -305,7 +309,7 @@ export const SunReel3D: React.FC<Sun3DProps> = ({words, voiceEnd, music}) => {
 			<LeakAt at={A[9]} seed={5} hue={200} />
 			<LeakAt at={liquidAt} seed={7} hue={210} dur={0.7} />
 			<LeakAt at={A[10]} seed={3} hue={10} />
-			<LeakAt at={A[11]} seed={9} hue={20} />
+			<LeakAt at={A[11]} seed={9} hue={20} strength={0.35} />
 
 			<Title kicker="T + 0 SECONDS" text="The Sun just vanished" at={0} until={A[1]} />
 			<Title kicker="LIGHT IN TRANSIT" text="8 min 20 sec" at={A[1]} until={A[2]} />
