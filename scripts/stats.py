@@ -19,11 +19,11 @@ new = not os.path.exists(path)
 now = datetime.datetime.utcnow().isoformat(timespec="minutes") + "Z"
 with open(path, "a", newline="") as f:
     w = csv.writer(f)
-    if new: w.writerow(["taken_at", "reel", "media_id", "hours_live", *METRICS, "method", "voice", "topic", "kind", "hook"])
+    if new: w.writerow(["taken_at", "reel", "media_id", "hours_live", *METRICS, "method", "voice", "topic", "kind", "hook", "style"])
     for p in posted:
         r = get(f"{p['media_id']}/insights", metric=",".join(METRICS))
         vals = {m["name"]: m["values"][0]["value"] for m in r.get("data", [])}
         if "error" in r: print(p["reel"], r["error"])
         hrs = (datetime.datetime.utcnow() - datetime.datetime.fromisoformat(p["posted_at"].rstrip("Z"))).total_seconds() / 3600
-        w.writerow([now, p["reel"], p["media_id"], round(hrs, 1), *[vals.get(m, "") for m in METRICS], p.get("method", ""), p.get("voice", ""), p.get("topic", ""), p.get("kind", "main"), p.get("hook", "A")])
+        w.writerow([now, p["reel"], p["media_id"], round(hrs, 1), *[vals.get(m, "") for m in METRICS], p.get("method", ""), p.get("voice", ""), p.get("topic", ""), p.get("kind", "main"), p.get("hook", "A"), p.get("style", "")])
 print(f"Snapshot of {len(posted)} reels written")

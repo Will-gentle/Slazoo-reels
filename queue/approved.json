@@ -17,6 +17,8 @@
       "camera": "slow push, orbit, chase",
       "type": "mono kicker + masked title + HUD readouts"
     },
-    "ai_label": true
+    "ai_label": true,
+    "style_family": "cinematic-3d",
+    "idea": 1
   }
 ]

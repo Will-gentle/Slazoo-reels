@@ -61,7 +61,9 @@ def publish(item, v, trial=False):
 def record(posted, item, v, kind, mid, link):
     posted.append({"reel": item["reel"], "variant": v, "kind": kind, "media_id": mid, "permalink": link,
                    "posted_at": now().isoformat(timespec="seconds") + "Z", "voice": item.get("voice", ""),
-                   "method": item.get("method", ""), "topic": item.get("topic", ""), "hook": v})
+                   "method": item.get("method", ""), "topic": item.get("topic", ""), "hook": v,
+                   "style": item.get("style_family") or (item.get("style") if isinstance(item.get("style"), str) else item.get("style", {}).get("family", "")),
+                   "idea": item.get("idea")})
 
 def retention(mid, seconds):
     try:

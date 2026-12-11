@@ -8,7 +8,17 @@ VOICES = {
   "qwen_design_british_story": ("qwen_design", None, "Young British male, early 20s, warm and curious storyteller, energetic but natural, clear diction, medium-fast pace."),
   "maya_deep_deadpan": ("maya", None, "Male, 30s, American accent, deep low-pitched voice, fast pacing, deadpan and matter-of-fact narrator, crisp diction"),
   "maya_female_energetic": ("maya", None, "Female, 20s, American accent, energetic and bright short-video narrator, fast pacing, clear diction"),
+  # round-2 voices (William liked 11, 12, 14, 17, 18, 19, 21, 22); each model runs in its own venv
+  "chatterbox_default": ("chatterbox", None, None),
+  "chatterbox_deep": ("chatterbox", "ref_maya", {"exaggeration": 0.45, "cfg_weight": 0.35}),
+  "chatterbox_turbo_deep": ("chatterbox_turbo", "ref_maya", None),
+  "indextts2_deep": ("indextts2", "ref_maya", None),
+  "indextts2_british": ("indextts2", "ref_british", None),
+  "orpheus_dan": ("orpheus", "dan", None),
+  "orpheus_zac": ("orpheus", "zac", None),
+  "orpheus_tara": ("orpheus", "tara", None),
 }
+ISOLATED = {"chatterbox", "chatterbox_turbo", "indextts2", "orpheus"}
 _m = {}
 def qwen(kind, spk, ins, text):
     import torch
@@ -69,14 +79,119 @@ def words(path):
     g = gcd(16000, sr); a = resample_poly(a, 16000 // g, sr // g).astype("float32")
     segs, _ = _m["whisper"].transcribe(a, language="en", word_timestamps=True, vad_filter=False)
     return [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in s.words]
+
+# ---------- models that need their own Python environment ----------
+import textwrap, urllib.request
+W = "/tmp/iso"; os.makedirs(W, exist_ok=True)
+RAW = "https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/"
+TORCH26 = "torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124"
+def sh(cmd, cwd=None, timeout=3000):
+    print("$", cmd, flush=True)
+    r = subprocess.run(cmd, shell=True, cwd=cwd, timeout=timeout, capture_output=True, text=True)
+    print((r.stdout + r.stderr)[-2500:], flush=True)
+    if r.returncode: raise RuntimeError((r.stdout + r.stderr)[-600:])
+def refs():
+    import soundfile as sf
+    out = {}
+    for name, path, secs in (("ref_maya", "reels/001-sun-vanished/voice.wav", 9.2), ("ref_british", "audition/output/qwen_design_british_story.wav", 9.5)):
+        f = f"{W}/{name}.wav"
+        if not os.path.exists(f):
+            urllib.request.urlretrieve(RAW + path, f + ".full.wav")
+            a, sr = sf.read(f + ".full.wav"); sf.write(f, a[: int(sr * secs)], sr)
+        out[name] = f
+    return out
+ISO_CODE = {
+"chatterbox": """
+import re, torch, torchaudio as ta
+from chatterbox.tts import ChatterboxTTS
+m = ChatterboxTTS.from_pretrained(device="cuda")
+for j in JOBS:
+    kw = dict(audio_prompt_path=REFS[j["ref"]], **(j["opts"] or {})) if j["ref"] else {}
+    parts = []
+    for sent in [x for x in re.split(r"(?<=[.?!:])\\s+", j["text"]) if x.strip()]:   # sentence by sentence: Chatterbox is built for short clips
+        torch.manual_seed(7); parts += [m.generate(sent, **kw), torch.zeros(1, int(m.sr * 0.16))]
+    ta.save(f"{OUT}/{j['id']}.wav", torch.cat(parts, dim=1), m.sr)
+""",
+"chatterbox_turbo": """
+import re, torch, torchaudio as ta
+from chatterbox.tts_turbo import ChatterboxTurboTTS
+m = ChatterboxTurboTTS.from_pretrained(device="cuda")
+for j in JOBS:
+    parts = []
+    for sent in [x for x in re.split(r"(?<=[.?!:])\\s+", j["text"]) if x.strip()]:
+        torch.manual_seed(7); parts += [m.generate(sent, audio_prompt_path=REFS[j["ref"]]), torch.zeros(1, int(m.sr * 0.16))]
+    ta.save(f"{OUT}/{j['id']}.wav", torch.cat(parts, dim=1), m.sr)
+""",
+"orpheus": """
+import torch, soundfile as sf
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from snac import SNAC
+name = "unsloth/orpheus-3b-0.1-ft"
+tok = AutoTokenizer.from_pretrained(name)
+model = AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.float16).to("cuda")
+snac = SNAC.from_pretrained("hubertsiuzdak/snac_24khz").eval().to("cuda")
+for j in JOBS:
+    ids = [128259] + tok(f"{j['ref']}: {j['text']}", add_special_tokens=True).input_ids + [128009, 128260]
+    x = torch.tensor([ids], device="cuda"); torch.manual_seed(7)
+    with torch.inference_mode():
+        out = model.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=8000, do_sample=True, temperature=0.6, top_p=0.95, repetition_penalty=1.1, eos_token_id=128258)
+    gen = out[0, x.shape[1]:].tolist()
+    if 128257 in gen: gen = gen[len(gen) - 1 - gen[::-1].index(128257) + 1:]
+    codes = [t - 128266 for t in gen if t != 128258 and t >= 128266]
+    n = len(codes) // 7 * 7; l1, l2, l3 = [], [], []
+    for i in range(0, n, 7):
+        c = codes[i:i + 7]
+        l1.append(c[0]); l2.append(c[1] - 4096); l3 += [c[2] - 2 * 4096, c[3] - 3 * 4096]; l2.append(c[4] - 4 * 4096); l3 += [c[5] - 5 * 4096, c[6] - 6 * 4096]
+    q = [torch.tensor(l, dtype=torch.long, device="cuda").clamp(0, 4095).unsqueeze(0) for l in (l1, l2, l3)]
+    with torch.inference_mode(): a = snac.decode(q).squeeze().float().cpu().numpy()
+    sf.write(f"{OUT}/{j['id']}.wav", a, 24000)
+""",
+"indextts2": """
+from indextts.infer_v2 import IndexTTS2
+tts = IndexTTS2(cfg_path="checkpoints_2/config.yaml", model_dir="checkpoints_2", use_fp16=True, use_cuda_kernel=False, use_deepspeed=False)
+for j in JOBS:
+    tts.infer(spk_audio_prompt=REFS[j["ref"]], text=j["text"], output_path=f"{OUT}/{j['id']}.wav", use_random=False)
+""",
+}
+def run_isolated(kind, jobs):
+    R = refs()
+    header = f"OUT = {OUT!r}\nREFS = {R!r}\nJOBS = {jobs!r}\n"
+    script = f"{W}/run_{kind}.py"
+    open(script, "w").write(header + textwrap.dedent(ISO_CODE[kind]))
+    if kind == "indextts2":
+        if not os.path.exists("/tmp/index-tts"):
+            sh("git clone -q --depth 1 https://github.com/index-tts/index-tts.git /tmp/index-tts")
+            sh("uv sync -q", cwd="/tmp/index-tts")
+            sh("uv run --with huggingface-hub hf download IndexTeam/IndexTTS-2 --local-dir=checkpoints_2", cwd="/tmp/index-tts")
+        sh(f"PYTHONPATH=/tmp/index-tts uv run python {script}", cwd="/tmp/index-tts")
+        return
+    v = f"/tmp/venv_{kind.split('_')[0]}"
+    if not os.path.exists(v):
+        sh(f"uv venv -q --python 3.11 {v}")
+        pk = {"chatterbox": ["chatterbox-tts 'setuptools<81'"], "orpheus": ["transformers==4.51.3 accelerate snac soundfile"]}[kind.split("_")[0]]
+        for line in [TORCH26, *pk]: sh(f"uv pip install -q --python {v}/bin/python {line}")
+    sh(f"{v}/bin/python {script}")
+
 need = {VOICES[j["voice"]][0] for j in JOBS}
-pip("soundfile", "faster-whisper")
+pip("soundfile", "faster-whisper", "uv")
 if "maya" in need: pip("snac", "accelerate")
 if need & {"qwen_custom", "qwen_design"}: pip("qwen-tts")
 import soundfile as sf, numpy as np
 report = {}
 made = []
-for j in sorted(JOBS, key=lambda j: VOICES[j["voice"]][0]):
+for kind in sorted(need & ISOLATED):
+    batch = [{"id": j["id"], "text": j["text"], "ref": VOICES[j["voice"]][1], "opts": VOICES[j["voice"]][2]} for j in JOBS if VOICES[j["voice"]][0] == kind]
+    try:
+        run_isolated(kind, batch)
+    except Exception as e:
+        traceback.print_exc()
+    for b in batch:
+        f = f"{OUT}/{b['id']}.wav"
+        if os.path.exists(f):
+            a, sr0 = sf.read(f); report[b["id"]] = {"ok": False, "seconds": round(len(a) / sr0, 2)}; made.append(b["id"])
+        else:
+            report[b["id"]] = {"ok": False, "error": f"{kind} produced no audio"}
+for j in sorted([j for j in JOBS if VOICES[j["voice"]][0] not in ISOLATED], key=lambda j: VOICES[j["voice"]][0]):
     try:
         kind, spk, ins = VOICES[j["voice"]]
         w, sr = maya(ins, j["text"]) if kind == "maya" else qwen(kind, spk, ins, j["text"])

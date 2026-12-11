@@ -17,5 +17,7 @@
   "cover_s": 0.4,
   "caption": "If the Sun disappeared right now, you'd get 8 minutes and 20 seconds of normal life before anything changed.\n\nWhat would you do with them?\n\n#space #physics #science",
   "credits": "Music: Lightless Dawn by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Moon: NASA SVS.",
-  "ai_label": true
+  "ai_label": true,
+  "style_family": "cinematic-3d",
+  "idea": 1
 }

@@ -18,13 +18,13 @@ def perm_p(a, b, n=10000):
         random.shuffle(pool); x, y = pool[:len(a)], pool[len(a):]
         if abs(st.median(x) - st.median(y)) >= obs: hits += 1
     return hits / n
-for var in ("voice", "method", "topic"):
+for var in ("voice", "style", "topic", "method"):
     groups = collections.defaultdict(list)
-    for r in reels: groups[r[var] or "?"].append(r)
+    for r in reels: groups[r.get(var) or "?"].append(r)
     if len(groups) < 2: continue
     out.append(f"\n## By {var}\n\n| {var} | reels | median views | median likes | median shares | vs the rest (p) | verdict |\n|---|---|---|---|---|---|---|")
     for g, rs in sorted(groups.items(), key=lambda kv: -st.median([num(r, 'views') for r in kv[1]])):
-        rest = [num(r, "views") for r in reels if (r[var] or "?") != g]
+        rest = [num(r, "views") for r in reels if (r.get(var) or "?") != g]
         v = [num(r, "views") for r in rs]
         p = perm_p(v, rest) if len(v) >= 2 and len(rest) >= 2 else None
         verdict = "too few reels" if p is None or len(v) < 4 else ("likely real" if p < 0.05 else "could be luck")

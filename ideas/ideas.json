@@ -1,0 +1,533 @@
+{
+ "note": "Approved ideas (William grades them on the slate doc: https://claude.ai/artifact/J3vuAtRaWXUJZZ7UKnQY7e). status: approved -> in_production -> made. Only approved ideas may be made.",
+ "voices": {
+  "qwen_ryan_deadpan": "4",
+  "qwen_design_deep_deadpan": "5",
+  "qwen_design_british_story": "6",
+  "maya_deep_deadpan": "7/10",
+  "maya_female_energetic": "9",
+  "chatterbox_default": "11",
+  "chatterbox_deep": "12",
+  "chatterbox_turbo_deep": "14",
+  "indextts2_deep": "17",
+  "indextts2_british": "18",
+  "orpheus_dan": "19",
+  "orpheus_zac": "21",
+  "orpheus_tara": "22"
+ },
+ "style_families": {
+  "cinematic-3d": "photoreal 3D, real textures, moving camera (the Sun reel)",
+  "illustrated": "rich layered 2.5D illustration, parallax depth, painted textures",
+  "macro-material": "extreme close-ups of physical materials and simulations, shallow depth of field",
+  "blueprint": "technical line-art and diagrams that build themselves, glowing on dark",
+  "archival-doc": "documentary look: maps, period-style photo treatments, paper textures, kinetic type"
+ },
+ "ideas": [
+  {
+   "id": 1,
+   "hook": "What if the Sun vanished right now?",
+   "format": "Hypothetical",
+   "topic": "Space",
+   "fact_check": "",
+   "round": 1,
+   "status": "made",
+   "reel": "001-sun-vanished"
+  },
+  {
+   "id": 2,
+   "hook": "What if the Moon disappeared tonight?",
+   "format": "Hypothetical",
+   "topic": "Space",
+   "fact_check": "Tides shrink to about a third (solar tides remain); nights far darker",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 3,
+   "hook": "What if Earth stopped spinning for one second?",
+   "format": "Hypothetical",
+   "topic": "Everyday physics",
+   "fact_check": "Equator moves ~465 m/s (1,670 km/h); air and oceans keep going",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 4,
+   "hook": "What if you jumped into a tunnel straight through the Earth?",
+   "format": "Hypothetical + simulation",
+   "topic": "Everyday physics",
+   "fact_check": "~38-42 minutes to the other side, depending on Earth's density model",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 6,
+   "hook": "Some galaxies are moving away from us faster than light. That doesn't break physics.",
+   "format": "Space paradox",
+   "topic": "Space",
+   "fact_check": "Space itself expands; the light-speed limit applies to motion through space",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 9,
+   "hook": "A teaspoon of neutron star weighs about a billion tonnes.",
+   "format": "Scale zoom",
+   "topic": "Space",
+   "fact_check": "Density ~10^17 kg/m^3; 5 ml gives ~10^12 kg",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 11,
+   "hook": "Saturn is less dense than water.",
+   "format": "Space paradox",
+   "topic": "Space",
+   "fact_check": "Mean density ~0.69 g/cm^3 (caveat: it's gas, so it wouldn't really float)",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 12,
+   "hook": "Water can dance on a hot pan without boiling away. This is the Leidenfrost effect.",
+   "format": "Magic-looking physics (simulation)",
+   "topic": "Everyday physics",
+   "fact_check": "Vapour layer insulates the droplet above ~200 C",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 13,
+   "hook": "Why is the sky blue but the sunset red?",
+   "format": "How X works",
+   "topic": "Everyday physics",
+   "fact_check": "Rayleigh scattering; longer path at sunset scatters out blue",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 14,
+   "hook": "How do noise-cancelling headphones delete sound?",
+   "format": "How X works",
+   "topic": "Everyday physics",
+   "fact_check": "Microphones + inverted sound wave; destructive interference",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 15,
+   "hook": "You can fold paper more than 7 times. A student did it 12.",
+   "format": "Myth bust",
+   "topic": "Maths",
+   "fact_check": "Britney Gallivan, 2002, 12 folds",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 17,
+   "hook": "Your shuffled deck of cards has almost certainly never existed before.",
+   "format": "Scale zoom",
+   "topic": "Maths",
+   "fact_check": "52! is about 8 x 10^67 orderings",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 18,
+   "hook": "In a room of 23 people, there's a 50% chance two share a birthday.",
+   "format": "Puzzle",
+   "topic": "Maths",
+   "fact_check": "Exact 50.7%",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 19,
+   "hook": "Three doors, one car. Should you switch? (Monty Hall)",
+   "format": "Puzzle + simulation",
+   "topic": "Maths",
+   "fact_check": "Switching wins 2/3; simulate 1,000 games",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 22,
+   "hook": "Your brain deletes your own nose from everything you see.",
+   "format": "How X works",
+   "topic": "Brain and body",
+   "fact_check": "Brain filters constant, unchanging input",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 23,
+   "hook": "You're about a centimetre taller in the morning.",
+   "format": "How X works",
+   "topic": "Brain and body",
+   "fact_check": "Spinal discs compress through the day",
+   "round": 1,
+   "status": "in_production",
+   "reel": null,
+   "voice": "indextts2_british",
+   "style": "blueprint"
+  },
+  {
+   "id": 24,
+   "hook": "Why can't you tickle yourself?",
+   "format": "How X works",
+   "topic": "Brain and body",
+   "fact_check": "Cerebellum predicts your own touch and dampens it",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 25,
+   "hook": "Why does time fly as you get older?",
+   "format": "How X works",
+   "topic": "Brain and body",
+   "fact_check": "Proportional theory + fewer new memories; framed as theories",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 26,
+   "hook": "A scientist drank a cup of bacteria to prove he was right. He won a Nobel Prize.",
+   "format": "Strange true story",
+   "topic": "Strange science stories",
+   "fact_check": "Barry Marshall, H. pylori, 1984; Nobel 2005",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 27,
+   "hook": "The demon core: the metal ball that killed two scientists.",
+   "format": "Strange true story",
+   "topic": "Strange science stories",
+   "fact_check": "Plutonium core; Daghlian 1945, Slotin 1946",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 28,
+   "hook": "In 1962 the US set off a nuclear bomb in space. It broke satellites.",
+   "format": "Hidden-danger fact",
+   "topic": "Strange science stories",
+   "fact_check": "Starfish Prime; damaged several satellites incl. Telstar. Merged with idea 32 (what a bomb in space would do today)",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 29,
+   "hook": "A man put his head in a particle accelerator beam. He survived.",
+   "format": "Strange true story",
+   "topic": "Strange science stories",
+   "fact_check": "Anatoli Bugorski, 1978",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 30,
+   "hook": "In 1940 a bridge twisted itself apart in the wind.",
+   "format": "Strange true story + simulation",
+   "topic": "Strange science stories",
+   "fact_check": "Tacoma Narrows; aeroelastic flutter, not simple resonance",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 31,
+   "hook": "In 1919 a 7-metre wave of molasses flooded Boston.",
+   "format": "Strange true story",
+   "topic": "Strange science stories",
+   "fact_check": "Great Molasses Flood; 21 deaths",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 33,
+   "hook": "Hot water can freeze faster than cold. Scientists still argue about why.",
+   "format": "Myth bust",
+   "topic": "Everyday physics",
+   "fact_check": "Mpemba effect; disputed, framed honestly",
+   "round": 1,
+   "status": "in_production",
+   "reel": null,
+   "voice": "maya_deep_deadpan",
+   "style": "macro-material"
+  },
+  {
+   "id": 34,
+   "hook": "What would you see falling into a black hole?",
+   "format": "Hypothetical",
+   "topic": "Space",
+   "fact_check": "Spaghettification, time dilation from outside view",
+   "round": 1,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 36,
+   "hook": "Scientists predicted people's choices up to 7 seconds before they knew they'd made them.",
+   "format": "Explainer",
+   "topic": "Psychology",
+   "fact_check": "Soon et al. 2008; prediction only modestly above chance, framed honestly",
+   "round": 2,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 37,
+   "hook": "In split-brain patients, one hand can button a shirt while the other unbuttons it.",
+   "format": "Strange true story",
+   "topic": "Psychology",
+   "fact_check": "Split-brain research (Sperry, Gazzaniga); alien hand reports",
+   "round": 2,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 39,
+   "hook": "People happily explained why they chose a face they never actually chose.",
+   "format": "Experiment",
+   "topic": "Psychology",
+   "fact_check": "Choice blindness, Johansson and Hall 2005",
+   "round": 2,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 40,
+   "hook": "Want someone to like you? Ask them for a favour.",
+   "format": "Explainer",
+   "topic": "Psychology",
+   "fact_check": "Ben Franklin effect; Jecker and Landy 1969",
+   "round": 2,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 41,
+   "hook": "Mathematically, you can cut a ball into 5 pieces and rebuild two balls the same size.",
+   "format": "Maths paradox",
+   "topic": "Maths",
+   "fact_check": "Banach-Tarski; needs the axiom of choice",
+   "round": 2,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 42,
+   "hook": "Some infinities are bigger than others.",
+   "format": "Maths paradox",
+   "topic": "Maths",
+   "fact_check": "Cantor: countable vs uncountable; diagonal argument",
+   "round": 2,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 43,
+   "hook": "In real-world numbers, 30% start with a 1. Tax inspectors use this to catch fraud.",
+   "format": "Explainer",
+   "topic": "Maths",
+   "fact_check": "Benford's law; P(1) = log10(2) = 30.1%",
+   "round": 2,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 44,
+   "hook": "Tie a rope round the Earth, add one metre, and it lifts 16 cm off the ground all the way round.",
+   "format": "Puzzle",
+   "topic": "Maths",
+   "fact_check": "Gap = 1/(2 pi) m = 15.9 cm",
+   "round": 2,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 46,
+   "hook": "A one-in-a-million event happens to you about once a month.",
+   "format": "Explainer",
+   "topic": "Maths",
+   "fact_check": "Littlewood's law",
+   "round": 2,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 47,
+   "hook": "This animal survived the vacuum of space.",
+   "format": "Strange true story",
+   "topic": "Biology",
+   "fact_check": "Tardigrades on FOTON-M3, 2007",
+   "round": 2,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 48,
+   "hook": "There's a jellyfish that can turn itself young again.",
+   "format": "Explainer",
+   "topic": "Biology",
+   "fact_check": "Turritopsis dohrnii reverts to polyp stage",
+   "round": 2,
+   "status": "in_production",
+   "reel": null,
+   "voice": "chatterbox_deep",
+   "style": "illustrated"
+  },
+  {
+   "id": 49,
+   "hook": "Two thirds of an octopus's brain is in its arms.",
+   "format": "Explainer",
+   "topic": "Biology",
+   "fact_check": "~2/3 of ~500M neurons in the arms",
+   "round": 2,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 50,
+   "hook": "\"You're more bacteria than human\" is wrong. Here's the real ratio.",
+   "format": "Myth bust",
+   "topic": "Biology",
+   "fact_check": "Sender et al. 2016: roughly 1:1",
+   "round": 2,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 52,
+   "hook": "Oxford University is older than the Aztec Empire.",
+   "format": "Time scale",
+   "topic": "History",
+   "fact_check": "Teaching at Oxford by 1096; Tenochtitlan founded 1325",
+   "round": 2,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 53,
+   "hook": "Woolly mammoths were still alive when the pyramids were built.",
+   "format": "Time scale",
+   "topic": "History",
+   "fact_check": "Wrangel Island mammoths until ~2000 BC",
+   "round": 2,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 54,
+   "hook": "The English word with the most meanings has 645 of them.",
+   "format": "Explainer",
+   "topic": "Language",
+   "fact_check": "\"Run\", per the Oxford English Dictionary",
+   "round": 2,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 55,
+   "hook": "One router in Arkansas grounded every plane in America.",
+   "format": "News explainer",
+   "topic": "How the world works",
+   "fact_check": "FAA ground stop 13 Nov 2026; ~20,000 flights cancelled",
+   "round": 3,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 56,
+   "hook": "They want to cool AI computers in space. Space is basically a flask.",
+   "format": "News explainer",
+   "topic": "Physics, tech",
+   "fact_check": "FCC Starmind 25 Nov 2026; radiative cooling only",
+   "round": 3,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 57,
+   "hook": "NASA's new telescope fit 300 million stars into one picture.",
+   "format": "News explainer",
+   "topic": "Space",
+   "fact_check": "Roman first images 7 Dec 2026",
+   "round": 3,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 58,
+   "hook": "A rock from space holds the same bond that keeps your DNA together. And no life made it.",
+   "format": "News explainer",
+   "topic": "Origins of life",
+   "fact_check": "Bennu phosphoesters, Nature 2 Dec 2026",
+   "round": 3,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 59,
+   "hook": "Astronomers watched a planet for seven years. Then it vanished.",
+   "format": "News explainer",
+   "topic": "Space",
+   "fact_check": "TOI-2535 b, UCLA, Nov 2026",
+   "round": 3,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 60,
+   "hook": "One earthquake can set off another thousands of miles away, days later.",
+   "format": "News explainer",
+   "topic": "Earth science",
+   "fact_check": "HKU, Science Advances, Dec 2026",
+   "round": 3,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 61,
+   "hook": "Warren Buffett made 98% of his fortune after turning 65.",
+   "format": "News explainer",
+   "topic": "Maths, money",
+   "fact_check": "Buffett died 1 Dec 2026; compounding",
+   "round": 3,
+   "status": "approved",
+   "reel": null
+  },
+  {
+   "id": 62,
+   "hook": "Michigan has had two December tornadoes ever. Both hit the same town.",
+   "format": "News explainer",
+   "topic": "Weather",
+   "fact_check": "Canton EF0 6 Dec 2026; first Canton 23 Dec 2015",
+   "round": 3,
+   "status": "approved",
+   "reel": null
+  }
+ ]
+}
