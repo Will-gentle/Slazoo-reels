@@ -60,7 +60,14 @@ def words(path):
     from faster_whisper import WhisperModel
     if "whisper" not in _m:
         _m["whisper"] = WhisperModel("large-v3", device="cuda", compute_type="float16")
-    segs, _ = _m["whisper"].transcribe(path, language="en", word_timestamps=True, vad_filter=False)
+    # decode ourselves (16 kHz mono float32) so faster-whisper never touches Kaggle's old PyAV
+    import soundfile as sf, numpy as np
+    from scipy.signal import resample_poly
+    a, sr = sf.read(path, dtype="float32")
+    if a.ndim > 1: a = a.mean(axis=1)
+    from math import gcd
+    g = gcd(16000, sr); a = resample_poly(a, 16000 // g, sr // g).astype("float32")
+    segs, _ = _m["whisper"].transcribe(a, language="en", word_timestamps=True, vad_filter=False)
     return [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in s.words]
 need = {VOICES[j["voice"]][0] for j in JOBS}
 pip("soundfile", "faster-whisper")
