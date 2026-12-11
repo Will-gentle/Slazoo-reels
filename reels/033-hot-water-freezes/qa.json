@@ -32,7 +32,7 @@
   },
   "variants": {
     "A": {
-      "ok": false,
+      "ok": true,
       "checks": {
         "length": {
           "ok": true,
@@ -47,14 +47,14 @@
           "detail": "-14.0 LUFS, true peak -1.1 dBTP"
         },
         "speech": {
-          "ok": false,
-          "detail": "word error rate 6.2%"
+          "ok": true,
+          "detail": "word error rate 0.0%"
         }
       },
       "seconds": 57.1
     },
     "B": {
-      "ok": false,
+      "ok": true,
       "checks": {
         "length": {
           "ok": true,
@@ -69,14 +69,14 @@
           "detail": "-14.0 LUFS, true peak -1.2 dBTP"
         },
         "speech": {
-          "ok": false,
-          "detail": "word error rate 6.2%"
+          "ok": true,
+          "detail": "word error rate 0.0%"
         }
       },
       "seconds": 55.9
     },
     "C": {
-      "ok": false,
+      "ok": true,
       "checks": {
         "length": {
           "ok": true,
@@ -91,12 +91,12 @@
           "detail": "-13.9 LUFS, true peak -1.2 dBTP"
         },
         "speech": {
-          "ok": false,
-          "detail": "word error rate 6.1%"
+          "ok": true,
+          "detail": "word error rate 0.0%"
         }
       },
       "seconds": 58.4
     }
   },
-  "ok": false
+  "ok": true
 }

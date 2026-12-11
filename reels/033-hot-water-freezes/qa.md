@@ -1,4 +1,4 @@
-# QA 033-hot-water-freezes: FAIL
+# QA 033-hot-water-freezes: PASS
 
 - ✅ hook_A: 66 (OK) 'Hot freezes first. Sometimes. Nobody fully knows why.'
 - ✅ hook_B: 60 (OK) 'A 13-year-old broke physics with ice cream.'
@@ -8,20 +8,20 @@
 - ✅ titles: over 6 words: none
 - ✅ facts: sources: 9, numbers not in facts.md: none
 
-## Variant A: FAIL
+## Variant A: PASS
 - ✅ length: 57.1 s
 - ✅ frames: black none, frozen from none
 - ✅ audio: -14.0 LUFS, true peak -1.1 dBTP
-- ❌ speech: word error rate 6.2%
+- ✅ speech: word error rate 0.0%
 
-## Variant B: FAIL
+## Variant B: PASS
 - ✅ length: 55.9 s
 - ✅ frames: black none, frozen from none
 - ✅ audio: -14.0 LUFS, true peak -1.2 dBTP
-- ❌ speech: word error rate 6.2%
+- ✅ speech: word error rate 0.0%
 
-## Variant C: FAIL
+## Variant C: PASS
 - ✅ length: 58.4 s
 - ✅ frames: black none, frozen from none
 - ✅ audio: -13.9 LUFS, true peak -1.2 dBTP
-- ❌ speech: word error rate 6.1%
+- ✅ speech: word error rate 0.0%
