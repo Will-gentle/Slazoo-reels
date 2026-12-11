@@ -113,6 +113,8 @@ def main():
         sheet(vid, dur, f"{d}/sheet{sfx}.jpg")
         report["variants"][v] = {"ok": all(x["ok"] for x in res.values()), "checks": res, "seconds": round(dur, 1)}
     report["ok"] = all(x["ok"] for x in C.values()) and all(x["ok"] for x in report["variants"].values())
+    import datetime as _dt
+    report["at"] = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     json.dump(report, open(f"{d}/qa.json", "w"), indent=2)
     lines = [f"# QA {rid}: {'PASS' if report['ok'] else 'FAIL'}", ""]
     for k, x in C.items(): lines.append(f"- {'✅' if x['ok'] else '❌'} {k}: {x['detail']}")

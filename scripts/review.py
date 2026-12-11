@@ -15,7 +15,9 @@ todo = []
 for q in sorted(glob.glob("reels/*/qa.json")):
     d = os.path.dirname(q); rid = os.path.basename(d)
     qa = json.load(open(q))
-    if not qa.get("ok") or rid in decisions or rid in state: continue
+    dec = decisions.get(rid, {})
+    redo = dec.get("decision") == "change" and qa.get("at", "") > dec.get("at", "")  # re-made after William asked for changes
+    if not qa.get("ok") or ((rid in decisions or rid in state) and not redo): continue
     if json.load(open(f"{d}/reel.json")).get("test"): continue  # pipeline tests never go to review
     todo.append((rid, d, qa))
 if not todo:
