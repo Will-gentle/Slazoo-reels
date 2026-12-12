@@ -221,7 +221,7 @@ export const Mammoth: React.FC<{
 	breath?: number;
 	tusks?: boolean;
 	density?: number;
-}> = ({density = 72, t, position = [0, 0, 0], rotY = 0, scale = 1, walk = 0.55, phase = 0, shells = 30, look = DEFAULT_LOOK, wind = 0.4, headTurn = 0, tusks = true}) => {
+}> = ({density = 72, t, position = [0, 0, 0], rotY = 0, scale = 1, walk = 0.55, phase = 0, shells = 24, look = DEFAULT_LOOK, wind = 0.4, headTurn = 0, tusks = true}) => {
 	const body = bodyGeometry();
 	const leg = legGeometry();
 	const bodyMats = useFurMaterials(shells, 0.15, density, look, 0.45, 3.2);

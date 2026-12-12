@@ -191,7 +191,7 @@ export const Mammoth053: React.FC<ReelProps> = ({reel, variant, words, voiceEnd,
 					<Cam pos={cam} look={[2.0, 2.2, 0]} fov={40} t={lt} />
 					<Arctic t={lt} cam={cam} flakes={0.9} />
 					<directionalLight position={[60, 50, 90]} intensity={1.2} color="#ffd9b0" />
-					<Mammoth t={lt + 2} walk={0} look={CLOSE_FUR} rotY={0.25} density={115} shells={40} />
+					<Mammoth t={lt + 2} walk={0} look={CLOSE_FUR} rotY={0.25} density={110} shells={26} />
 				</>
 			);
 		}},
