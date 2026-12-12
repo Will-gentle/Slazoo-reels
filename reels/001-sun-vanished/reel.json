@@ -19,5 +19,6 @@
   "credits": "Music: Lightless Dawn by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Moon: NASA SVS.",
   "ai_label": true,
   "style_family": "cinematic-3d",
-  "idea": 1
+  "idea": 1,
+  "legacy_look": true
 }

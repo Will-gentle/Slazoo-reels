@@ -42,5 +42,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: |
           git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
-          git add queue; git commit -m "Review decisions" || exit 0
+          git add queue reels; git commit -m "Review decisions" || exit 0
           git pull --rebase && git push

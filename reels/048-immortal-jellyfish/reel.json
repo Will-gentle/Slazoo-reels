@@ -30,5 +30,6 @@
   "cover_s": 0.6,
   "caption": "Turritopsis dohrnii can turn itself back into a baby, again and again.\n\nIf you could do this once, at what age would you reset?\n\n#biology #nature #science",
   "credits": "Music: Ether Vox by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-  "ai_label": true
+  "ai_label": true,
+  "legacy_look": true
 }

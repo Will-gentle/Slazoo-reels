@@ -23,10 +23,11 @@
     "First hour: half",
     "Tallest at dawn",
     "Up to 3% taller",
-    "171 \u2192 174 cm"
+    "171 → 174 cm"
   ],
   "cover_s": 0.6,
   "caption": "You're tallest the moment you wake up. Gravity spends the day squeezing your spine.\n\nTry it: measure yourself tonight and tomorrow morning. How much did you lose?\n\n#science #humanbody #space",
   "credits": "Music: Space Fighter Loop by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-  "ai_label": true
+  "ai_label": true,
+  "legacy_look": true
 }

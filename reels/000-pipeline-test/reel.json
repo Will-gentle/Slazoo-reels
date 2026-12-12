@@ -10,5 +10,6 @@
   "titles": [
     "Shot one"
   ],
-  "voice": "maya_deep_deadpan"
+  "voice": "maya_deep_deadpan",
+  "legacy_look": true
 }

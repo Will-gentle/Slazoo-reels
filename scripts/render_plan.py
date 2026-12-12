@@ -2,6 +2,9 @@
 import json, math, os, sys
 d, variants, chunks = sys.argv[1].rstrip("/"), sys.argv[2].split(","), int(sys.argv[3])
 spec = json.load(open(f"{d}/reel.json"))
+# Method 2 rule: no full render until William has approved the style frames (or the reel predates the rule)
+if not (spec.get("look_approved") or spec.get("test") or spec.get("legacy_look") or os.environ.get("FORCE_RENDER")):
+    sys.exit(f"{d}: look not approved yet. Run the style-frames workflow and wait for 'Approve look' on the issue.")
 jobs, total = [], {}
 for v in variants:
     v = v.strip()

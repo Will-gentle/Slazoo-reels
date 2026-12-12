@@ -1,0 +1,61 @@
+name: style-frames
+# Method 2 look check: render 2-3 hero frames at full size, then open a "look" issue for William to approve
+# before the full reel is built and rendered. render-reel refuses reels whose look isn't approved.
+on:
+  workflow_dispatch:
+    inputs:
+      reel:
+        description: reel folder, e.g. 053-mammoths-pyramids
+        required: true
+      seconds:
+        description: comma-separated times (s) of the hero frames, e.g. 1.2,9.5,24
+        required: true
+      note:
+        description: one line on the intended look (shown in the issue)
+        required: false
+        default: ''
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: style-${{ inputs.reel }}
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - working-directory: remotion
+        run: npm ci
+      - run: scripts/stage_reel.sh reels/${{ inputs.reel }}
+      - name: Render hero frames at full size
+        working-directory: remotion
+        run: |
+          comp=$(python3 -c "import json;print(json.load(open('../reels/${{ inputs.reel }}/reel.json'))['comp'])")
+          music=$(python3 -c "import json;print(json.load(open('../reels/${{ inputs.reel }}/reel.json')).get('music',''))")
+          mkdir -p ../reels/${{ inputs.reel }}/style && rm -f ../reels/${{ inputs.reel }}/style/*.jpg
+          npx remotion bundle --out-dir /tmp/bundle
+          i=1
+          for s in $(echo "${{ inputs.seconds }}" | tr ',' ' '); do
+            f=$(python3 -c "print(round(float('$s')*30))")
+            npx remotion still /tmp/bundle $comp ../reels/${{ inputs.reel }}/style/frame_$i.jpg --frame=$f --image-format=jpeg --jpeg-quality=92 \
+              --props='{"reel":"${{ inputs.reel }}","variant":"A","music":"'"$music"'"}' --gl=swangle --timeout=180000
+            i=$((i+1))
+          done
+      - run: |
+          git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
+          git add reels/${{ inputs.reel }}/style
+          git commit -m "Style frames ${{ inputs.reel }}" || true
+          git pull --rebase && git push
+      - run: |
+          gh label create look --color 7C3AED --description "Style-frame approval" || true
+          python3 scripts/style_issue.py reels/${{ inputs.reel }} "${{ inputs.note }}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
