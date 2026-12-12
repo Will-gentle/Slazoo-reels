@@ -10,7 +10,7 @@
       "detail": "78 (STRONG) 'A brain scan guessed your choice 7 seconds before you did.'"
     },
     "beats": {
-      "ok": false,
+      "ok": true,
       "detail": "beats over 4.5 s: [2, 5, 7, 8, 10]; Beat 1 takes 3.3s to say. Cut it to 8 words or fewer, or the hook lands after the decision has been made.; Beat(s) 2, 3, 5, 7, 8, 10 run past 4s. Either split the line or change what is on screen inside it. A static frame is where people leave.; Loops: the last beat repeats \"7, seconds\" from the hook. Second watches are free reach."
     },
     "human": {
@@ -72,6 +72,6 @@
       "seconds": 45.4
     }
   },
-  "ok": false,
-  "at": "2026-12-12T19:51:08Z"
+  "ok": true,
+  "at": "2026-12-12T20:12:52Z"
 }
