@@ -272,7 +272,7 @@
    "topic": "Everyday physics",
    "fact_check": "Mpemba effect; disputed, framed honestly",
    "round": 1,
-   "status": "in_production",
+   "status": "in_review",
    "reel": "033-hot-water-freezes",
    "voice": "maya_deep_deadpan",
    "style": "macro-material"
@@ -394,7 +394,7 @@
    "topic": "Biology",
    "fact_check": "Turritopsis dohrnii reverts to polyp stage",
    "round": 2,
-   "status": "in_review",
+   "status": "approved",
    "reel": "048-immortal-jellyfish",
    "voice": "chatterbox_deep",
    "style": "illustrated"
