@@ -1,4 +1,4 @@
-import React, {useMemo} from 'react';
+import React, {useEffect, useMemo} from 'react';
 import * as THREE from 'three';
 import {MarchingCubes} from 'three/examples/jsm/objects/MarchingCubes.js';
 import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -164,11 +164,13 @@ void main(){
 	gl_FragColor = vec4(mix(col, uFog, f), 1.0);
 }`;
 
-const useFurMaterials = (n: number, len: number, density: number, look: FurLook, droop = 1, skirt = 2.4, glow = 1) =>
-	useMemo(() => {
-		const mats: THREE.ShaderMaterial[] = [];
+const useFurMaterials = (n: number, len: number, density: number, look: FurLook, droop = 1, skirt = 2.4, glow = 1) => {
+	// materials are created once per instance; the look (fog, light, colours) only updates uniforms,
+	// so per-frame look objects don't allocate new materials
+	const mats = useMemo(() => {
+		const out: THREE.ShaderMaterial[] = [];
 		for (let i = 0; i < n; i++) {
-			mats.push(
+			out.push(
 				new THREE.ShaderMaterial({
 					vertexShader: furVert,
 					fragmentShader: furFrag,
@@ -180,21 +182,35 @@ const useFurMaterials = (n: number, len: number, density: number, look: FurLook,
 						uTime: {value: 0},
 						uWind: {value: 0.3},
 						uDensity: {value: density},
-						uRoot: {value: new THREE.Color(look.root)},
-						uTip: {value: new THREE.Color(look.tip)},
-						uLight: {value: new THREE.Vector3(...look.light)},
-						uLightCol: {value: new THREE.Color(look.lightCol)},
-						uRim: {value: new THREE.Color(look.rim)},
-						uAmb: {value: new THREE.Color(look.amb)},
-						uFog: {value: new THREE.Color(look.fog)},
-						uFogDensity: {value: look.fogDensity},
+						uRoot: {value: new THREE.Color()},
+						uTip: {value: new THREE.Color()},
+						uLight: {value: new THREE.Vector3()},
+						uLightCol: {value: new THREE.Color()},
+						uRim: {value: new THREE.Color()},
+						uAmb: {value: new THREE.Color()},
+						uFog: {value: new THREE.Color()},
+						uFogDensity: {value: 0},
 						uGlow: {value: glow},
 					},
 				}),
 			);
 		}
-		return mats;
-	}, [n, len, density, look, droop, skirt, glow]);
+		return out;
+	}, [n, len, density, droop, skirt, glow]);
+	useEffect(() => () => mats.forEach((m) => m.dispose()), [mats]);
+	for (const m of mats) {
+		const u = m.uniforms;
+		u.uRoot.value.set(look.root);
+		u.uTip.value.set(look.tip);
+		u.uLight.value.set(look.light[0], look.light[1], look.light[2]);
+		u.uLightCol.value.set(look.lightCol);
+		u.uRim.value.set(look.rim);
+		u.uAmb.value.set(look.amb);
+		u.uFog.value.set(look.fog);
+		u.uFogDensity.value = look.fogDensity;
+	}
+	return mats;
+};
 
 const Furry: React.FC<{geo: THREE.BufferGeometry; mats: THREE.ShaderMaterial[]; t: number; wind: number}> = ({geo, mats, t, wind}) => (
 	<>
@@ -221,7 +237,7 @@ export const Mammoth: React.FC<{
 	breath?: number;
 	tusks?: boolean;
 	density?: number;
-}> = ({density = 72, t, position = [0, 0, 0], rotY = 0, scale = 1, walk = 0.55, phase = 0, shells = 24, look = DEFAULT_LOOK, wind = 0.4, headTurn = 0, tusks = true}) => {
+}> = ({density = 72, t, position = [0, 0, 0], rotY = 0, scale = 1, walk = 0.55, phase = 0, shells = 20, look = DEFAULT_LOOK, wind = 0.4, headTurn = 0, tusks = true}) => {
 	const body = bodyGeometry();
 	const leg = legGeometry();
 	const bodyMats = useFurMaterials(shells, 0.15, density, look, 0.45, 3.2);
@@ -238,22 +254,18 @@ export const Mammoth: React.FC<{
 		[[KNEE_B[0], KNEE_B[1], -KNEE_B[2]], Math.sin(s + Math.PI * 1.5) * 0.3],
 	];
 	const sway = Math.sin(t * 1.3 + phase) * 0.18 + (walk > 0 ? Math.sin(s) * 0.1 : 0);
-	const trunkGeo = useMemo(() => {
-		const k = sway;
-		return taperTube(
-			[
-				new THREE.Vector3(2.12, 2.55, 0),
-				new THREE.Vector3(2.42, 2.05, k * 0.2),
-				new THREE.Vector3(2.52, 1.35, k * 0.5),
-				new THREE.Vector3(2.42 + k * 0.1, 0.75, k * 0.85),
-				new THREE.Vector3(2.62 + k * 0.15, 0.42, k),
-			],
-			0.26,
-			0.09,
-			48,
-			18,
-		);
-	}, [sway]);
+	const trunkGeo = useMemo(
+		() =>
+			taperTube(
+				[new THREE.Vector3(2.12, 2.55, 0), new THREE.Vector3(2.42, 2.05, 0), new THREE.Vector3(2.52, 1.35, 0), new THREE.Vector3(2.42, 0.75, 0), new THREE.Vector3(2.62, 0.42, 0)],
+				0.26,
+				0.09,
+				48,
+				18,
+			),
+		[],
+	);
+	useEffect(() => () => trunkGeo.dispose(), [trunkGeo]);
 	const tuskGeo = useMemo(
 		() => [1, -1].map((side) => taperTube([new THREE.Vector3(2.12, 2.3, 0.24 * side), new THREE.Vector3(2.4, 1.85, 0.36 * side), new THREE.Vector3(2.8, 1.35, 0.62 * side), new THREE.Vector3(3.45, 1.3, 0.86 * side), new THREE.Vector3(3.9, 1.75, 0.7 * side), new THREE.Vector3(3.9, 2.3, 0.36 * side)], 0.16, 0.04, 72, 20)),
 		[],
@@ -267,10 +279,14 @@ export const Mammoth: React.FC<{
 				<group rotation={[headTurn * 0.15, 0, 0]}>
 					<Furry geo={body} mats={bodyMats} t={t} wind={wind} />
 				</group>
-				<Furry geo={trunkGeo} mats={trunkMats} t={t} wind={wind * 0.3} />
-				<mesh position={[2.62 + sway * 0.15, 0.42, sway]} material={skin}>
-					<sphereGeometry args={[0.095, 16, 12]} />
-				</mesh>
+				<group position={[2.12, 2.55, 0]} rotation={[sway * 0.45, 0, sway * 0.12]}>
+					<group position={[-2.12, -2.55, 0]}>
+						<Furry geo={trunkGeo} mats={trunkMats} t={t} wind={wind * 0.3} />
+						<mesh position={[2.62, 0.42, 0]} material={skin}>
+							<sphereGeometry args={[0.095, 16, 12]} />
+						</mesh>
+					</group>
+				</group>
 				{tusks && tuskGeo.map((g, i) => <mesh key={i} geometry={g} material={ivory} />)}
 				{[1, -1].map((sd) => (
 					<mesh key={sd} position={[2.08, 2.92, 0.4 * sd]} material={eye}>

@@ -8,6 +8,7 @@ import {voiceFile, type ReelProps} from '../../lib/reel';
 import {Cam, lerp3} from '../../three/camera';
 import {HdriEnv} from '../../three/pbr';
 import {Settle} from './kick';
+import {CssLeak} from './leak';
 import {Mammoth, DEFAULT_LOOK, type FurLook} from './mammoth';
 import {Atmos, SnowField, Blizzard, SunGlow, SkyDome, Island, Desert, Pyramid, Stonehenge, Grass, Ziggurat, BuriedTusk} from './world';
 
@@ -191,7 +192,7 @@ export const Mammoth053: React.FC<ReelProps> = ({reel, variant, words, voiceEnd,
 					<Cam pos={cam} look={[2.0, 2.2, 0]} fov={40} t={lt} />
 					<Arctic t={lt} cam={cam} flakes={0.9} />
 					<directionalLight position={[60, 50, 90]} intensity={1.2} color="#ffd9b0" />
-					<Mammoth t={lt + 2} walk={0} look={CLOSE_FUR} rotY={0.25} density={110} shells={26} />
+					<Mammoth t={lt + 2} walk={0} look={CLOSE_FUR} rotY={0.25} density={105} shells={22} />
 				</>
 			);
 		}},
@@ -313,14 +314,13 @@ export const Mammoth053: React.FC<ReelProps> = ({reel, variant, words, voiceEnd,
 			voiceEnd={voiceEnd}
 			shots={shots}
 			grade={{bloom: 0.9, threshold: 0.84, saturation: 0.02, contrast: 0.08, vignette: 0.5}}
-			leaks={[{at: aAround, hue: 30, seed: 4, strength: 0.45}, {at: aStone, hue: 20, seed: 6, strength: 0.35}, {at: aSo, hue: 35, seed: 2, strength: 0.4}]}
 			sfx={[
 				...[aTold, aRise, aMaybe, aDidnt, aAround, aMam, aStone, aUr, aStill, aThen, aSo, aCould].map((a) => ({at: a - 0.2, src: 'sfx/forceField_002.wav', volume: 0.13})),
 				{at: 0, src: 'sfx/spaceEngineLow_000.wav', volume: 0.18, dur: 3},
 				{at: aThen + 0.4, src: 'sfx/lowFrequency_explosion_001.wav', volume: 0.3},
 			]}
 			music={music ? {src: music, bed: 0.45} : undefined}
-			overlays={<Overlays a={{aTold, aMost, aRise, aMaybe, aDidnt, aKept, aAround, aMam, aStone, aUr, aStill, aThen, aWe, aSo, aCould, end}} />}
+			overlays={<><CssLeak at={aAround} hue={32} seed={1} strength={0.5} /><CssLeak at={aStone} hue={20} seed={2} strength={0.4} /><CssLeak at={aSo} hue={36} seed={3} strength={0.45} /><Overlays a={{aTold, aMost, aRise, aMaybe, aDidnt, aKept, aAround, aMam, aStone, aUr, aStill, aThen, aWe, aSo, aCould, end}} /></>}
 		/>
 	);
 };
