@@ -19,6 +19,7 @@
   "titles": [
     "−270 °C. Still overheats.",
     "1 million AI satellites",
+    "Data centres in orbit",
     "The heat problem",
     "Fans need air",
     "No air to blow",
@@ -26,10 +27,12 @@
     "Glow or cook",
     "Needs surface",
     "Radiator wings",
-    "Freezing. Still overheats."
+    "Space is freezing",
+    "Your laptop overheats"
   ],
   "cover_s": 0.6,
   "caption": "Space is about minus 270 degrees, but it's one of the hardest places to cool a computer. There's no air, so heat can only leave as light.\n\nWould you put a data centre in orbit?\n\n#space #physics #science",
-  "credits": "Music: Mining by Moonlight by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-  "ai_label": true
+  "credits": "Music: Mining by Moonlight by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth map: Solar System Scope, CC BY 4.0.",
+  "ai_label": true,
+  "long_beats_split": true
 }
