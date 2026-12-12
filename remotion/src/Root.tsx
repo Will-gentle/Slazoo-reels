@@ -8,6 +8,11 @@ import {reelMetadata, type ReelProps} from './lib/reel';
 import {Jellyfish048} from './reels/r048/Jellyfish048';
 import {Mpemba033} from './reels/r033/Mpemba033';
 import {Height023} from './reels/r023/Height023';
+import {Mammoth053} from './reels/r053/Mammoth053';
+import {Choice036} from './reels/r036/Choice036';
+import {Fold015} from './reels/r015/Fold015';
+import {Beam029} from './reels/r029/Beam029';
+import {Flask056} from './reels/r056/Flask056';
 
 export const RemotionRoot: React.FC = () => (
 	<>
@@ -21,6 +26,21 @@ export const RemotionRoot: React.FC = () => (
 		calculateMetadata={reelMetadata} />
 	<Composition id="Mpemba033" component={Mpemba033} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '033-hot-water-freezes', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_ouroboros.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata} />
+	<Composition id="Mammoth053" component={Mammoth053} width={1080} height={1920} fps={30} durationInFrames={300}
+		defaultProps={{reel: '053-mammoths-pyramids', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_ice_flow.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata} />
+	<Composition id="Choice036" component={Choice036} width={1080} height={1920} fps={30} durationInFrames={300}
+		defaultProps={{reel: '036-brain-decides-first', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_deliberate_thought.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata} />
+	<Composition id="Fold015" component={Fold015} width={1080} height={1920} fps={30} durationInFrames={300}
+		defaultProps={{reel: '015-paper-12-folds', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_hyperfun.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata} />
+	<Composition id="Beam029" component={Beam029} width={1080} height={1920} fps={30} durationInFrames={300}
+		defaultProps={{reel: '029-head-in-beam', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_volatile_reaction.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata} />
+	<Composition id="Flask056" component={Flask056} width={1080} height={1920} fps={30} durationInFrames={300}
+		defaultProps={{reel: '056-space-flask', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_mining_by_moonlight.mp3'} as ReelProps}
 		calculateMetadata={reelMetadata} />
 	<Composition
 		id="TemplateReel"
