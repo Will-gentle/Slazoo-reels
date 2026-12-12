@@ -29,5 +29,7 @@
   "cover_s": 0.6,
   "caption": "In 1978, a proton beam from the Soviet Union's biggest particle accelerator went straight through Anatoli Bugorski's head. He finished his PhD.\n\nWould you have gone back to work there?\n\n#physics #science #history",
   "credits": "Music: Volatile Reaction by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-  "ai_label": true
+  "ai_label": true,
+  "legacy_look": true,
+  "legacy_note": "Started before the Method 2 rules (12 Dec 2026); William: let it continue as it was, no rebuild."
 }

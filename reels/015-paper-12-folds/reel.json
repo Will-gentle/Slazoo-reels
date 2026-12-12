@@ -32,5 +32,7 @@
   "cover_s": 0.6,
   "caption": "Everyone said paper can't be folded more than 7 times. In 2002, a high school student folded it 12, with a 1.2 km roll of toilet paper.\n\nHow many folds do you think you could manage?\n\n#maths #science #records",
   "credits": "Music: Hyperfun by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-  "ai_label": true
+  "ai_label": true,
+  "legacy_look": true,
+  "legacy_note": "Started before the Method 2 rules (12 Dec 2026); William: let it continue as it was, no rebuild."
 }

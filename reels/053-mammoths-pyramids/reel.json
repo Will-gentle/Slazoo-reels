@@ -36,5 +36,7 @@
   "credits": "Music: Ice Flow by Kevin MacLeod (incompetech.com), CC BY 4.0.",
   "ai_label": true,
   "long_beats_split": true,
-  "voice_fix": "Silenced a stray TTS syllable before 'Most did' in all three takes; restored 6 words Whisper dropped from words_B.json (timed from take A)."
+  "voice_fix": "Silenced a stray TTS syllable before 'Most did' in all three takes; restored 6 words Whisper dropped from words_B.json (timed from take A).",
+  "legacy_look": true,
+  "legacy_note": "Started before the Method 2 rules (12 Dec 2026); William: let it continue as it was, no rebuild."
 }

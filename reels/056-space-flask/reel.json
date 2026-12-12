@@ -3,7 +3,7 @@
   "idea": 56,
   "topic": "Physics, tech",
   "method": "remotion-3d",
-  "style_family": "studio-3d",
+  "style_family": "illustrated",
   "voice": "orpheus_dan",
   "comp": "Flask056",
   "music": "assets/music_mining_by_moonlight.mp3",
@@ -31,5 +31,7 @@
   "cover_s": 0.6,
   "caption": "Space is about minus 270 degrees, but it's one of the hardest places to cool a computer. There's no air, so heat can only leave as light.\n\nWould you put a data centre in orbit?\n\n#space #physics #science",
   "credits": "Music: Mining by Moonlight by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-  "ai_label": true
+  "ai_label": true,
+  "legacy_look": true,
+  "legacy_note": "Started before the Method 2 rules (12 Dec 2026); William: let it continue as it was, no rebuild."
 }
