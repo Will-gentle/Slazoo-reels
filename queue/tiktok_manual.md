@@ -1,5 +1,24 @@
 # Ready for TikTok (newest first)
 
+## 033-hot-water-freezes · Hot water can freeze first
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/033-hot-water-freezes/render.mp4)
+
+Caption:
+
+```
+Hot water can sometimes freeze before cold water. The kid who proved it was told he was confused.
+
+Have you ever tested this?
+
+#physics #science #mpembaeffect
+Music: Ouroboros by Kevin MacLeod (incompetech.com), CC BY 4.0.
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 023-shorter-tonight · You're shorter by bedtime
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/023-shorter-tonight/render.mp4)
