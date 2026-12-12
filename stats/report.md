@@ -1,4 +1,4 @@
 # Reel performance report
 
-0 reels with at least 24 h of data.
+1 reels with at least 24 h of data.
 
