@@ -1,0 +1,24 @@
+name: fetch-library
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - assets/library.json
+      - assets/fetch_library.py
+permissions:
+  contents: write
+concurrency: {group: assets, cancel-in-progress: false}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq imagemagick
+      - run: python assets/fetch_library.py
+      - run: |
+          du -sh remotion/public/assets
+          git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
+          git add remotion/public/assets assets/inventory.json
+          git commit -m "Fetch CC0 asset library" || exit 0
+          git pull --rebase && git push

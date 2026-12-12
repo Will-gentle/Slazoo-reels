@@ -5,8 +5,9 @@ import {staticFile} from 'remotion';
 
 /** Poly Haven (CC0) PBR set fetched into public/assets as <name>_diff/_nor/_rough.jpg.
  * Returns maps for meshStandardMaterial / meshPhysicalMaterial, tiled `repeat` times. */
-export const usePBR = (name: string, repeat: number | [number, number] = 1) => {
-	const [diff, nor, rough] = useLoader(THREE.TextureLoader, [`assets/${name}_diff.jpg`, `assets/${name}_nor.jpg`, `assets/${name}_rough.jpg`].map((p) => staticFile(p)));
+export const usePBR = (name: string, repeat: number | [number, number] = 1, metal = false) => {
+	const files = [`assets/${name}_diff.jpg`, `assets/${name}_nor.jpg`, `assets/${name}_rough.jpg`, ...(metal ? [`assets/${name}_metal.jpg`] : [])];
+	const [diff, nor, rough, met] = useLoader(THREE.TextureLoader, files.map((p) => staticFile(p)));
 	return useMemo(() => {
 		const r = Array.isArray(repeat) ? repeat : [repeat, repeat];
 		const set = (t: THREE.Texture, srgb: boolean) => {
@@ -18,9 +19,9 @@ export const usePBR = (name: string, repeat: number | [number, number] = 1) => {
 			c.needsUpdate = true;
 			return c;
 		};
-		return {map: set(diff, true), normalMap: set(nor, false), roughnessMap: set(rough, false)};
+		return {map: set(diff, true), normalMap: set(nor, false), roughnessMap: set(rough, false), ...(met ? {metalnessMap: set(met, false), metalness: 1} : {})};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [diff, nor, rough, Array.isArray(repeat) ? repeat.join(',') : repeat]);
+	}, [diff, nor, rough, met, Array.isArray(repeat) ? repeat.join(',') : repeat]);
 };
 
 /** Image-based lighting (and optional visible background) from a tonemapped Poly Haven HDRI JPG. */

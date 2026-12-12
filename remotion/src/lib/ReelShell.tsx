@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {AbsoluteFill, Sequence, Solid, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Audio} from '@remotion/media';
 import {ThreeCanvas} from '@remotion/three';
-import {EffectComposer, Bloom, Vignette, Noise, ChromaticAberration, ToneMapping, BrightnessContrast, HueSaturation} from '@react-three/postprocessing';
+import {EffectComposer, DepthOfField, Bloom, Vignette, Noise, ChromaticAberration, ToneMapping, BrightnessContrast, HueSaturation} from '@react-three/postprocessing';
 import {ToneMappingMode, BlendFunction} from 'postprocessing';
 import {lightLeak} from '@remotion/effects/light-leak';
 import {Kick} from '../three/Kick';
@@ -12,7 +12,9 @@ import type {Word} from './timing';
 
 /** Everything a 3D reel shares: canvas + post stack, shot switching, light leaks, captions,
  * end card, voice, music bed and sound effects. A new reel only supplies shots and overlays. */
-export type Shot = {start: number; end: number; render: (lt: number, d: number) => React.ReactNode};
+export type Lens = {focus: number; bokeh: number; range?: number};
+/** A shot: its 3D content, plus an optional lens (depth of field) that can change over the shot. */
+export type Shot = {start: number; end: number; render: (lt: number, d: number) => React.ReactNode; lens?: (lt: number, d: number) => Lens};
 export type Leak = {at: number; hue: number; seed: number; strength?: number; dur?: number};
 export type Sfx = {at: number; src: string; volume?: number; dur?: number};
 export type Music = {src: string; trimSec?: number; bed?: number; swell?: number};
@@ -46,14 +48,16 @@ export const ReelShell: React.FC<{
 	const t = frame / fps;
 	const end = voiceEnd + 0.35;
 	const active = shots.find((s) => t >= s.start && t < s.end) ?? shots[shots.length - 1];
+	const lens = active.lens ? active.lens(t - active.start, active.end - active.start) : null;
 	const bed = music?.bed ?? 0.5, swell = music?.swell ?? 0.95;
 	const musicVol = (f: number) => interpolate(f / fps, [0, 0.8, end - 0.3, end + 0.4, end + 1.6], [0, bed, bed, swell, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 	return (
 		<AbsoluteFill style={{background: '#000'}}>
-			<ThreeCanvas width={width} height={height} gl={{antialias: true}} camera={{fov: 40, near: 0.05, far: 5000, position: [0, 0, 5]}}>
+			<ThreeCanvas width={width} height={height} shadows gl={{antialias: true}} camera={{fov: 40, near: 0.05, far: 5000, position: [0, 0, 5]}}>
 				<ambientLight intensity={0.05} />
 				{active.render(t - active.start, active.end - active.start)}
 				<EffectComposer multisampling={0}>
+					{lens && lens.bokeh > 0.01 ? <DepthOfField focusDistance={lens.focus} focusRange={lens.range ?? Math.max(0.25, lens.focus * 0.18)} bokehScale={lens.bokeh} resolutionScale={0.75} /> : <></>}
 					<Bloom mipmapBlur intensity={grade.bloom ?? 1.1} luminanceThreshold={grade.threshold ?? 0.82} luminanceSmoothing={0.2} radius={0.78} />
 					<ChromaticAberration offset={new THREE.Vector2(0.0007, 0.0005)} radialModulation modulationOffset={0.35} />
 					<HueSaturation saturation={grade.saturation ?? 0.06} />
