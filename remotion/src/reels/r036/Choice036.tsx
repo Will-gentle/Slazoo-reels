@@ -7,6 +7,7 @@ import {Title, Readout, Callout} from '../../lib/type';
 import {snapAll} from '../../lib/beats';
 import {voiceFile, type ReelProps} from '../../lib/reel';
 import {Env} from './tex';
+import {CssLeak} from './leak';
 import type {Word} from '../../lib/timing';
 import {Cam, lerp3} from '../../three/camera';
 import {LoosePage, Brain, Button, CRT, Coin, Desk, Dust, FilmStrip, Lamp, LightTable, Scanner, Sheet, Stamp, Wall, AMBER, INK, SERIF, TYPE, letterAt, paperBase, useCanvasTex, drawSlice} from './doc';
@@ -295,7 +296,7 @@ export const Choice036: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 	];
 	const [aC, aSci, aJob, aLet, aRem, aComp, a7, aPatch, aDelay, aNot, aCoin, aTeam, aBut, aSo] = snapAll(raw, beats, 0, 0.12);
 	const pressAt = at('decided', iSci, aRem + 1) - aRem; // letter freezes when "decided" is said
-	const stampAt = Math.max(0.4, at('change', iSci, aTeam + 1) - aTeam);
+	const stampAt = Math.max(0.5, at('might', find(words, 'and the team', iSci), aTeam + 0.8) - aTeam);
 
 	const archive = (lt: number, d: number, from: number[], to: number[], look: number[], fov = 34, patch = 0.4, spread = 0) => (
 		<>
@@ -445,16 +446,17 @@ export const Choice036: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 		// 13 report + stamp
 		{start: aTeam, end: aBut, render: (lt, d) => {
 			const s = lt - stampAt;
-			const sy = s < -0.25 ? 1.6 : s < 0 ? interpolate(s, [-0.25, 0], [1.6, 0.02], {...cl, easing: Easing.in(Easing.quad)}) : s < 0.25 ? 0.02 : interpolate(s, [0.25, 0.7], [0.02, 2.2], cl);
+			const sy = s < -0.25 ? 3.2 : s < 0 ? interpolate(s, [-0.25, 0], [3.2, 0.02], {...cl, easing: Easing.in(Easing.quad)}) : s < 0.25 ? 0.02 : interpolate(s, [0.25, 0.7], [0.02, 2.2], cl);
 			const shake = 0.05 * Math.max(0, 1 - Math.abs(s) * 5) * (s >= 0 ? 1 : 0);
 			return (
 				<>
 					{desk(55)}
 					<Report stamped={s >= 0 ? 1 : 0} />
-					<group position={[0.1 + (s > 0.25 ? interpolate(s, [0.25, 0.8], [0, 2.6], cl) : 0), sy, 0.45]} rotation={[0, -0.12, 0]}>
+					<pointLight position={[0.6, 4.2, 1.6]} intensity={8} color="#ffe6c8" distance={8} />
+					<group position={[0.1 + (s < 0 ? interpolate(s, [-0.3, 0], [2.4, 0], cl) : s > 0.25 ? interpolate(s, [0.25, 0.8], [0, 2.6], cl) : 0), sy, 0.45]} rotation={[0, -0.12, 0]}>
 						<Stamp />
 					</group>
-					<Cam t={lt} pos={lerp3([0.3, 5.2, 2.4], [0.1, 4.5, 2.0], sm(0, d, lt))} look={[0, 0, 0.3]} fov={44} shake={shake} />
+					<Cam t={lt} pos={lerp3([0.3, 5.2, 2.4], [0.1, 4.5, 2.0], sm(0, d, lt))} look={[0, 0, 0.05]} fov={44} shake={shake} />
 				</>
 			);
 		}},
@@ -485,7 +487,6 @@ export const Choice036: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 			voiceEnd={voiceEnd}
 			shots={shots}
 			grade={{bloom: 0.9, threshold: 0.8, saturation: -0.18, contrast: 0.1, vignette: 0.62, grain: 0.09}}
-			leaks={[{at: aC, hue: 30, seed: 4, strength: 0.45}, {at: aComp, hue: 40, seed: 6, strength: 0.35}, {at: aPatch, hue: 20, seed: 2, strength: 0.4}, {at: aSo, hue: 30, seed: 9, strength: 0.35}]}
 			sfx={[
 				...[aC, aSci, aJob, aLet, aComp, a7, aPatch, aDelay, aNot, aCoin, aTeam, aBut, aSo].map((a) => ({at: a - 0.2, src: 'sfx/forceField_002.wav', volume: 0.12})),
 				{at: aLet + 0.05, src: 'sfx/computerNoise_001.wav', volume: 0.12, dur: Math.max(0.5, aComp - aLet - 0.1)},
@@ -494,7 +495,13 @@ export const Choice036: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 			]}
 			music={{src: 'assets/music_deliberate_thought.mp3', bed: 0.4}}
 			overlays={
+				<>
+				<CssLeak at={aC} hue={30} seed={1} strength={0.45} />
+				<CssLeak at={aComp} hue={40} seed={2} strength={0.35} />
+				<CssLeak at={aPatch} hue={20} seed={3} strength={0.4} />
+				<CssLeak at={aSo} hue={30} seed={4} strength={0.35} />
 				<Overlays variant={variant} t0={{aC, aSci, aJob, aLet, aRem, aComp, a7, aPatch, aDelay, aNot, aCoin, aTeam, aBut, aSo, end, pressAt}} secs={secs} />
+				</>
 			}
 		/>
 	);
@@ -504,7 +511,7 @@ const Overlays: React.FC<{variant: string; t0: Record<string, number>; secs: (a:
 	const {aC, aLet, aComp, a7, aPatch, aDelay, aNot, aCoin, aTeam, aBut, aSo, end} = t0;
 	return (
 		<>
-			{variant === 'B' ? <Title kicker="BRAIN SCAN" text="It guessed first" at={0} until={aC} accent={AMBER} /> : <Title kicker="FREE WILL" text="7 seconds late" at={0} until={aC} accent={AMBER} />}
+			{variant === 'B' ? <Title kicker="BRAIN SCAN" text="It guessed first" at={-0.5} until={aC} accent={AMBER} /> : <Title kicker="FREE WILL" text="7 seconds late" at={-0.5} until={aC} accent={AMBER} />}
 			<Title kicker="CASE FILE · 2008" text="Left or right?" at={aC} until={aLet} accent="#f0d8a8" />
 			<Title kicker="THE CLOCK" text="Note the letter" at={aLet} until={aComp} accent="#7dffb0" />
 			<Title kicker="ANALYSIS" text="Rewind the scans" at={aComp} until={a7} accent="#f0d8a8" />

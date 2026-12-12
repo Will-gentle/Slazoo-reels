@@ -475,24 +475,24 @@ export const Coin: React.FC<{position?: number[]; rotation?: number[]}> = ({posi
 
 /** Rubber stamp: wooden handle + rubber base. */
 export const Stamp: React.FC<{position?: number[]}> = ({position = [0, 0, 0]}) => {
-	const wood = usePBR('wood', 0.5);
 	return (
 		<group position={position as [number, number, number]}>
+			<pointLight position={[1.2, 2.2, 1.2]} intensity={4} color="#ffe2c0" distance={4} />
 			<mesh position={[0, 0.06, 0]} castShadow>
 				<boxGeometry args={[1.5, 0.12, 0.7]} />
 				<meshStandardMaterial color="#7a1d14" roughness={0.8} />
 			</mesh>
 			<mesh position={[0, 0.2, 0]} castShadow>
 				<boxGeometry args={[1.55, 0.16, 0.75]} />
-				<meshStandardMaterial {...wood} color="#a0703f" roughness={0.6} />
+				<meshStandardMaterial color="#b07a45" roughness={0.55} emissive="#2a1608" />
 			</mesh>
 			<mesh position={[0, 0.55, 0]} castShadow>
 				<cylinderGeometry args={[0.16, 0.22, 0.6, 32]} />
-				<meshStandardMaterial {...wood} color="#8a5a2f" roughness={0.55} />
+				<meshStandardMaterial color="#9a6535" roughness={0.45} emissive="#2a1608" />
 			</mesh>
 			<mesh position={[0, 0.92, 0]} castShadow>
 				<sphereGeometry args={[0.26, 32, 24]} />
-				<meshStandardMaterial {...wood} color="#8a5a2f" roughness={0.5} />
+				<meshStandardMaterial color="#9a6535" roughness={0.4} emissive="#2a1608" />
 			</mesh>
 		</group>
 	);
