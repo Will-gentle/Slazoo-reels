@@ -65,8 +65,8 @@ export const useFoilBump = () =>
 						c.fillStyle = g;
 						c.fillRect(x - rad, y - rad, rad * 2, rad * 2);
 					}
-					for (let i = 0; i < 320; i++) {
-						c.strokeStyle = r() < 0.5 ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)';
+					for (let i = 0; i < 0; i++) {
+						c.strokeStyle = r() < 0.5 ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.12)';
 						c.lineWidth = 0.8 + r() * 1.6;
 						c.beginPath();
 						let x = r() * w, y = r() * h;
@@ -148,7 +148,7 @@ export const FoldSlab: React.FC<SlabProps> = ({length, width, thick, theta, laye
 	const mat = useMemo(() => {
 		const m =
 			kind === 'gold'
-				? new THREE.MeshPhysicalMaterial({color: '#e8b04a', metalness: 1, roughness: 0.22, bumpMap: foil, bumpScale: 2.2, clearcoat: 0.3, clearcoatRoughness: 0.3})
+				? new THREE.MeshPhysicalMaterial({color: '#e8b04a', metalness: 1, roughness: 0.16, bumpMap: foil, bumpScale: 4, clearcoat: 0.3, clearcoatRoughness: 0.3})
 				: new THREE.MeshPhysicalMaterial({color: '#ffffff', map: paper.map, bumpMap: paper.bump, bumpScale: 0.9, roughness: 0.86, sheen: 0.4, sheenRoughness: 0.8, sheenColor: new THREE.Color('#fff6e6')});
 		m.side = THREE.DoubleSide;
 		m.onBeforeCompile = (sh) => {

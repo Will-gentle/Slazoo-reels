@@ -197,13 +197,25 @@ const orbitCam = (look: number[], dir: number[], dist: number) => {
 	return look.map((v, i) => v + (dir[i] / n) * dist);
 };
 
+/** Whisper splits '1.2' into '1' '.2' and '4,096' into '4' ',096': join them for captions; fix the name. */
+const cleanWords = (ws: Word[]) => {
+	const out: Word[] = [];
+	for (const w of ws) {
+		if (out.length && /^[.,-]\w/.test(w.w)) out[out.length - 1] = {...out[out.length - 1], w: out[out.length - 1].w + w.w, e: w.e};
+		else out.push({...w, w: w.w.replace(/^Brittany/, 'Britney')});
+	}
+	return out;
+};
+
 export const Fold015: React.FC<ReelProps> = (props) => {
-	const {reel, variant, words, voiceEnd, beats} = props;
-	const raw = findAnchors(words, [HOOK_SPLIT[variant] ?? 'A teenager', 'Each fold', "That's why", 'got an', 'fold anything', 'She did', 'Her teacher', 'So she did', 'Every fold', 'and it adds', 'Her answer', 'A roll']);
+	const {reel, variant, voiceEnd, beats} = props;
+	const words = cleanWords(props.words);
+	const raw = findAnchors(words, [HOOK_SPLIT[variant] ?? 'A teenager', 'Each fold', 'why the myth', 'got an', 'fold anything', 'She did', 'Her teacher', 'So she did', 'Every fold', 'and it adds', 'Her answer', 'A roll']);
 	const aEight = afterPhrase(words, 'long', raw[raw.length - 1]);
-	const raw2 = findAnchors(words.filter((w) => w.s >= aEight), ["she'd made", "That's", 'Nobody', 'So the limit', "It's how"]);
+	const raw2 = findAnchors(words.filter((w) => w.s >= aEight), ["she'd made", 'That is', 'Nobody', 'So the limit', 'It is how']);
 	const aIn = afterPhrase(words, 'stuck', raw[2]);
-	const [aHook2, aEach, aWhy, aGot, aAny, aGold, aTeach, aMaths, aEvery, aAdds, aAnswer, aRoll] = snapAll(raw, beats, 0, 0.12);
+	const [aHook2, aEach, aWhy0, aGot, aAny, aGold, aTeach, aMaths, aEvery, aAdds, aAnswer, aRoll] = snapAll(raw, beats, 0, 0.12);
+	const aWhy = Math.min(aWhy0, afterPhrase(words, 'the thickness', aEach));
 	const [aMade, aLayers, aNobody, aLimit, aHow] = snapAll(raw2, beats, 0, 0.12);
 	const aNob2 = nearestWord(words, aNobody + (aLimit - aNobody) * 0.5);
 	const end = voiceEnd + 0.35;
@@ -218,7 +230,7 @@ export const Fold015: React.FC<ReelProps> = (props) => {
 		return (
 			<StudioDesk target={look}>
 				<FoldSeq p={p} L0={L0} T0={T0} width={W0} alt />
-				<Cam t={lt} pos={orbitCam(look, dir, (0.55 + s.size * 1.25) * k)} look={look} fov={34} />
+				<Cam t={lt} pos={orbitCam(look, dir, (0.45 + s.size * 2.1) * k)} look={look} fov={34} />
 			</StudioDesk>
 		);
 	};
@@ -233,7 +245,8 @@ export const Fold015: React.FC<ReelProps> = (props) => {
 				<>
 					<HdriEnv name="hdri_industrial" intensity={0.35} background="#120d0a" />
 					<Mall />
-					<Block size={RECORD} layers={256} />
+					<Block size={RECORD} layers={48} />
+					<spotLight position={[0.9, 2.2, 1.2]} angle={0.5} penumbra={0.8} intensity={14} decay={2} color="#fff1dc" castShadow />
 					<Cam t={lt} pos={lerp3([0.75, 0.12, 0.75], [0.5, 0.42, 0.62], sm(0, d, lt))} look={[0, 0.17, 0]} fov={40} />
 				</>
 			)},
@@ -284,41 +297,42 @@ export const Fold015: React.FC<ReelProps> = (props) => {
 					<group rotation={[0, 0.06, 0]}>
 						<Worksheet reveal={0.6 + 0.4 * sm(0, d * 0.7, lt)} />
 					</group>
-					<Cam t={lt} pos={lerp3([0.3, 1.5, 1.0], [0.25, 2.9, 1.6], sm(0, d, lt))} look={[0.05, 0, -0.35]} fov={38} roll={0.04} />
+					<Cam t={lt} pos={lerp3([0.3, 1.5, 1.0], [0.25, 2.9, 1.2], sm(0, d, lt))} look={lerp3([0.05, 0, -0.35], [0.05, 0, -0.7], sm(0, d, lt))} fov={38} roll={0.04} />
 				</StudioDesk>
 			)},
 		// 7: gold foil folds, macro
 		{start: aGold, end: aTeach, bokeh: 3.5, band: [0.3, 0.62],
 			render: (lt, d) => {
 				const p = sm(0.05, d * 0.95, lt) * 4;
-				const s = foldState(p, 1.2, 0.002, 0.9);
-				const look = [s.cx, 0.02, 0];
+				const s = foldState(p, 1.2, 0.002, 0.9, true);
+				const look = [s.cx, 0.02, s.cz];
 				return (
 					<>
 						<HdriEnv name="hdri_studio" intensity={1.6} background="#090705" />
 						<Desk tint="#5a4a3c" />
 						<DeskLights target={look} warm="#ffe6bd" />
-						<FoldSeq p={p} L0={1.2} T0={0.002} width={0.9} kind="gold" />
-						<Cam t={lt} pos={orbitCam(look, [0.7, 0.75, 1], 0.55 + s.L * 0.9)} look={look} fov={34} />
+						<FoldSeq p={p} L0={1.2} T0={0.002} width={0.9} kind="gold" alt />
+						<Cam t={lt} pos={orbitCam(look, [0.7, 0.9, 1], 0.45 + s.size * 1.6)} look={look} fov={34} />
 					</>
 				);
 			}},
-		// 8: "now do paper": top-down, a white sheet slides in past the gold
-		{start: aTeach, end: aMaths, bokeh: 1.5, band: [0.25, 0.75],
+		// 8: "now do paper": the gold wad, and a white sheet sliding in beside it
+		{start: aTeach, end: aMaths, bokeh: 2.5, band: [0.3, 0.62],
 			render: (lt, d) => {
-				const x = interpolate(lt, [0.25, d - 0.15], [3.2, 0.55], {...cl, easing: Easing.out(Easing.cubic)});
+				const g = foldState(4, 1.2, 0.002, 0.9, true);
+				const look = [g.cx, 0.03, g.cz];
+				const x = interpolate(lt, [0.25, d - 0.2], [-3.4, -1.25], {...cl, easing: Easing.out(Easing.cubic)});
+				const a = 0.75 - lt * 0.12;
 				return (
 					<>
-						<HdriEnv name="hdri_studio" intensity={1.0} background="#0b0806" />
-						<Desk />
-						<DeskLights target={[0, 0, 0]} />
-						<group position={[-0.35, 0, 0.1]} rotation={[0, 0.3, 0]}>
-							<FoldSeq p={4} L0={1.2} T0={0.002} width={0.9} kind="gold" />
+						<HdriEnv name="hdri_studio" intensity={1.6} background="#0b0806" />
+						<Desk tint="#5a4a3c" />
+						<DeskLights target={look} warm="#ffe6bd" />
+						<FoldSeq p={4} L0={1.2} T0={0.002} width={0.9} kind="gold" alt />
+						<group position={[g.cx + x, 0.002, g.cz + 0.25]} rotation={[0, 0.25, 0]}>
+							<FoldSlab length={2.1} width={2.97} thick={0.003} theta={0} segs={8} />
 						</group>
-						<group position={[x, 0.004, -0.1]} rotation={[0, -0.12, 0]}>
-							<FoldSlab length={2.1} width={2.97} thick={0.004} theta={0} segs={8} />
-						</group>
-						<Cam t={lt} pos={lerp3([0.1, 2.4, 1.1], [0.15, 2.1, 0.95], sm(0, d, lt))} look={[0, 0, -0.05]} fov={42} roll={-0.03} />
+						<Cam t={lt} pos={orbitCam(look, [Math.sin(a), 0.85, Math.cos(a)], 1.25)} look={look} fov={34} />
 					</>
 				);
 			}},
@@ -327,7 +341,7 @@ export const Fold015: React.FC<ReelProps> = (props) => {
 			render: (lt, d) => (
 				<StudioDesk target={[0, 0, 0]}>
 					<Equation reveal={sm(0, d * 0.95, lt)} />
-					<Cam t={lt} pos={lerp3([-0.9, 2.3, 1.4], [0.5, 2.1, 1.3], sm(0, d, lt))} look={lerp3([-0.7, 0, -0.15], [0.3, 0, -0.15], sm(0, d, lt))} fov={40} />
+					<Cam t={lt} pos={lerp3([-0.5, 3.0, 1.9], [0.25, 3.2, 1.9], sm(0, d, lt))} look={lerp3([-0.4, 0, -0.1], [0.1, 0, -0.1], sm(0, d, lt))} fov={40} />
 				</StudioDesk>
 			)},
 		// 10: cross-section of one fold: the curve glows (paper spent there)
@@ -404,16 +418,17 @@ export const Fold015: React.FC<ReelProps> = (props) => {
 				<>
 					<HdriEnv name="hdri_industrial" intensity={0.3} background="#120d0a" />
 					<Mall />
-					<Block size={RECORD} layers={256} />
+					<Block size={RECORD} layers={48} />
+					<spotLight position={[0.9, 2.2, 1.2]} angle={0.5} penumbra={0.8} intensity={14} decay={2} color="#fff1dc" castShadow />
 					<Cam t={lt} pos={lerp3([-0.9, 0.35, 1.2], [-0.5, 0.25, 0.8], sm(0, d, lt))} look={[0, 0.1, 0]} fov={36} shake={lt < 0.3 ? 0.01 : 0} />
 				</>
 			)},
 		// 16: 4,096 layers: extreme macro on the edge
-		{start: aLayers, end: aNobody, focus: (lt, d) => [0, 0.11, 0.43 * 1.2], range: 0.08, bokeh: 6,
+		{start: aLayers, end: aNobody, bokeh: 1.5,
 			render: (lt, d) => (
 				<StudioDesk target={[0, 0, 0]} bg="#090807">
 					<group position={[0, 0.14, 0]}>
-						<FoldSlab length={0.9} width={1.2} thick={0.28} layers={4096 / 16} theta={0} kind="tissue" stripe={0.9} />
+						<FoldSlab length={0.9} width={1.2} thick={0.28} layers={64} theta={0} kind="tissue" stripe={0.9} />
 					</group>
 					<Cam t={lt} pos={lerp3([0.35, 0.22, 1.25], [0.08, 0.15, 0.82], sm(0, d, lt))} look={[0, 0.14, 0.6]} fov={30} />
 				</StudioDesk>
@@ -432,16 +447,15 @@ export const Fold015: React.FC<ReelProps> = (props) => {
 					<StudioDesk target={[0, 0, 0]} bg="#0b0908">
 						{[9, 10, 11, 12].map((n, i) => {
 							const x = -0.6 + i * 0.4;
-							const h = RECORD[1] / 2 ** (12 - n);
 							const on = sm(span * (0.08 + i * 0.2), span * (0.08 + i * 0.2) + 0.25, tt);
 							return (
 								<group key={n}>
-									<Block size={[RECORD[0] * 2 ** (12 - n), RECORD[1] / 2 ** (12 - n), RECORD[2]]} layers={2 ** (n - 4)} position={[x, 0, -0.2]} rotation={Math.PI / 2} />
-									<Label text={String(n)} position={[x, h + 0.14 + 0.04 * on, 0.05]} size={0.24} color={on > 0.5 ? '#ffd23f' : '#8a8578'} opacity={0.35 + 0.65 * on} />
+									<Block size={[RECORD[0] * 2 ** (12 - n), RECORD[1] / 2 ** (12 - n), RECORD[2]]} layers={Math.min(48, 2 ** (n - 6))} position={[x, 0, -0.2]} rotation={Math.PI / 2} />
+									<Label text={String(n)} position={[x, 0.24 + 0.03 * on, 0.25]} size={0.15} color={on > 0.5 ? '#ffd23f' : '#8a8578'} opacity={0.35 + 0.65 * on} />
 								</group>
 							);
 						})}
-						<Cam t={lt} pos={half ? lerp3([0.2, 0.6, 1.4], [0.9, 0.5, 1.2], sm(0, d, lt)) : lerp3([-1.4, 0.55, 1.3], [-0.5, 0.6, 1.4], sm(0, d, lt))} look={[half ? 0.5 : -0.6, 0.18, 0]} fov={36} />
+						<Cam t={lt} pos={half ? lerp3([0.2, 0.6, 1.4], [0.9, 0.5, 1.2], sm(0, d, lt)) : lerp3([-1.4, 0.55, 1.3], [-0.5, 0.6, 1.4], sm(0, d, lt))} look={[half ? 0.45 : -0.55, 0.28, 0]} fov={36} />
 					</StudioDesk>
 				);
 			},
@@ -455,18 +469,15 @@ export const Fold015: React.FC<ReelProps> = (props) => {
 					<group position={[0, 0.0007, -40]} rotation={[0, Math.PI / 2, 0]}>
 						<FoldSlab length={90} width={0.11} thick={0.0006} theta={0} kind="tissue" perf={0.11} segs={8} />
 					</group>
-					<Block size={RECORD} layers={256} position={[0, 0, 4.2]} rotation={Math.PI / 2} />
+					<Block size={RECORD} layers={48} position={[0, 0, 4.2]} rotation={Math.PI / 2} />
 					<Cam t={lt} pos={lerp3([0, 0.5, 5.6], [0, 2.4, 9.5], sm(0, d, lt))} look={lerp3([0, 0.1, 3.5], [0, 0.4, -8], sm(0, d, lt))} fov={44} />
 				</>
 			)},
 		// 20: back to a single sheet on the desk (loops into the hook)
-		{start: aHow, end: end + 3, focus: () => [0, 0, 0], range: 1.2, bokeh: 3,
+		{start: aHow, end: end + 3, bokeh: 2.5, band: [0.28, 0.62],
 			render: (lt, d) => (
-				<StudioDesk target={[0, 0, 0]}>
-					<FoldSeq p={sm(0.3, 2.2, lt) * 1} L0={L0} T0={T0} width={W0} />
-					<Cam t={lt} pos={lerp3([1.9, 3.6, 4.4], [1.6, 3.0, 3.6], sm(0, d, lt))} look={[0, 0, 0]} fov={36} />
-				</StudioDesk>
-			)},
+a4(lt, 0, [0.55, 1.15, 1.0], 1.12 - 0.1 * sm(0, d, lt))),
+		},
 	];
 
 	return (

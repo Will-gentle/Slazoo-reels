@@ -19,20 +19,29 @@
   },
   "titles": [
     "7 folds max?",
-    "Doubles every fold",
-    "2002: fold it 12 times",
-    "Gold foil first",
+    "Folded 12 times",
+    "Thickness doubles",
+    "Stuck at 7",
+    "2002",
+    "Fold anything 12 times",
+    "Gold foil",
+    "Now do paper",
+    "Do the maths",
     "The curve eats paper",
-    "1.2 km of paper",
+    "Toilet paper",
+    "1.2 km long",
+    "8 hours",
     "Fold 12",
     "4,096 layers",
-    "Firsts: 9, 10, 11, 12",
-    "Limit: the paper"
+    "9, 10, 11, 12",
+    "Not 7 folds",
+    "How much paper"
   ],
   "cover_s": 0.6,
   "caption": "Everyone said paper can't be folded more than 7 times. In 2002, a high school student folded it 12, with a 1.2 km roll of toilet paper.\n\nHow many folds do you think you could manage?\n\n#maths #science #records",
   "credits": "Music: Hyperfun by Kevin MacLeod (incompetech.com), CC BY 4.0.",
   "ai_label": true,
   "legacy_look": true,
-  "legacy_note": "Started before the Method 2 rules (12 Dec 2026); William: let it continue as it was, no rebuild."
+  "legacy_note": "Started before the Method 2 rules (12 Dec 2026); William: let it continue as it was, no rebuild.",
+  "long_beats_split": true
 }

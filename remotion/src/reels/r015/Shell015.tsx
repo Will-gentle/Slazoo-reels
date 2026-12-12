@@ -1,11 +1,11 @@
 import React from 'react';
 import * as THREE from 'three';
-import {AbsoluteFill, Sequence, Solid, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Audio} from '@remotion/media';
 import {ThreeCanvas} from '@remotion/three';
 import {EffectComposer, Bloom, Vignette, Noise, ChromaticAberration, ToneMapping, BrightnessContrast, HueSaturation, TiltShift2} from '@react-three/postprocessing';
 import {ToneMappingMode, BlendFunction} from 'postprocessing';
-import {lightLeak} from '@remotion/effects/light-leak';
+import {CssLeak} from './leak';
 import {Kick} from '../../three/Kick';
 import {Captions, EndCard} from '../../lib/ui';
 import type {Word} from '../../lib/timing';
@@ -17,17 +17,7 @@ export type MShot = {start: number; end: number; render: (lt: number, d: number)
 /* Depth of field: the postprocessing DepthOfField effect renders black in headless ANGLE, so the macro
  * look uses a tilt-shift band (sharp across the subject, soft above and below); bokeh sets its strength. */
 
-const LeakAt: React.FC<Leak> = ({at, seed, hue, dur = 0.7, strength = 0.5}) => {
-	const {fps, width, height} = useVideoConfig();
-	const t = useCurrentFrame() / fps;
-	if (t < at - dur / 2 || t > at + dur / 2) return null;
-	const p = interpolate(t, [at - dur / 2, at + dur / 2], [0, 1]);
-	return (
-		<div style={{position: 'absolute', inset: 0, opacity: strength * Math.sin(Math.PI * p), mixBlendMode: 'screen'}}>
-			<Solid width={width} height={height} effects={[lightLeak({seed, hueShift: hue, progress: p})]} />
-		</div>
-	);
-};
+const LeakAt: React.FC<Leak> = ({at, seed, hue, dur = 0.7, strength = 0.5}) => <CssLeak at={at} seed={seed} hue={hue} dur={dur} strength={strength} />;
 
 export const Shell015: React.FC<{
 	words: Word[];
@@ -54,7 +44,7 @@ export const Shell015: React.FC<{
 				<ambientLight intensity={0.04} />
 				{active.render(lt, d)}
 				<EffectComposer multisampling={0}>
-					<TiltShift2 blur={(active.bokeh ?? 3) / 12} taper={0.55} start={[0.5, active.band?.[0] ?? 0.3]} end={[0.5, active.band?.[1] ?? 0.72]} samples={14} />
+					<TiltShift2 blur={(active.bokeh ?? 3) / 16} taper={0.55} start={[0.5, active.band?.[0] ?? 0.3]} end={[0.5, active.band?.[1] ?? 0.72]} samples={14} />
 					<Bloom mipmapBlur intensity={0.75} luminanceThreshold={0.86} luminanceSmoothing={0.2} radius={0.75} />
 					<ChromaticAberration offset={new THREE.Vector2(0.0007, 0.0005)} radialModulation modulationOffset={0.35} />
 					<HueSaturation saturation={0.05} />
