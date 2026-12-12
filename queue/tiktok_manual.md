@@ -1,5 +1,24 @@
 # Ready for TikTok (newest first)
 
+## 023-shorter-tonight · You're shorter by bedtime
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/023-shorter-tonight/render.mp4)
+
+Caption:
+
+```
+You're tallest the moment you wake up. Gravity spends the day squeezing your spine.
+
+Try it: measure yourself tonight and tomorrow morning. How much did you lose?
+
+#science #humanbody #space
+Music: Space Fighter Loop by Kevin MacLeod (incompetech.com), CC BY 4.0.
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 048-immortal-jellyfish · This jellyfish can't die of old age
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/048-immortal-jellyfish/render.mp4)
