@@ -11,16 +11,16 @@ topic_n = collections.Counter(i["topic"] for i in used)
 voice_n = collections.Counter(i.get("voice") for i in used if i.get("voice"))
 style_n = collections.Counter(i.get("style") for i in used if i.get("style"))
 # which style families suit which topics (every topic has at least two options)
-FIT = {
-    "Space": ["cinematic-3d", "illustrated", "blueprint"],
-    "Everyday physics": ["macro-material", "blueprint", "illustrated", "cinematic-3d"],
-    "Maths": ["blueprint", "illustrated", "macro-material"],
-    "Brain and body": ["illustrated", "macro-material", "blueprint"],
-    "Strange science stories": ["archival-doc", "illustrated", "cinematic-3d"],
-    "Psychology": ["illustrated", "archival-doc", "blueprint"],
-    "Biology": ["macro-material", "illustrated", "cinematic-3d"],
-    "History": ["archival-doc", "illustrated", "cinematic-3d"],
-    "Language": ["archival-doc", "illustrated", "blueprint"],
+FIT = {  # Method 2 (from 12 Dec 2026): every reel is three.js 3D; families only change the look
+    "Space": ["cinematic-3d", "studio-3d", "diorama-3d"],
+    "Everyday physics": ["macro-material", "studio-3d", "diorama-3d"],
+    "Maths": ["studio-3d", "macro-material", "diorama-3d"],
+    "Brain and body": ["studio-3d", "macro-material", "diorama-3d"],
+    "Strange science stories": ["diorama-3d", "cinematic-3d", "macro-material"],
+    "Psychology": ["diorama-3d", "studio-3d", "macro-material"],
+    "Biology": ["macro-material", "cinematic-3d", "diorama-3d"],
+    "History": ["diorama-3d", "cinematic-3d", "macro-material"],
+    "Language": ["studio-3d", "diorama-3d", "macro-material"],
 }
 rng = random.Random()
 n = int(sys.argv[1]) if len(sys.argv) > 1 else 1

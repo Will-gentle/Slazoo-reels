@@ -16,11 +16,10 @@
   "orpheus_tara": "22"
  },
  "style_families": {
-  "cinematic-3d": "photoreal 3D, real textures, moving camera (the Sun reel)",
-  "illustrated": "rich layered 2.5D illustration, parallax depth, painted textures",
-  "macro-material": "extreme close-ups of physical materials and simulations, shallow depth of field",
-  "blueprint": "technical line-art and diagrams that build themselves, glowing on dark",
-  "archival-doc": "documentary look: maps, period-style photo treatments, paper textures, kinetic type"
+  "cinematic-3d": "photoreal 3D worlds with real HDR skies and scanned textures, big moving camera (the Sun reel)",
+  "macro-material": "product-shot close-ups of real scanned objects and materials, shallow depth of field, studio HDR",
+  "diorama-3d": "tilt-shift miniature world built from real CC0 models, warm light, strong depth of field, top-down-ish camera",
+  "studio-3d": "clean infinite studio cyclorama, real objects floating and assembling, soft shadows, HUD explainer graphics"
  },
  "ideas": [
   {
@@ -551,5 +550,13 @@
   "orpheus_dan",
   "orpheus_zac",
   "orpheus_tara"
- ]
+ ],
+ "method": "remotion-3d (Method 2: Remotion + three.js), from 12 Dec 2026",
+ "style_families_m1": {
+  "cinematic-3d": "photoreal 3D, real textures, moving camera (the Sun reel)",
+  "illustrated": "rich layered 2.5D illustration, parallax depth, painted textures",
+  "macro-material": "extreme close-ups of physical materials and simulations, shallow depth of field",
+  "blueprint": "technical line-art and diagrams that build themselves, glowing on dark",
+  "archival-doc": "documentary look: maps, period-style photo treatments, paper textures, kinetic type"
+ }
 }
