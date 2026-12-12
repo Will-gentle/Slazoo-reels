@@ -6,7 +6,7 @@ import collections, json, random, sys
 
 R = json.load(open("ideas/ideas.json"))
 ideas = R["ideas"]
-used = [i for i in ideas if i["status"] in ("in_production", "made")]
+used = [i for i in ideas if i["status"] in ("in_production", "made", "in_review")]
 topic_n = collections.Counter(i["topic"] for i in used)
 voice_n = collections.Counter(i.get("voice") for i in used if i.get("voice"))
 style_n = collections.Counter(i.get("style") for i in used if i.get("style"))
@@ -33,8 +33,9 @@ for _ in range(n):
     fits = FIT.get(choice["topic"], list(R["style_families"]))
     s_low = min(style_n[s] for s in fits)
     style = rng.choice([s for s in fits if style_n[s] == s_low])
-    v_low = min(voice_n[v] for v in R["voices"])
-    voice = rng.choice([v for v in R["voices"] if voice_n[v] == v_low])
+    voices = R.get("approved_voices") or list(R["voices"])  # only voices William approved (playbook 5)
+    v_low = min(voice_n[v] for v in voices)
+    voice = rng.choice([v for v in voices if voice_n[v] == v_low])
     choice.update(status="in_production", voice=voice, style=style)
     topic_n[choice["topic"]] += 1; style_n[style] += 1; voice_n[voice] += 1
     picked.append(choice)

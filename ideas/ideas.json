@@ -130,8 +130,10 @@
    "topic": "Maths",
    "fact_check": "Britney Gallivan, 2002, 12 folds",
    "round": 1,
-   "status": "approved",
-   "reel": null
+   "status": "in_production",
+   "reel": null,
+   "voice": "indextts2_deep",
+   "style": "macro-material"
   },
   {
    "id": 17,
@@ -242,8 +244,10 @@
    "topic": "Strange science stories",
    "fact_check": "Anatoli Bugorski, 1978",
    "round": 1,
-   "status": "approved",
-   "reel": null
+   "status": "in_production",
+   "reel": null,
+   "voice": "orpheus_tara",
+   "style": "cinematic-3d"
   },
   {
    "id": 30,
@@ -294,8 +298,10 @@
    "topic": "Psychology",
    "fact_check": "Soon et al. 2008; prediction only modestly above chance, framed honestly",
    "round": 2,
-   "status": "approved",
-   "reel": null
+   "status": "in_production",
+   "reel": null,
+   "voice": "chatterbox_turbo_deep",
+   "style": "archival-doc"
   },
   {
    "id": 37,
@@ -394,7 +400,7 @@
    "topic": "Biology",
    "fact_check": "Turritopsis dohrnii reverts to polyp stage",
    "round": 2,
-   "status": "approved",
+   "status": "made",
    "reel": "048-immortal-jellyfish",
    "voice": "chatterbox_deep",
    "style": "illustrated"
@@ -436,8 +442,10 @@
    "topic": "History",
    "fact_check": "Wrangel Island mammoths until ~2000 BC",
    "round": 2,
-   "status": "approved",
-   "reel": null
+   "status": "in_production",
+   "reel": null,
+   "voice": "chatterbox_default",
+   "style": "cinematic-3d"
   },
   {
    "id": 54,
@@ -466,8 +474,10 @@
    "topic": "Physics, tech",
    "fact_check": "FCC Starmind 25 Nov 2026; radiative cooling only",
    "round": 3,
-   "status": "approved",
-   "reel": null
+   "status": "in_production",
+   "reel": null,
+   "voice": "orpheus_dan",
+   "style": "illustrated"
   },
   {
    "id": 57,
@@ -530,5 +540,16 @@
    "reel": null
   }
  ],
- "style_rule": "William, 11 Dec 2026: families give contrast for testing, never at the cost of the professional finish. Every family keeps the Sun-v2 house style: same typography (mono kicker, masked titles, HUD readouts), same captions, grade, grain/vignette, light leaks, word-anchored cuts, moving camera and end card. Only the world/look of the shots changes, and only as much as needed to tell styles apart."
+ "style_rule": "William, 11 Dec 2026: families give contrast for testing, never at the cost of the professional finish. Every family keeps the Sun-v2 house style: same typography (mono kicker, masked titles, HUD readouts), same captions, grade, grain/vignette, light leaks, word-anchored cuts, moving camera and end card. Only the world/look of the shots changes, and only as much as needed to tell styles apart.",
+ "approved_voices": [
+  "maya_deep_deadpan",
+  "chatterbox_default",
+  "chatterbox_deep",
+  "chatterbox_turbo_deep",
+  "indextts2_deep",
+  "indextts2_british",
+  "orpheus_dan",
+  "orpheus_zac",
+  "orpheus_tara"
+ ]
 }

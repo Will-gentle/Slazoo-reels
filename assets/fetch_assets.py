@@ -14,7 +14,55 @@ WANT = {} if os.environ.get("MUSIC_ONLY") else {
   "moon.jpg": [S + "lroc_color_poles_4k.tif", S + "lroc_color_poles_2k.tif", S + "lroc_color_poles_4k.tif", T + "moon_1024.jpg"],
   "earth_normal.jpg": [T + "earth_normal_2048.jpg"],
 }
-MUSIC = ["Cipher", "Ouroboros", "Space Fighter Loop", "Hyperfun", "Ether Vox"]  # tracks with a clear pulse, for beat-synced cuts
+MUSIC = ["Ice Flow", "Interloper", "Cipher", "Volatile Reaction", "Deliberate Thought", "Clash Defiant", "Crossing the Chasm",
+         "Static Motion", "Investigations", "Mining by Moonlight", "Unanswered Questions", "Truth of the Legend", "Darkest Child"]
+MUSIC = [m for m in MUSIC if not os.path.exists(f"{OUT}/music_" + m.lower().replace(" ", "_").replace("-", "").replace("__", "_") + ".mp3")]
+# Poly Haven (CC0) textures and HDRIs: (local prefix, wanted ids in order, search keyword if none of them exist)
+PH = [
+  ("snow", ["snow_02", "snow_field_aerial", "snow_03"], "snow"),
+  ("tundra", ["aerial_grass_rock", "rocky_terrain_02", "forrest_ground_01"], "grass"),
+  ("sandstone", ["sandstone_blocks_08", "sandstone_cracks", "red_sandstone_wall"], "sandstone"),
+  ("desert", ["coast_sand_01", "aerial_beach_01", "sand_01"], "sand"),
+  ("stone", ["rock_boulder_dry", "rock_06", "aerial_rocks_02"], "rock"),
+  ("concrete", ["concrete_floor_worn_001", "concrete_floor_02", "concrete_wall_008"], "concrete"),
+  ("metal", ["metal_plate", "blue_metal_plate", "metal_plate_02"], "metal"),
+  ("rustmetal", ["rusty_metal_02", "rusty_metal", "rust_coarse_01"], "rust"),
+  ("paper", ["paper_0025", "cardboard", "corrugated_cardboard"], "paper"),
+  ("wood", ["wood_table_001", "dark_wood", "wood_floor_deck"], "wood"),
+  ("fabric", ["denim_fabric", "fabric_pattern_07", "fabric_leather_02"], "fabric"),
+]
+PH_HDRI = [("hdri_overcast", ["kloofendal_overcast_puresky", "overcast_soil_puresky", "kloofendal_48d_partly_cloudy_puresky"]),
+           ("hdri_studio", ["studio_small_09", "studio_small_08", "photo_studio_01"]),
+           ("hdri_desert", ["goegap", "kiara_1_dawn", "syferfontein_18d_clear_puresky"]),
+           ("hdri_industrial", ["industrial_sunset_puresky", "abandoned_factory_canteen_01", "warehouse"])]
+if os.environ.get("PH", "1") == "1":
+    import urllib.request as U
+    def J(u): return json.load(U.urlopen(U.Request(u, headers=UA), timeout=60))
+    try:
+        tex = J("https://api.polyhaven.com/assets?t=textures"); hdr = J("https://api.polyhaven.com/assets?t=hdris")
+    except Exception as e:
+        print("polyhaven list failed", e); tex = hdr = {}
+    for name, ids, kw in PH:
+        if os.path.exists(f"{OUT}/{name}_diff.jpg"): continue
+        pick = next((i for i in ids if i in tex), None) or next((i for i in sorted(tex) if kw in i), None)
+        if not pick: print("no texture for", name); continue
+        try:
+            f = J(f"https://api.polyhaven.com/files/{pick}")
+            for m, key in (("diff", "Diffuse"), ("nor", "nor_gl"), ("rough", "Rough")):
+                src = f.get(key, {}).get("2k", {}).get("jpg", {}).get("url")
+                if src: get(src, f"{OUT}/{name}_{m}.jpg"); log[f"{name}_{m}.jpg"] = src + " (Poly Haven, CC0)"
+        except Exception as e: print("failed", pick, e)
+    for name, ids in PH_HDRI:
+        if os.path.exists(f"{OUT}/{name}.jpg"): continue
+        pick = next((i for i in ids if i in hdr), None)
+        if not pick: print("no hdri for", name); continue
+        try:
+            f = J(f"https://api.polyhaven.com/files/{pick}")
+            src = f.get("tonemapped", {}).get("url") or f["hdri"]["2k"]["hdr"]["url"]
+            tmp = f"/tmp/{name}" + os.path.splitext(src)[1]; get(src, tmp)
+            subprocess.run(["convert", tmp, "-resize", "2048x1024", "-quality", "92", f"{OUT}/{name}.jpg"], check=True)
+            log[f"{name}.jpg"] = src + " (Poly Haven, CC0)"
+        except Exception as e: print("failed", pick, e)
 log = {}
 def get(url, path):
     # hard cap per file so one slow server can't stall the job
