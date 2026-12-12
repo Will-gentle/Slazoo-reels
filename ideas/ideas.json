@@ -182,7 +182,7 @@
    "topic": "Brain and body",
    "fact_check": "Spinal discs compress through the day",
    "round": 1,
-   "status": "in_review",
+   "status": "approved",
    "reel": "023-shorter-tonight",
    "voice": "indextts2_british",
    "style": "blueprint"
@@ -276,7 +276,7 @@
    "topic": "Everyday physics",
    "fact_check": "Mpemba effect; disputed, framed honestly",
    "round": 1,
-   "status": "in_review",
+   "status": "approved",
    "reel": "033-hot-water-freezes",
    "voice": "maya_deep_deadpan",
    "style": "macro-material"

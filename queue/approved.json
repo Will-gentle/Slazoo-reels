@@ -38,5 +38,40 @@
     "ai_label": true,
     "style_family": "illustrated",
     "idea": 48
+  },
+  {
+    "reel": "023-shorter-tonight",
+    "title": "You're shorter by bedtime",
+    "caption": "You're tallest the moment you wake up. Gravity spends the day squeezing your spine.\n\nTry it: measure yourself tonight and tomorrow morning. How much did you lose?\n\n#science #humanbody #space",
+    "credits": "Music: Space Fighter Loop by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+    "variants": [
+      "A",
+      "B"
+    ],
+    "cover_s": 0.6,
+    "voice": "indextts2_british",
+    "method": "remotion",
+    "topic": "Brain and body",
+    "ai_label": true,
+    "style_family": "blueprint",
+    "idea": 23
+  },
+  {
+    "reel": "033-hot-water-freezes",
+    "title": "Hot water can freeze first",
+    "caption": "Hot water can sometimes freeze before cold water. The kid who proved it was told he was confused.\n\nHave you ever tested this?\n\n#physics #science #mpembaeffect",
+    "credits": "Music: Ouroboros by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+    "variants": [
+      "A",
+      "B",
+      "C"
+    ],
+    "cover_s": 0.8,
+    "voice": "maya_deep_deadpan",
+    "method": "remotion",
+    "topic": "Everyday physics",
+    "ai_label": true,
+    "style_family": "macro-material",
+    "idea": 33
   }
 ]

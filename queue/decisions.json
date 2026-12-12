@@ -11,10 +11,15 @@
     "via": "chat"
   },
   "023-shorter-tonight": {
-    "decision": "change",
-    "at": "2026-12-11T23:18:58Z",
-    "issue": 1,
-    "note": "Voice more natural: real pauses between sentences, especially 'Not from your legs. Your spine.'",
+    "decision": "approve",
+    "at": "2026-12-12T08:28:21Z",
+    "issue": 4,
+    "via": "chat"
+  },
+  "033-hot-water-freezes": {
+    "decision": "approve",
+    "at": "2026-12-12T08:28:21Z",
+    "issue": 3,
     "via": "chat"
   }
 }
