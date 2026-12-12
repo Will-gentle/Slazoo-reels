@@ -11,6 +11,18 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {HDRLoader} from 'three/examples/jsm/loaders/HDRLoader.js';
 import {staticFile} from 'remotion';
 
+/** Some scanned meshes have degenerate UVs; with image-based lighting their normal-mapped pixels come out NaN,
+ * and bloom / depth of field then smear that NaN over the whole frame (black frames). Replace NaN/Inf with black. */
+export const nanGuard = (m: THREE.Material) => {
+	const prev = m.onBeforeCompile;
+	m.onBeforeCompile = (sh, r) => {
+		prev?.call(m, sh, r);
+		sh.fragmentShader = sh.fragmentShader.replace(/}\s*$/, '\tif (any(isnan(gl_FragColor)) || any(isinf(gl_FragColor))) gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);\n}');
+	};
+	m.customProgramCacheKey = () => 'nanguard';
+	m.needsUpdate = true;
+};
+
 export const modelUrl = (name: string, file?: string) => staticFile(`assets/models/${name}/${file ?? `${name}.gltf`}`);
 
 /** A real scanned/modelled object. `tint` multiplies base colours; `shadows` turns on cast/receive. */
@@ -28,6 +40,7 @@ export const Model: React.FC<{name: string; file?: string; position?: number[]; 
 				const k = (x as THREE.MeshStandardMaterial).clone();
 				if (tint && k.color) k.color.multiply(new THREE.Color(tint));
 				if ('envMapIntensity' in k) k.envMapIntensity = envBoost;
+				nanGuard(k);
 				return k;
 			}) as unknown as THREE.Material;
 			if (mats.length === 1) m.material = (m.material as unknown as THREE.Material[])[0];
@@ -45,16 +58,21 @@ export const useModelBox = (name: string, file?: string) => {
 };
 
 /** True-HDR lighting from a real place. background: true shows it (blurred by `blur`), a colour string sets a flat backdrop. */
-export const HdrLight: React.FC<{name: string; intensity?: number; background?: boolean | string; blur?: number; rotation?: number; bgIntensity?: number}> = ({name, intensity = 1, background = false, blur = 0, rotation = 0, bgIntensity}) => {
+export const HdrLight: React.FC<{name: string; intensity?: number; background?: boolean | string; blur?: number; rotation?: number; bgIntensity?: number; clampMax?: number}> = ({name, intensity = 1, background = false, blur = 0, rotation = 0, bgIntensity, clampMax = 40}) => {
 	const {gl, scene} = useThree();
-	const hdr = useLoader(HDRLoader, staticFile(`assets/${name}.hdr`));
+	const hdr = useLoader(HDRLoader, staticFile(`assets/${name}.hdr`), (l) => l.setDataType(THREE.FloatType));
 	const env = useMemo(() => {
+		// A real sun in an HDRI can be 10,000x brighter than the sky. Its reflection on glossy metal overflows the
+		// half-float post-processing buffers (Inf, then NaN that bloom and depth of field smear over the whole frame).
+		const data = (hdr.image as unknown as {data: Float32Array}).data;
+		for (let i = 0; i < data.length; i++) if (data[i] > clampMax) data[i] = clampMax;
+		hdr.needsUpdate = true;
 		hdr.mapping = THREE.EquirectangularReflectionMapping;
 		const pm = new THREE.PMREMGenerator(gl);
 		const out = pm.fromEquirectangular(hdr).texture;
 		pm.dispose();
 		return out;
-	}, [gl, hdr]);
+	}, [gl, hdr, clampMax]);
 	useLayoutEffect(() => {
 		const s = scene as unknown as {environmentIntensity: number; backgroundBlurriness: number; environmentRotation: THREE.Euler; backgroundRotation: THREE.Euler; backgroundIntensity: number};
 		scene.environment = env;
