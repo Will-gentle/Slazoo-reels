@@ -1,0 +1,35 @@
+{
+  "title": "Space is a terrible fridge",
+  "idea": 56,
+  "topic": "Physics, tech",
+  "method": "remotion",
+  "style_family": "illustrated",
+  "voice": "orpheus_dan",
+  "comp": "Flask056",
+  "music": "assets/music_mining_by_moonlight.mp3",
+  "hooks": {
+    "A": "Space is minus 270 degrees. Your laptop would still overheat there.",
+    "B": "A computer in space can't lose heat the normal way. There's no air.",
+    "C": "In November, the FCC approved 1 million AI satellites. Each one has a heat problem."
+  },
+  "spoken_hooks": {
+    "A": "Space is minus two hundred and seventy degrees. Your laptop would still overheat there.",
+    "C": "In November, the FCC approved one million AI satellites. Each one has a heat problem."
+  },
+  "titles": [
+    "−270 °C. Still overheats.",
+    "1 million AI satellites",
+    "The heat problem",
+    "Fans need air",
+    "No air to blow",
+    "A vacuum flask",
+    "Glow or cook",
+    "Needs surface",
+    "Radiator wings",
+    "Freezing. Still overheats."
+  ],
+  "cover_s": 0.6,
+  "caption": "Space is about minus 270 degrees, but it's one of the hardest places to cool a computer. There's no air, so heat can only leave as light.\n\nWould you put a data centre in orbit?\n\n#space #physics #science",
+  "credits": "Music: Mining by Moonlight by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "ai_label": true
+}

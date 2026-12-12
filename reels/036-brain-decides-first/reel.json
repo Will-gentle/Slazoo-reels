@@ -1,0 +1,34 @@
+{
+  "title": "Your brain decided 7 seconds ago",
+  "idea": 36,
+  "topic": "Psychology",
+  "method": "remotion-3d",
+  "style_family": "archival-doc",
+  "voice": "chatterbox_turbo_deep",
+  "comp": "Choice036",
+  "music": "assets/music_deliberate_thought.mp3",
+  "hooks": {
+    "A": "Your free will might be running 7 seconds late.",
+    "B": "A brain scan guessed your choice 7 seconds before you did."
+  },
+  "spoken_hooks": {
+    "A": "Your free will might be running seven seconds late.",
+    "B": "A brain scan guessed your choice seven seconds before you did."
+  },
+  "titles": [
+    "7 seconds late",
+    "2008: left or right?",
+    "Note the letter",
+    "Rewind the scans",
+    "7 seconds early",
+    "Maybe 10",
+    "Better than a coin flip",
+    "Not proof",
+    "Taking shape early",
+    "7 seconds ahead"
+  ],
+  "cover_s": 0.6,
+  "caption": "In 2008, brain scans predicted a simple left-or-right choice seconds before people said they'd made it. Not perfectly, but better than chance.\n\nDoes this change how you think about free will?\n\n#psychology #neuroscience #science",
+  "credits": "Music: Deliberate Thought by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "ai_label": true
+}

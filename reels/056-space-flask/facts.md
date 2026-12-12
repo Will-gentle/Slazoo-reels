@@ -1,0 +1,10 @@
+# Facts: cooling computers in space (idea 56)
+
+- Deep space background temperature is about 2.7 K, i.e. about minus 270 degrees Celsius (cosmic microwave background, 2.725 K). https://en.wikipedia.org/wiki/Cosmic_microwave_background
+- On 25 November 2026 the FCC approved SpaceX's Starmind constellation of up to 1 million satellites as orbital data centres for AI compute. https://satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation ; https://www.geekwire.com/2026/fcc-clears-spacex-million-satellites-starmind-data-center/
+- Critics point to "concerns about cooling the satellites". https://www.geekwire.com/2026/fcc-clears-spacex-million-satellites-starmind-data-center/
+- NASA: "In a vacuum, heat is transferred only by radiation and conduction with no convection"; heat leaves a spacecraft through thermal radiation from dedicated radiators. https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/
+- A laptop fan cools by convection (moving air); with no air there is nothing for the fan to move, so only radiation from the case remains. Same source (no convection in vacuum).
+- Vacuum flask: "The vacuum prevents conduction" and convection, so heat stays in. https://www.explainthatstuff.com/vacuumflasks.html
+- Starmind satellites use deployable liquid radiators (110 m² per satellite per Notebookcheck; Engadget says 1,700 sq ft) that reject heat into the vacuum of space. https://satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation ; https://www.notebookcheck.net/SpaceX-lists-AI1-satellite-cooling-specs-for-Starmind-data-center-in-space.1340218.0.html ; https://www.engadget.com/2243934/spacex-use-nvidia-gpus-for-its-starmind-project-heres-what-theyll-face-in-space/
+- Warm objects radiate mostly infrared, invisible to the eye (Stefan-Boltzmann: radiated power scales with surface area, so radiators need a large area). https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/

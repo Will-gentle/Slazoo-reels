@@ -1,0 +1,35 @@
+{
+  "title": "Mammoths outlived the pyramids",
+  "idea": 53,
+  "topic": "History",
+  "method": "remotion-3d",
+  "style_family": "cinematic-3d",
+  "voice": "chatterbox_default",
+  "comp": "Mammoth053",
+  "music": "assets/music_ice_flow.mp3",
+  "hooks": {
+    "A": "Your history class got mammoths wrong by 6,000 years.",
+    "B": "The last mammoth died 4,000 years ago. The pyramids were already old.",
+    "C": "Egypt had pyramids. The Arctic still had mammoths."
+  },
+  "spoken_hooks": {
+    "A": "Your history class got mammoths wrong by six thousand years.",
+    "B": "The last mammoth died four thousand years ago. The pyramids were already old."
+  },
+  "titles": [
+    "Wrong by 6,000 years",
+    "10,000 years ago",
+    "Wrangel Island",
+    "Maybe 8 of them",
+    "6,000 more years",
+    "2560 BC: Great Pyramid",
+    "Still alive",
+    "Stonehenge. Ur. Still here.",
+    "The last one",
+    "Pyramids new. Mammoths alive."
+  ],
+  "cover_s": 0.6,
+  "caption": "When the Great Pyramid was brand new, woolly mammoths were still alive on an Arctic island.\n\nWhat else do you think overlapped that shouldn't?\n\n#history #mammoths #science",
+  "credits": "Music: Ice Flow by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "ai_label": true
+}

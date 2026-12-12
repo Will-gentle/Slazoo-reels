@@ -1,0 +1,8 @@
+# Facts: brain activity predicted choices seconds early (idea 36)
+
+- Soon, Brass, Heinze & Haynes, "Unconscious determinants of free decisions in the human brain", Nature Neuroscience, published 13 April 2008 (doi 10.1038/nn.2112). https://www.mpg.de/research/unconscious-decisions-in-the-brain
+- Task: participants in a brain scanner freely chose to press a button with the left or right hand, whenever they wanted; a stream of letters (updated every 500 ms) was shown and they reported the letter on screen when they consciously decided. https://moodlearchive.epfl.ch/2018-2019/pluginfile.php/1131271/mod_resource/content/0/lecture12-13/SoonHaynes2008.pdf ; https://www.bps.org.uk/research-digest/libet-redux-free-will-takes-another-hammering
+- Prediction "up to 7 seconds before a person thinks he is consciously making the decision"; activity in frontopolar cortex (front of the brain, BA10) predicted the choice. https://www.mpg.de/research/unconscious-decisions-in-the-brain
+- Allowing for the sluggishness of the BOLD (scanner) signal, the information preceded the conscious decision "by up to 10 s". https://moodlearchive.epfl.ch/2018-2019/pluginfile.php/1131271/mod_resource/content/0/lecture12-13/SoonHaynes2008.pdf
+- Accuracy: "The decision could not be predicted perfectly, but prediction was clearly above chance" (chance level 50%; roughly 60% in the paper's figure). https://www.mpg.de/research/unconscious-decisions-in-the-brain
+- Caveats from the researchers: the study "does not finally rule out free will"; "the final decision might still be reversible." https://www.mpg.de/research/unconscious-decisions-in-the-brain

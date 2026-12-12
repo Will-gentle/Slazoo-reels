@@ -1,0 +1,36 @@
+{
+  "title": "She folded paper 12 times",
+  "idea": 15,
+  "topic": "Maths",
+  "method": "remotion-3d",
+  "style_family": "macro-material",
+  "voice": "indextts2_deep",
+  "comp": "Fold015",
+  "music": "assets/music_hyperfun.mp3",
+  "hooks": {
+    "A": "\"You can't fold paper more than 7 times.\" A teenager folded it 12.",
+    "B": "To fold paper 12 times, you need 1.2 kilometres of it.",
+    "C": "Everyone said 7 folds. In 2002, Britney Gallivan did 12."
+  },
+  "spoken_hooks": {
+    "A": "You can't fold paper more than seven times. A teenager folded it twelve.",
+    "B": "To fold paper twelve times, you need one point two kilometres of it.",
+    "C": "Everyone said seven folds. In two thousand two, Britney Gallivan did twelve."
+  },
+  "titles": [
+    "7 folds max?",
+    "Doubles every fold",
+    "2002: fold it 12 times",
+    "Gold foil first",
+    "The curve eats paper",
+    "1.2 km of paper",
+    "Fold 12",
+    "4,096 layers",
+    "Firsts: 9, 10, 11, 12",
+    "Limit: the paper"
+  ],
+  "cover_s": 0.6,
+  "caption": "Everyone said paper can't be folded more than 7 times. In 2002, a high school student folded it 12, with a 1.2 km roll of toilet paper.\n\nHow many folds do you think you could manage?\n\n#maths #science #records",
+  "credits": "Music: Hyperfun by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "ai_label": true
+}

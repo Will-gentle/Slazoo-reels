@@ -1,0 +1,33 @@
+{
+  "title": "He survived a proton beam",
+  "idea": 29,
+  "topic": "Strange science stories",
+  "method": "remotion-3d",
+  "style_family": "cinematic-3d",
+  "voice": "orpheus_tara",
+  "comp": "Beam029",
+  "music": "assets/music_volatile_reaction.mp3",
+  "hooks": {
+    "A": "He took 2,000 gray to the head. 5 can kill you. He lived.",
+    "B": "He felt no pain. He saw a flash. Half his face stopped working."
+  },
+  "spoken_hooks": {
+    "A": "He took two thousand gray to the head. Five can kill you. He lived."
+  },
+  "titles": [
+    "2,000 gray. He lived.",
+    "1978: the U-70",
+    "Safety systems fail",
+    "Straight through",
+    "Brighter than 1,000 suns",
+    "In 2,000. Out 3,000.",
+    "Lethal: 5 gray",
+    "Half his face",
+    "Mind intact",
+    "Back to work"
+  ],
+  "cover_s": 0.6,
+  "caption": "In 1978, a proton beam from the Soviet Union's biggest particle accelerator went straight through Anatoli Bugorski's head. He finished his PhD.\n\nWould you have gone back to work there?\n\n#physics #science #history",
+  "credits": "Music: Volatile Reaction by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "ai_label": true
+}
