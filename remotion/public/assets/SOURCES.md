@@ -17,3 +17,15 @@ Credit line for reels using Lightless Dawn: "Music: Lightless Dawn by Kevin MacL
 - music_space_fighter_loop.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Space Fighter Loop.mp3
 - music_hyperfun.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hyperfun.mp3
 - music_ether_vox.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ether Vox.mp3
+- music_ice_flow.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ice Flow.mp3
+- music_interloper.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Interloper.mp3
+- music_volatile_reaction.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Volatile Reaction.mp3
+- music_deliberate_thought.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Deliberate Thought.mp3
+- music_clash_defiant.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clash Defiant.mp3
+- music_crossing_the_chasm.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Crossing the Chasm.mp3
+- music_static_motion.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Static Motion.mp3
+- music_investigations.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Investigations.mp3
+- music_mining_by_moonlight.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Mining by Moonlight.mp3
+- music_unanswered_questions.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Unanswered Questions.mp3
+- music_truth_of_the_legend.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Truth of the Legend.mp3
+- music_darkest_child.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Darkest Child.mp3
