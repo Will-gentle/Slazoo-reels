@@ -1,0 +1,110 @@
+{
+ "hdris": [
+  "hdr_desert_sun",
+  "hdr_industrial",
+  "hdr_interior_warm",
+  "hdr_lab",
+  "hdr_night",
+  "hdr_overcast",
+  "hdr_studio",
+  "hdr_tundra"
+ ],
+ "models": {
+  "barrel": [
+   "Barrel_01.bin",
+   "barrel.gltf",
+   "source.json",
+   "textures"
+  ],
+  "book_set": [
+   "book_encyclopedia_set_01.bin",
+   "book_set.gltf",
+   "source.json",
+   "textures"
+  ],
+  "bottle": [
+   "bottle.gltf",
+   "source.json",
+   "textures",
+   "wine_bottles_01.bin"
+  ],
+  "boulder": [
+   "boulder.gltf",
+   "boulder_01.bin",
+   "source.json",
+   "textures"
+  ],
+  "chair": [
+   "SchoolChair_01.bin",
+   "chair.gltf",
+   "source.json",
+   "textures"
+  ],
+  "crate": [
+   "crate.gltf",
+   "source.json",
+   "textures",
+   "wooden_crate_01.bin"
+  ],
+  "grass_patch": [
+   "grass_medium_01.bin",
+   "grass_patch.gltf",
+   "source.json",
+   "textures"
+  ],
+  "lamp_desk": [
+   "desk_lamp_arm_01.bin",
+   "lamp_desk.gltf",
+   "source.json",
+   "textures"
+  ],
+  "pottery": [
+   "ceramic_vase_01.bin",
+   "pottery.gltf",
+   "source.json",
+   "textures"
+  ],
+  "rock_set": [
+   "rock_moss_set_01.bin",
+   "rock_set.gltf",
+   "source.json",
+   "textures"
+  ],
+  "table_wood": [
+   "source.json",
+   "table_wood.gltf",
+   "textures",
+   "wooden_table_02.bin"
+  ],
+  "tree_dead": [
+   "dead_tree_trunk.bin",
+   "source.json",
+   "textures",
+   "tree_dead.gltf"
+  ]
+ },
+ "materials": [
+  "acg_fur",
+  "acg_glass_frosted",
+  "acg_ground_mud",
+  "acg_marble",
+  "acg_metal_brushed",
+  "acg_paper",
+  "acg_plastic",
+  "acg_snow",
+  "acg_tiles_lab",
+  "acg_wood_floor",
+  "brick",
+  "concrete",
+  "desert",
+  "fabric",
+  "metal",
+  "plaster",
+  "rustmetal",
+  "sandstone",
+  "snow",
+  "stone",
+  "tundra",
+  "wood"
+ ]
+}
