@@ -24,12 +24,17 @@
     "6,000 more years",
     "2560 BC: Great Pyramid",
     "Still alive",
-    "Stonehenge. Ur. Still here.",
+    "Stonehenge",
+    "The ziggurat of Ur",
+    "Still there",
     "The last one",
-    "Pyramids new. Mammoths alive."
+    "Pyramids new.",
+    "Mammoths alive."
   ],
   "cover_s": 0.6,
   "caption": "When the Great Pyramid was brand new, woolly mammoths were still alive on an Arctic island.\n\nWhat else do you think overlapped that shouldn't?\n\n#history #mammoths #science",
   "credits": "Music: Ice Flow by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-  "ai_label": true
+  "ai_label": true,
+  "long_beats_split": true,
+  "voice_fix": "Silenced a stray TTS syllable before 'Most did' in all three takes; restored 6 words Whisper dropped from words_B.json (timed from take A)."
 }

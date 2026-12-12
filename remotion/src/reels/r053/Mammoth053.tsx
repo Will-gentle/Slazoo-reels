@@ -43,16 +43,16 @@ const Sunny: React.FC<{sunPos: number[]; children: React.ReactNode; haze?: strin
 		<HdriEnv name="hdri_desert" intensity={0.7} />
 		<SkyDome top="#3f78b8" horizon="#efd7b0" sunDir={sunPos} sunCol="#fff1d6" sunAmt={0.9} />
 		<directionalLight position={sunPos as [number, number, number]} intensity={3.2} color="#ffe6c2" />
-		<hemisphereLight args={['#bcd4ef', '#a78256', 0.5]} />
+		<hemisphereLight args={['#bcd4ef', '#c08a52', 0.75]} />
 		{children}
 	</>
 );
 
-const ANCHORS = ['You were told', 'Most did', 'But rising', 'Maybe just', "They didn't", 'They kept', 'Around', 'The mammoths', 'Stonehenge', 'Ur built', 'Still there', 'Then', 'and we', 'So when', "you could've"];
+const ANCHORS = ['You were told', 'about 10', 'Most did', 'But rising', 'Maybe just', "They didn't", 'They kept', 'Around', 'Egypt finished', 'The mammoths', 'Stonehenge', 'Ur built', 'Still there', 'Then', 'and we', 'So when', 'you could'];
 
 export const Mammoth053: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, beats, music}) => {
 	const raw = findAnchors(words, ANCHORS);
-	const [aTold, aMost, aRise, aMaybe, aDidnt, aKept, aAround, aMam, aStone, aUr, aStill, aThen, aWe, aSo, aCould] = snapAll(raw, beats, 0, 0.12);
+	const [aTold, aAbout, aMost, aRise, aMaybe, aDidnt, aKept, aAround, aEgypt, aMam, aStone, aUr, aStill, aThen, aWe, aSo, aCould] = snapAll(raw, beats, 0, 0.12);
 	const end = voiceEnd + 0.35;
 
 	// The hook shot, reused for the loop at the end.
@@ -73,7 +73,7 @@ export const Mammoth053: React.FC<ReelProps> = ({reel, variant, words, voiceEnd,
 	const shots0: Shot[] = [
 		{start: 0, end: aTold, render: (lt) => hook(lt, sm(0, 3.2, lt))},
 		// Ice Age herd crossing the plain
-		{start: aTold, end: aMost, render: (lt, d) => {
+		{start: aTold, end: aAbout, render: (lt, d) => {
 			const cam = lerp3([-6, 1.6, 15], [6, 3.6, 17], sm(0, d, lt));
 			return (
 				<>
@@ -81,6 +81,20 @@ export const Mammoth053: React.FC<ReelProps> = ({reel, variant, words, voiceEnd,
 					<Arctic t={lt} cam={cam} flakes={0.5} />
 					{[0, 1, 2, 3, 4].map((i) => (
 						<Mammoth key={i} t={lt + i * 0.4} position={[-12 + i * 6.5 + lt * 1.1, 0, -4 + (i % 2) * 5 - i]} rotY={0.05 * (i - 2)} scale={0.85 + (i % 3) * 0.12} walk={0.45} phase={i * 1.7} shells={i === 2 ? 18 : 12} look={ARCTIC_FUR} />
+					))}
+				</>
+			);
+		}},
+		// same herd, high and wide, the camera rising away
+		{start: aAbout, end: aMost, render: (lt, d) => {
+			const k = sm(0, d, lt);
+			const cam = lerp3([18, 6, 26], [22, 10, 32], k);
+			return (
+				<>
+					<Cam pos={cam} look={[4, 1.5, 0]} fov={38} t={lt} roll={0.03} />
+					<Arctic t={lt} cam={cam} flakes={0.8} />
+					{[0, 1, 2, 3, 4].map((i) => (
+						<Mammoth key={i} t={lt + 2.5 + i * 0.4} position={[-12 + i * 6.5 + (lt + 2.5) * 1.1, 0, -4 + (i % 2) * 5 - i]} rotY={0.05 * (i - 2)} scale={0.85 + (i % 3) * 0.12} walk={0.45} phase={i * 1.7} shells={12} look={ARCTIC_FUR} />
 					))}
 				</>
 			);
@@ -139,16 +153,32 @@ export const Mammoth053: React.FC<ReelProps> = ({reel, variant, words, voiceEnd,
 		// time-lapse, closer
 		{start: aKept, end: aAround, render: (lt, d) => timelapse(lt + 4, d, 1)},
 		// Giza, finished
-		{start: aAround, end: aMam, render: (lt, d) => {
+		{start: aAround, end: aEgypt, render: (lt, d) => {
 			const k = sm(0, d, lt);
 			const cam = lerp3([170, 3, 250], [150, 26, 215], k);
 			return (
 				<>
 					<Cam pos={cam} look={[-10, 62 + 8 * k, 0]} fov={50} t={lt} roll={-0.02} />
-					<Sunny sunPos={[600, 80, -120]} density={0.0012}>
+					<Sunny sunPos={[600, 45, -160]} density={0.0016}>
 						<SunGlow position={[1500, 200, -300]} size={420} color={[1, 0.82, 0.55]} intensity={0.8} />
 						<Desert />
 						<Pyramid />
+						{[0, 1, 2].map((i) => <Pyramid key={i} position={[-150, 0, 170 + i * 50]} base={46} height={29} />)}
+					</Sunny>
+				</>
+			);
+		}},
+		// Giza, second angle: tilt up the lit face to the apex
+		{start: aEgypt, end: aMam, render: (lt, d) => {
+			const k = sm(0, d, lt);
+			return (
+				<>
+					<Cam pos={lerp3([300, 6, 150], [280, 12, 132], k)} look={[0, 55 + 45 * k, 0]} fov={44} t={lt} roll={0.04} />
+					<Sunny sunPos={[600, 45, -160]} density={0.0016}>
+						<SunGlow position={[1500, 200, -300]} size={420} color={[1, 0.82, 0.55]} intensity={0.8} />
+						<Desert />
+						<Pyramid />
+						{[0, 1, 2].map((i) => <Pyramid key={i} position={[-150, 0, 170 + i * 50]} base={46} height={29} />)}
 					</Sunny>
 				</>
 			);
@@ -224,12 +254,12 @@ export const Mammoth053: React.FC<ReelProps> = ({reel, variant, words, voiceEnd,
 		}},
 		// a tusk in the snow
 		{start: aWe, end: aSo, render: (lt, d) => {
-			const cam = lerp3([2.8, 0.7, 2.6], [2.0, 0.55, 1.9], sm(0, d, lt));
+			const cam = lerp3([2.4, 0.45, 2.2], [1.7, 0.35, 1.6], sm(0, d, lt));
 			return (
 				<>
-					<Cam pos={cam} look={[0, 0.1, 0]} fov={40} t={lt} />
+					<Cam pos={cam} look={[0.2, 0.05, 0]} fov={42} t={lt} roll={-0.04} />
 					<Arctic t={lt} cam={cam} fog="#b8c3cf" density={0.05} flakes={0.8} wind={[-2, -1.5, 0.6]} />
-					<BuriedTusk />
+					<group position={[0, -0.08, 0]}><BuriedTusk /></group>
 				</>
 			);
 		}},
@@ -243,6 +273,7 @@ export const Mammoth053: React.FC<ReelProps> = ({reel, variant, words, voiceEnd,
 					<Sunny sunPos={[-120, 55, 420]} density={0.0012}>
 						<Desert />
 						<Pyramid />
+						{[0, 1, 2].map((i) => <Pyramid key={i} position={[-150, 0, 170 + i * 50]} base={46} height={29} />)}
 					</Sunny>
 				</>
 			);

@@ -222,7 +222,7 @@ export const Desert: React.FC<{size?: number}> = ({size = 900}) => {
 	}, [size]);
 	return (
 		<mesh geometry={geo}>
-			<meshStandardMaterial {...pbr} color="#f0d6a8" roughness={1} />
+			<meshStandardMaterial {...pbr} color="#ffe6bb" roughness={1} />
 		</mesh>
 	);
 };
@@ -234,7 +234,7 @@ export const Pyramid: React.FC<{position?: number[]; base?: number; height?: num
 		const h = base / 2, slant = Math.hypot(h, height);
 		const corners = [[-h, -h], [h, -h], [h, h], [-h, h]];
 		const pos: number[] = [], uv: number[] = [];
-		const rep = [base / 9, slant / 9];
+		const rep = [base / 5, slant / 5];
 		for (let i = 0; i < 4; i++) {
 			const [x0, z0] = corners[i], [x1, z1] = corners[(i + 1) % 4];
 			pos.push(x1, 0, z1, x0, 0, z0, 0, height, 0);
@@ -250,12 +250,12 @@ export const Pyramid: React.FC<{position?: number[]; base?: number; height?: num
 		const n = blocks.normalMap.clone(); n.needsUpdate = true;
 		const r = blocks.roughnessMap.clone(); r.needsUpdate = true;
 		const m = blocks.map.clone(); m.needsUpdate = true;
-		return new THREE.MeshStandardMaterial({color: '#f3e7cf', map: m, roughness: 0.5, roughnessMap: r, normalMap: n, normalScale: new THREE.Vector2(0.9, 0.9), side: THREE.DoubleSide});
+		return new THREE.MeshStandardMaterial({color: '#f7e2bd', map: m, roughness: 0.9, roughnessMap: r, normalMap: n, normalScale: new THREE.Vector2(1.3, 1.3), side: THREE.DoubleSide});
 	}, [blocks]);
 	useMemo(() => {
 		// the casing was smooth: wash most of the block colour out, keep a hint of the courses
 		mat.onBeforeCompile = (sh) => {
-			sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb = mix(diffuse, diffuseColor.rgb * 1.25, 0.35);');
+			sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= 1.15;');
 		};
 	}, [mat]);
 	return <mesh geometry={geo} material={mat} position={position as [number, number, number]} />;
@@ -398,7 +398,7 @@ export const BuriedTusk: React.FC = () => {
 	);
 	return (
 		<mesh geometry={g}>
-			<meshPhysicalMaterial color="#d8c8a6" roughness={0.5} clearcoat={0.3} />
+			<meshPhysicalMaterial color="#b9a581" roughness={0.75} clearcoat={0.15} />
 		</mesh>
 	);
 };
