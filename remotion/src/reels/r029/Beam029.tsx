@@ -182,9 +182,9 @@ export const Beam029: React.FC<ReelProps> = ({reel, variant, words: rawWords, vo
 				<>
 					<Env name="hdri_industrial" intensity={0.1} bg="#06080b" />
 					<Tunnel t={lt} beacons={1} lights={0.3} status="red" hatch={1} />
-					<Glow position={[x, y, -6]} size={0.6 + 9 * g * g} intensity={1 + 4 * g} color={[1, 0.97, 0.9]} rays={1.4} rot={lt * 0.4} />
+					<Glow position={[x, y, -6]} size={1.6 + 9 * g * g} intensity={1 + 4 * g} color={[1, 0.97, 0.9]} rays={1.4} rot={lt * 0.4} />
 					<Beam a={[x, y, -110]} b={[x, y, 4]} width={0.01} intensity={2} />
-					<Cam t={lt} pos={[x + 0.12, y + 0.06, 6.5 - lt * 0.6]} look={[x, y, -6]} fov={52} shake={0.01 + 0.03 * g} />
+					<Cam t={lt} pos={[x + 1.0, y + 0.3, 8 - lt * 0.7]} look={[x + 0.2, y, -6]} fov={50} shake={0.01 + 0.03 * g} />
 				</>
 			);
 		}},
@@ -269,6 +269,11 @@ export const Beam029: React.FC<ReelProps> = ({reel, variant, words: rawWords, vo
 		)},
 	];
 
+	if (B) {
+		// hook B ("He felt no pain. He saw a flash. Half his face stopped working."): its own pictures
+		shots[1] = {...shots[1], render: shots[10].render};
+		shots[2] = {...shots[2], render: shots[14].render};
+	}
 	// Kick inside each shot: textures suspend the subtree, and once they resolve nothing else re-renders
 	// the canvas, so the shot came out black. Remounting Kick with the shot re-advances after loading.
 	const kicked: Shot[] = shots.map((sh) => ({...sh, render: (lt, d) => <>{sh.render(lt, d)}<ShotKick /></>}));
@@ -299,10 +304,10 @@ export const Beam029: React.FC<ReelProps> = ({reel, variant, words: rawWords, vo
 			]}
 			overlays={
 				<>
-					<FlashOverlay at={[{t: t0, s: 0.55}, {t: aBack + 0.25, s: 0.5}]} white={{from: aFlash + 0.3, peak: aIn - 0.05, to: aIn + 0.35}} />
+					<FlashOverlay at={[{t: t0, s: 0.55}, {t: aBack + 0.25, s: 0.5}, ...(B ? [{t: aLived - 0.15, s: 0.6}] : [])]} white={{from: aFlash + 0.3, peak: aIn - 0.05, to: aIn + 0.35}} />
 					{B ? (
 						<>
-							<Title kicker="PROTON BEAM, 1978" text="No pain. A flash." at={0} until={aKill} accent={CYAN} />
+							<Title kicker="PROTON BEAM, 1978" text="He felt no pain" at={0} until={aKill} accent={CYAN} />
 							<Title kicker="WHAT HE SAW" text="A flash" at={aKill} until={aLived} accent="#ffffff" />
 							<Title kicker="AND THEN" text="Half his face" at={aLived} until={a78} accent={CYAN} />
 						</>
