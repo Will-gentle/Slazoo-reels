@@ -32,5 +32,6 @@
   "credits": "Music: Deliberate Thought by Kevin MacLeod (incompetech.com), CC BY 4.0.",
   "ai_label": true,
   "legacy_look": true,
-  "legacy_note": "Started before the Method 2 rules (12 Dec 2026); William: let it continue as it was, no rebuild."
+  "legacy_note": "Started before the Method 2 rules (12 Dec 2026); William: let it continue as it was, no rebuild.",
+  "long_beats_split": true
 }

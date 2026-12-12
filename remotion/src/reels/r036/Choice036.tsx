@@ -295,6 +295,7 @@ export const Choice036: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 		at('so the next', iSci, aCase + 29),
 	];
 	const [aC, aSci, aJob, aLet, aRem, aComp, a7, aPatch, aDelay, aNot, aCoin, aTeam, aBut, aSo] = snapAll(raw, beats, 0, 0.12);
+	const aYour = snapAll([at('your brain', Math.max(0, find(words, 'so the next', iSci)), aSo + 2.2)], beats, 0, 0.12)[0];
 	const pressAt = at('decided', iSci, aRem + 1) - aRem; // letter freezes when "decided" is said
 	const stampAt = Math.max(0.5, at('might', find(words, 'and the team', iSci), aTeam + 0.8) - aTeam);
 
@@ -476,7 +477,9 @@ export const Choice036: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 			);
 		}},
 		// 15 back to the hook brain, pull out (loop)
-		{start: aSo, end: end + 3, render: (lt, d) => archive(lt + 2, d, [1.4, 1.15, 3.2], [2.4, 1.4, 4.9], [0.05, 0.6, 0], 34, 1, 0.08)},
+		{start: aSo, end: aYour, render: (lt, d) => archive(lt + 2, d, [-3.4, 1.9, 6.6], [-2.6, 1.7, 5.9], [0.1, 0.75, 0], 34, 0.7, 0.04)},
+		// 16 your brain got there first: close on the front patch, then pull back for the loop
+		{start: aYour, end: end + 3, render: (lt, d) => archive(lt + 4, d, [1.4, 1.15, 3.6], [2.0, 1.55, 5.4], [0.05, 0.75, 0], 34, 1, 0.1)},
 	];
 
 	const secs = (a: number, b: number, from: number, to: number) => (t: number) => interpolate(t, [a, b], [from, to], cl);
