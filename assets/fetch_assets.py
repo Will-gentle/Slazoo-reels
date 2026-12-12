@@ -27,7 +27,9 @@ PH = [
   ("concrete", ["concrete_floor_worn_001", "concrete_floor_02", "concrete_wall_008"], "concrete"),
   ("metal", ["metal_plate", "blue_metal_plate", "metal_plate_02"], "metal"),
   ("rustmetal", ["rusty_metal_02", "rusty_metal", "rust_coarse_01"], "rust"),
-  ("paper", ["paper_0025", "cardboard", "corrugated_cardboard"], "paper"),
+  ("paper", ["cardboard", "corrugated_cardboard"], "cardboard"),
+  ("brick", ["red_brick_03", "brick_wall_001", "castle_brick_07"], "brick"),
+  ("plaster", ["painted_plaster_wall", "beige_wall_001", "white_plaster_02"], "plaster"),
   ("wood", ["wood_table_001", "dark_wood", "wood_floor_deck"], "wood"),
   ("fabric", ["denim_fabric", "fabric_pattern_07", "fabric_leather_02"], "fabric"),
 ]
@@ -35,6 +37,26 @@ PH_HDRI = [("hdri_overcast", ["kloofendal_overcast_puresky", "overcast_soil_pure
            ("hdri_studio", ["studio_small_09", "studio_small_08", "photo_studio_01"]),
            ("hdri_desert", ["goegap", "kiara_1_dawn", "syferfontein_18d_clear_puresky"]),
            ("hdri_industrial", ["industrial_sunset_puresky", "abandoned_factory_canteen_01", "warehouse"])]
+log = {}
+def get(url, path):
+    # hard cap per file so one slow server can't stall the job
+    subprocess.run(["curl", "-fsSL", "--retry", "2", "--connect-timeout", "20", "--max-time", "150",
+                    "-A", UA["User-Agent"], "-o", path, url.replace(" ", "%20")], check=True)
+    print("got", url, os.path.getsize(path), flush=True)
+for name, urls in WANT.items():
+    for u in urls:
+        try:
+            tmp = f"/tmp/{os.path.basename(u)}"; get(u, tmp)
+            # 4096 px wide max, high-quality JPEG
+            subprocess.run(["convert", tmp, "-resize", "4096x4096>", "-quality", "92", f"{OUT}/{name}"], check=True)
+            log[name] = u; break
+        except Exception as e:
+            print("failed", u, e, flush=True)
+for t in MUSIC:
+    u = f"https://incompetech.com/music/royalty-free/mp3-royaltyfree/{t}.mp3"
+    fn = "music_" + t.lower().replace(" ", "_").replace("-", "").replace("__", "_") + ".mp3"
+    try: get(u, f"{OUT}/{fn}"); log[fn] = u
+    except Exception as e: print("failed", u, e)
 if os.environ.get("PH", "1") == "1":
     import urllib.request as U
     def J(u): return json.load(U.urlopen(U.Request(u, headers=UA), timeout=60))
@@ -63,26 +85,6 @@ if os.environ.get("PH", "1") == "1":
             subprocess.run(["convert", tmp, "-resize", "2048x1024", "-quality", "92", f"{OUT}/{name}.jpg"], check=True)
             log[f"{name}.jpg"] = src + " (Poly Haven, CC0)"
         except Exception as e: print("failed", pick, e)
-log = {}
-def get(url, path):
-    # hard cap per file so one slow server can't stall the job
-    subprocess.run(["curl", "-fsSL", "--retry", "2", "--connect-timeout", "20", "--max-time", "150",
-                    "-A", UA["User-Agent"], "-o", path, url.replace(" ", "%20")], check=True)
-    print("got", url, os.path.getsize(path), flush=True)
-for name, urls in WANT.items():
-    for u in urls:
-        try:
-            tmp = f"/tmp/{os.path.basename(u)}"; get(u, tmp)
-            # 4096 px wide max, high-quality JPEG
-            subprocess.run(["convert", tmp, "-resize", "4096x4096>", "-quality", "92", f"{OUT}/{name}"], check=True)
-            log[name] = u; break
-        except Exception as e:
-            print("failed", u, e, flush=True)
-for t in MUSIC:
-    u = f"https://incompetech.com/music/royalty-free/mp3-royaltyfree/{t}.mp3"
-    fn = "music_" + t.lower().replace(" ", "_").replace("-", "").replace("__", "_") + ".mp3"
-    try: get(u, f"{OUT}/{fn}"); log[fn] = u
-    except Exception as e: print("failed", u, e)
 with open(f"{OUT}/SOURCES.md", "a") as f:
     for k, v in log.items(): f.write(f"- {k}: {v}\n")
 print(json.dumps(log, indent=2))
