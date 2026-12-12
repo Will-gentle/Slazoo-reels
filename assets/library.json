@@ -1,44 +1,264 @@
 {
   "_doc": "Real CC0 assets for Method 2 (William, 12 Dec 2026). Add entries per reel; the fetch-library workflow downloads anything missing into remotion/public/assets and logs the source in SOURCES.md. Only CC0 / public-domain sources: Poly Haven, ambientCG, NASA, Smithsonian Open Access (CC0 items only).",
   "hdris": [
-    {"name": "hdr_studio", "polyhaven": ["studio_small_09", "studio_small_08"]},
-    {"name": "hdr_lab", "polyhaven": ["brown_photostudio_02", "photo_studio_loft_hall", "studio_small_03"]},
-    {"name": "hdr_overcast", "polyhaven": ["kloofendal_overcast_puresky", "overcast_soil_puresky"]},
-    {"name": "hdr_tundra", "polyhaven": ["snowy_field", "snowy_park_01", "kloofendal_48d_partly_cloudy_puresky"]},
-    {"name": "hdr_desert_sun", "polyhaven": ["goegap", "syferfontein_18d_clear_puresky"]},
-    {"name": "hdr_night", "polyhaven": ["moonless_golf", "dikhololo_night", "satara_night"]},
-    {"name": "hdr_interior_warm", "polyhaven": ["lebombo", "hotel_room", "small_empty_room_3"]},
-    {"name": "hdr_industrial", "polyhaven": ["abandoned_factory_canteen_01", "industrial_sunset_puresky", "warehouse"]}
+    {
+      "name": "hdr_studio",
+      "polyhaven": [
+        "studio_small_09",
+        "studio_small_08"
+      ]
+    },
+    {
+      "name": "hdr_lab",
+      "polyhaven": [
+        "brown_photostudio_02",
+        "photo_studio_loft_hall",
+        "studio_small_03"
+      ]
+    },
+    {
+      "name": "hdr_overcast",
+      "polyhaven": [
+        "kloofendal_overcast_puresky",
+        "overcast_soil_puresky"
+      ]
+    },
+    {
+      "name": "hdr_tundra",
+      "polyhaven": [
+        "snowy_field",
+        "snowy_park_01",
+        "kloofendal_48d_partly_cloudy_puresky"
+      ]
+    },
+    {
+      "name": "hdr_desert_sun",
+      "polyhaven": [
+        "goegap",
+        "syferfontein_18d_clear_puresky"
+      ]
+    },
+    {
+      "name": "hdr_night",
+      "polyhaven": [
+        "moonless_golf",
+        "dikhololo_night",
+        "satara_night"
+      ]
+    },
+    {
+      "name": "hdr_interior_warm",
+      "polyhaven": [
+        "lebombo",
+        "hotel_room",
+        "small_empty_room_3"
+      ]
+    },
+    {
+      "name": "hdr_industrial",
+      "polyhaven": [
+        "abandoned_factory_canteen_01",
+        "industrial_sunset_puresky",
+        "warehouse"
+      ]
+    }
   ],
   "models": [
-    {"name": "rock_set", "polyhaven": ["rock_moss_set_01", "rock_moss_set_02"], "kw": "rock"},
-    {"name": "boulder", "polyhaven": ["boulder_01", "namaqualand_boulder_02"], "kw": "boulder"},
-    {"name": "tree_dead", "polyhaven": ["dead_tree_trunk", "dead_tree_trunk_02"], "kw": "tree"},
-    {"name": "grass_patch", "polyhaven": ["grass_medium_01", "grass_medium_02"], "kw": "grass"},
-    {"name": "table_wood", "polyhaven": ["wooden_table_02", "round_wooden_table_01"], "kw": "table"},
-    {"name": "chair", "polyhaven": ["SchoolChair_01", "ArmChair_01"], "kw": "chair"},
-    {"name": "book_set", "polyhaven": ["book_encyclopedia_set_01", "book_set_01"], "kw": "book"},
-    {"name": "lamp_desk", "polyhaven": ["desk_lamp_arm_01", "industrial_wall_lamp"], "kw": "lamp"},
-    {"name": "jar_glass", "polyhaven": ["glass_jar_01", "jar_01"], "kw": "jar"},
-    {"name": "bottle", "polyhaven": ["wine_bottles_01", "water_bottle"], "kw": "bottle"},
-    {"name": "mug", "polyhaven": ["coffee_mug", "ceramic_mug"], "kw": "mug"},
-    {"name": "crate", "polyhaven": ["wooden_crate_01", "cardboard_box_01"], "kw": "crate"},
-    {"name": "barrel", "polyhaven": ["Barrel_01", "wooden_barrel"], "kw": "barrel"},
-    {"name": "pottery", "polyhaven": ["ceramic_vase_01", "antique_ceramic_vase_01"], "kw": "vase"}
+    {
+      "name": "rock_set",
+      "polyhaven": [
+        "rock_moss_set_01",
+        "rock_moss_set_02"
+      ],
+      "kw": "rock"
+    },
+    {
+      "name": "boulder",
+      "polyhaven": [
+        "boulder_01",
+        "namaqualand_boulder_02"
+      ],
+      "kw": "boulder"
+    },
+    {
+      "name": "tree_dead",
+      "polyhaven": [
+        "dead_tree_trunk",
+        "dead_tree_trunk_02"
+      ],
+      "kw": "tree"
+    },
+    {
+      "name": "grass_patch",
+      "polyhaven": [
+        "grass_medium_01",
+        "grass_medium_02"
+      ],
+      "kw": "grass"
+    },
+    {
+      "name": "table_wood",
+      "polyhaven": [
+        "wooden_table_02",
+        "round_wooden_table_01"
+      ],
+      "kw": "table"
+    },
+    {
+      "name": "chair",
+      "polyhaven": [
+        "SchoolChair_01",
+        "ArmChair_01"
+      ],
+      "kw": "chair"
+    },
+    {
+      "name": "book_set",
+      "polyhaven": [
+        "book_encyclopedia_set_01",
+        "book_set_01"
+      ],
+      "kw": "book"
+    },
+    {
+      "name": "lamp_desk",
+      "polyhaven": [
+        "desk_lamp_arm_01",
+        "industrial_wall_lamp"
+      ],
+      "kw": "lamp"
+    },
+    {
+      "name": "jar_glass",
+      "polyhaven": [
+        "glass_jar_01",
+        "jar_01"
+      ],
+      "kw": "jar"
+    },
+    {
+      "name": "bottle",
+      "polyhaven": [
+        "wine_bottles_01",
+        "water_bottle"
+      ],
+      "kw": "bottle"
+    },
+    {
+      "name": "mug",
+      "polyhaven": [
+        "coffee_mug",
+        "ceramic_mug"
+      ],
+      "kw": "mug"
+    },
+    {
+      "name": "crate",
+      "polyhaven": [
+        "wooden_crate_01",
+        "cardboard_box_01"
+      ],
+      "kw": "crate"
+    },
+    {
+      "name": "barrel",
+      "polyhaven": [
+        "Barrel_01",
+        "wooden_barrel"
+      ],
+      "kw": "barrel"
+    },
+    {
+      "name": "pottery",
+      "polyhaven": [
+        "ceramic_vase_01",
+        "antique_ceramic_vase_01"
+      ],
+      "kw": "vase"
+    }
   ],
   "materials": [
-    {"name": "acg_glass_frosted", "ambientcg": ["Ice002", "Ice003"], "kw": "ice"},
-    {"name": "acg_metal_brushed", "ambientcg": ["Metal032", "Metal049A"], "kw": "metal"},
-    {"name": "acg_paper", "ambientcg": ["Paper001", "Paper004"], "kw": "paper"},
-    {"name": "acg_wood_floor", "ambientcg": ["WoodFloor041", "WoodFloor051"], "kw": "woodfloor"},
-    {"name": "acg_marble", "ambientcg": ["Marble006", "Marble012"], "kw": "marble"},
-    {"name": "acg_tiles_lab", "ambientcg": ["Tiles074", "Tiles101"], "kw": "tiles"},
-    {"name": "acg_snow", "ambientcg": ["Snow006", "Snow004"], "kw": "snow"},
-    {"name": "acg_ground_mud", "ambientcg": ["Ground054", "Ground037"], "kw": "ground"},
-    {"name": "acg_fur", "ambientcg": ["Fabric026", "Carpet012"], "kw": "carpet"},
-    {"name": "acg_plastic", "ambientcg": ["Plastic010", "Plastic006"], "kw": "plastic"}
+    {
+      "name": "acg_glass_frosted",
+      "ambientcg": [
+        "Ice002",
+        "Ice003"
+      ],
+      "kw": "ice"
+    },
+    {
+      "name": "acg_metal_brushed",
+      "ambientcg": [
+        "Metal032",
+        "Metal049A"
+      ],
+      "kw": "metal"
+    },
+    {
+      "name": "acg_paper",
+      "ambientcg": [
+        "Paper001",
+        "Paper004"
+      ],
+      "kw": "paper"
+    },
+    {
+      "name": "acg_wood_floor",
+      "ambientcg": [
+        "WoodFloor041",
+        "WoodFloor051"
+      ],
+      "kw": "woodfloor"
+    },
+    {
+      "name": "acg_marble",
+      "ambientcg": [
+        "Marble006",
+        "Marble012"
+      ],
+      "kw": "marble"
+    },
+    {
+      "name": "acg_tiles_lab",
+      "ambientcg": [
+        "Tiles074",
+        "Tiles101"
+      ],
+      "kw": "tiles"
+    },
+    {
+      "name": "acg_snow",
+      "ambientcg": [
+        "Snow006",
+        "Snow004"
+      ],
+      "kw": "snow"
+    },
+    {
+      "name": "acg_ground_mud",
+      "ambientcg": [
+        "Ground054",
+        "Ground037"
+      ],
+      "kw": "ground"
+    },
+    {
+      "name": "acg_fur",
+      "ambientcg": [
+        "Fabric026",
+        "Carpet012"
+      ],
+      "kw": "carpet"
+    },
+    {
+      "name": "acg_plastic",
+      "ambientcg": [
+        "Plastic010",
+        "Plastic006"
+      ],
+      "kw": "plastic"
+    }
   ],
-  "urls": [
-    {"name": "nasa_iss", "url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/International%20Space%20Station%20(ISS)%20(B)/ISS_stationary.glb", "license": "NASA (public domain, not endorsement)", "page": "https://github.com/nasa/NASA-3D-Resources"}
-  ]
+  "urls": [],
+  "_urls_doc": "Direct GLB/GLTF links, e.g. NASA science.nasa.gov 3D resources or Smithsonian 3D (CC0 items only). Fields: name, url, license, page."
 }
