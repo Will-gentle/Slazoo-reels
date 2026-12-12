@@ -16,20 +16,32 @@
   },
   "titles": [
     "2,000 gray. He lived.",
+    "5 can kill you",
+    "He lived",
     "1978: the U-70",
+    "A faulty part",
+    "USSR's biggest",
     "Safety systems fail",
+    "Full power",
     "Straight through",
+    "No pain",
     "Brighter than 1,000 suns",
     "In 2,000. Out 3,000.",
-    "Lethal: 5 gray",
+    "Fatal: 5 gray",
     "Half his face",
-    "Mind intact",
-    "Back to work"
+    "Gone silent",
+    "Intact",
+    "PhD: done",
+    "Back to work",
+    "Kept his job",
+    "No pain. A flash.",
+    "A flash"
   ],
   "cover_s": 0.6,
   "caption": "In 1978, a proton beam from the Soviet Union's biggest particle accelerator went straight through Anatoli Bugorski's head. He finished his PhD.\n\nWould you have gone back to work there?\n\n#physics #science #history",
   "credits": "Music: Volatile Reaction by Kevin MacLeod (incompetech.com), CC BY 4.0.",
   "ai_label": true,
   "legacy_look": true,
-  "legacy_note": "Started before the Method 2 rules (12 Dec 2026); William: let it continue as it was, no rebuild."
+  "legacy_note": "Started before the Method 2 rules (12 Dec 2026); William: let it continue as it was, no rebuild.",
+  "long_beats_split": true
 }

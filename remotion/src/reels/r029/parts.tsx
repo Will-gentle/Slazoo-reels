@@ -80,7 +80,7 @@ const xray = (color: number[], power: number, base: number, intensity: number) =
 			a *= 1.0 - 0.55 * side * uHalf;
 			// burn trace along the beam path
 			vec3 d = vL - uA; float along = dot(d, uBdir); float dist = length(d - uBdir * along);
-			c += vec3(1.6, 0.55, 0.15) * uBurn * smoothstep(0.16, 0.0, dist) * 3.0;
+			c += vec3(1.6, 0.55, 0.15) * uBurn * smoothstep(0.16, 0.0, dist) * smoothstep(-0.1, 0.05, along) * smoothstep(2.45, 2.25, along) * 3.0;
 			gl_FragColor = vec4(c * a, 1.0);
 		}`,
 		blending: THREE.AdditiveBlending,
@@ -115,6 +115,7 @@ export const Head: React.FC<{t: number; half?: number; burn?: number; alive?: nu
 		}),
 		eye: xray([0.5, 0.85, 1.2], 2.2, 0.01, 0.4),
 		ear: xray([0.35, 0.85, 1.25], 2.0, 0.05, 1.0),
+		neck: xray([0.35, 0.85, 1.25], 2.2, 0.045, 1.0),
 	}), []);
 	for (const m of [mats.skin, mats.skull, mats.eye]) {
 		m.uniforms.uT.value = t;
@@ -126,6 +127,8 @@ export const Head: React.FC<{t: number; half?: number; burn?: number; alive?: nu
 	mats.skin.uniforms.uI.value = glow;
 	mats.ear.uniforms.uI.value = 1 - 0.75 * earDim;
 	mats.ear.uniforms.uT.value = t;
+	mats.neck.uniforms.uT.value = t;
+	mats.neck.uniforms.uI.value = glow;
 	mats.brain.uniforms.uT.value = t;
 	mats.brain.uniforms.uAlive.value = alive;
 	return (
@@ -137,17 +140,17 @@ export const Head: React.FC<{t: number; half?: number; burn?: number; alive?: nu
 			</mesh>
 			{[-1, 1].map((s) => (
 				<group key={s} position={[0.76 * s, 0.0, -0.05]} rotation={[0, s * (Math.PI / 2 - 0.35), 0]}>
-					<mesh scale={[0.13, 0.22, 0.13]} rotation={[0, 0, 0.15 * s]} material={s > 0 ? mats.ear : mats.skin}>
+					<mesh scale={[0.13, 0.22, 0.13]} rotation={[0, 0, 0.15 * s]} material={s > 0 ? mats.ear : mats.neck}>
 						<torusGeometry args={[1, 0.28, 24, 64, Math.PI * 1.55]} />
 					</mesh>
-					<mesh scale={[0.09, 0.15, 0.05]} material={s > 0 ? mats.ear : mats.skin}>
+					<mesh scale={[0.09, 0.15, 0.05]} material={s > 0 ? mats.ear : mats.neck}>
 						<sphereGeometry args={[1, 32, 24]} />
 					</mesh>
 				</group>
 			))}
 			{/* neck */}
-			<mesh position={[0, -1.35, -0.12]} material={mats.skin}>
-				<cylinderGeometry args={[0.42, 0.5, 0.9, 96, 1, true]} />
+			<mesh position={[0, -1.25, -0.2]} rotation={[-0.12, 0, 0]} material={mats.neck}>
+				<cylinderGeometry args={[0.4, 0.5, 1.1, 96, 1, true]} />
 			</mesh>
 		</group>
 	);
@@ -269,7 +272,17 @@ export const Tunnel: React.FC<{t: number; beacons?: number; lights?: number; sta
 					<group key={i} position={[LINE_X, LINE_Y, m.z]}>
 						<mesh>
 							<boxGeometry args={[1.0, 0.9, 2.5]} />
-							<meshStandardMaterial color="#2f6ad8" metalness={0.25} roughness={0.38} envMapIntensity={1.4} />
+							<meshStandardMaterial color="#2f6ad8" metalness={0.25} roughness={0.5} roughnessMap={rust.roughnessMap} normalMap={rust.normalMap} normalScale={new THREE.Vector2(0.35, 0.35)} envMapIntensity={1.4} />
+						</mesh>
+						{[-1, 1].map((k) => (
+							<mesh key={k} position={[0, 0, k * 1.32]}>
+								<boxGeometry args={[1.12, 0.62, 0.16]} />
+								<meshStandardMaterial color="#b4692e" metalness={0.85} roughness={0.32} envMapIntensity={1.5} />
+							</mesh>
+						))}
+						<mesh position={[0, 0.47, 0]}>
+							<boxGeometry args={[0.5, 0.06, 2.0]} />
+							<meshStandardMaterial color="#d8d8d0" metalness={0.2} roughness={0.6} />
 						</mesh>
 						<mesh position={[0, 0, 0]}>
 							<boxGeometry args={[1.04, 0.16, 2.3]} />
@@ -284,7 +297,7 @@ export const Tunnel: React.FC<{t: number; beacons?: number; lights?: number; sta
 					<group key={i} position={[LINE_X, LINE_Y, m.z]}>
 						<mesh>
 							<boxGeometry args={[0.85, 0.85, 0.8]} />
-							<meshStandardMaterial color="#c0352b" metalness={0.25} roughness={0.38} envMapIntensity={1.4} />
+							<meshStandardMaterial color="#c0352b" metalness={0.25} roughness={0.5} roughnessMap={rust.roughnessMap} normalMap={rust.normalMap} normalScale={new THREE.Vector2(0.35, 0.35)} envMapIntensity={1.4} />
 						</mesh>
 						<mesh position={[0, -0.72, 0]}>
 							<boxGeometry args={[0.55, 0.6, 0.5]} />

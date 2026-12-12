@@ -35,12 +35,29 @@ const HeadScene: React.FC<{children?: React.ReactNode; env?: number}> = ({childr
 	</>
 );
 
-export const Beam029: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, beats}) => {
+const FIXW: Record<string, string> = {anatoly: 'Anatoli', bogorskys: "Bugorski's", bugorskys: "Bugorski's", paralyzed: 'paralysed'};
+/** Caption clean-up: speech-recognition spellings of the name, and numbers split into "2" + ",000". */
+const cleanWords = (ws: Word[]): Word[] => {
+	const out: Word[] = [];
+	for (const w of ws) {
+		const prev = out[out.length - 1];
+		if (prev && /^[,.-]\d/.test(w.w) && /\d$|^U$/i.test(prev.w)) {
+			out[out.length - 1] = {...prev, w: prev.w + w.w, e: w.e};
+			continue;
+		}
+		const k = norm(w.w);
+		out.push(FIXW[k] ? {...w, w: FIXW[k] + w.w.replace(/^[A-Za-z']+/, '').replace(/^'s/, '')} : w);
+	}
+	return out;
+};
+
+export const Beam029: React.FC<ReelProps> = ({reel, variant, words: rawWords, voiceEnd, beats}) => {
+	const words = cleanWords(rawWords);
 	const B = variant === 'B';
 	const now = useT();
 	const hookA = findAnchors(words, B ? ['He saw', 'Half his face'] : ['can kill you', 'He lived']);
 	const a1978 = afterHook(words, B ? 'working' : 'lived');
-	const body = findAnchors(words.filter((w) => w.s >= a1978 - 0.01), ['checking a faulty', 'the Soviet', 'when the safety', 'A proton beam', 'the back of his', 'He doesnt', 'Just a flash', 'It went in', 'came out', 'For you or me', 'His face', 'Within', 'his left ear', 'But his mind', 'He finished', 'went back to', 'gray to the head']);
+	const body = findAnchors(words.filter((w) => w.s >= a1978 - 0.01), ['checking', 'the Soviet', 'when the safety', 'A proton beam', 'the back of his', 'He doesnt', 'Just a flash', 'It went in', 'came out', 'For you or me', 'His face', 'Within', 'his left ear', 'But his mind', 'He finished', 'went back to', 'gray to the head']);
 	const raw = [hookA[0], hookA[1], a1978, ...body];
 	const [aKill, aLived, a78, aCheck, aSoviet, aFail, aProton, aBack, aFeel, aFlash, aIn, aOut, aYou, aFace, aWithin, aEar, aMind, aPhD, aBackTo, aLoop] = snapAll(raw, beats, 0, 0.12);
 	const end = voiceEnd + 0.35;
@@ -65,8 +82,8 @@ export const Beam029: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 		{start: aKill, end: aLived, render: (lt, d) => (
 			<>
 				<Env name="hdri_industrial" intensity={0.15} bg="#05060a" />
-				<Doses t={lt} grow={0} />
-				<Cam t={lt} pos={lerp3([-0.2, 0.55, 2.6], [-0.55, 0.4, 2.0], sm(0, d, lt))} look={[-0.9, 0.35, 0]} fov={38} />
+				<Doses t={lt} grow={1} />
+				<Cam t={lt} pos={lerp3([-1.9, 0.35, 2.9], [-2.1, 0.3, 2.3], sm(0, d, lt))} look={[-0.6, 0.55, 0]} fov={40} />
 			</>
 		)},
 		// 3 "he lived": the brain pulsing
@@ -92,10 +109,10 @@ export const Beam029: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 		{start: aCheck, end: aSoviet, render: (lt, d) => (
 			<>
 				<Env name="hdri_industrial" intensity={0.2} bg="#06080b" />
-				<Tunnel t={lt} hatch={1} />
+				<Tunnel t={lt} />
 				<Sparks t={lt} position={[BEAMLINE(0)[0] + 0.5, BEAMLINE(0)[1] + 0.05, 14 - 7.2]} amount={1} />
-				<pointLight position={[-0.4, 1.3, 6.8]} intensity={3 * (0.6 + 0.4 * Math.sin(lt * 31) ** 2)} distance={3} color="#ffb060" />
-				<Cam t={lt} pos={lerp3([0.9, 1.55, 10.2], [0.35, 1.38, 8.6], sm(0, d, lt))} look={[-0.9, 1.15, 6.6]} fov={42} />
+				<pointLight position={[-0.2, 1.6, 7.7]} intensity={3 * (0.6 + 0.4 * Math.sin(lt * 31) ** 2)} distance={3} color="#ffb060" />
+				<Cam t={lt} pos={lerp3([1.3, 1.75, 11.6], [0.7, 1.5, 9.8], sm(0, d, lt))} look={[-0.8, 1.15, 6.6]} fov={42} />
 			</>
 		)},
 		// 6 the Soviet Union's biggest: the long tunnel
@@ -196,11 +213,18 @@ export const Beam029: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 				</>
 			);
 		}},
-		// 14 his face swelled / half paralysed
-		{start: aFace, end: aEar, render: (lt, d) => (
+		// 14a his face swelled: front 3/4
+		{start: aFace, end: aWithin, render: (lt, d) => (
 			<HeadScene>
-				<HCam t={lt} pos={lerp3([2.8, 0.2, 3.6], [2.1, 0.15, 3.0], sm(0, d, lt))} look={[0.15, 0.0, 0]} fov={38} />
-				<Head t={lt} half={sm(aWithin - aFace, aWithin - aFace + 1.2, lt)} alive={0.6} burn={0.2} />
+				<HCam t={lt} pos={lerp3([1.6, 0.25, 3.4], [1.2, 0.2, 3.0], sm(0, d, lt))} look={[0.1, 0.0, 0]} fov={38} />
+				<Head t={lt} alive={0.6} burn={0.2} />
+			</HeadScene>
+		)},
+		// 14b within two years: the face's left side cools and stills
+		{start: aWithin, end: aEar, render: (lt, d) => (
+			<HeadScene>
+				<HCam t={lt} pos={lerp3([0.2, 0.1, 3.4], [0.5, 0.05, 2.8], sm(0, d, lt))} look={[0.15, -0.05, 0]} fov={38} k={1.15} />
+				<Head t={lt} half={sm(0.2, 1.6, lt)} alive={0.6} burn={0.2} />
 			</HeadScene>
 		)},
 		// 15 left ear deaf: sound rings fade out
@@ -298,8 +322,8 @@ export const Beam029: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 					<Title kicker="PROTON BEAM" text="Full power" at={aProton} until={aBack} accent={CYAN} />
 					<Readout label="BEAM ENERGY" value="76 GeV" at={aProton + 0.2} until={aBack} color={CYAN} top={600} />
 					<Title kicker="BACK OF THE HEAD" text="Straight through" at={aBack} until={aFeel} accent={CYAN} />
-					<Callout text="IN" x={430} y={960} at={aBack + 0.4} until={aFeel} color={AMBER} dx={-140} dy={-110} />
-					<Callout text="OUT" x={760} y={1085} at={aBack + 0.55} until={aFeel} color={CYAN} dx={60} dy={140} />
+					<Callout text="IN" x={990} y={948} at={aBack + 0.4} until={aFeel} color={AMBER} dx={-170} dy={-150} />
+					<Callout text="OUT" x={80} y={1045} at={aBack + 0.55} until={aFeel} color={CYAN} dx={230} dy={110} />
 					<Title kicker="WHAT HE FELT" text="No pain" at={aFeel} until={aFlash} accent={CYAN} />
 					<Title kicker="WHAT HE SAW" text="Brighter than 1,000 suns" at={aFlash} until={aIn} accent="#ffffff" size={88} />
 					<Title kicker="ABSORBED DOSE" text="In 2,000. Out 3,000." at={aIn} until={aYou} accent={AMBER} size={90} />
