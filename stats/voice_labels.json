@@ -1,0 +1,6 @@
+{
+  "_note": "Narrator gender from what was actually used (William, 14 Dec 2026). Pitch-based guessing was unreliable and is no longer used.",
+  "by_voice_id": {"orpheus_tara": "female", "indextts2_british": "male", "indextts2_deep": "male", "maya_deep_deadpan": "male",
+                  "maya_deep_deadpan_polished": "male", "chatterbox_deep": "male", "chatterbox_default": "male", "chatterbox_turbo_deep": "male"},
+  "by_media_id": {"18196326376409426": "female", "18437311546150126": "female", "17895511062457089": "male", "18086840033765287": "male"}
+}

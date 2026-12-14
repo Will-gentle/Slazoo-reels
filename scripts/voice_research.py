@@ -4,6 +4,7 @@ downloads the video, estimates the narrator's pitch (median F0 of voiced speech)
 stats/voice_research.csv. Female narration typically sits above ~165 Hz, male below."""
 import csv, datetime, json, os, subprocess, urllib.error, urllib.parse, urllib.request
 import numpy as np
+LABELS = json.load(open("stats/voice_labels.json"))  # known voices, not guessed (William, 14 Dec 2026)
 G = "https://graph.facebook.com/v21.0"; TOK = os.environ["IG_ACCESS_TOKEN"]; UID = os.environ.get("IG_USER_ID", "17841475692331389")
 def get(path, **q):
     q["access_token"] = TOK
@@ -42,10 +43,10 @@ for m in media:
     age = (now - datetime.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")).total_seconds() / 3600
     o = ours.get(m["id"], {})
     rows.append({"media_id": m["id"], "posted": m["timestamp"], "hours_live": round(age, 1), "pipeline": bool(o), "reel": o.get("reel", ""),
-                 "voice_id": o.get("voice", ""), "median_f0_hz": round(f0, 1) if f0 else "", "voice_guess": ("female" if f0 and f0 >= 165 else "male" if f0 else "?"),
+                 "voice_id": o.get("voice", ""), "median_f0_hz": round(f0, 1) if f0 else "", "voice_gender": LABELS["by_media_id"].get(m["id"]) or LABELS["by_voice_id"].get(o.get("voice", ""), "unknown"),
                  "seconds": dur or "", **{k: ins.get(k, "") for k in ("views", "reach", "likes", "comments", "shares", "saved", "total_interactions", "ig_reels_avg_watch_time")},
                  "caption": (m.get("caption") or "")[:80].replace("\n", " "), "permalink": m.get("permalink", "")})
-    print(rows[-1]["posted"][:10], rows[-1]["voice_guess"], rows[-1]["median_f0_hz"], rows[-1]["views"], rows[-1]["caption"][:40])
+    print(rows[-1]["posted"][:10], rows[-1]["voice_gender"], rows[-1]["median_f0_hz"], rows[-1]["views"], rows[-1]["caption"][:40])
 os.makedirs("stats", exist_ok=True)
 with open("stats/voice_research.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)

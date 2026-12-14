@@ -1,4 +1,4 @@
-media_id,posted,hours_live,pipeline,reel,voice_id,median_f0_hz,voice_guess,seconds,views,reach,likes,comments,shares,saved,total_interactions,ig_reels_avg_watch_time,caption,permalink
+media_id,posted,hours_live,pipeline,reel,voice_id,median_f0_hz,voice_gender,seconds,views,reach,likes,comments,shares,saved,total_interactions,ig_reels_avg_watch_time,caption,permalink
 18060243755816346,2026-12-14T18:44:15+0000,3.2,True,015-paper-12-folds,indextts2_deep,82.9,male,59.7,1608,1214,45,5,0,0,50,31886,"Everyone said paper can't be folded more than 7 times. In 2002, a high school st",https://www.instagram.com/reel/Dg8H-WGBCEO/
 17924550495459878,2026-12-14T17:03:07+0000,4.8,True,036-brain-decides-first,chatterbox_turbo_deep,92.3,male,44.7,54,47,0,0,0,0,0,6557,"In 2008, brain scans predicted a simple left-or-right choice seconds before peop",https://www.instagram.com/reel/Dg78Yw4BFPm/
 18042550007854096,2026-12-14T15:23:21+0000,6.5,True,029-head-in-beam,orpheus_tara,61.8,male,49.7,100,82,2,0,0,0,2,13529,"In 1978, a proton beam from the Soviet Union's biggest particle accelerator went",https://www.instagram.com/reel/Dg7w-7ehzU0/
