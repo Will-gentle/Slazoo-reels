@@ -8,6 +8,7 @@ import {voiceFile, type ReelProps} from '../../lib/reel';
 import {camPath, lensPath, breathe, smoother} from '../../lib/motion';
 import {Steam} from '../r033/mat';
 import {Kitchen, Drop, Cushion, PAN, PAN_FLOOR} from './kitchen';
+import {Sizzle, Wide, Overhead, GapLevel, HeatFlow, Books, Uphill, Outro} from './shots';
 
 const P = PAN as [number, number, number];
 const F = PAN_FLOOR;
@@ -80,6 +81,7 @@ export const Leiden012: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 			],
 			t,
 		);
+	const fixedLens = (focus: number, bokeh: number, range: number) => () => ({focus, bokeh, range});
 	const shots: Shot[] = [
 		{
 			start: 0,
@@ -87,23 +89,26 @@ export const Leiden012: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 			render: (lt) => <MacroDrop t={lt} cam={macroKeys(lt)} />,
 			lens: (lt) => {
 				const c = macroKeys(lt);
-				const d = Math.hypot(c.pos[0] - P[0], c.pos[1] - F, c.pos[2] - P[2]);
-				return {...lensPath([{t: 0, focus: d, bokeh: 6}], lt), range: 0.02};
+				const dd = Math.hypot(c.pos[0] - P[0], c.pos[1] - F, c.pos[2] - P[2]);
+				return {...lensPath([{t: 0, focus: dd, bokeh: 6}], lt), range: 0.02};
 			},
 		},
+		{start: aFlick, end: aHeat, render: (lt, d) => <Sizzle t={lt} d={d} />, lens: fixedLens(0.09, 3, 0.025)},
+		{start: aHeat, end: aSkate, render: (lt, d) => <Wide t={lt} d={d} />, lens: fixedLens(0.9, 1.2, 0.35)},
 		{
-			start: aFlick,
+			start: aSkate,
 			end: aWhy,
 			render: (lt, d) => {
 				const p = smoother(lt / Math.max(1, d));
 				const cam = {pos: [P[0] + 0.1 - 0.03 * p, F + 0.2 - 0.04 * p, P[2] + 0.2 - 0.05 * p], look: [P[0] + 0.01, F + 0.012, P[2] - 0.01], fov: breathe(32, 0.27)};
 				return <Skate t={lt} cam={cam} />;
 			},
-			lens: () => ({focus: 0.27, bokeh: 2.5, range: 0.08}),
+			lens: fixedLens(0.27, 2.5, 0.08),
 		},
+		{start: aWhy, end: aBottom, render: (lt, d) => <Overhead t={lt} d={d} />, lens: fixedLens(0.2, 1.5, 0.08)},
 		{
-			start: aWhy,
-			end: end + 3,
+			start: aBottom,
+			end: aNever,
 			render: (lt, d) => {
 				const p = smoother(lt / Math.max(1, d));
 				const cam = {pos: [P[0] + 0.012, F + 0.022, P[2] + 0.092 - 0.01 * p], look: [P[0] - 0.001, F + 0.006, P[2]], fov: 26};
@@ -114,6 +119,11 @@ export const Leiden012: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 				return {focus: 0.094 - 0.01 * p, bokeh: 2.5, range: 0.025};
 			},
 		},
+		{start: aNever, end: aSteam, render: (lt, d) => <GapLevel t={lt} d={d} />, lens: fixedLens(0.075, 2.2, 0.02)},
+		{start: aSteam, end: aDoc, render: (lt, d) => <HeatFlow t={lt} d={d} />, lens: fixedLens(0.075, 2.2, 0.02)},
+		{start: aDoc, end: a2006, render: (lt, d) => <Books t={lt} d={d} />, lens: fixedLens(0.5, 1.5, 0.2)},
+		{start: a2006, end: aSo, render: (lt, d) => <Uphill t={lt} d={d} climb={lt >= aUp - a2006 ? smoother((lt - (aUp - a2006)) / 1.6) : 0} />, lens: fixedLens(0.107, 1.8, 0.04)},
+		{start: aSo, end: end + 3, render: (lt, d) => <Outro t={lt} d={d} />},
 	];
 	return (
 		<ReelShell
@@ -126,10 +136,11 @@ export const Leiden012: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 			overlays={
 				<>
 					<Title kicker="THE LEIDENFROST EFFECT" text="Too hot, not too cold" at={0} until={aFlick} accent="#ffb36b" />
-					<Readout label="PAN" value="202°C" at={aHeat} until={aWhy} color="#ff9a5a" top={560} />
-					<Readout label="DROP LIFETIME" value="152 s" at={aSkate} until={aWhy} color="#9fe3ff" top={670} />
+					<Readout label="PAN" value="168°C" at={aFlick + 0.2} until={aHeat} color="#ff9a5a" top={560} />
+					<Readout label="PAN" value="202°C" at={aHeat} until={aSkate} color="#ff9a5a" top={560} />
+					<Readout label="DROP LIFETIME" value="152 s" at={aSkate} until={aWhy} color="#9fe3ff" top={560} />
 					<Title kicker="WHY?" text="A cushion of steam" at={aWhy} until={aNever} accent="#ffb36b" />
-					<Callout text="80 µm gap" x={560} y={1010} at={aBottom + 1} until={aSteam} color="#ffb36b" dx={-140} dy={-300} />
+					<Callout text="80 µm gap" x={560} y={1010} at={aBottom + 1} until={aNever} color="#ffb36b" dx={-140} dy={-300} />
 					<Title kicker="STEAM VS WATER" text="20x worse at heat" at={aSteam} until={aDoc} accent="#9fe3ff" />
 					<Title kicker="J. G. LEIDENFROST" text="1750s" at={aDoc} until={a2006} accent="#ffb36b" />
 					<Title kicker="2006" text="Hot sawteeth" at={a2006} until={aUp} accent="#9fe3ff" />
