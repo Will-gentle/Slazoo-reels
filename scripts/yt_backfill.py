@@ -65,6 +65,7 @@ entry = {"reel": item["reel"], "variant": v, "at": datetime.datetime.now(datetim
 if c["kind"] == "ig": entry["instagram"] = c["m"].get("permalink")
 log.append(entry)
 json.dump(log, open("queue/crossposted.json", "w"), indent=2)
+json.dump(entry, open("/tmp/yt_entry.json", "w"))  # re-applied by the workflow if the push races another commit
 print("Uploaded", item["reel"], res)
 if res.get("youtube_privacy") != "public":
     print(f"::warning::YouTube set {item['reel']} to {res.get('youtube_privacy')} (unverified API project?)")
