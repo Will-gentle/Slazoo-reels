@@ -3,6 +3,7 @@
   "hdr_desert_sun",
   "hdr_industrial",
   "hdr_interior_warm",
+  "hdr_kitchen_warm",
   "hdr_lab",
   "hdr_night",
   "hdr_overcast",
@@ -34,6 +35,12 @@
    "source.json",
    "textures"
   ],
+  "brass_pan": [
+   "brass_pan.gltf",
+   "brass_pan_01.bin",
+   "source.json",
+   "textures"
+  ],
   "chair": [
    "SchoolChair_01.bin",
    "chair.gltf",
@@ -46,17 +53,41 @@
    "textures",
    "wooden_crate_01.bin"
   ],
+  "cutting_board": [
+   "cutting_board.gltf",
+   "source.json",
+   "textures",
+   "wooden_cutting_board.bin"
+  ],
+  "electric_stove": [
+   "electric_stove.bin",
+   "electric_stove.gltf",
+   "source.json",
+   "textures"
+  ],
   "grass_patch": [
    "grass_medium_01.bin",
    "grass_patch.gltf",
    "source.json",
    "textures"
   ],
+  "kettle_vintage": [
+   "kettle_vintage.gltf",
+   "source.json",
+   "textures",
+   "vintage_electric_kettle.bin"
+  ],
   "lamp_desk": [
    "desk_lamp_arm_01.bin",
    "lamp_desk.gltf",
    "source.json",
    "textures"
+  ],
+  "onion": [
+   "onion.gltf",
+   "source.json",
+   "textures",
+   "yellow_onion.bin"
   ],
   "pottery": [
    "ceramic_vase_01.bin",
@@ -81,6 +112,12 @@
    "source.json",
    "textures",
    "tree_dead.gltf"
+  ],
+  "wooden_spoon": [
+   "source.json",
+   "textures",
+   "wooden_spoon.bin",
+   "wooden_spoon.gltf"
   ]
  },
  "materials": [
