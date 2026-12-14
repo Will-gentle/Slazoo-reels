@@ -26,5 +26,13 @@
     "at": "2026-12-12T11:02:38Z",
     "tiktok": "added to queue/tiktok_manual.md",
     "youtube": "not set up"
+  },
+  {
+    "reel": "001-sun-vanished",
+    "variant": "A",
+    "at": "2026-12-14T09:38:02+00:00",
+    "backfill": true,
+    "youtube": "https://youtube.com/shorts/1koAKgSfZvY",
+    "youtube_privacy": "public"
   }
 ]
