@@ -72,9 +72,16 @@ export const Ink: React.FC<{
 	const s = (Array.isArray(scale) ? scale : [scale, scale, scale]) as [number, number, number];
 	return (
 		<group position={position as [number, number, number]} rotation={rotation as [number, number, number]} scale={s}>
-			<mesh geometry={geo}>
-				<meshToonMaterial color={col} map={hot ? null : map ?? null} gradientMap={ramp} emissive={em} emissiveMap={hot ? null : emissiveMap ?? null} transparent={opacity < 1} opacity={opacity} side={side} />
-			</mesh>
+			{hot ? (
+				<mesh geometry={geo}>
+					{/* thermal-camera look: flat false colour, keeps the painted detail */}
+					<meshBasicMaterial color={heatColor(heat!).multiplyScalar(0.55 + 0.9 * heat!)} map={map ?? null} toneMapped={false} side={side} />
+				</mesh>
+			) : (
+				<mesh geometry={geo}>
+					<meshToonMaterial color={col} map={map ?? null} gradientMap={ramp} emissive={em} emissiveMap={emissiveMap ?? null} transparent={opacity < 1} opacity={opacity} side={side} />
+				</mesh>
+			)}
 			{line > 0 && opacity > 0.5 && <mesh geometry={geo} material={om} />}
 		</group>
 	);
@@ -134,9 +141,9 @@ export const PaintedSpace: React.FC<{t: number; a?: string; b?: string; c?: stri
 				  // painted stars: chunky dots with a cross glint on the brightest
 				  vec3 g = d*260.0; vec3 id = floor(g); vec3 f = fract(g)-0.5;
 				  float h = hash(id + uSeed);
-				  float star = step(0.985, h) * smoothstep(0.32, 0.0, length(f)) * (0.6 + 0.4*sin(uT*2.0 + h*60.0));
+				  float star = step(0.985, h) * (1.0 - smoothstep(0.0, 0.32, length(f))) * (0.6 + 0.4*sin(uT*2.0 + h*60.0));
 				  vec3 g2 = d*70.0; vec3 id2 = floor(g2); vec3 f2 = fract(g2)-0.5; float h2 = hash(id2 + uSeed*3.0);
-				  float big = step(0.993, h2) * (smoothstep(0.2, 0.0, length(f2)) + smoothstep(0.05,0.0,abs(f2.x))*smoothstep(0.4,0.0,abs(f2.y))*0.6 + smoothstep(0.05,0.0,abs(f2.y))*smoothstep(0.4,0.0,abs(f2.x))*0.6);
+				  float big = step(0.993, h2) * ((1.0 - smoothstep(0.0, 0.2, length(f2))) + (1.0-smoothstep(0.0,0.05,abs(f2.x)))*(1.0-smoothstep(0.0,0.4,abs(f2.y)))*0.6 + (1.0-smoothstep(0.0,0.05,abs(f2.y)))*(1.0-smoothstep(0.0,0.4,abs(f2.x)))*0.6);
 				  col += vec3(1.0,0.95,0.85) * (star*0.9 + big*1.6) * uStars;
 				  col = mix(col, iron(n*0.55) , uHeat);
 				  gl_FragColor = vec4(col, 1.0);
@@ -213,10 +220,10 @@ export const Thermometer: React.FC<{level: number; heat?: number; frost?: number
 	return (
 		<group>
 			<Ink geo={board} color="#ffffff" map={scale} position={[0.32, 0.2, -0.22]} line={0.018} />
-			<Ink geo={tube} color="#cfe8ff" opacity={0.55} line={0.016} />
+			<Ink geo={tube} color="#e6f3ff" opacity={0.35} line={0.016} />
 			<mesh position={[0, -1.6 + colH / 2, 0]}>
 				<boxGeometry args={[0.16, colH, 0.16]} />
-				<meshBasicMaterial color={new THREE.Color('#7fd8ff').multiplyScalar(1.4)} toneMapped={false} />
+				<meshBasicMaterial color={new THREE.Color('#1aa8ff').multiplyScalar(1.6)} toneMapped={false} />
 			</mesh>
 			<Ink geo={bulb} color="#8fe0ff" emissive="#4fc6ff" glow={0.9} position={[0, -1.85, 0]} line={0.018} />
 			{frost > 0 && <Glow position={[0, -1.85, 0.2]} size={1.8} color="#7fd0ff" intensity={0.6 * frost} />}
@@ -286,7 +293,7 @@ export const Shimmer: React.FC<{t: number; amount: number; width?: number; heigh
 				fragmentShader: `${NOISE} uniform float uT,uA; uniform vec3 uC; varying vec2 vUv;
 				void main(){ float n = snoise(vec3(vUv.x*5.0, vUv.y*3.0 - uT*1.6, uT*0.4));
 				 float band = smoothstep(0.55, 0.75, abs(sin((vUv.x + n*0.15)*18.0)));
-				 float a = band * (1.0 - vUv.y) * smoothstep(0.0, 0.15, vUv.y) * smoothstep(0.0,0.2,vUv.x)*smoothstep(1.0,0.8,vUv.x) * uA * 0.35;
+				 float a = band * (1.0 - vUv.y) * smoothstep(0.0, 0.15, vUv.y) * smoothstep(0.0,0.2,vUv.x)*(1.0-smoothstep(0.8,1.0,vUv.x)) * uA * 0.35;
 				 gl_FragColor = vec4(uC*a, 1.0); }`,
 				blending: THREE.AdditiveBlending,
 				transparent: true,
@@ -624,7 +631,7 @@ export const Air: React.FC<{t: number; count?: number; amount: number}> = ({t, c
 				  float x = 1.6 - s*4.4; float y = 0.9 + position.y*0.45 + sin(s*6.0+ph*9.0)*0.08 - smoothstep(0.3,0.6,s)*0.3;
 				  vec3 p = vec3(x, y, position.z*0.7);
 				  vC = mix(vec3(0.45,0.8,1.0), vec3(1.0,0.55,0.2), smoothstep(0.42, 0.7, s));
-				  vA = uA * smoothstep(0.0,0.08,s) * smoothstep(1.0,0.85,s);
+				  vA = uA * smoothstep(0.0,0.08,s) * (1.0-smoothstep(0.85,1.0,s));
 				  vec4 mv = modelViewMatrix*vec4(p,1.0); gl_Position = projectionMatrix*mv; gl_PointSize = 95.0/(-mv.z); }`,
 				fragmentShader: `varying vec3 vC; varying float vA; void main(){ float r = length(gl_PointCoord-0.5)*2.0; if(r>1.0) discard; gl_FragColor = vec4(vC*(1.2-r*0.6)*vA, 1.0); }`,
 				transparent: true,
@@ -698,7 +705,7 @@ export const Steam: React.FC<{t: number; amount: number; position?: number[]; wi
 				void main(){ vec2 p = vUv; float sway = snoise(vec3(p.y*2.0 - uT*0.6, uT*0.2, 1.0))*0.12*p.y;
 				 float x = (p.x - 0.5 - sway) / (0.18 + p.y*0.3);
 				 float n = fbm(vec3(p.x*3.0, p.y*2.5 - uT*0.9, uT*0.15))*0.5+0.5;
-				 float body = exp(-x*x*2.5) * smoothstep(0.0, 0.12, p.y) * smoothstep(1.0, 0.45, p.y);
+				 float body = exp(-x*x*2.5) * smoothstep(0.0, 0.12, p.y) * (1.0 - smoothstep(0.45, 1.0, p.y));
 				 float a = smoothstep(0.45, 0.75, n*body + body*0.25) * uA * 0.6;
 				 gl_FragColor = vec4(vec3(1.0,0.97,0.93)*a, a); }`,
 				transparent: true,

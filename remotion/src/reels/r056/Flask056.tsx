@@ -1,6 +1,7 @@
 import React from 'react';
 import {Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ReelShell, type Shot} from '../../lib/ReelShell';
+import {CssLeak} from './leak';
 import {Title, Readout, Callout} from '../../lib/type';
 import {INTER, MONO, clamp, ease} from '../../lib/ui';
 import {findAnchors} from '../../lib/timing';
@@ -88,13 +89,26 @@ const ThermalHud: React.FC<{at: number; until: number; max?: string}> = ({at, un
 	);
 };
 
-const ANCHORS = ['Your laptop', 'On November', 'for up to', 'Data', 'The hard', 'On Earth', 'and cooler', 'In space', "It's how", 'So a satellite', 'shedding', "That's slow", 'Each', 'wings', 'So yes', 'And your laptop'];
+const ANCHORS = ['On November', 'for up to', 'satellites', 'The hard', 'On Earth', 'and cooler', 'In space', "It's how", 'So a satellite', 'shedding', "That's slow", 'Each', 'wings', 'So yes', 'And your laptop'];
 
-export const Flask056: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, beats}) => {
-	const raw = findAnchors(words, ANCHORS);
+const SPELL: Record<string, string> = {beta: 'Data', data: 'Data', centers: 'centres', starmind: 'Starmind'};
+export const Flask056: React.FC<ReelProps> = ({reel, variant, words: heard, voiceEnd, beats}) => {
+	// captions: fix what the speech recogniser misheard or spelt the US way
+	const words = heard.map((w) => {
+		const m = w.w.match(/^([A-Za-z]+)(.*)$/);
+		const k = m ? m[1].toLowerCase() : '';
+		return m && SPELL[k] ? {...w, w: (m[1][0] === m[1][0].toUpperCase() ? SPELL[k][0].toUpperCase() : SPELL[k][0].toLowerCase()) + SPELL[k].slice(1) + m[2]} : w;
+	});
+	const r0 = findAnchors(words, ANCHORS);
+	// the line after "satellites" (heard as "Data"/"Beta" centres): cut on the word after it
+	const iSat = words.findIndex((w) => w.s >= r0[2] - 0.01);
+	r0[2] = words[iSat + 1] ? words[iSat + 1].s : r0[2] + 0.6;
+	// main hook: cut to the laptop on "Your laptop" (first one, inside the hook)
+	const lapIdx = words.findIndex((w, i) => i > 0 && w.s < r0[0] && /^laptop$/i.test(w.w.replace(/[^a-z]/gi, '')) && /^your$/i.test(words[i - 1].w));
+	const raw = [variant === 'A' && lapIdx > 0 ? words[lapIdx - 1].s : r0[0] * 0.5, ...r0];
 	// hook variants B/C have a different first line: the hook shots end where "On November" starts
 	const [aLap, aNov, aUpTo, aData, aHard, aEarth, aCool, aSpace, aFlask, aSat, aShed, aSlow, aEach, aWings, aYes, aLast] = snapAll(raw, beats, 0, 0.12);
-	const hookSplit = variant === 'A' ? aLap : aNov * 0.5;
+	const hookSplit = aLap;
 	const end = voiceEnd + 0.35;
 	const earthSun = V([1, 0.6, 0.8]);
 
@@ -158,8 +172,28 @@ export const Flask056: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 	};
 
 	const shots: Shot[] = [
-		{start: 0, end: hookSplit, render: (lt, d) => thermo(lt, d, [1.4, 0.4, 11.5], [0.6, 0.2, 9.6], true)},
-		{start: hookSplit, end: aNov, render: (lt, d) => laptop(lt, d, 0.3, 0.9, 3.7)},
+		// hook: each variant gets pictures for its own first line
+		...(variant === 'B'
+			? [
+					{start: 0, end: hookSplit, render: (lt: number, d: number) => laptop(lt, d, 0.55, 0.95, 4.4)},
+					{start: hookSplit, end: aNov, render: (lt: number, d: number) => cooler(lt, d, true, {from: [2.6, 3.4, 8.4], to: [1.2, 2.8, 7.2], look: [-0.5, 1.2, 0]})},
+				]
+			: variant === 'C'
+				? [
+						{start: 0, end: hookSplit, render: (lt: number, d: number) => (
+							<>
+								<PaintedSpace t={lt} seed={2.9} a="#070523" b="#3a1d7a" c="#145f7c" />
+								<PaintedEarth radius={10} position={[0, -11.2, 0]} spin={1.6 + lt * 0.02} sunDir={earthSun} />
+								<Swarm t={lt} radius={10} center={[0, -11.2, 0]} count={9000} reveal={0.4 + 0.6 * sm(0, d * 0.8, lt)} />
+								<Cam t={lt} pos={lerp3([2.5, 3.0, 12], [-1.5, 2.4, 10.5], sm(0, d, lt))} look={[0, -0.6, 0]} fov={46} roll={0.04} />
+							</>
+						)},
+						{start: hookSplit, end: aNov, render: (lt: number, d: number) => sat(lt, d, {heat: 0.45 + 0.5 * sm(0, d, lt), cam: {from: [1.6, 1.0, 12.5], to: [0.8, 0.9, 11.0], look: [0, 1.2, 0]}, bgHeat: 0.3 * sm(0, d, lt), spin: -0.2})},
+					]
+				: [
+						{start: 0, end: hookSplit, render: (lt: number, d: number) => thermo(lt, d, [1.4, 0.4, 11.5], [0.6, 0.2, 9.6], true)},
+						{start: hookSplit, end: aNov, render: (lt: number, d: number) => laptop(lt, d, 0.5, 0.95, 3.7)},
+					]),
 		// FCC: the painted Earth limb, one satellite glinting, the stamp
 		{start: aNov, end: aUpTo, render: (lt, d) => (
 			<>
@@ -209,14 +243,8 @@ export const Flask056: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 			voiceSrc={voiceFile(reel, variant)}
 			voiceEnd={voiceEnd}
 			shots={shots}
-			grade={{bloom: 1.25, threshold: 0.78, saturation: 0.1, contrast: 0.08, vignette: 0.5, grain: 0.07}}
+			grade={{bloom: 1.25, threshold: 0.78, saturation: 0, contrast: 0.08, vignette: 0.5, grain: 0.07}}
 			music={{src: 'assets/music_mining_by_moonlight.mp3', bed: 0.42}}
-			leaks={[
-				{at: aNov, hue: 220, seed: 4, strength: 0.4},
-				{at: aEarth, hue: 30, seed: 6, strength: 0.45},
-				{at: aFlask, hue: 10, seed: 2, strength: 0.35},
-				{at: aEach, hue: 200, seed: 8, strength: 0.35},
-			]}
 			sfx={[
 				...[hookSplit, aNov, aUpTo, aData, aHard, aEarth, aCool, aSpace, aFlask, aSat, aShed, aSlow, aEach, aWings, aYes, aLast].map((a) => ({at: a - 0.2, src: 'sfx/forceField_002.wav', volume: 0.12})),
 				{at: aNov + 0.32, src: 'sfx/lowFrequency_explosion_000.wav', volume: 0.35},
@@ -227,7 +255,17 @@ export const Flask056: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 			]}
 			overlays={
 				<>
-					<Title kicker="DEEP SPACE" text="−270 °C. Still overheats." at={-0.6} until={aNov} accent="#8fd3ff" size={92} />
+					<CssLeak at={aNov} hue={220} seed={1} strength={0.4} />
+					<CssLeak at={aEarth} hue={30} seed={2} strength={0.45} />
+					<CssLeak at={aFlask} hue={10} seed={3} strength={0.35} />
+					<CssLeak at={aEach} hue={200} seed={4} strength={0.35} />
+					{variant === 'B' ? (
+						<Title kicker="IN A VACUUM" text="No air. No cooling." at={-0.6} until={aNov} accent="#b9a8ff" size={92} />
+					) : variant === 'C' ? (
+						<Title kicker="FCC · NOV 2026" text="A million heat problems" at={-0.6} until={aNov} accent="#ffd36b" size={88} />
+					) : (
+						<Title kicker="DEEP SPACE" text="−270 °C. Still overheats." at={-0.6} until={aNov} accent="#8fd3ff" size={92} />
+					)}
 					<ThermalHud at={hookSplit} until={aNov} max="HOT" />
 					<Title kicker="FCC · 25 NOV 2026" text="1 million AI satellites" at={aNov} until={aData} accent="#ffd36b" size={88} />
 					<Stamp at={aNov + 0.35} until={aUpTo} />
