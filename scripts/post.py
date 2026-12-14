@@ -98,7 +98,9 @@ def main():
     for item in queue:
         if item["reel"] in by_reel: continue
         variants = item.get("variants") or ["A"]
-        if len(variants) > 1:
+        # William, 14 Dec 2026: get several out today on Instagram and YouTube, so no 24 h hook test today
+        direct = os.environ.get("DIRECT") == "1" or now().date().isoformat() <= os.environ.get("DIRECT_UNTIL", "2026-12-14")
+        if len(variants) > 1 and not direct:  # direct: skip the hook test, post hook A to the grid now
             try:
                 for v in variants:
                     mid, link = publish(item, v, trial=True)
