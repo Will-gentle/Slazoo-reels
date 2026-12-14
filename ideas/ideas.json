@@ -99,8 +99,8 @@
    "topic": "Everyday physics",
    "fact_check": "Vapour layer insulates the droplet above ~200 C",
    "round": 1,
-   "status": "approved",
-   "reel": null
+   "status": "in_production",
+   "reel": "012-leidenfrost"
   },
   {
    "id": 13,
