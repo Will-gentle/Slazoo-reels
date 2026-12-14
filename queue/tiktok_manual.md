@@ -1,5 +1,24 @@
 # Ready for TikTok (newest first)
 
+## 029-head-in-beam · He survived a proton beam
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/029-head-in-beam/render.mp4)
+
+Caption:
+
+```
+In 1978, a proton beam from the Soviet Union's biggest particle accelerator went straight through Anatoli Bugorski's head. He finished his PhD.
+
+Would you have gone back to work there?
+
+#physics #science #history
+Music: Volatile Reaction by Kevin MacLeod (incompetech.com), CC BY 4.0.
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 053-mammoths-pyramids · Mammoths outlived the pyramids
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/053-mammoths-pyramids/render.mp4)
