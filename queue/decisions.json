@@ -21,5 +21,29 @@
     "at": "2026-12-12T08:28:21Z",
     "issue": 3,
     "via": "chat"
+  },
+  "053-mammoths-pyramids": {
+    "decision": "approve",
+    "at": "2026-12-14T09:36:10Z",
+    "issue": 7,
+    "via": "chat"
+  },
+  "029-head-in-beam": {
+    "decision": "approve",
+    "at": "2026-12-14T09:36:10Z",
+    "issue": 8,
+    "via": "chat"
+  },
+  "036-brain-decides-first": {
+    "decision": "approve",
+    "at": "2026-12-14T09:36:10Z",
+    "issue": 9,
+    "via": "chat"
+  },
+  "015-paper-12-folds": {
+    "decision": "approve",
+    "at": "2026-12-14T09:36:10Z",
+    "issue": 10,
+    "via": "chat"
   }
 }

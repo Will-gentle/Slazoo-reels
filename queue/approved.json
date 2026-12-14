@@ -73,5 +73,75 @@
     "ai_label": true,
     "style_family": "macro-material",
     "idea": 33
+  },
+  {
+    "reel": "053-mammoths-pyramids",
+    "title": "Mammoths outlived the pyramids",
+    "caption": "When the Great Pyramid was brand new, woolly mammoths were still alive on an Arctic island.\n\nWhat else do you think overlapped that shouldn't?\n\n#history #mammoths #science",
+    "credits": "Music: Ice Flow by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+    "variants": [
+      "A",
+      "B",
+      "C"
+    ],
+    "cover_s": 0.6,
+    "voice": "chatterbox_default",
+    "method": "remotion-3d",
+    "topic": "History",
+    "ai_label": true,
+    "style_family": "cinematic-3d",
+    "idea": 53
+  },
+  {
+    "reel": "029-head-in-beam",
+    "title": "He survived a proton beam",
+    "caption": "In 1978, a proton beam from the Soviet Union's biggest particle accelerator went straight through Anatoli Bugorski's head. He finished his PhD.\n\nWould you have gone back to work there?\n\n#physics #science #history",
+    "credits": "Music: Volatile Reaction by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+    "variants": [
+      "A",
+      "B"
+    ],
+    "cover_s": 0.6,
+    "voice": "orpheus_tara",
+    "method": "remotion-3d",
+    "topic": "Strange science stories",
+    "ai_label": true,
+    "style_family": "cinematic-3d",
+    "idea": 29
+  },
+  {
+    "reel": "036-brain-decides-first",
+    "title": "Your brain decided 7 seconds ago",
+    "caption": "In 2008, brain scans predicted a simple left-or-right choice seconds before people said they'd made it. Not perfectly, but better than chance.\n\nDoes this change how you think about free will?\n\n#psychology #neuroscience #science",
+    "credits": "Music: Deliberate Thought by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+    "variants": [
+      "A",
+      "B"
+    ],
+    "cover_s": 0.6,
+    "voice": "chatterbox_turbo_deep",
+    "method": "remotion-3d",
+    "topic": "Psychology",
+    "ai_label": true,
+    "style_family": "archival-doc",
+    "idea": 36
+  },
+  {
+    "reel": "015-paper-12-folds",
+    "title": "She folded paper 12 times",
+    "caption": "Everyone said paper can't be folded more than 7 times. In 2002, a high school student folded it 12, with a 1.2 km roll of toilet paper.\n\nHow many folds do you think you could manage?\n\n#maths #science #records",
+    "credits": "Music: Hyperfun by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+    "variants": [
+      "A",
+      "B",
+      "C"
+    ],
+    "cover_s": 0.6,
+    "voice": "indextts2_deep",
+    "method": "remotion-3d",
+    "topic": "Maths",
+    "ai_label": true,
+    "style_family": "macro-material",
+    "idea": 15
   }
 ]
