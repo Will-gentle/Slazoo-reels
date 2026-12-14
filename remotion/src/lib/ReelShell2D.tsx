@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, Solid, interpolate, staticFile, useCurrentFrame, useVideoConfig, random} from 'remotion';
+import {AbsoluteFill, Sequence, Solid, interpolate, staticFile, useCurrentFrame, useVideoConfig, random, getInputProps} from 'remotion';
 import {Audio} from '@remotion/media';
 import {lightLeak} from '@remotion/effects/light-leak';
 import {Captions, EndCard} from './ui';
@@ -49,7 +49,9 @@ export const ReelShell2D: React.FC<{
 	background?: string;
 	grain?: number;
 	vignette?: number;
-}> = ({words, voiceSrc, voiceEnd, shots, overlays, leaks = [], sfx = [], music, background = '#000', grain = 0.08, vignette = 0.6}) => {
+}> = ({words, voiceSrc, voiceEnd, shots, overlays, leaks = [], sfx = [], music: musicIn, background = '#000', grain = 0.08, vignette = 0.6}) => {
+	// William, 14 Dec 2026: Instagram gets a trending track attached at publish time, so those renders carry voice + SFX only
+	const music = (getInputProps() as {ig_audio?: boolean}).ig_audio ? undefined : musicIn;
 	const {fps} = useVideoConfig();
 	const t = useCurrentFrame() / fps;
 	const end = voiceEnd + 0.35;

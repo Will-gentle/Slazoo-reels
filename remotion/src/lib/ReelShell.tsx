@@ -1,6 +1,6 @@
 import React from 'react';
 import * as THREE from 'three';
-import {AbsoluteFill, Sequence, Solid, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Sequence, Solid, interpolate, staticFile, useCurrentFrame, useVideoConfig, getInputProps} from 'remotion';
 import {Audio} from '@remotion/media';
 import {ThreeCanvas} from '@remotion/three';
 import {EffectComposer, DepthOfField, Bloom, Vignette, Noise, ChromaticAberration, ToneMapping, BrightnessContrast, HueSaturation} from '@react-three/postprocessing';
@@ -42,7 +42,9 @@ export const ReelShell: React.FC<{
 	sfx?: Sfx[];
 	music?: Music;
 	grade?: Grade;
-}> = ({words, voiceSrc, voiceEnd, shots, overlays, leaks = [], sfx = [], music, grade = {}}) => {
+}> = ({words, voiceSrc, voiceEnd, shots, overlays, leaks = [], sfx = [], music: musicIn, grade = {}}) => {
+	// William, 14 Dec 2026: Instagram gets a trending track attached at publish time, so those renders carry voice + SFX only
+	const music = (getInputProps() as {ig_audio?: boolean}).ig_audio ? undefined : musicIn;
 	const frame = useCurrentFrame();
 	const {fps, width, height} = useVideoConfig();
 	const t = frame / fps;

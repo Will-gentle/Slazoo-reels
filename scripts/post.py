@@ -36,8 +36,30 @@ def video_url(reel, v):
 def caption(item):
     return "\n\n".join(x for x in [item.get("caption", "").strip(), item.get("credits", "").strip()] if x)
 
+LAST_AUDIO = {}
+def pick_audio(item):
+    """A trending track from Instagram's catalogue (licensed for API publishing), long enough for the reel.
+    Rotates through the trending list and avoids repeating the last few tracks."""
+    used = [p.get("audio_id") for p in load("queue/posted.json", [])][-6:]
+    try:
+        res = call("GET", "ig_audio", audio_type="music", user_id=IG_ID).get("audio", [])
+    except ApiError as e:
+        print("Trending audio unavailable:", e); return None
+    secs = float(item.get("seconds") or 50)
+    ok = [a for a in res if (a.get("duration_in_ms") or 0) >= secs * 1000 * 0.6 and a.get("audio_id") not in used]
+    return (ok or res or [None])[0]
+
 def publish(item, v, trial=False):
     params = dict(media_type="REELS", video_url=video_url(item["reel"], v), caption=caption(item), share_to_feed="true")
+    LAST_AUDIO.clear()
+    if item.get("ig_audio"):
+        a = pick_audio(item)
+        if a:
+            params["audio_configuration"] = json.dumps({"audio_id": a["audio_id"], "audio_volume": 20, "video_volume": 100, "should_loop_audio": True})
+            LAST_AUDIO.update({"audio_id": a["audio_id"], "audio_title": a.get("title", ""), "audio_artist": a.get("display_artist", "")})
+        else:  # no track available: post the copy that already has a music bed
+            yt = f"reels/{item['reel']}/render_yt{'' if v == 'A' else '_' + v}.mp4"
+            if os.path.exists(yt): params["video_url"] = f"https://raw.githubusercontent.com/{REPO}/main/{yt}"
     if item.get("cover_s") is not None: params["thumb_offset"] = str(int(float(item["cover_s"]) * 1000))
     if item.get("ai_label", True): params["is_ai_generated"] = "true"
     if trial: params["trial_params"] = json.dumps({"graduation_strategy": "MANUAL"})
@@ -46,6 +68,11 @@ def publish(item, v, trial=False):
     except ApiError as e:
         if "is_ai_generated" in str(e):  # older API version: drop the label field rather than fail
             params.pop("is_ai_generated"); cid = call("POST", f"{IG_ID}/media", **params)["id"]
+        elif "audio" in str(e).lower() and "audio_configuration" in params:  # track refused: post the copy with a bed instead
+            print("Audio attach refused:", e); params.pop("audio_configuration"); LAST_AUDIO.clear()
+            yt = f"reels/{item['reel']}/render_yt{'' if v == 'A' else '_' + v}.mp4"
+            if os.path.exists(yt): params["video_url"] = f"https://raw.githubusercontent.com/{REPO}/main/{yt}"
+            cid = call("POST", f"{IG_ID}/media", **params)["id"]
         else: raise
     for _ in range(90):
         st = call("GET", cid, fields="status_code,status")
@@ -60,7 +87,7 @@ def publish(item, v, trial=False):
 
 def record(posted, item, v, kind, mid, link):
     posted.append({"reel": item["reel"], "variant": v, "kind": kind, "media_id": mid, "permalink": link,
-                   "posted_at": now().isoformat(timespec="seconds") + "Z", "voice": item.get("voice", ""),
+                   "posted_at": now().isoformat(timespec="seconds") + "Z", "voice": item.get("voice", ""), **LAST_AUDIO,
                    "method": item.get("method", ""), "topic": item.get("topic", ""), "hook": v,
                    "style": item.get("style_family") or (item.get("style") if isinstance(item.get("style"), str) else item.get("style", {}).get("family", "")),
                    "idea": item.get("idea")})
@@ -121,7 +148,8 @@ def crosspost(item, v):
     sys.path.insert(0, os.path.dirname(__file__))
     import crosspost as cp
     path = f"reels/{item['reel']}/render{'' if v == 'A' else '_' + v}.mp4"
-    res = cp.all_platforms(item, path)
+    yt = f"reels/{item['reel']}/render_yt{'' if v == 'A' else '_' + v}.mp4"
+    res = cp.all_platforms(item, yt if os.path.exists(yt) else path)
     log = load("queue/crossposted.json", [])
     log.append({"reel": item["reel"], "variant": v, "at": now().isoformat(timespec="seconds") + "Z", **res})
     json.dump(log, open("queue/crossposted.json", "w"), indent=2)

@@ -8,11 +8,8 @@ on:
         default: '0'
   schedule:
     # 5 slots a day (UTC): 08:07, 11:37, 15:07, 18:37, 21:07
-    - cron: "7 8 * * *"
-    - cron: "37 11 * * *"
-    - cron: "7 15 * * *"
+    # one reel a day (William, 14 Dec 2026)
     - cron: "37 18 * * *"
-    - cron: "7 21 * * *"
 permissions: {contents: write}
 concurrency:
   group: queue

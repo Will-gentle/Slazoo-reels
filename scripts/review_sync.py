@@ -51,7 +51,7 @@ for verb, rid in re.findall(r"- \[[xX]\] (Approve|Cut) ([\w-]+)", issue["body"] 
         approved.append({"reel": rid, "title": spec.get("title", ""), "caption": spec.get("caption", ""), "credits": spec.get("credits", ""),
                          "variants": list(qa["variants"].keys()), "cover_s": spec.get("cover_s"), "voice": spec.get("voice", ""),
                          "method": spec.get("method", ""), "topic": spec.get("topic", ""), "ai_label": spec.get("ai_label", True),
-                         "style_family": spec.get("style_family", ""), "idea": spec.get("idea")})
+                         "style_family": spec.get("style_family", ""), "idea": spec.get("idea"), "ig_audio": spec.get("ig_audio", False)})
     done.append(f"{verb.lower()}d {rid}" if verb == "Cut" else f"approved {rid}")
 
 if ev.get("comment"):
