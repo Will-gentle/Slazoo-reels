@@ -1,0 +1,2 @@
+A: A hotter pan keeps water alive longer. 152 seconds longer.
+B: At 168 degrees this drop dies instantly. At 202 it lives for 152 seconds.

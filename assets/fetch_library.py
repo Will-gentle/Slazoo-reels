@@ -23,6 +23,17 @@ except Exception as e: print("hdri list failed", e); ph_h = {}
 try: ph_m = J("https://api.polyhaven.com/assets?t=models")
 except Exception as e: print("model list failed", e); ph_m = {}
 
+# searchable index of everything Poly Haven offers, so reels can pick real assets by name/tag
+try:
+    idx = {"models": {k: {"name": v.get("name"), "tags": v.get("tags", []), "categories": v.get("categories", [])} for k, v in ph_m.items()},
+           "hdris": {k: {"name": v.get("name"), "tags": v.get("tags", []), "categories": v.get("categories", [])} for k, v in ph_h.items()}}
+    try:
+        ph_t = J("https://api.polyhaven.com/assets?t=textures")
+        idx["textures"] = {k: {"name": v.get("name"), "tags": v.get("tags", []), "categories": v.get("categories", [])} for k, v in ph_t.items()}
+    except Exception as e: print("texture list failed", e)
+    json.dump(idx, open("assets/polyhaven_index.json", "w"), indent=0)
+except Exception as e: print("index failed", e)
+
 for h in L.get("hdris", []):
     dst = f"{OUT}/{h['name']}.hdr"
     if os.path.exists(dst): continue
