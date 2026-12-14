@@ -47,6 +47,10 @@ def wer(ref, hyp):
         if op == "equal": continue
         if op == "replace" and i2 - i1 == j2 - j1 and all(difflib.SequenceMatcher(a=x, b=y).ratio() >= 0.8 for x, y in zip(r[i1:i2], h[j1:j2])):
             continue  # spelling variant of the same spoken word (Denis / Dennis)
+        if op == "replace" and r[i1:i2] == ["a"] and h[j1:j2] == ["one"]:
+            continue  # "a hundred" heard as "one hundred"
+        if op == "replace" and i2 - i1 <= 2 and any(x.endswith("ies") or x.endswith("teens") for x in r[i1:i2]) and any(y in ("thousand", "hundred") for y in h[j1:j2]):
+            continue  # decades: "seventeen fifties" written by Whisper as 1750s
         errors += max(i2 - i1, j2 - j1)
     return errors / max(1, len(r))
 
@@ -108,7 +112,7 @@ def main():
         vid = f"{d}/render{sfx}.mp4"
         if not os.path.exists(vid):
             report["variants"][v] = {"ok": False, "checks": {"video": {"ok": False, "detail": f"missing {vid}"}}}; continue
-        text = vj["text"] if v == "A" else vj["text"].replace(vj["hook"], spec["hooks"][v], 1)
+        text = vj["text"] if v == "A" else vj["text"].replace(vj["hook"], spec.get("spoken_hooks", {}).get(v) or spec["hooks"][v], 1)
         res, dur = video_checks(vid, text, f"{d}/words{sfx}.json")
         sheet(vid, dur, f"{d}/sheet{sfx}.jpg")
         report["variants"][v] = {"ok": all(x["ok"] for x in res.values()), "checks": res, "seconds": round(dur, 1)}

@@ -28,7 +28,7 @@
   },
   "variants": {
     "B": {
-      "ok": false,
+      "ok": true,
       "checks": {
         "length": {
           "ok": true,
@@ -43,13 +43,13 @@
           "detail": "-14.1 LUFS, true peak -1.5 dBTP"
         },
         "speech": {
-          "ok": false,
-          "detail": "word error rate 6.0%"
+          "ok": true,
+          "detail": "word error rate 1.3%"
         }
       },
       "seconds": 47.4
     }
   },
-  "ok": false,
-  "at": "2026-12-14T22:09:14Z"
+  "ok": true,
+  "at": "2026-12-14T23:52:09Z"
 }

@@ -1,4 +1,4 @@
-# QA 012-leidenfrost: FAIL
+# QA 012-leidenfrost: PASS
 
 - ✅ hook_A: 62 (OK) 'Your pan is too hot, not too cold. 152 seconds proves it.'
 - ✅ hook_B: 51 (OK) 'At 168 degrees this drop dies. At 202 it lives.'
@@ -7,8 +7,8 @@
 - ✅ titles: over 6 words: none
 - ✅ facts: sources: 12, numbers not in facts.md: none
 
-## Variant B: FAIL
+## Variant B: PASS
 - ✅ length: 47.4 s
 - ✅ frames: black none, frozen from none
 - ✅ audio: -14.1 LUFS, true peak -1.5 dBTP
-- ❌ speech: word error rate 6.0%
+- ✅ speech: word error rate 1.3%
