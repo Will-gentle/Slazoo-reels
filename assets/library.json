@@ -61,6 +61,13 @@
         "industrial_sunset_puresky",
         "warehouse"
       ]
+    },
+    {
+      "name": "hdr_kitchen_warm",
+      "polyhaven": [
+        "kiara_interior",
+        "brown_photostudio_05"
+      ]
     }
   ],
   "models": [
@@ -175,6 +182,42 @@
         "antique_ceramic_vase_01"
       ],
       "kw": "vase"
+    },
+    {
+      "name": "electric_stove",
+      "polyhaven": [
+        "electric_stove"
+      ]
+    },
+    {
+      "name": "brass_pan",
+      "polyhaven": [
+        "brass_pan_01"
+      ]
+    },
+    {
+      "name": "wooden_spoon",
+      "polyhaven": [
+        "wooden_spoon"
+      ]
+    },
+    {
+      "name": "cutting_board",
+      "polyhaven": [
+        "wooden_cutting_board"
+      ]
+    },
+    {
+      "name": "kettle_vintage",
+      "polyhaven": [
+        "vintage_electric_kettle"
+      ]
+    },
+    {
+      "name": "onion",
+      "polyhaven": [
+        "yellow_onion"
+      ]
     }
   ],
   "materials": [
