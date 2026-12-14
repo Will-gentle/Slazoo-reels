@@ -2,12 +2,15 @@
 Lists every reel on the account (including ones made before the pipeline), pulls its insights,
 downloads the video, estimates the narrator's pitch (median F0 of voiced speech) and writes
 stats/voice_research.csv. Female narration typically sits above ~165 Hz, male below."""
-import csv, datetime, json, os, subprocess, urllib.parse, urllib.request
+import csv, datetime, json, os, subprocess, urllib.error, urllib.parse, urllib.request
 import numpy as np
 G = "https://graph.facebook.com/v21.0"; TOK = os.environ["IG_ACCESS_TOKEN"]; UID = os.environ.get("IG_USER_ID", "17841475692331389")
 def get(path, **q):
     q["access_token"] = TOK
-    return json.load(urllib.request.urlopen(f"{G}/{path}?{urllib.parse.urlencode(q)}", timeout=60))
+    try:
+        return json.load(urllib.request.urlopen(f"{G}/{path}?{urllib.parse.urlencode(q)}", timeout=60))
+    except urllib.error.HTTPError as e:
+        print(path, e.code, e.read().decode()[:400]); raise
 media, url = [], None
 d = get(f"{UID}/media", fields="id,media_type,media_product_type,media_url,caption,timestamp,permalink", limit=50)
 while True:
