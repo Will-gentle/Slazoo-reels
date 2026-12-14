@@ -1,1 +1,8 @@
-{}
+{
+  "012-leidenfrost": {
+    "decision": "approve",
+    "at": "2026-12-14T16:24:30+00:00",
+    "issue": 12,
+    "via": "chat"
+  }
+}
