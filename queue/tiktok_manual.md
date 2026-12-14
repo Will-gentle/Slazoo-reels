@@ -1,5 +1,24 @@
 # Ready for TikTok (newest first)
 
+## 053-mammoths-pyramids · Mammoths outlived the pyramids
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/053-mammoths-pyramids/render.mp4)
+
+Caption:
+
+```
+When the Great Pyramid was brand new, woolly mammoths were still alive on an Arctic island.
+
+What else do you think overlapped that shouldn't?
+
+#history #mammoths #science
+Music: Ice Flow by Kevin MacLeod (incompetech.com), CC BY 4.0.
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 033-hot-water-freezes · Hot water can freeze first
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/033-hot-water-freezes/render.mp4)
