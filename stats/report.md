@@ -7,7 +7,7 @@
 
 | voice | reels | median views | median likes | median shares | vs the rest (p) | verdict |
 |---|---|---|---|---|---|---|
-| indextts2_british | 1 | 1657 | 19 | 3 | - | too few reels |
+| indextts2_british | 1 | 1662 | 19 | 3 | - | too few reels |
 | maya_deep_deadpan | 1 | 1449 | 24 | 3 | - | too few reels |
 | maya_deep_deadpan_polished | 1 | 196 | 2 | 2 | - | too few reels |
 | chatterbox_deep | 1 | 156 | 3 | 0 | - | too few reels |
@@ -16,7 +16,7 @@
 
 | style | reels | median views | median likes | median shares | vs the rest (p) | verdict |
 |---|---|---|---|---|---|---|
-| blueprint | 1 | 1657 | 19 | 3 | - | too few reels |
+| blueprint | 1 | 1662 | 19 | 3 | - | too few reels |
 | macro-material | 1 | 1449 | 24 | 3 | - | too few reels |
 | cinematic-3d | 1 | 196 | 2 | 2 | - | too few reels |
 | illustrated | 1 | 156 | 3 | 0 | - | too few reels |
@@ -25,7 +25,7 @@
 
 | topic | reels | median views | median likes | median shares | vs the rest (p) | verdict |
 |---|---|---|---|---|---|---|
-| Brain and body | 1 | 1657 | 19 | 3 | - | too few reels |
+| Brain and body | 1 | 1662 | 19 | 3 | - | too few reels |
 | Everyday physics | 1 | 1449 | 24 | 3 | - | too few reels |
 | space | 1 | 196 | 2 | 2 | - | too few reels |
 | Biology | 1 | 156 | 3 | 0 | - | too few reels |
