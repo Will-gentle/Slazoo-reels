@@ -110,10 +110,11 @@ def main():
                 print("Trial reels refused, posting the main hook instead:", e)
                 if any(p["reel"] == item["reel"] for p in posted):
                     json.dump(posted, open("queue/posted.json", "w"), indent=2); return
-        mid, link = publish(item, "A")
-        record(posted, item, "A", "main", mid, link)
+        v0 = "A" if "A" in variants else variants[0]  # a reel may exist only as hook B (e.g. its A voice was late)
+        mid, link = publish(item, v0)
+        record(posted, item, v0, "main", mid, link)
         json.dump(posted, open("queue/posted.json", "w"), indent=2)
-        print("Posted:", link); crosspost(item, "A"); return
+        print("Posted:", link); crosspost(item, v0); return
     print("Nothing approved and unposted.")
 
 def crosspost(item, v):
