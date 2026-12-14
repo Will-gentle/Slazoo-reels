@@ -1,3 +1,5 @@
+import * as THREE from 'three';
+import {nanGuard} from './assets';
 import {useCallback, useEffect, useLayoutEffect, useState} from 'react';
 import {useThree} from '@react-three/fiber';
 import {useDelayRender, useCurrentFrame} from 'remotion';
@@ -17,6 +19,7 @@ export const Kick: React.FC<{onReady?: () => void}> = ({onReady}) => {
 		scene.traverse((o) => {
 			const m = (o as unknown as {material?: unknown}).material;
 			(Array.isArray(m) ? m : m ? [m] : []).forEach((mat) => {
+				nanGuard(mat as THREE.Material);
 				Object.values(mat as Record<string, unknown>).forEach((v) => {
 					if (v && (v as {isTexture?: boolean}).isTexture) gl.initTexture(v as never);
 				});

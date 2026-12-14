@@ -19,7 +19,7 @@ export const Title: React.FC<{kicker?: string; text: string; at: number; until: 
 					<div style={{fontFamily: MONO, fontWeight: 800, fontSize: 30, letterSpacing: 5, color: accent, opacity: rule, whiteSpace: 'nowrap'}}>{kicker}</div>
 				</div>
 			)}
-			<div style={{fontFamily: INTER, fontWeight: 900, fontSize: size, lineHeight: 0.98, letterSpacing: -2.5, color: '#fff', textTransform: 'uppercase', textShadow: '0 8px 40px rgba(0,0,0,0.55)'}}>
+			<div style={{fontFamily: INTER, fontWeight: 900, fontSize: size, lineHeight: 0.98, letterSpacing: -2.5, color: '#fff', textTransform: 'uppercase', filter: 'drop-shadow(0 6px 22px rgba(0,0,0,0.5))'}}>
 				{words.map((w, i) => {
 					const s = at + 0.08 + i * 0.07;
 					const p = interpolate(t, [s, s + 0.38], [0, 1], {...clamp, easing: ease});

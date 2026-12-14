@@ -9,6 +9,8 @@ import {Jellyfish048} from './reels/r048/Jellyfish048';
 import {Mpemba033} from './reels/r033/Mpemba033';
 import {Height023} from './reels/r023/Height023';
 import {M2Test} from './reels/m2test/M2Test';
+import {KitchenTest} from './reels/r012/KitchenTest';
+import {Leiden012} from './reels/r012/Leiden012';
 import {Mammoth053} from './reels/r053/Mammoth053';
 import {Choice036} from './reels/r036/Choice036';
 import {Fold015} from './reels/r015/Fold015';
@@ -22,6 +24,10 @@ export const RemotionRoot: React.FC = () => (
 	<Composition id="Jellyfish048" component={Jellyfish048} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '048-immortal-jellyfish', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_ether_vox.mp3'} as ReelProps}
 		calculateMetadata={reelMetadata} />
+	<Composition id="Leiden012" component={Leiden012} width={1080} height={1920} fps={30} durationInFrames={300}
+		defaultProps={{reel: '012-leidenfrost', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_deliberate_thought.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata} />
+	<Composition id="KitchenTest" component={KitchenTest} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{pos: [0.9, 1.6, 1.6], look: [-0.1, 0.86, 0.1], fov: 40}} />
 	<Composition id="M2Test" component={M2Test} width={1080} height={1920} fps={30} durationInFrames={90} />
 	<Composition id="Height023" component={Height023} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '023-shorter-tonight', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_space_fighter_loop.mp3'} as ReelProps}

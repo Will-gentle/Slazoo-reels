@@ -14,10 +14,13 @@ import {staticFile} from 'remotion';
 /** Some scanned meshes have degenerate UVs; with image-based lighting their normal-mapped pixels come out NaN,
  * and bloom / depth of field then smear that NaN over the whole frame (black frames). Replace NaN/Inf with black. */
 export const nanGuard = (m: THREE.Material) => {
+	if ((m as unknown as {_nanGuard?: boolean})._nanGuard || (m as THREE.ShaderMaterial).isShaderMaterial) return;
+	(m as unknown as {_nanGuard?: boolean})._nanGuard = true;
 	const prev = m.onBeforeCompile;
 	m.onBeforeCompile = (sh, r) => {
 		prev?.call(m, sh, r);
-		sh.fragmentShader = sh.fragmentShader.replace(/}\s*$/, '\tif (any(isnan(gl_FragColor)) || any(isinf(gl_FragColor))) gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);\n}');
+		// also clamp: half-float post buffers overflow above ~65,000 (tiny, ultra-bright speculars), which turns into NaN in bloom/DOF
+		sh.fragmentShader = sh.fragmentShader.replace(/}\s*$/, '\tif (any(isnan(gl_FragColor)) || any(isinf(gl_FragColor))) gl_FragColor = vec4(diffuseColor.rgb * 0.7, 1.0);\n\tgl_FragColor = min(gl_FragColor, vec4(64.0));\n}');
 	};
 	m.customProgramCacheKey = () => 'nanguard';
 	m.needsUpdate = true;
@@ -65,7 +68,12 @@ export const HdrLight: React.FC<{name: string; intensity?: number; background?: 
 		// A real sun in an HDRI can be 10,000x brighter than the sky. Its reflection on glossy metal overflows the
 		// half-float post-processing buffers (Inf, then NaN that bloom and depth of field smear over the whole frame).
 		const data = (hdr.image as unknown as {data: Float32Array}).data;
-		for (let i = 0; i < data.length; i++) if (data[i] > clampMax) data[i] = clampMax;
+		for (let i = 0; i < data.length; i++) {
+			const v = data[i];
+			if (v !== v) data[i] = clampMax; // NaN texels sit in blown-out highlights (the sun)
+			else if (v < 0) data[i] = 0;
+			else if (v > clampMax) data[i] = clampMax;
+		}
 		hdr.needsUpdate = true;
 		hdr.mapping = THREE.EquirectangularReflectionMapping;
 		const pm = new THREE.PMREMGenerator(gl);
@@ -100,6 +108,7 @@ export const KeyLight: React.FC<{position?: number[]; intensity?: number; color?
 		l.shadow.mapSize.set(2048, 2048);
 		l.shadow.radius = 6;
 		l.shadow.bias = -0.0004;
+		l.shadow.normalBias = 0.02;
 		const c = l.shadow.camera as THREE.OrthographicCamera;
 		c.left = c.bottom = -size;
 		c.right = c.top = size;
