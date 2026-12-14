@@ -1,5 +1,24 @@
 # Ready for TikTok (newest first)
 
+## 036-brain-decides-first · Your brain decided 7 seconds ago
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/036-brain-decides-first/render.mp4)
+
+Caption:
+
+```
+In 2008, brain scans predicted a simple left-or-right choice seconds before people said they'd made it. Not perfectly, but better than chance.
+
+Does this change how you think about free will?
+
+#psychology #neuroscience #science
+Music: Deliberate Thought by Kevin MacLeod (incompetech.com), CC BY 4.0.
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 029-head-in-beam · He survived a proton beam
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/029-head-in-beam/render.mp4)
