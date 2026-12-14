@@ -129,8 +129,8 @@
    "topic": "Maths",
    "fact_check": "Britney Gallivan, 2002, 12 folds",
    "round": 1,
-   "status": "in_production",
-   "reel": null,
+   "status": "made",
+   "reel": "015-paper-12-folds",
    "voice": "indextts2_deep",
    "style": "macro-material"
   },
@@ -181,7 +181,7 @@
    "topic": "Brain and body",
    "fact_check": "Spinal discs compress through the day",
    "round": 1,
-   "status": "approved",
+   "status": "made",
    "reel": "023-shorter-tonight",
    "voice": "indextts2_british",
    "style": "blueprint"
@@ -243,8 +243,8 @@
    "topic": "Strange science stories",
    "fact_check": "Anatoli Bugorski, 1978",
    "round": 1,
-   "status": "in_production",
-   "reel": null,
+   "status": "made",
+   "reel": "029-head-in-beam",
    "voice": "orpheus_tara",
    "style": "cinematic-3d"
   },
@@ -275,7 +275,7 @@
    "topic": "Everyday physics",
    "fact_check": "Mpemba effect; disputed, framed honestly",
    "round": 1,
-   "status": "approved",
+   "status": "made",
    "reel": "033-hot-water-freezes",
    "voice": "maya_deep_deadpan",
    "style": "macro-material"
@@ -297,8 +297,8 @@
    "topic": "Psychology",
    "fact_check": "Soon et al. 2008; prediction only modestly above chance, framed honestly",
    "round": 2,
-   "status": "in_production",
-   "reel": null,
+   "status": "made",
+   "reel": "036-brain-decides-first",
    "voice": "chatterbox_turbo_deep",
    "style": "archival-doc"
   },
@@ -441,8 +441,8 @@
    "topic": "History",
    "fact_check": "Wrangel Island mammoths until ~2000 BC",
    "round": 2,
-   "status": "in_production",
-   "reel": null,
+   "status": "made",
+   "reel": "053-mammoths-pyramids",
    "voice": "chatterbox_default",
    "style": "cinematic-3d"
   },
