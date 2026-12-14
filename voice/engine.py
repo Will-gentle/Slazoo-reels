@@ -179,11 +179,11 @@ name = "unsloth/orpheus-3b-0.1-ft"
 tok = AutoTokenizer.from_pretrained(name)
 model = AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.float16).to("cuda")
 snac = SNAC.from_pretrained("hubertsiuzdak/snac_24khz").eval().to("cuda")
-for j in JOBS:
-    ids = [128259] + tok(f"{j['ref']}: {j['text']}", add_special_tokens=True).input_ids + [128009, 128260]
-    x = torch.tensor([ids], device="cuda"); torch.manual_seed(7)
+def say(j, text, seed):
+    ids = [128259] + tok(f"{j['ref']}: {text}", add_special_tokens=True).input_ids + [128009, 128260]
+    x = torch.tensor([ids], device="cuda"); torch.manual_seed(seed)
     with torch.inference_mode():
-        out = model.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=8000, do_sample=True, temperature=0.6, top_p=0.95, repetition_penalty=1.1, eos_token_id=128258)
+        out = model.generate(x, attention_mask=torch.ones_like(x), max_new_tokens=min(8000, 120 * len(text) + 600), do_sample=True, temperature=0.6, top_p=0.95, repetition_penalty=1.1, eos_token_id=128258)
     gen = out[0, x.shape[1]:].tolist()
     if 128257 in gen: gen = gen[len(gen) - 1 - gen[::-1].index(128257) + 1:]
     codes = [t - 128266 for t in gen if t != 128258 and t >= 128266]
@@ -193,7 +193,21 @@ for j in JOBS:
         l1.append(c[0]); l2.append(c[1] - 4096); l3 += [c[2] - 2 * 4096, c[3] - 3 * 4096]; l2.append(c[4] - 4 * 4096); l3 += [c[5] - 5 * 4096, c[6] - 6 * 4096]
     q = [torch.tensor(l, dtype=torch.long, device="cuda").clamp(0, 4095).unsqueeze(0) for l in (l1, l2, l3)]
     with torch.inference_mode(): a = snac.decode(q).squeeze().float().cpu().numpy()
-    sf.write(f"{OUT}/{j['id']}.wav", a, 24000)
+    return a, 24000
+import numpy as np
+def chunks(text):
+    # sentence by sentence (Orpheus invents words on long text); very short sentences ride with the one before
+    out = []
+    for snt in sentences(text):
+        if out and len(snt.split()) <= 3: out[-1] += " " + snt
+        else: out.append(snt)
+    return out
+for j in JOBS:
+    parts = []
+    for c in chunks(j["text"]):
+        a, sr = best_of(lambda t, seed: say(j, t, seed), c, tries=6)
+        parts += [np.asarray(a, dtype="float32"), np.zeros(int(24000 * pause(c)), dtype="float32")]
+    sf.write(f"{OUT}/{j['id']}.wav", np.concatenate(parts), 24000)
 """,
 "indextts2": """
 from indextts.infer_v2 import IndexTTS2
@@ -225,7 +239,7 @@ def run_isolated(kind, jobs):
     v = f"/tmp/venv_{kind.split('_')[0]}"
     if not os.path.exists(v):
         sh(f"uv venv -q --python 3.11 {v}")
-        pk = {"chatterbox": ["chatterbox-tts 'setuptools<81'", "faster-whisper scipy"], "orpheus": ["transformers==4.51.3 accelerate snac soundfile"]}[kind.split("_")[0]]
+        pk = {"chatterbox": ["chatterbox-tts 'setuptools<81'", "faster-whisper scipy"], "orpheus": ["transformers==4.51.3 accelerate snac soundfile", "faster-whisper scipy"]}[kind.split("_")[0]]
         for line in [TORCH26, *pk]: sh(f"uv pip install -q --python {v}/bin/python {line}")
     sh(f"{v}/bin/python {script}")
 
