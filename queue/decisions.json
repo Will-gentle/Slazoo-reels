@@ -50,5 +50,11 @@
     "decision": "approve",
     "at": "2026-12-14T11:37:54Z",
     "issue": 11
+  },
+  "012-leidenfrost": {
+    "decision": "approve",
+    "at": "2026-12-14T23:56:58Z",
+    "issue": 13,
+    "via": "chat"
   }
 }
