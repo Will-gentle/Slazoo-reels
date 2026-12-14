@@ -140,7 +140,7 @@ export const Leiden012: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 					<Readout label="PAN" value="202°C" at={aHeat} until={aSkate} color="#ff9a5a" top={560} />
 					<Readout label="DROP LIFETIME" value="152 s" at={aSkate} until={aWhy} color="#9fe3ff" top={560} />
 					<Title kicker="WHY?" text="A cushion of steam" at={aWhy} until={aNever} accent="#ffb36b" />
-					<Callout text="80 µm gap" x={560} y={1010} at={aBottom + 1} until={aNever} color="#ffb36b" dx={-140} dy={-300} />
+					<Callout text="80 µm gap" x={540} y={935} at={aBottom + 1} until={aNever} color="#ffb36b" dx={-140} dy={-300} />
 					<Title kicker="STEAM VS WATER" text="20x worse at heat" at={aSteam} until={aDoc} accent="#9fe3ff" />
 					<Title kicker="J. G. LEIDENFROST" text="1750s" at={aDoc} until={a2006} accent="#ffb36b" />
 					<Title kicker="2006" text="Hot sawteeth" at={a2006} until={aUp} accent="#9fe3ff" />

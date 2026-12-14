@@ -25,6 +25,17 @@ export const Sizzle: React.FC<{t: number; d: number}> = ({t, d}) => {
 		<>
 			<Kitchen props={false} env={0.6} key={0.5} envRot={1.2 + Math.PI} />
 			{life > 0.02 && <Drop position={[P[0], Math.max(yFall, F + r * 0.83 * life - 0.0005), P[2]]} r={r} life={life} t={t * 3} seed={9} />}
+			{new Array(26).fill(0).map((_, i) => {
+				const st = 0.35 + random(`sp${i}`) * 1.4, age = t - st;
+				if (age < 0 || age > 0.45) return null;
+				const a = random(`sa${i}`) * Math.PI * 2, v = 0.05 + random(`sv${i}`) * 0.08;
+				return (
+					<mesh key={i} position={[P[0] + Math.cos(a) * v * age, F + 0.003 + 0.12 * age - 0.5 * 9.8 * age * age * 0.3, P[2] + Math.sin(a) * v * age]}>
+						<sphereGeometry args={[0.0005 + random(`sr${i}`) * 0.0007, 10, 8]} />
+						<meshPhysicalMaterial color="#ffffff" roughness={0} transmission={1} thickness={0.001} />
+					</mesh>
+				);
+			})}
 			<Steam position={[P[0], F + 0.004, P[2]]} t={t * 2.2} amount={Math.min(1.6, 2.5 * Math.max(0, t - 0.4)) * (1 - smoother((t - 2) / 1.2))} width={0.02} seed={21} />
 			<Cam t={t} pos={cam.pos} look={cam.look} fov={cam.fov} />
 		</>
@@ -37,7 +48,7 @@ export const Wide: React.FC<{t: number; d: number}> = ({t, d}) => {
 	const cam: CamT = {pos: mix3([0.55, 1.35, 1.05], [0.2, 1.12, 0.55], p), look: [P[0], STOVE_TOP + 0.03, P[2] - 0.02], fov: 36};
 	return (
 		<>
-			<Kitchen />
+			<Kitchen env={0.55} key={1.3} />
 			{[0, 1, 2].map((i) => {
 				const a = t * (1.1 + i * 0.3) + i * 2.1, rad = 0.02 + 0.012 * i;
 				const r = 0.005 + 0.002 * (i % 2);
@@ -101,9 +112,9 @@ export const GapLevel: React.FC<{t: number; d: number}> = ({t, d}) => {
 /** Heat flow: hot particles stream up from the metal and stall in the steam layer. */
 export const HeatFlow: React.FC<{t: number; d: number}> = ({t, d}) => {
 	const p = smoother(t / Math.max(1, d));
-	const lift = 0.0032;
+	const lift = 0.0018;
 	const parts = useMemo(() => new Array(70).fill(0).map((_, i) => ({x: (random(`hx${i}`) - 0.5) * 0.014, z: (random(`hz${i}`) - 0.5) * 0.014, ph: random(`hp${i}`), sp: 0.6 + random(`hs${i}`) * 0.8})), []);
-	const cam: CamT = {pos: [P[0] + 0.012, F + 0.018, P[2] + 0.075 - 0.008 * p], look: [P[0], F + 0.005, P[2]], fov: 26};
+	const cam: CamT = {pos: [P[0] + 0.01, F + 0.012, P[2] + 0.07 - 0.008 * p], look: [P[0], F + 0.002, P[2]], fov: 26};
 	return (
 		<>
 			<Kitchen props={false} env={0.55} key={0.4} envRot={1.2 + Math.PI} />
@@ -133,7 +144,7 @@ export const Books: React.FC<{t: number; d: number}> = ({t, d}) => {
 		<>
 			<Kitchen props={false} />
 			<Model name="book_set" position={[0.58, 0.9, -0.12]} rotation={[0, -0.5, 0]} />
-			<Model name="kettle_vintage" position={[0.3, 0.9, -0.22]} rotation={[0, 0.9, 0]} />
+			<Model name="kettle_vintage" position={[0.78, 0.9, -0.25]} rotation={[0, 0.9, 0]} />
 			<Cam t={t} pos={cam.pos} look={cam.look} fov={cam.fov} />
 		</>
 	);
@@ -165,11 +176,11 @@ const Ratchet: React.FC = () => {
 	);
 };
 export const Uphill: React.FC<{t: number; d: number; climb: number}> = ({t, d, climb}) => {
-	const tilt = 0.06; // a gentle incline, uphill to the left
+	const tilt = 0.12; // an incline, uphill to the left
 	const xs = [0.05, 0.01, -0.03].map((x0, i) => x0 - 0.05 * climb * (1 - i * 0.15) - 0.004 * Math.sin(t * 5 + i));
 	const p = smoother(t / Math.max(1, d));
 	const ctr = P[1] + 0.12;
-	const cam: CamT = {pos: [xs[0] + 0.025 - 0.015 * p, ctr + 0.035, 0.1], look: [xs[0] - 0.008, ctr + 0.003, 0.004], fov: 28};
+	const cam: CamT = {pos: [xs[0] + 0.012 - 0.01 * p, ctr + 0.012, 0.11], look: [xs[0] + 0.012, ctr + 0.002, 0.0], fov: 28};
 	return (
 		<>
 			<Kitchen props={false} bg={false} env={0.6} key={0.6} envRot={1.2 + Math.PI} />
@@ -197,7 +208,7 @@ export const Outro: React.FC<{t: number; d: number}> = ({t, d}) => {
 	const cam: CamT = {pos: mix3([P[0] + 0.06, F + 0.08, P[2] + 0.12], [0.6, 1.4, 1.2], p), look: mix3([P[0], F + 0.005, P[2]], [P[0], STOVE_TOP + 0.05, P[2]], p), fov: 34};
 	return (
 		<>
-			<Kitchen />
+			<Kitchen env={0.55} key={1.3} />
 			{[0, 1, 2, 3].map((i) => {
 				const a = t * (1.0 + i * 0.25) + i * 1.6, rad = 0.02 + 0.011 * (i % 3);
 				const r = 0.0045 + 0.0012 * (i % 3);
