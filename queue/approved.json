@@ -143,5 +143,23 @@
     "ai_label": true,
     "style_family": "macro-material",
     "idea": 15
+  },
+  {
+    "reel": "056-space-flask",
+    "title": "Space is a terrible fridge",
+    "caption": "Space is about minus 270 degrees, but it's one of the hardest places to cool a computer. There's no air, so heat can only leave as light.\n\nWould you put a data centre in orbit?\n\n#space #physics #science",
+    "credits": "Music: Mining by Moonlight by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth map: Solar System Scope, CC BY 4.0.",
+    "variants": [
+      "A",
+      "B",
+      "C"
+    ],
+    "cover_s": 0.6,
+    "voice": "orpheus_dan",
+    "method": "remotion-3d",
+    "topic": "Physics, tech",
+    "ai_label": true,
+    "style_family": "illustrated",
+    "idea": 56
   }
 ]
