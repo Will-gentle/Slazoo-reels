@@ -23,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       comp: ${{ steps.p.outputs.comp }}
+      concurrency: ${{ steps.p.outputs.concurrency }}
+      timeout: ${{ steps.p.outputs.timeout }}
       matrix: ${{ steps.p.outputs.matrix }}
       variants: ${{ steps.p.outputs.variants }}
       variant_list: ${{ steps.p.outputs.variant_list }}
@@ -53,7 +55,7 @@ jobs:
         run: |
           npx remotion render ${{ needs.plan.outputs.comp }} /tmp/chunk.mkv \
             --props='{"reel":"${{ inputs.reel }}","variant":"${{ matrix.variant }}","music":"'"$(python3 -c "import json;print(json.load(open('../reels/${{ inputs.reel }}/reel.json')).get('music',''))")"'"}' \
-            --frames=${{ matrix.frames }} --codec=h264-mkv --crf=18 --pixel-format=yuv420p --gl=swangle --concurrency=4 --timeout=180000
+            --frames=${{ matrix.frames }} --codec=h264-mkv --crf=18 --pixel-format=yuv420p --gl=swangle --concurrency=${{ needs.plan.outputs.concurrency }} --timeout=${{ needs.plan.outputs.timeout }}
       - uses: actions/upload-artifact@v4
         with:
           name: v-${{ matrix.variant }}-${{ matrix.idx }}

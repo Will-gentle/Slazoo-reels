@@ -35,5 +35,7 @@
   "credits": "Music: Deliberate Thought by Kevin MacLeod (incompetech.com), CC BY 4.0.",
   "ai_label": true,
   "long_beats_split": true,
-  "look_approved": true
+  "look_approved": true,
+  "render_concurrency": 2,
+  "render_timeout_ms": 600000
 }
