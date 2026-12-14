@@ -473,8 +473,8 @@
    "topic": "Physics, tech",
    "fact_check": "FCC Starmind 25 Nov 2026; radiative cooling only",
    "round": 3,
-   "status": "in_production",
-   "reel": null,
+   "status": "made",
+   "reel": "056-space-flask",
    "voice": "orpheus_dan",
    "style": "illustrated"
   },
