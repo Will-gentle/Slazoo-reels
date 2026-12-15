@@ -233,6 +233,13 @@
         "concrete_cat_statue"
       ],
       "kw": "cat"
+    },
+    {
+      "name": "measuring_tape",
+      "polyhaven": [
+        "measuring_tape_01"
+      ],
+      "kw": "measuring"
     }
   ],
   "materials": [
