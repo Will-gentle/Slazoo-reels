@@ -1,41 +1,42 @@
 {
- "title": "One metre lifts a rope round Earth 16 cm",
- "idea": 44,
- "topic": "Maths",
- "method": "remotion-3d",
- "style_family": "studio-3d",
- "voice": "maya_female_energetic",
- "voice_gender": "female",
- "comp": "Rope044",
- "music": "assets/music_investigations.mp3",
- "ig_audio": true,
- "hooks": {
-  "A": "16 centimetres. You won't guess what one metre does.",
-  "B": "You'll get this wrong. One metre lifts this rope 16 cm."
- },
- "spoken_hooks": {
-  "A": "Sixteen centimetres. You won't guess what one metre does.",
-  "B": "You'll get this wrong. One metre lifts this rope sixteen centimetres."
- },
- "titles": [
-  "16 cm",
-  "40,075 km of rope",
-  "+1 metre",
-  "Thinner than a hair?",
-  "16 cm, everywhere",
-  "C = 2πr",
-  "Δr = 1 ÷ 2π",
-  "Earth's size: gone",
-  "Football: 16 cm",
-  "The Sun: 16 cm",
-  "Whiston, 1702",
-  "Guess one metre"
- ],
- "cover_s": 0.5,
- "caption": "Wrap a rope tight around the Earth's equator, add just one metre, and lift it evenly. It rises about 16 cm all the way round, and it would be the same for a football or the Sun.\n\nWhat did you guess?\n\n#maths #math #puzzle #science",
- "credits": "Earth maps: Solar System Scope, CC BY 4.0. 3D models and lighting: Poly Haven (CC0). Rope material: ambientCG (CC0).",
- "ai_label": true,
- "long_beats_split": true,
- "render_concurrency": 2,
- "render_timeout_ms": 600000
+  "title": "One metre lifts a rope round Earth 16 cm",
+  "idea": 44,
+  "topic": "Maths",
+  "method": "remotion-3d",
+  "style_family": "studio-3d",
+  "voice": "maya_female_energetic",
+  "voice_gender": "female",
+  "comp": "Rope044",
+  "music": "assets/music_investigations.mp3",
+  "ig_audio": true,
+  "hooks": {
+    "A": "16 centimetres. You won't guess what one metre does.",
+    "B": "You'll get this wrong. One metre lifts this rope 16 cm."
+  },
+  "spoken_hooks": {
+    "A": "Sixteen centimetres. You won't guess what one metre does.",
+    "B": "You'll get this wrong. One metre lifts this rope sixteen centimetres."
+  },
+  "titles": [
+    "16 cm",
+    "40,075 km of rope",
+    "+1 metre",
+    "Thinner than a hair?",
+    "16 cm, everywhere",
+    "C = 2πr",
+    "Δr = 1 ÷ 2π",
+    "Earth's size: gone",
+    "Football: 16 cm",
+    "The Sun: 16 cm",
+    "Whiston, 1702",
+    "Guess one metre"
+  ],
+  "cover_s": 0.5,
+  "caption": "Wrap a rope tight around the Earth's equator, add just one metre, and lift it evenly. It rises about 16 cm all the way round, and it would be the same for a football or the Sun.\n\nWhat did you guess?\n\n#maths #math #puzzle #science",
+  "credits": "Earth maps: Solar System Scope, CC BY 4.0. 3D models and lighting: Poly Haven (CC0). Rope material: ambientCG (CC0).",
+  "ai_label": true,
+  "long_beats_split": true,
+  "render_concurrency": 2,
+  "render_timeout_ms": 600000,
+  "look_approved": true
 }
