@@ -41,6 +41,12 @@
    "source.json",
    "textures"
   ],
+  "cat_statue": [
+   "cat_statue.gltf",
+   "concrete_cat_statue.bin",
+   "source.json",
+   "textures"
+  ],
   "chair": [
    "SchoolChair_01.bin",
    "chair.gltf",
@@ -62,6 +68,12 @@
   "electric_stove": [
    "electric_stove.bin",
    "electric_stove.gltf",
+   "source.json",
+   "textures"
+  ],
+  "football": [
+   "football.bin",
+   "football.gltf",
    "source.json",
    "textures"
   ],
@@ -128,6 +140,7 @@
   "acg_metal_brushed",
   "acg_paper",
   "acg_plastic",
+  "acg_rope",
   "acg_snow",
   "acg_tiles_lab",
   "acg_wood_floor",

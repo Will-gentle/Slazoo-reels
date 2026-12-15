@@ -106,3 +106,6 @@ Credit line for reels using Lightless Dawn: "Music: Lightless Dawn by Kevin MacL
 - models/cutting_board: https://polyhaven.com/a/wooden_cutting_board (Poly Haven, CC0)
 - models/kettle_vintage: https://polyhaven.com/a/vintage_electric_kettle (Poly Haven, CC0)
 - models/onion: https://polyhaven.com/a/yellow_onion (Poly Haven, CC0)
+- models/football: https://polyhaven.com/a/football (Poly Haven, CC0)
+- models/cat_statue: https://polyhaven.com/a/concrete_cat_statue (Poly Haven, CC0)
+- acg_rope_*.jpg: https://ambientcg.com/view?id=Rope001 (ambientCG, CC0)
