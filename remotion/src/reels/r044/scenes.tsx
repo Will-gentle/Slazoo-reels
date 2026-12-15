@@ -9,7 +9,7 @@ import {Cyc, Rig, Rope, RopeRing, Bracket, Node, ShadowBall, Arc, ROPE_R} from '
 const keyDir = new THREE.Vector3(6, 2.6, 1.2).normalize(); // side light: a terminator, the glint off the limb
 
 /** Ground level: the rope floating `gap` metres above the studio floor, running to the horizon (Earth's curve is invisible here). */
-export const Ground: React.FC<{t: number; keys: CamKey[]; gap: number; cat?: boolean; tape?: boolean; ghost?: number; bracket?: number}> = ({t, keys, gap, cat = false, tape = true, ghost = 0.22, bracket = 1}) => {
+export const Ground: React.FC<{t: number; keys: CamKey[]; gap: number; cat?: boolean; tape?: boolean; ghost?: number; bracket?: number}> = ({t, keys, gap, cat = false, tape = true, ghost = 0, bracket = 1}) => {
 	const c = camPath(keys, t, 0.05);
 	// a very gentle bow so the rope reads as part of a huge circle, not a pole
 	const bow = (y: number) => new THREE.CatmullRomCurve3([-40, -10, 0, 10, 40].map((x) => new THREE.Vector3(x, y - 0.00002 * x * x, 0.0003 * x * x)));
@@ -30,17 +30,30 @@ export const Ground: React.FC<{t: number; keys: CamKey[]; gap: number; cat?: boo
 };
 
 /** The real Earth in the studio with a rope round its equator. Radius 1 = Earth (gap exaggerated when lifted). */
-export const Globe: React.FC<{t: number; keys: CamKey[]; progress?: number; lift?: number; addGlow?: number; scale?: number; spin?: number}> = ({t, keys, progress = 1, lift = 0, addGlow = 0, scale = 1, spin = 0}) => {
+export const GLOBE_Y = 1.35;
+export const GLOBE_ROT: [number, number, number] = [0.18, 0, 0.32];
+export const GLOW_START = -1.54; // the spliced metre sits on the side of the ring facing the camera
+/** World position of a point on the rope ring (angle a, ring radius R), for aiming the camera at it. */
+export const ringPoint = (a: number, R = 1.02, flat = false) =>
+	new THREE.Vector3(R * Math.cos(a), 0, -R * Math.sin(a)).applyEuler(new THREE.Euler(...(flat ? [0, 0, 0] as [number, number, number] : GLOBE_ROT))).add(new THREE.Vector3(0, GLOBE_Y, 0)).toArray();
+
+/** Globe. `lift` is the gap in world units (kept constant as the Earth shrinks). `flat` = equator level (top-down diagram). `radius` 0..1 draws r and Δr dimension lines. */
+export const Globe: React.FC<{t: number; keys: CamKey[]; progress?: number; lift?: number; addGlow?: number; scale?: number; spin?: number; flat?: boolean; radius?: number; delta?: number}> = ({t, keys, progress = 1, lift = 0, addGlow = 0, scale = 1, spin = 0, flat = false, radius = 0, delta = 0}) => {
 	const c = camPath(keys, t, 0.05);
-	const Y = 1.35;
+	const Y = GLOBE_Y;
+	const ringR = scale + lift;
 	return (
 		<>
-			<Rig keyPos={[2.5, 9, 2]} keyI={1.2} rim={[-4, 3, -4]} rimI={1.6} size={2.4} target={[0, Y, 0]} pool={[0, 2.4, -6]} poolI={700} env={0.45} />
+			<Rig keyPos={[0.25, 10, 0.35]} keyI={1.2} rim={[-4, 3, -4]} rimI={1.6} size={2.4} target={[0, Y, 0]} pool={[0, 2.4, -6]} poolI={700} env={0.45} />
 			<Cyc color="#1a2136" back={-6} cove={3} />
-			<group position={[0, Y, 0]} rotation={[0.18, 0, 0.32]} scale={scale}>
-				<Earth radius={1} tilt={0} sunDir={keyDir} lit={1} city={0.25} frost={0} spin={2.2 + spin + t * 0.05} t={t} atmo={0.18} spec={0.22} />
-				<RopeRing R={1} lift={lift} progress={progress} r={0.016} start={1.1} />
-				{addGlow > 0.01 && <RopeRing R={1} lift={lift} progress={0.06} r={0.0172} start={1.1 - 0.06 * Math.PI * 2} tint="#ffe08a" glow={addGlow} />}
+			<group position={[0, Y, 0]} rotation={flat ? [0, 0, 0] : GLOBE_ROT}>
+				<group scale={scale}>
+					<Earth radius={1} tilt={0} sunDir={keyDir} lit={1} city={0.25} frost={0} spin={2.2 + spin + t * 0.05} t={t} atmo={0.18} spec={0.22} />
+				</group>
+				<RopeRing R={scale} lift={lift} progress={progress} r={0.016} start={1.1} />
+				{addGlow > 0.01 && <RopeRing R={scale} lift={lift} progress={0.06} r={0.0172} start={GLOW_START} tint="#f3d58a" glow={addGlow * 0.35} />}
+				{radius * (1 - delta) > 0.01 && <Bracket a={[0, scale + 0.04, 0]} b={[scale * radius, scale + 0.04, 0]} tick={0.07} w={0.014} />}
+				{delta > 0.01 && <Bracket a={[scale + 0.005, 0.02, 0]} b={[scale + 0.005 + (ringR - scale - 0.005) * delta, 0.02, 0]} tick={0.07} w={0.014} />}
 			</group>
 			<ShadowBall r={scale} position={[0, Y, 0]} />
 			<Cam t={t} pos={c.pos} look={c.look} fov={c.fov} roll={c.roll} />
@@ -75,7 +88,9 @@ export const SunRing: React.FC<{t: number; keys: CamKey[]}> = ({t, keys}) => {
 	return (
 		<>
 			<color attach="background" args={['#05060c']} />
-			<Sun t={t} radius={1} position={[0, 0, 0]} />
+			<Sun t={t} radius={1} position={[0, 0, 0]} bright={0.4} />
+			<pointLight position={[0, 0, 0]} color="#ffd9a0" intensity={30} distance={0} decay={2} />
+			<directionalLight position={[2, 3, 6]} color="#ffe6c8" intensity={1.2} />
 			<group rotation={[0.25, 0, 0.18]}>
 				<Rope curve={ring} length={6.7} r={0.012} closed segs={500} tint="#d8c29d" />
 			</group>

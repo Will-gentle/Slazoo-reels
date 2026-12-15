@@ -11,3 +11,11 @@
 **Still open (critic, round 3):** the ghost "before" rope in frame 1 can read as a glitch; empty lower third and a dark top band in the football frame (the cyclorama curve isn't visible); little depth of field or haze; the football scan looks grubby rather than hero-clean; Earth's limb reads as a hard outline; frames feel posed (motion only shows in the moving reel).
 
 **Honest note:** the bar didn't pass after the maximum 3 rounds (like 012's 4.8, this is the best of the three). GitHub renders real-time WebGL in software, so true volumetric haze and soft atmosphere scattering are limited; Blender (Method 3) would close most of the gap.
+
+---
+
+**Full reel, before render (fresh critic on 12 stills): 5.0 overall.** Lowest: composition 5, materials 5, depth 5, motion read 5, finish 5.
+
+**Fixed after it:** Earth shadows now fall straight under the globe; the ghost "before" rope is gone (two critics read it as a reflection); the Sun is dimmer with the rope lit from the Sun and a front fill, and sits below the heading; the "not to scale" callout became a house-style title ("Gap exaggerated / Lifted evenly"); the radius bar gives way to the Δr bar; the 1702 table is fully framed; the last title is "Save it / Ask a friend"; the cat sits clear of the heading; captions join "40,075".
+
+**Still open:** dead lower third on several shots, the Sun is still procedural, the encyclopedias aren't period-correct for 1702, the cat scan is noisy, captions sometimes break mid-phrase (house caption component). Not re-scored, to save credits.

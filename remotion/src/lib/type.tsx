@@ -5,7 +5,8 @@ import {INTER, MONO, YELLOW, clamp, ease} from './ui';
 const useT = () => useCurrentFrame() / useVideoConfig().fps;
 
 /** Scene title: small mono kicker with a rule, then a big title revealed word by word through a mask. */
-export const Title: React.FC<{kicker?: string; text: string; at: number; until: number; accent?: string; size?: number}> = ({kicker, text, at, until, accent = YELLOW, size = 96}) => {
+/** `keepCase` for formulas (2πr would otherwise become 2ΠR). */
+export const Title: React.FC<{kicker?: string; text: string; at: number; until: number; accent?: string; size?: number; keepCase?: boolean}> = ({kicker, text, at, until, accent = YELLOW, size = 96, keepCase = false}) => {
 	const t = useT();
 	if (t < at - 0.02 || t > until + 0.02) return null;
 	const out = interpolate(t, [until - 0.18, until], [1, 0], clamp);
@@ -19,7 +20,7 @@ export const Title: React.FC<{kicker?: string; text: string; at: number; until: 
 					<div style={{fontFamily: MONO, fontWeight: 800, fontSize: 30, letterSpacing: 5, color: accent, opacity: rule, whiteSpace: 'nowrap'}}>{kicker}</div>
 				</div>
 			)}
-			<div style={{fontFamily: INTER, fontWeight: 900, fontSize: size, lineHeight: 0.98, letterSpacing: -2.5, color: '#fff', textTransform: 'uppercase', filter: 'drop-shadow(0 6px 22px rgba(0,0,0,0.5))'}}>
+			<div style={{fontFamily: INTER, fontWeight: 900, fontSize: size, lineHeight: 0.98, letterSpacing: -2.5, color: '#fff', textTransform: keepCase ? 'none' : 'uppercase', filter: 'drop-shadow(0 6px 22px rgba(0,0,0,0.5))'}}>
 				{words.map((w, i) => {
 					const s = at + 0.08 + i * 0.07;
 					const p = interpolate(t, [s, s + 0.38], [0, 1], {...clamp, easing: ease});
