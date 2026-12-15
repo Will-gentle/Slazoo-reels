@@ -109,3 +109,4 @@ Credit line for reels using Lightless Dawn: "Music: Lightless Dawn by Kevin MacL
 - models/football: https://polyhaven.com/a/football (Poly Haven, CC0)
 - models/cat_statue: https://polyhaven.com/a/concrete_cat_statue (Poly Haven, CC0)
 - acg_rope_*.jpg: https://ambientcg.com/view?id=Rope001 (ambientCG, CC0)
+- models/measuring_tape: https://polyhaven.com/a/measuring_tape_01 (Poly Haven, CC0)

@@ -95,6 +95,12 @@
    "source.json",
    "textures"
   ],
+  "measuring_tape": [
+   "measuring_tape.gltf",
+   "measuring_tape_01.bin",
+   "source.json",
+   "textures"
+  ],
   "onion": [
    "onion.gltf",
    "source.json",
