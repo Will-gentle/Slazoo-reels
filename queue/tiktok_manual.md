@@ -1,5 +1,24 @@
 # Ready for TikTok (newest first)
 
+## 012-leidenfrost · Why water dances on a hot pan
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/012-leidenfrost/render_B.mp4)
+
+Caption:
+
+```
+Water skating around a pan means the pan is too hot, not too cold. At 202 °C a drop can last 152 seconds; at 168 °C it's gone in an instant.
+
+Have you seen this in your kitchen?
+
+#physics #science #cooking
+Music: Deliberate Thought by Kevin MacLeod (incompetech.com), CC BY 4.0.
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 056-space-flask · Space is a terrible fridge
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/056-space-flask/render.mp4)
