@@ -1,89 +1,89 @@
 {
-  "run": "2026-12-10T21:59",
+  "run": "2026-12-15T01:45",
   "accounts": [
     {
       "username": "interstellarsciencee",
-      "followers": 296896,
+      "followers": 296579,
       "reels": 14,
-      "median_views": 40384.0
+      "median_views": 40465.5
     },
     {
       "username": "physicsloverz",
-      "followers": 356941,
-      "reels": 15,
-      "median_views": 17986
+      "followers": 356607,
+      "reels": 17,
+      "median_views": 17049
     },
     {
       "username": "equationtoday",
-      "followers": 62412,
+      "followers": 62511,
       "reels": 18,
-      "median_views": 4268.5
+      "median_views": 4206.5
     },
     {
       "username": "science_gylym.kz",
-      "followers": 4341,
+      "followers": 4327,
       "reels": 50,
       "median_views": 747.5
     },
     {
       "username": "iflscience",
-      "followers": 704193,
-      "reels": 8,
-      "median_views": 18203.0
+      "followers": 704236,
+      "reels": 7,
+      "median_views": 25173
     },
     {
       "username": "newscientist",
-      "followers": 1637384,
-      "reels": 26,
-      "median_views": 80357.5
+      "followers": 1652055,
+      "reels": 27,
+      "median_views": 75616
     },
     {
       "username": "sciencechannel",
-      "followers": 2645862,
+      "followers": 2645008,
       "reels": 29,
-      "median_views": 61529
+      "median_views": 59190
     },
     {
       "username": "thephysicsgirl",
-      "followers": 571251,
+      "followers": 571046,
       "reels": 46,
-      "median_views": 168582.0
+      "median_views": 168600.5
     },
     {
       "username": "sciencemagazine",
-      "followers": 604287,
-      "reels": 16,
-      "median_views": 52445.5
+      "followers": 605860,
+      "reels": 15,
+      "median_views": 60119
     },
     {
       "username": "interestingengineering",
-      "followers": 4348786,
-      "reels": 49,
-      "median_views": 127066
+      "followers": 4349412,
+      "reels": 50,
+      "median_views": 224230.5
     },
     {
       "username": "zackdfilms",
-      "followers": 11599830,
+      "followers": 11613819,
       "reels": 50,
-      "median_views": 1986257.0
+      "median_views": 2329658.0
     },
     {
       "username": "kurzgesagt",
-      "followers": 1611263,
+      "followers": 1611313,
       "reels": 25,
-      "median_views": 229406
+      "median_views": 209899
     },
     {
       "username": "nasa",
-      "followers": 104296830,
+      "followers": 104320393,
       "reels": 10,
-      "median_views": 4996490.5
+      "median_views": 4482412.5
     },
     {
       "username": "natgeo",
-      "followers": 267076136,
+      "followers": 267052857,
       "reels": 22,
-      "median_views": 1527218.0
+      "median_views": 1643521.0
     }
   ],
   "missing": [
