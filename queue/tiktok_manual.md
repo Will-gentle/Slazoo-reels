@@ -1,5 +1,24 @@
 # Ready for TikTok (newest first)
 
+## 044-rope-round-earth · One metre lifts a rope round Earth 16 cm
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/044-rope-round-earth/render_yt_B.mp4)
+
+Caption:
+
+```
+Wrap a rope tight around the Earth's equator, add just one metre, and lift it evenly. It rises about 16 cm all the way round, and it would be the same for a football or the Sun.
+
+What did you guess?
+
+#maths #math #puzzle #science
+Earth maps: Solar System Scope, CC BY 4.0. 3D models and lighting: Poly Haven (CC0). Rope material: ambientCG (CC0).
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 012-leidenfrost · Why water dances on a hot pan
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/012-leidenfrost/render_B.mp4)
