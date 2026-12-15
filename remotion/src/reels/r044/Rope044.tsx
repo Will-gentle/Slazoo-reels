@@ -8,7 +8,7 @@ import {smoother} from '../../lib/motion';
 import {Ground, Globe, Ball, SunRing, Books} from './scenes';
 
 const GAP = 1 / (2 * Math.PI); // 0.159 m: the whole point of the reel
-const ANCHORS = ['Wrap a rope', 'Add one metre', 'Lift it', 'How high', 'Nope', "Here's why", 'A circle', "The Earth's size", 'A football', 'The Sun', 'William Whiston', 'Save it'];
+const ANCHORS = ['Wrap a rope', 'Add one', 'Lift it', 'How high', 'Nope', "Here's why", 'A circle', "The Earth's size", 'A football', 'The Sun', 'William Whiston', 'Save it'];
 
 export const Rope044: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, beats, music}) => {
 	const raw = findAnchors(words, ANCHORS);

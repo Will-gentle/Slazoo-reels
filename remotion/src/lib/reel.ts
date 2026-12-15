@@ -5,7 +5,7 @@ import type {BeatMap} from './beats';
 /** Props every generic reel composition takes. variant 'A' is the main hook; 'B', 'C' are hook tests. */
 export type ReelProps = {reel: string; variant: string; words: Word[]; voiceEnd: number; beats: BeatMap | null; music?: string};
 
-const FIX: Record<string, string> = {sun: 'Sun', moon: 'Moon', earth: 'Earth', kilometers: 'kilometres', meters: 'metres', centimeters: 'centimetres', color: 'colour'};
+const FIX: Record<string, string> = {sun: 'Sun', moon: 'Moon', earth: 'Earth', kilometers: 'kilometres', meters: 'metres', meter: 'metre', centimeters: 'centimetres', color: 'colour'};
 
 export const voiceFile = (reel: string, variant: string) => `reels/${reel}/voice${variant === 'A' ? '' : '_' + variant}.wav`;
 
