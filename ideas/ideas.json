@@ -99,7 +99,7 @@
    "topic": "Everyday physics",
    "fact_check": "Vapour layer insulates the droplet above ~200 C",
    "round": 1,
-   "status": "in_production",
+   "status": "made",
    "reel": "012-leidenfrost"
   },
   {
@@ -369,8 +369,8 @@
    "topic": "Maths",
    "fact_check": "Gap = 1/(2 pi) m = 15.9 cm",
    "round": 2,
-   "status": "approved",
-   "reel": null
+   "status": "in_production",
+   "reel": "044-rope-round-earth"
   },
   {
    "id": 46,

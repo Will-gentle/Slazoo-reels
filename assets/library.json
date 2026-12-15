@@ -218,6 +218,21 @@
       "polyhaven": [
         "yellow_onion"
       ]
+    },
+    {
+      "name": "football",
+      "polyhaven": [
+        "football",
+        "dirty_football"
+      ],
+      "kw": "football"
+    },
+    {
+      "name": "cat_statue",
+      "polyhaven": [
+        "concrete_cat_statue"
+      ],
+      "kw": "cat"
     }
   ],
   "materials": [
@@ -300,6 +315,14 @@
         "Plastic006"
       ],
       "kw": "plastic"
+    },
+    {
+      "name": "acg_rope",
+      "ambientcg": [
+        "Rope001",
+        "Rope002"
+      ],
+      "kw": "rope"
     }
   ],
   "urls": [],
