@@ -180,18 +180,18 @@ export const Flash: React.FC<{p: number; position: number[]; size: number}> = ({
 
 // ---------------------------------------------------------------- Earth
 export type EarthLook = {sunDir: THREE.Vector3; lit: number; city: number; frost: number; spin: number; t: number; atmo?: number};
-export const Earth: React.FC<EarthLook & {radius: number; position?: number[]; tilt?: number}> = ({radius, position = [0, 0, 0], tilt = 0.41, sunDir, lit, city, frost, spin, t, atmo = 1}) => {
+export const Earth: React.FC<EarthLook & {radius: number; position?: number[]; tilt?: number; spec?: number}> = ({radius, position = [0, 0, 0], tilt = 0.41, sunDir, lit, city, frost, spin, t, atmo = 1, spec = 1.4}) => {
 	const day = useTex('earth_day.jpg');
 	const night = useTex('earth_night.jpg');
 	const clouds = useTex('earth_clouds.jpg', false);
 	const mat = useMemo(
 		() =>
 			new THREE.ShaderMaterial({
-				uniforms: {uDay: {value: null}, uNight: {value: null}, uClouds: {value: null}, uSun: {value: new THREE.Vector3()}, uLit: {value: 1}, uCity: {value: 1}, uFrost: {value: 0}, uTime: {value: 0}},
+				uniforms: {uDay: {value: null}, uNight: {value: null}, uClouds: {value: null}, uSun: {value: new THREE.Vector3()}, uLit: {value: 1}, uCity: {value: 1}, uFrost: {value: 0}, uTime: {value: 0}, uSpec: {value: 1.4}},
 				vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vW; varying vec3 vL;
 				void main(){ vUv = uv; vL = normal; vN = normalize(mat3(modelMatrix)*normal); vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
 				fragmentShader: NOISE + `varying vec2 vUv; varying vec3 vN; varying vec3 vW; varying vec3 vL;
-				uniform sampler2D uDay; uniform sampler2D uNight; uniform sampler2D uClouds; uniform vec3 uSun; uniform float uLit; uniform float uCity; uniform float uFrost; uniform float uTime;
+				uniform sampler2D uDay; uniform sampler2D uNight; uniform sampler2D uClouds; uniform vec3 uSun; uniform float uLit; uniform float uCity; uniform float uFrost; uniform float uTime; uniform float uSpec;
 				void main(){
 				  vec3 n = normalize(vN); vec3 V = normalize(cameraPosition - vW);
 				  float d = dot(n, uSun);
@@ -202,7 +202,7 @@ export const Earth: React.FC<EarthLook & {radius: number; position?: number[]; t
 				  cl = smoothstep(0.15, 0.85, cl);
 				  vec3 col = dc * (0.08 + 1.35*max(d,0.0)) * day;
 				  vec3 H = normalize(uSun + V);
-				  col += vec3(1.0,0.92,0.8) * pow(max(dot(n,H),0.0), 70.0) * ocean * day * uLit * 1.4 * (1.0-cl);
+				  col += vec3(1.0,0.92,0.8) * pow(max(dot(n,H),0.0), 70.0) * ocean * day * uLit * uSpec * (1.0-cl);
 				  col = mix(col, vec3(1.0) * (0.06 + 1.25*max(d,0.0)) * day, cl*0.88);
 				  vec3 nl = texture2D(uNight, vUv).rgb;
 				  float cityMask = (1.0 - smoothstep(0.0, 0.2, d*uLit + (1.0-uLit)*-1.0)) ;
@@ -241,7 +241,7 @@ export const Earth: React.FC<EarthLook & {radius: number; position?: number[]; t
 	);
 	mat.uniforms.uDay.value = day; mat.uniforms.uNight.value = night; mat.uniforms.uClouds.value = clouds;
 	mat.uniforms.uSun.value.copy(sunDir).normalize(); mat.uniforms.uLit.value = lit; mat.uniforms.uCity.value = city;
-	mat.uniforms.uFrost.value = frost; mat.uniforms.uTime.value = t;
+	mat.uniforms.uFrost.value = frost; mat.uniforms.uTime.value = t; mat.uniforms.uSpec.value = spec;
 	atmoMat.uniforms.uSun.value.copy(sunDir).normalize(); atmoMat.uniforms.uLit.value = lit; atmoMat.uniforms.uA.value = atmo * (1 - frost * 0.7);
 	return (
 		<group position={v3(position)} rotation={[0, 0, tilt]}>
