@@ -178,5 +178,23 @@
     "style_family": "macro-material",
     "idea": 12,
     "ig_audio": false
+  },
+  {
+    "reel": "044-rope-round-earth",
+    "title": "One metre lifts a rope round Earth 16 cm",
+    "caption": "Wrap a rope tight around the Earth's equator, add just one metre, and lift it evenly. It rises about 16 cm all the way round, and it would be the same for a football or the Sun.\n\nWhat did you guess?\n\n#maths #math #puzzle #science",
+    "credits": "Earth maps: Solar System Scope, CC BY 4.0. 3D models and lighting: Poly Haven (CC0). Rope material: ambientCG (CC0).",
+    "variants": [
+      "A",
+      "B"
+    ],
+    "cover_s": 0.5,
+    "voice": "maya_female_energetic",
+    "method": "remotion-3d",
+    "topic": "Maths",
+    "ai_label": true,
+    "style_family": "studio-3d",
+    "idea": 44,
+    "ig_audio": true
   }
 ]
