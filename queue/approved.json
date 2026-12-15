@@ -185,7 +185,6 @@
     "caption": "Wrap a rope tight around the Earth's equator, add just one metre, and lift it evenly. It rises about 16 cm all the way round, and it would be the same for a football or the Sun.\n\nWhat did you guess?\n\n#maths #math #puzzle #science",
     "credits": "Earth maps: Solar System Scope, CC BY 4.0. 3D models and lighting: Poly Haven (CC0). Rope material: ambientCG (CC0).",
     "variants": [
-      "A",
       "B"
     ],
     "cover_s": 0.5,
@@ -195,6 +194,7 @@
     "ai_label": true,
     "style_family": "studio-3d",
     "idea": 44,
-    "ig_audio": true
+    "ig_audio": true,
+    "hook_choice": "B (William, 15 Dec 2026, in chat)"
   }
 ]
