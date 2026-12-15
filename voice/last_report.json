@@ -1,8 +1,14 @@
 {
-  "012-leidenfrost": {
+  "044-rope-round-earth": {
     "ok": true,
-    "seconds": 73.99,
-    "heard": "Your pan is too hot, not too cold. 152 seconds proves it. Flick water onto a pan at 168 degrees. It hisses, spits, and it's gone. Now, heat that same pan to 202. Same drop. It skates. For 152 seconds. Why would a hotter pan keep water alive longer? The bottom of the drop boils off the instant it lands, and the steam builds a cushion 80 microns thick, about a hair. The drop never touches the metal. It floats. Steam moves heat about 20 times worse than water, so the drop is wrapped in its own insulation. A German doctor, Johann Leidenfrost, wrote it up. He wrote it up in the 1750s. In 2006, physicists cut a hot surface into tiny saw teeth. The drops climbed uphill. So when water dances in your pan, it's not too cold, it's too hot.",
+    "seconds": 48.73,
+    "heard": "16 centimeters. You won't guess what one meter does. Wrap a rope tight around the equator, all 40 ,075 kilometers of it. Add one meter. Lift it evenly, all the way round. How high does it go? Surely thinner than a hair. Nope, it's 16 centimeters. A cat could crawl under it, anywhere on Earth. Here's why. A circle is 2 pi times its radius, so one extra meter adds 1 over 2 pi to the radius, and that's 16 centimeters. The Earth's size never shows up. A football plus one meter? Same 16. The sun? Still 16. William Whiston published a version of this in 1702. Save it, and make a friend guess what one meter does.",
+    "transcribed": true
+  },
+  "044-rope-round-earth__B": {
+    "ok": true,
+    "seconds": 49.17,
+    "heard": "You'll get this wrong. One meter lifts this rope 16 centimeters. Wrap a rope tight around the equator, all 40 ,075 kilometers of it. Add one meter. Lift it evenly, all the way around. How high does it go? Surely thinner than a hair. Nope, it's 16 centimeters. A cat could crawl under it anywhere on Earth. Here's why. A circle is two pi times its radius, so one extra meter adds one over two pi to the radius, and that's 16 centimeters. The Earth's size never shows up. A football plus one meter, same 16. The sun, still 16. William Whiston published a version of this in 1702. Save it and make a friend guess what one meter does.",
     "transcribed": true
   }
 }
