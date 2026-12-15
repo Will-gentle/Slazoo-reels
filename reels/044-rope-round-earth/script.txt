@@ -2,7 +2,7 @@
 Wrap a rope tight around the equator, all 40,075 kilometres of it.
 Add one metre. Lift it evenly, all the way round.
 How high does it go? Surely thinner than a hair.
-Nope, it's 16 centimetres. A cat could walk under it, anywhere on Earth.
+Nope, it's 16 centimetres. A cat could crawl under it, anywhere on Earth.
 Here's why.
 A circle is two pi times its radius, so one extra metre adds one over two pi to the radius, and that's 16 centimetres.
 The Earth's size never shows up.
