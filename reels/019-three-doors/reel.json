@@ -35,5 +35,6 @@
  "ai_label": true,
  "long_beats_split": true,
  "render_concurrency": 2,
- "render_timeout_ms": 600000
+ "render_timeout_ms": 600000,
+ "look_approved": true
 }
