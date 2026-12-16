@@ -117,5 +117,14 @@
     "tiktok": "added to queue/tiktok_manual.md",
     "youtube": "https://youtube.com/shorts/cZTBeDbNcHo",
     "youtube_privacy": "public"
+  },
+  {
+    "reel": "ig-18196326376409426",
+    "variant": "ig",
+    "at": "2026-12-16T06:42:06+00:00",
+    "backfill": true,
+    "youtube": "https://youtube.com/shorts/7S-BzNeXI6Q",
+    "youtube_privacy": "public",
+    "instagram": "https://www.instagram.com/reel/DgxdFsooFY0/"
   }
 ]
