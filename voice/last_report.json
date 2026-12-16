@@ -1,14 +1,14 @@
 {
-  "044-rope-round-earth": {
+  "019-three-doors": {
     "ok": true,
-    "seconds": 48.73,
-    "heard": "16 centimeters. You won't guess what one meter does. Wrap a rope tight around the equator, all 40 ,075 kilometers of it. Add one meter. Lift it evenly, all the way round. How high does it go? Surely thinner than a hair. Nope, it's 16 centimeters. A cat could crawl under it, anywhere on Earth. Here's why. A circle is 2 pi times its radius, so one extra meter adds 1 over 2 pi to the radius, and that's 16 centimeters. The Earth's size never shows up. A football plus one meter? Same 16. The sun? Still 16. William Whiston published a version of this in 1702. Save it, and make a friend guess what one meter does.",
+    "seconds": 50.1,
+    "heard": "Never keep your first door. Hundreds of PhDs got this wrong. Three doors. One hides a car, the other two hide rubber ducks. You pick door one. The host knows where the car is. He opens door three, and it is a duck. Keep door one, or switch to door two. It feels like 50 -50. It isn't. In 1990, Marilyn Vos Savant told her readers to switch. About 10 ,000 wrote in, and most said she was wrong. But your first pick is only right one time in three. The other two times, the car is behind a door you didn't pick, and the host just showed you which one to skip. We ran it 1 ,000 times in code, keeping 1337, switching 1663. Send this to someone who'd keep their first door.",
     "transcribed": true
   },
-  "044-rope-round-earth__B": {
+  "019-three-doors__B": {
     "ok": true,
-    "seconds": 49.17,
-    "heard": "You'll get this wrong. One meter lifts this rope 16 centimeters. Wrap a rope tight around the equator, all 40 ,075 kilometers of it. Add one meter. Lift it evenly, all the way around. How high does it go? Surely thinner than a hair. Nope, it's 16 centimeters. A cat could crawl under it anywhere on Earth. Here's why. A circle is two pi times its radius, so one extra meter adds one over two pi to the radius, and that's 16 centimeters. The Earth's size never shows up. A football plus one meter, same 16. The sun, still 16. William Whiston published a version of this in 1702. Save it and make a friend guess what one meter does.",
+    "seconds": 49.42,
+    "heard": "three doors, one car. Should you switch? Three doors. One hides a car, the other two hide rubber ducks. You pick door one. The host knows where the car is. He opens door three, and it is a duck. Keep door one, or switch to door two. It feels like 50 -50. It isn't. In 1990, Marilyn Vos Savant told her readers to switch. About 10 ,000 wrote in, and most said she was wrong. But your first pick is only right one time in three. The other two times, the car is behind a door you didn't pick, and the host just showed you which one to skip. We ran it a thousand times in code, keeping one 337, switching one 663. Send this to someone who'd keep their first door.",
     "transcribed": true
   }
 }
