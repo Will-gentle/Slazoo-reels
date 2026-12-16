@@ -3,7 +3,7 @@
 python scripts/find_audio.py "curious instrumental" "playful pizzicato" ...
 For trending music plus each search, downloads the preview and measures loudness (LUFS) and singing
 (words Whisper hears in 45 s). Prints a table and writes audio_candidates.json. A good bed under a narrator is
-instrumental (few words) and fits the reel's mood. Put the pick in reel.json: "audio_id", "audio_title", "audio_link", "audio_lufs"."""
+instrumental (few words) and fits the reel's mood. Put the pick in reel.json: "audio_id", "audio_title", "audio_artist", "audio_link", "audio_lufs"."""
 import json, os, re, subprocess, sys, urllib.request, wave
 sys.path.insert(0, os.path.dirname(__file__))
 from post import call, IG_ID, ApiError
@@ -41,7 +41,7 @@ def main():
             segs, _ = model.transcribe(audio, vad_filter=True)
             words = sum(len(s.text.split()) for s in segs if s.no_speech_prob < 0.6)
         rows.append({"audio_id": a["audio_id"], "title": a.get("title"), "artist": a.get("display_artist"), "seconds": round((a.get("duration_in_ms") or 0) / 1000),
-                     "lufs": lufs, "sung_words": words, "query": a["query"], "link": a.get("on_platform_audio_preview_link")})
+                     "lufs": lufs, "sung_words": words, "query": a["query"], "link": a.get("on_platform_audio_preview_link") or f"https://www.instagram.com/reels/audio/{a['audio_id']}/"})
     rows.sort(key=lambda r: (r["sung_words"] is None, r["sung_words"] or 0))
     json.dump(rows, open("audio_candidates.json", "w"), indent=1, ensure_ascii=False)
     for r in rows: print("ROW", json.dumps(r, ensure_ascii=False))
