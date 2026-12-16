@@ -142,5 +142,13 @@
     "tiktok": "added to queue/tiktok_manual.md",
     "youtube": "https://youtube.com/shorts/mSRmluge70c",
     "youtube_privacy": "public"
+  },
+  {
+    "reel": "023-shorter-tonight",
+    "variant": "A",
+    "at": "2026-12-16T21:52:31+00:00",
+    "backfill": true,
+    "youtube": "https://youtube.com/shorts/QwOX9vh2ltQ",
+    "youtube_privacy": "public"
   }
 ]
