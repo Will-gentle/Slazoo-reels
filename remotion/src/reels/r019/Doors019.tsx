@@ -1,14 +1,14 @@
 import React from 'react';
 import {ReelShell, type Shot} from '../../lib/ReelShell';
 import {Title} from '../../lib/type';
-import {findAnchors, wordTime} from '../../lib/timing';
+import {findAnchors, wordTime, type Word} from '../../lib/timing';
 import {snapAll} from '../../lib/beats';
 import {voiceFile, type ReelProps} from '../../lib/reel';
 import {camPath, pop, smoother, type CamKey} from '../../lib/motion';
 import {Cam} from '../../three/camera';
 import {BASE, Cabinet, Car, doorX, Duck, Room, Spot} from './cabinet';
 
-const ANCHORS = ['Three doors', 'You pick', 'The host', 'Keep door', 'It feels', 'In 1990', 'But your', 'The other', 'We ran', 'Send this'];
+const ANCHORS = ['Three doors One hides', 'You pick', 'The host', 'Keep door', 'It feels', 'In 1990', 'But your', 'The other', 'We ran', 'Send this'];
 
 const Scene: React.FC<{t: number; keys: CamKey[]; children: React.ReactNode; bg?: number}> = ({t, keys, children, bg}) => {
 	const c = camPath(keys, t, 0.05);
@@ -24,6 +24,13 @@ const Scene: React.FC<{t: number; keys: CamKey[]; children: React.ReactNode; bg?
 const WIDE: CamKey[] = [{t: 0, pos: [-3.9, 3.0, 15.5], look: [0.0, 0.84, 0], fov: 29}, {t: 0.2, pos: [-3.3, 2.8, 15.2], look: [0.0, 0.84, 0], fov: 29, dur: 2.6}];
 const DUCK: CamKey[] = [{t: 0, pos: [-0.3, 1.75, 8], look: [1.1, 0.64, 0], fov: 30}, {t: 0.2, pos: [0.1, 1.4, 6.3], look: [1.14, 0.56, 0], fov: 30, dur: 2}];
 const CAR: CamKey[] = [{t: 0, pos: [-3.0, 1.9, 9.2], look: [0.25, 0.6, 0.2], fov: 30}, {t: 0.2, pos: [-2.1, 1.5, 7.5], look: [0.16, 0.36, 0.2], fov: 30, dur: 2}];
+/** Whisper splits "1,000" into "1" + ",000" and "50-50" into "50" + "-50": join them for the captions. */
+const joinNumbers = (ws: Word[]) => ws.reduce<Word[]>((out, w) => {
+	if (out.length && /^[,.-]\d/.test(w.w)) out[out.length - 1] = {...out[out.length - 1], w: out[out.length - 1].w + w.w, e: w.e};
+	else out.push(w);
+	return out;
+}, []);
+
 /** Focus locked on a subject point while the camera moves. */
 const track = (keys: CamKey[], sub: number[], bokeh: number, range: number) => (lt: number) => {
 	const p = camPath(keys, lt, 0.05).pos;
@@ -75,7 +82,7 @@ export const Doors019: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 	];
 	return (
 		<ReelShell
-			words={words}
+			words={joinNumbers(words)}
 			voiceSrc={voiceFile(reel, variant)}
 			voiceEnd={voiceEnd}
 			shots={shots}
