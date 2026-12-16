@@ -38,16 +38,17 @@ def caption(item):
 
 LAST_AUDIO = {}
 def pick_audio(item):
-    """A trending track from Instagram's catalogue (licensed for API publishing), long enough for the reel.
-    Rotates through the trending list and avoids repeating the last few tracks."""
-    used = [p.get("audio_id") for p in load("queue/posted.json", [])][-6:]
-    try:
-        res = call("GET", "ig_audio", audio_type="music", user_id=IG_ID).get("audio", [])
-    except ApiError as e:
-        print("Trending audio unavailable:", e); return None
-    secs = float(item.get("seconds") or 50)
-    ok = [a for a in res if (a.get("duration_in_ms") or 0) >= secs * 1000 * 0.6 and a.get("audio_id") not in used]
-    return (ok or res or [None])[0]
+    """The track chosen for this reel (reel.json audio_id, picked with the find-audio workflow and shown to William
+    in the review). No choice means no Instagram track: the copy with the quiet bed is posted instead.
+    William, 16 Dec 2026: a random trending pop song was far too loud and didn't match the reel."""
+    if item.get("audio_id"):
+        return {"audio_id": item["audio_id"], "title": item.get("audio_title", ""), "display_artist": item.get("audio_artist", "")}
+    print("No track chosen for this reel: using the copy with the quiet bed"); return None
+
+def audio_volume(item):
+    """1-100. Sits the music about 20 dB under the -14 LUFS voice, assuming Instagram's slider is linear (it isn't documented)."""
+    lufs = float(item.get("audio_lufs") or -8)  # unknown: assume a loud modern master
+    return max(2, min(12, round(100 * 10 ** ((-34 - lufs) / 20))))
 
 def publish(item, v, trial=False):
     params = dict(media_type="REELS", video_url=video_url(item["reel"], v), caption=caption(item), share_to_feed="true")
@@ -55,7 +56,7 @@ def publish(item, v, trial=False):
     if item.get("ig_audio"):
         a = pick_audio(item)
         if a:
-            params["audio_configuration"] = json.dumps({"audio_id": a["audio_id"], "audio_volume": 20, "video_volume": 100, "should_loop_audio": True})
+            params["audio_configuration"] = json.dumps({"audio_id": a["audio_id"], "audio_volume": audio_volume(item), "video_volume": 100, "should_loop_audio": True})
             LAST_AUDIO.update({"audio_id": a["audio_id"], "audio_title": a.get("title", ""), "audio_artist": a.get("display_artist", "")})
         else:  # no track available: post the copy that already has a music bed
             yt = f"reels/{item['reel']}/render_yt{'' if v == 'A' else '_' + v}.mp4"

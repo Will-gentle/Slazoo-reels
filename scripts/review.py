@@ -43,6 +43,7 @@ for rid, d, qa in todo:
 {('**Hook test** (each goes out as a trial reel to non-followers; the best one then posts to the main grid):' + chr(10) + hooks + chr(10)) if hooks else ''}
 **Voice:** {spec.get('voice', '?')} · **Length:** {secs} s · **QA:** all checks passed ([details]({BLOB}/{d}/qa.md))
 
+{('**Instagram music (quiet, under the voice):** [' + spec.get('audio_title', 'track') + ' · ' + spec.get('audio_artist', '') + '](' + (spec.get('audio_link') or '') + ')' + chr(10)) if spec.get('audio_id') else ''}
 **Caption:**
 > {spec.get('caption', '').replace(chr(10), chr(10) + '> ')}
 

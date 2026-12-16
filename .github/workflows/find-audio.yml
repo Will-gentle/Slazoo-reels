@@ -1,0 +1,25 @@
+name: find-audio
+# Read-only: lists Instagram tracks for a mood, with loudness and whether they have singing. Never posts.
+on:
+  workflow_dispatch:
+    inputs:
+      queries:
+        description: mood searches separated by |, e.g. curious instrumental|playful pizzicato
+        required: true
+permissions: {contents: read}
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: pip install --quiet faster-whisper
+      - env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          QUERIES: ${{ inputs.queries }}
+        run: |
+          IFS='|' read -ra Q <<< "$QUERIES"
+          python scripts/find_audio.py "${Q[@]}"
+      - uses: actions/upload-artifact@v4
+        with: {name: audio-candidates, path: audio_candidates.json}
