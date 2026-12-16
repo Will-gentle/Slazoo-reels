@@ -161,8 +161,8 @@
    "topic": "Maths",
    "fact_check": "Switching wins 2/3; simulate 1,000 games",
    "round": 1,
-   "status": "approved",
-   "reel": null
+   "status": "in_production",
+   "reel": "019-three-doors"
   },
   {
    "id": 22,
@@ -369,7 +369,7 @@
    "topic": "Maths",
    "fact_check": "Gap = 1/(2 pi) m = 15.9 cm",
    "round": 2,
-   "status": "in_production",
+   "status": "made",
    "reel": "044-rope-round-earth"
   },
   {

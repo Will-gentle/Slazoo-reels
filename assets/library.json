@@ -240,6 +240,30 @@
         "measuring_tape_01"
       ],
       "kw": "measuring"
+    },
+    {
+      "name": "covered_car",
+      "polyhaven": [
+        "covered_car"
+      ]
+    },
+    {
+      "name": "rubber_duck",
+      "polyhaven": [
+        "rubber_duck_toy"
+      ]
+    },
+    {
+      "name": "castle_door",
+      "polyhaven": [
+        "large_castle_door"
+      ]
+    },
+    {
+      "name": "postcard_set",
+      "polyhaven": [
+        "postcard_set_01"
+      ]
     }
   ],
   "materials": [

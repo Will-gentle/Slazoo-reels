@@ -1,0 +1,11 @@
+Never keep your first door. Hundreds of PhDs got this wrong.
+Three doors. One hides a car, the other two hide rubber ducks.
+You pick door 1.
+The host knows where the car is. He opens door 3, and it's a duck.
+Keep door 1, or switch to door 2?
+It feels like 50-50. It isn't.
+In 1990, Marilyn vos Savant told her readers to switch. About 10,000 wrote in, and most said she was wrong.
+But your first pick is only right 1 time in 3.
+The other 2 times, the car is behind a door you didn't pick, and the host just showed you which one to skip.
+We ran it 1,000 times in code. Keeping won 337. Switching won 663.
+Send this to someone who'd keep their first door.

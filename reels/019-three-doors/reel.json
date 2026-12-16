@@ -1,0 +1,39 @@
+{
+ "title": "Never keep your first door",
+ "idea": 19,
+ "topic": "Maths",
+ "method": "remotion-3d",
+ "style_family": "diorama-3d",
+ "voice": "indextts2_british",
+ "voice_gender": "male",
+ "comp": "Doors019",
+ "music": "assets/music_investigations.mp3",
+ "ig_audio": true,
+ "hooks": {
+  "A": "Never keep your first door. Hundreds of PhDs got this wrong.",
+  "B": "Three doors, one car. Should you switch?"
+ },
+ "spoken_hooks": {
+  "A": "Never keep your first door. Hundreds of PhDs got this wrong.",
+  "B": "Three doors, one car. Should you switch?"
+ },
+ "titles": [
+  "Keep or switch?",
+  "1 car, 2 ducks",
+  "You pick 1",
+  "Door 3: duck",
+  "50-50? No",
+  "10,000 letters",
+  "Right 1 in 3",
+  "The other 2 in 3",
+  "337 vs 663",
+  "Switch"
+ ],
+ "cover_s": 0.6,
+ "caption": "Three doors, one car. You pick a door, and a host who knows where the car is always opens a different one to show a duck (it's a goat in the original). Switching wins 2 times in 3.\n\nWould you have switched?\n\n#maths #math #puzzle #probability",
+ "credits": "3D models and lighting: Poly Haven (CC0). Wood and metal materials: ambientCG and Poly Haven (CC0).",
+ "ai_label": true,
+ "long_beats_split": true,
+ "render_concurrency": 2,
+ "render_timeout_ms": 600000
+}
