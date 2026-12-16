@@ -126,5 +126,13 @@
     "youtube": "https://youtube.com/shorts/7S-BzNeXI6Q",
     "youtube_privacy": "public",
     "instagram": "https://www.instagram.com/reel/DgxdFsooFY0/"
+  },
+  {
+    "reel": "048-immortal-jellyfish",
+    "variant": "A",
+    "at": "2026-12-16T09:00:45+00:00",
+    "backfill": true,
+    "youtube": "https://youtube.com/shorts/5kS3NKXBkKU",
+    "youtube_privacy": "public"
   }
 ]
