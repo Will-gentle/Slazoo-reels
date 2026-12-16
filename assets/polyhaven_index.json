@@ -21936,6 +21936,28 @@
 "natural light"
 ]
 },
+"purple_foil_room": {
+"name": "Purple Foil Room",
+"tags": [
+"uv light",
+"elevator",
+"stairs",
+"wooden floor",
+"event venue",
+"black curtain",
+"steel pillar",
+"aluminium foil",
+"art gallery",
+"exhibition space",
+"lamp"
+],
+"categories": [
+"indoor",
+"urban",
+"artificial light",
+"high contrast"
+]
+},
 "pylons": {
 "name": "Pylons",
 "tags": [

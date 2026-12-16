@@ -41,6 +41,12 @@
    "source.json",
    "textures"
   ],
+  "castle_door": [
+   "castle_door.gltf",
+   "large_castle_door.bin",
+   "source.json",
+   "textures"
+  ],
   "cat_statue": [
    "cat_statue.gltf",
    "concrete_cat_statue.bin",
@@ -50,6 +56,12 @@
   "chair": [
    "SchoolChair_01.bin",
    "chair.gltf",
+   "source.json",
+   "textures"
+  ],
+  "covered_car": [
+   "covered_car.bin",
+   "covered_car.gltf",
    "source.json",
    "textures"
   ],
@@ -107,6 +119,12 @@
    "textures",
    "yellow_onion.bin"
   ],
+  "postcard_set": [
+   "postcard_set.gltf",
+   "postcard_set_01.bin",
+   "source.json",
+   "textures"
+  ],
   "pottery": [
    "ceramic_vase_01.bin",
    "pottery.gltf",
@@ -116,6 +134,12 @@
   "rock_set": [
    "rock_moss_set_01.bin",
    "rock_set.gltf",
+   "source.json",
+   "textures"
+  ],
+  "rubber_duck": [
+   "rubber_duck.gltf",
+   "rubber_duck_toy.bin",
    "source.json",
    "textures"
   ],
