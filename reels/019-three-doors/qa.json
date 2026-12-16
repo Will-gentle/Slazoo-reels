@@ -27,28 +27,6 @@
     }
   },
   "variants": {
-    "A": {
-      "ok": true,
-      "checks": {
-        "length": {
-          "ok": true,
-          "detail": "51.7 s"
-        },
-        "frames": {
-          "ok": true,
-          "detail": "black none, frozen from none"
-        },
-        "audio": {
-          "ok": true,
-          "detail": "-13.9 LUFS, true peak -2.3 dBTP"
-        },
-        "speech": {
-          "ok": true,
-          "detail": "word error rate 1.4%"
-        }
-      },
-      "seconds": 51.7
-    },
     "B": {
       "ok": true,
       "checks": {
@@ -73,5 +51,5 @@
     }
   },
   "ok": true,
-  "at": "2026-12-16T10:05:30Z"
+  "at": "2026-12-16T11:35:39Z"
 }

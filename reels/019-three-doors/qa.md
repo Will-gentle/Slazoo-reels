@@ -7,12 +7,6 @@
 - ✅ titles: over 6 words: none
 - ✅ facts: sources: 2, numbers not in facts.md: none
 
-## Variant A: PASS
-- ✅ length: 51.7 s
-- ✅ frames: black none, frozen from none
-- ✅ audio: -13.9 LUFS, true peak -2.3 dBTP
-- ✅ speech: word error rate 1.4%
-
 ## Variant B: PASS
 - ✅ length: 51.0 s
 - ✅ frames: black none, frozen from none
