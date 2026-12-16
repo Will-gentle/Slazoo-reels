@@ -4,7 +4,7 @@ python scripts/find_audio.py "curious instrumental" "playful pizzicato" ...
 For trending music plus each search, downloads the preview and measures loudness (LUFS) and singing
 (words Whisper hears in 45 s). Prints a table and writes audio_candidates.json. A good bed under a narrator is
 instrumental (few words) and fits the reel's mood. Put the pick in reel.json: "audio_id", "audio_title", "audio_link", "audio_lufs"."""
-import json, os, re, subprocess, sys, urllib.request
+import json, os, re, subprocess, sys, urllib.request, wave
 sys.path.insert(0, os.path.dirname(__file__))
 from post import call, IG_ID, ApiError
 
@@ -19,6 +19,7 @@ def measure(url, i):
         print("preview failed:", type(e).__name__); return None, None
 
 def main():
+    import numpy as np
     from faster_whisper import WhisperModel
     model = WhisperModel("base", compute_type="int8")
     found = {}
@@ -35,7 +36,9 @@ def main():
         lufs, wav = measure(a["download_url"], i) if a.get("download_url") else (None, None)
         words = None
         if wav:
-            segs, _ = model.transcribe(wav, vad_filter=True)
+            w = wave.open(wav)  # decode ourselves: faster-whisper and the runner's PyAV don't get on
+            audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+            segs, _ = model.transcribe(audio, vad_filter=True)
             words = sum(len(s.text.split()) for s in segs if s.no_speech_prob < 0.6)
         rows.append({"audio_id": a["audio_id"], "title": a.get("title"), "artist": a.get("display_artist"), "seconds": round((a.get("duration_in_ms") or 0) / 1000),
                      "lufs": lufs, "sung_words": words, "query": a["query"], "link": a.get("on_platform_audio_preview_link")})
