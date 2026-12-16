@@ -1,5 +1,24 @@
 # Ready for TikTok (newest first)
 
+## 019-three-doors · Never keep your first door
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/019-three-doors/render_yt_B.mp4)
+
+Caption:
+
+```
+Three doors, one car. You pick a door, and a host who knows where the car is always opens a different one to show a duck (it's a goat in the original). Switching wins 2 times in 3.
+
+Would you have switched?
+
+#maths #math #puzzle #probability
+3D models and lighting: Poly Haven (CC0). Wood and metal materials: ambientCG and Poly Haven (CC0).
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 044-rope-round-earth · One metre lifts a rope round Earth 16 cm
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/044-rope-round-earth/render_yt_B.mp4)
