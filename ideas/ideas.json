@@ -161,8 +161,10 @@
    "topic": "Maths",
    "fact_check": "Switching wins 2/3; simulate 1,000 games",
    "round": 1,
-   "status": "in_production",
-   "reel": "019-three-doors"
+   "status": "made",
+   "reel": "019-three-doors",
+   "voice": "indextts2_british",
+   "style": "diorama-3d"
   },
   {
    "id": 22,
