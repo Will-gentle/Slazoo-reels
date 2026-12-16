@@ -12,6 +12,7 @@ import {HdrLight, KeyLight, modelUrl, nanGuard} from '../../three/assets';
 import {usePBR} from '../../three/pbr';
 import {GLYPHS} from './glyphs';
 
+export const YEL = '#FFD23F';
 export const PITCH = 1.12; // door to door
 export const DOOR = {w: 0.9, h: 2.2, d: 0.09};
 export const BASE = 0.2; // plinth height: floor of the rooms
@@ -47,7 +48,7 @@ export const Block: React.FC<{size: [number, number, number]; at: number[]; r?: 
 			{finish === 'wood' ? (
 				<meshPhysicalMaterial {...wood} color={tint} normalScale={new THREE.Vector2(0.6, 0.6)} clearcoat={0.25} clearcoatRoughness={0.35} />
 			) : finish === 'paint' ? (
-				<meshPhysicalMaterial normalMap={wood.normalMap} roughnessMap={wood.roughnessMap} normalScale={new THREE.Vector2(0.35, 0.35)} color={color ?? '#1d5b5c'} roughness={0.75} clearcoat={0.35} clearcoatRoughness={0.3} />
+				<meshPhysicalMaterial normalMap={wood.normalMap} roughnessMap={wood.roughnessMap} normalScale={new THREE.Vector2(0.35, 0.35)} color={color ?? '#1d5b5c'} roughness={0.72 + 0.05 * ((seed * 7) % 3)} clearcoat={0.12} clearcoatRoughness={0.45} />
 			) : (
 				<meshStandardMaterial color={color ?? '#d9c7a6'} roughness={0.95} />
 			)}
@@ -133,7 +134,7 @@ export const Cabinet: React.FC<{open?: [number, number, number]; glow?: [number,
 };
 
 /** Soft contact shadow (ambient occlusion) that seats an object on its surface. */
-const Contact: React.FC<{at: number[]; w: number; d: number; turn?: number; o?: number}> = ({at, w, d, turn = 0, o = 0.75}) => {
+export const Contact: React.FC<{at: number[]; w: number; d: number; turn?: number; o?: number}> = ({at, w, d, turn = 0, o = 0.75}) => {
 	const tex = useMemo(() => {
 		const c = document.createElement('canvas');
 		c.width = c.height = 128;
@@ -281,6 +282,100 @@ export const Spot: React.FC<{at: number[]; from?: number[]; intensity?: number; 
 	l.target.position.set(at[0], at[1], at[2]);
 	l.target.updateMatrixWorld();
 	return <primitive object={l} />;
+};
+
+
+/** The host's brass key: he knows which door hides the car. */
+export const Key: React.FC<{at: number[]; turn?: number; swing?: number; flat?: boolean}> = ({at, turn = 0, swing = 0, flat = false}) => {
+	const brass = <meshStandardMaterial color="#d9a441" metalness={1} roughness={0.22} envMapIntensity={1.4} />;
+	return (
+		<group position={at as [number, number, number]} rotation={[flat ? -Math.PI / 2 : 0, turn, 0]} scale={0.6}>
+			<group rotation={[0, 0, swing]}>
+				<mesh position={[0, 0.03, 0]} castShadow>
+					<torusGeometry args={[0.062, 0.016, 14, 32]} />
+					{brass}
+				</mesh>
+				<mesh position={[0, -0.17, 0]} castShadow>
+					<cylinderGeometry args={[0.018, 0.018, 0.34, 18]} />
+					{brass}
+				</mesh>
+				{[0, 1].map((k) => (
+					<mesh key={k} position={[0.042, -0.3 + k * 0.07, 0]} castShadow>
+						<boxGeometry args={[0.07, 0.035, 0.016]} />
+						{brass}
+					</mesh>
+				))}
+			</group>
+		</group>
+	);
+};
+
+/** Glowing outline around one door: the viewer's pick, or the door the host rules out. */
+export const DoorMark: React.FC<{i: number; o?: number; color?: string; cross?: number}> = ({i, o = 1, color = YEL, cross = 0}) => {
+	const {w, h} = DOOR, z = DOOR.d / 2 + 0.035, b = 0.022;
+	const bar = (sx: number, sy: number, x: number, y: number) => (
+		<mesh position={[x, y, z]}>
+			<boxGeometry args={[sx, sy, b]} />
+			<meshBasicMaterial color={color} transparent opacity={o} />
+		</mesh>
+	);
+	return (
+		<group position={[doorX(i), BASE + 0.012, 0]}>
+			<pointLight position={[0, h / 2, 0.5]} color={color} intensity={0.5 * o} distance={1.6} decay={2} />
+			{bar(w + b, b, 0, h)}
+			{bar(w + b, b, 0, 0.01)}
+			{bar(b, h, (-w - b) / 2, h / 2)}
+			{bar(b, h, (w + b) / 2, h / 2)}
+			{cross > 0.01 && [1, -1].map((d) => (
+				<mesh key={d} position={[0, h / 2, z]} rotation={[0, 0, d * Math.atan2(h, w)]} scale={[cross, 1, 1]}>
+					<boxGeometry args={[Math.hypot(w, h), b * 1.6, b]} />
+					<meshBasicMaterial color="#ff5a3c" transparent opacity={o} />
+				</mesh>
+			))}
+		</group>
+	);
+};
+
+/** Readers' letters: real postcard models, dealt onto the table as the count climbs. */
+export const Letters: React.FC<{n: number; at: number[]; spread?: number}> = ({n, at, spread = 1.5}) => {
+	const gltf = useLoader(GLTFLoader, modelUrl('postcard_set'));
+	const cards = useMemo(() => {
+		const names = gltf.scene.children.map((c) => c.name).filter((x) => /postcard/.test(x));
+		return new Array(44).fill(0).map((_, i) => {
+			const r = (k: number) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
+			const o = gltf.scene.getObjectByName(names[i % names.length])?.clone(true);
+			if (o) {
+				o.position.set(0, 0, 0);
+				o.rotation.set(0, 0, 0);
+				o.traverse((c) => {
+					const m = c as THREE.Mesh;
+					if (m.isMesh) {
+						m.castShadow = m.receiveShadow = true;
+						m.position.set(0, 0, 0);
+						const k = (m.material as THREE.MeshStandardMaterial).clone();
+						k.map = null; // postcard pictures would read as holiday snaps, not letters
+						k.color.set(i % 7 === 0 ? '#e6dcc6' : '#efe9dc');
+						k.roughness = 0.95;
+						nanGuard(k);
+						m.material = k;
+					}
+				});
+			}
+			// a loose heap: mostly flat, a few leaning
+			return {o, x: (r(1) - 0.5) * spread * 1.8, z: (r(2) - 0.5) * spread, y: 0.0045 * i, rot: r(3) * Math.PI * 2, tilt: (r(4) - 0.5) * 0.25};
+		});
+	}, [gltf, spread]);
+	return (
+		<group position={at as [number, number, number]}>
+			{cards.map((c, i) =>
+				c.o && i / cards.length < n ? (
+					<group key={i} position={[c.x, c.y, c.z]} rotation={[c.tilt, c.rot, c.tilt * 0.6]} scale={1.25}>
+						<primitive object={c.o} />
+					</group>
+				) : null,
+			)}
+		</group>
+	);
 };
 
 /** Table, room and lights. */

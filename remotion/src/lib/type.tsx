@@ -44,7 +44,7 @@ export const Readout: React.FC<{value: string; label: string; at: number; until:
 	const b = (s: React.CSSProperties) => <div style={{position: 'absolute', width: 26, height: 26, borderColor: 'rgba(255,255,255,0.55)', borderStyle: 'solid', borderWidth: 0, ...s}} />;
 	return (
 		<div style={{position: 'absolute', top, left: 90, opacity: p * out, transform: `translateY(${(1 - p) * 20}px)`}}>
-			<div style={{position: 'relative', padding: '22px 34px 18px 30px', background: 'rgba(6,10,20,0.35)', backdropFilter: 'blur(6px)'}}>
+			<div style={{position: 'relative', padding: '22px 34px 18px 30px', background: 'rgba(6,10,20,0.62)'}}>
 				{b({left: 0, top: 0, borderLeftWidth: 3, borderTopWidth: 3})}
 				{b({right: 0, top: 0, borderRightWidth: 3, borderTopWidth: 3})}
 				{b({left: 0, bottom: 0, borderLeftWidth: 3, borderBottomWidth: 3})}
