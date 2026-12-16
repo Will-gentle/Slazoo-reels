@@ -40,8 +40,10 @@ const track = (keys: CamKey[], sub: number[], bokeh: number, range: number) => (
 /** LOOK-CHECK STAGE: the three hero shots are final; the other beats hold on the hook set-up until William approves the look. */
 export const Doors019: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, beats, music}) => {
 	const raw = findAnchors(words, ANCHORS);
-	const [aDoors, aPick, aHost, aKeep, , , , , aRan] = snapAll(raw, beats, 0, 0.12);
+	const [aDoors, aPick, aHost, aKeepWord, , , , , aRan] = snapAll(raw, beats, 0, 0.12);
+	const aKeep = aKeepWord + 0.55; // hold on the duck a moment: the next line starts right after it
 	const aDuck = wordTime(words, 'duck', aHost);
+	const aSwitch = wordTime(words, 'switch', aRan); // "Switch, and you win 663"
 	const end = voiceEnd + 0.35;
 	const wide = (lt: number) => (
 		<Scene t={lt} keys={WIDE}>
@@ -64,10 +66,10 @@ export const Doors019: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 			),
 			lens: track(DUCK, [doorX(2), 0.8, 0], 4.5, 1),
 		},
-		{start: aKeep, end: aRan, render: (lt) => wide(lt)},
+		{start: aKeep, end: aSwitch, render: (lt) => wide(lt)},
 		// the car rolls out of door 2
 		{
-			start: aRan,
+			start: aSwitch,
 			end: end + 3,
 			render: (lt) => (
 				<Scene t={lt} keys={CAR}>
@@ -94,7 +96,7 @@ export const Doors019: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 					<div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(8,5,4,0.62) 0%, rgba(8,5,4,0.4) 22%, rgba(8,5,4,0) 36%)'}} />
 					<Title kicker="3 DOORS, 1 CAR" text="Switch?" at={0} until={aDoors} size={140} />
 					<Title kicker="DOOR 3" text="A duck" at={aDuck - 0.1} until={aKeep} size={130} />
-					<Title kicker="1,000 GAMES: KEEP 337" text="Switch 663" at={aRan + 0.6} until={end} />
+					<Title kicker="1,000 GAMES: KEEP 337" text="Switch 663" at={aSwitch + 0.9} until={end} />
 				</>
 			}
 		/>
