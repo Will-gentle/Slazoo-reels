@@ -15,6 +15,7 @@ import {Mammoth053} from './reels/r053/Mammoth053';
 import {Choice036} from './reels/r036/Choice036';
 import {Fold015} from './reels/r015/Fold015';
 import {Rope044} from './reels/r044/Rope044';
+import {Doors019} from './reels/r019/Doors019';
 import {Beam029} from './reels/r029/Beam029';
 import {Flask056} from './reels/r056/Flask056';
 
@@ -44,6 +45,9 @@ export const RemotionRoot: React.FC = () => (
 		calculateMetadata={reelMetadata} />
 	<Composition id="Rope044" component={Rope044} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '044-rope-round-earth', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_investigations.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata} />
+	<Composition id="Doors019" component={Doors019} width={1080} height={1920} fps={30} durationInFrames={300}
+		defaultProps={{reel: '019-three-doors', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_investigations.mp3'} as ReelProps}
 		calculateMetadata={reelMetadata} />
 	<Composition id="Fold015" component={Fold015} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '015-paper-12-folds', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_hyperfun.mp3'} as ReelProps}

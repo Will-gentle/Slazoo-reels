@@ -42,7 +42,9 @@ export const ReelShell: React.FC<{
 	sfx?: Sfx[];
 	music?: Music;
 	grade?: Grade;
-}> = ({words, voiceSrc, voiceEnd, shots, overlays, leaks = [], sfx = [], music: musicIn, grade = {}}) => {
+	/** MSAA samples for the post stack (0 = off, as in reels before 019). */
+	msaa?: number;
+}> = ({words, voiceSrc, voiceEnd, shots, overlays, leaks = [], sfx = [], music: musicIn, grade = {}, msaa = 0}) => {
 	// William, 14 Dec 2026: Instagram gets a trending track attached at publish time, so those renders carry voice + SFX only
 	const music = (getInputProps() as {ig_audio?: boolean}).ig_audio ? undefined : musicIn;
 	const frame = useCurrentFrame();
@@ -58,7 +60,7 @@ export const ReelShell: React.FC<{
 			<ThreeCanvas width={width} height={height} shadows gl={{antialias: true}} camera={{fov: 40, near: 0.05, far: 5000, position: [0, 0, 5]}}>
 				<ambientLight intensity={0.05} />
 				{active.render(t - active.start, active.end - active.start)}
-				<EffectComposer multisampling={0}>
+				<EffectComposer multisampling={msaa}>
 					{lens && lens.bokeh > 0.01 ? <DepthOfField focusDistance={lens.focus} focusRange={lens.range ?? Math.max(0.25, lens.focus * 0.18)} bokehScale={lens.bokeh} resolutionScale={0.75} /> : <></>}
 					<Bloom mipmapBlur intensity={grade.bloom ?? 1.1} luminanceThreshold={grade.threshold ?? 0.82} luminanceSmoothing={0.2} radius={0.78} />
 					<ChromaticAberration offset={new THREE.Vector2(0.0007, 0.0005)} radialModulation modulationOffset={0.35} />
