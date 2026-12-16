@@ -113,7 +113,7 @@ export const Doors019: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 		{
 			start: aOpens,
 			end: aShow,
-			render: (lt) => set(lt, DUCK, [0, 0, pop(lt, aDuck - aOpens - 0.25) * 0.95], [0.3, 0.3, 1.2], <Duck at={[doorX(2), BASE, -0.35]} s={3} turn={-0.3} />, kicks(lt, [aDuck - aOpens + 0.12], 0.015)),
+			render: (lt) => set(lt, DUCK, [0, 0, pop(lt, aDuck - aOpens - 0.25) * 0.95], [0.3, 0.3, 1.2], <Duck at={[doorX(2), BASE, -0.75 + 0.4 * smoother((lt - (aDuck - aOpens - 0.1)) / 0.45)]} s={3} turn={-0.3} />, kicks(lt, [aDuck - aOpens + 0.12], 0.015)),
 			lens: track(DUCK, [doorX(2), 0.8, 0], 4.5, 1),
 		},
 		// keep door 1, or switch to door 2?
@@ -127,14 +127,14 @@ export const Doors019: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 		{
 			start: aFeels,
 			end: aIsnt,
-			render: (lt) => set(lt, ONE, [0, 0, 0.95], [0.2, 0.2, 0.9], <><DoorMark i={0} o={0.35} /><DoorMark i={1} o={0.35} color="#7ee0c8" /></>),
+			render: (lt) => set(lt, ONE, [0, 0, 0.95], [0.2, 0.2, 0.9], <><DoorMark i={0} o={0.35} /><DoorMark i={1} o={0.35} color="#7ee0c8" /><Duck at={[doorX(2), BASE, -0.35]} s={3} turn={-0.3} /></>),
 			lens: track(ONE, [doorX(0), 1.1, 0], 4, 1.4),
 		},
 		// it isn't
 		{
 			start: aIsnt,
 			end: a1990,
-			render: (lt) => set(lt, TWO, [0, 0, 0.95], [0.2, 0.2, 0.9], <DoorMark i={1} o={pop(lt, 0.05)} color="#7ee0c8" />, kicks(lt, [0.1], 0.02)),
+			render: (lt) => set(lt, TWO, [0, 0, 0.95], [0.2, 0.2, 0.9], <><DoorMark i={1} o={pop(lt, 0.05)} color="#7ee0c8" /><Duck at={[doorX(2), BASE, -0.35]} s={3} turn={-0.3} /></>, kicks(lt, [0.1], 0.02)),
 			lens: track(TWO, [doorX(1), 1.1, 0], 4, 1.4),
 		},
 		// 1990: her column, one card on the table
@@ -205,14 +205,14 @@ export const Doors019: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 		{
 			start: aKeep,
 			end: aSwitch,
-			render: (lt) => set(lt, KEPT, [pop(lt, 0.25) * 0.95, 0, 0.95], [1.2, 0.2, 0.6], <><Duck at={[doorX(0), BASE, -0.4]} s={3} turn={0.4} /><Duck at={[doorX(2), BASE, -0.35]} s={3} turn={-0.3} /><DoorMark i={0} o={0.5} /></>, kicks(lt, [0.42], 0.015)),
+			render: (lt) => set(lt, KEPT, [pop(lt, 0.25) * 0.95, 0, 0.95], [1.2, 0.2, 0.6], <><Duck at={[doorX(0), BASE, -0.8 + 0.4 * smoother((lt - 0.4) / 0.45)]} s={3} turn={0.4} /><Duck at={[doorX(2), BASE, -0.35]} s={3} turn={-0.3} /><DoorMark i={0} o={0.5} /></>, kicks(lt, [0.42], 0.015)),
 			lens: track(KEPT, [doorX(0), 0.8, 0], 4.5, 1.1),
 		},
 		// switch: 663, the car
 		{
 			start: aSwitch,
 			end: aSend,
-			render: (lt) => set(lt, CAR, [0.9, pop(lt, 0.2) * 0.98, 0.95], [0.4, 1.5, 0.6], <><Car at={[doorX(1), BASE, -0.85 + 0.42 * smoother(lt / 1.6)]} /><Duck at={[doorX(2), BASE, -0.35]} s={3} turn={-0.3} /><Spot at={[doorX(1), 0.5, 0.2]} /></>, kicks(lt, [0.35], 0.02)),
+			render: (lt) => set(lt, CAR, [0.9, pop(lt, 0.2) * 0.98, 0.95], [0.4, 1.5, 0.6], <><Car at={[doorX(1), BASE, -0.85 + 0.42 * smoother(lt / 1.6)]} /><Duck at={[doorX(2), BASE, -0.35]} s={3} turn={-0.3} /><Duck at={[doorX(0), BASE, -0.4]} s={3} turn={0.4} /><Spot at={[doorX(1), 0.5, 0.2]} /></>, kicks(lt, [0.35], 0.02)),
 			lens: track(CAR, [doorX(1), 0.5, 0.5], 4.5, 1.3),
 		},
 		// send this to someone

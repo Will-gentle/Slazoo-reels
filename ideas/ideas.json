@@ -546,7 +546,6 @@
   "chatterbox_deep",
   "chatterbox_turbo_deep",
   "indextts2_deep",
-  "indextts2_british",
   "orpheus_dan",
   "orpheus_zac",
   "orpheus_tara"
@@ -558,5 +557,8 @@
   "macro-material": "extreme close-ups of physical materials and simulations, shallow depth of field",
   "blueprint": "technical line-art and diagrams that build themselves, glowing on dark",
   "archival-doc": "documentary look: maps, period-style photo treatments, paper textures, kinetic type"
+ },
+ "rejected_voices": {
+  "indextts2_british": "William, 16 Dec 2026: really bad, never use again (voice 18)"
  }
 }

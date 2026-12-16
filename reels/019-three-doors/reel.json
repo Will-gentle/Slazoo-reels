@@ -36,5 +36,6 @@
  "long_beats_split": true,
  "render_concurrency": 2,
  "render_timeout_ms": 600000,
- "look_approved": true
+ "look_approved": true,
+ "preferred_hook": "B"
 }
