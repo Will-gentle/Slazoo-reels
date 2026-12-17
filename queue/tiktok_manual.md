@@ -1,5 +1,26 @@
 # Ready for TikTok (newest first)
 
+## 043-first-digit · The first digit gives it away
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/043-first-digit/render_yt.mp4)
+
+Caption:
+
+```
+In many real lists of numbers, about 30% start with a 1 and under 5% start with a 9. It's called Benford's law, and auditors can use it to spot lists worth a closer look.
+
+It doesn't prove fraud, and it doesn't work for everything (heights and phone numbers break it). The Arizona case is a famous textbook example, not one it solved.
+
+Try it on your bank statement. What did you get?
+
+#maths #math #statistics #science
+3D models and lighting: Poly Haven (CC0). Metal and paper materials: ambientCG (CC0).
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 019-three-doors · Never keep your first door
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/019-three-doors/render_yt_B.mp4)
