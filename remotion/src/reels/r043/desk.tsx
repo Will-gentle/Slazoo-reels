@@ -6,6 +6,7 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {SVGLoader} from 'three/examples/jsm/loaders/SVGLoader.js';
 import {useLoader} from '@react-three/fiber';
+import {staticFile} from 'remotion';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {HdrLight, Model, modelUrl, nanGuard} from '../../three/assets';
 import {usePBR} from '../../three/pbr';
@@ -95,7 +96,7 @@ const useCoin = () =>
 	}, []);
 
 /** A stack of `count` coins; `grow` 0..1 drops them on one at a time. */
-export const Stack: React.FC<{count: number; at: number[]; seed?: number; grow?: number; color?: string}> = ({count, at, seed = 0, grow = 1, color = '#d8a647'}) => {
+export const Stack: React.FC<{count: number; at: number[]; seed?: number; grow?: number; color?: string; hop?: number}> = ({count, at, seed = 0, grow = 1, hop = 0.5, color = '#d8a647'}) => {
 	const {g, n} = useCoin();
 	const brushed = usePBR('acg_metal_brushed', 2);
 	const shown = grow * count;
@@ -103,7 +104,7 @@ export const Stack: React.FC<{count: number; at: number[]; seed?: number; grow?:
 		<group position={at as [number, number, number]}>
 			{new Array(count).fill(0).map((_, i) => {
 				if (i >= shown) return null;
-				const fall = Math.max(0, 1 - (shown - i)) ** 2 * 0.5;
+				const fall = Math.max(0, 1 - (shown - i)) ** 2 * hop;
 				const dx = (hash(i, seed) - 0.5) * 0.02, dz = (hash(i, seed + 9) - 0.5) * 0.02;
 				const tone = new THREE.Color(color).multiplyScalar(0.78 + 0.34 * hash(i, seed + 4));
 				return (
@@ -207,11 +208,12 @@ const useTape = (from: number, rows: number, mark: number) =>
 	}, [from, rows, mark]);
 
 /** The tape as a ribbon along a curve: path points are [y, z] pairs (it runs towards the camera), width along x. */
-export const Tape: React.FC<{path: number[][]; at?: number[]; width?: number; from?: number; rows?: number; mark?: number; turn?: number; curl?: number; phase?: number}> = ({path, at = [0, 0, 0], width = 0.8, from = 10, rows = 24, mark = 99, turn = 0, curl = 0.03, phase = 0}) => {
+export const Tape: React.FC<{path: number[][]; at?: number[]; width?: number; from?: number; rows?: number; mark?: number; turn?: number; curl?: number; phase?: number; show?: number}> = ({path, at = [0, 0, 0], width = 0.8, from = 10, rows = 24, mark = 99, turn = 0, curl = 0.03, phase = 0, show = rows}) => {
 	const map = useTape(from, rows, mark);
 	// `phase` feeds the paper through by that many rows (the tape prints and scrolls)
 	map.wrapT = THREE.RepeatWrapping;
-	map.offset.y = phase / rows;
+	map.repeat.y = show / rows; // `show` rows fit along the ribbon, however long the roll is
+	map.offset.y = 1 - show / rows + phase / rows;
 	const paper = usePBR('acg_paper', [1, 4]);
 	const geo = useMemo(() => {
 		const cv = new THREE.CatmullRomCurve3(path.map(([y, z]) => new THREE.Vector3(0, y, z)), false, 'centripetal');
@@ -246,7 +248,7 @@ export const Tape: React.FC<{path: number[][]; at?: number[]; width?: number; fr
 };
 
 /** A cheque: only the first digit is legible, everything else is blacked out (we don't have or invent the real ones). */
-const chequeTexture = (digit: number, seed: number, ring: boolean) => {
+const chequeTexture = (digit: number, seed: number, ring: number) => {
 	const W = 1400, H = 620;
 	const c = document.createElement('canvas');
 	c.width = W;
@@ -354,10 +356,10 @@ const chequeTexture = (digit: number, seed: number, ring: boolean) => {
 	x.stroke();
 	x.fillStyle = ink;
 	x.fillRect(850, 526, 470, 2);
-	if (ring) {
+	if (ring > 0) {
 		// one pencil loop per cheque, each a different size, tilt and overshoot, round the digit only
 		const a0 = -2.4 + 1.6 * hash(seed, 21), rx = 62 + 8 * hash(seed, 22), ry = 88 + 14 * hash(seed, 23), tilt = 0.35 * (hash(seed, 24) - 0.5), turns = 1.08 + 0.16 * hash(seed, 25);
-		for (let i = 0; i < 90; i++) {
+		for (let i = 0; i < 90 * ring; i++) {
 			const at = (k: number) => {
 				const q = k / 90, a = a0 + q * turns * Math.PI * 2, r = 0.94 + 0.13 * q + 0.04 * Math.sin(a * 2 + seed);
 				const u = rx * r * Math.cos(a), v = ry * r * Math.sin(a);
@@ -378,8 +380,9 @@ const chequeTexture = (digit: number, seed: number, ring: boolean) => {
 };
 
 export const DIGITS = [8, 9, 7, 9, 8, 9, 8, 7, 9, 8, 1, 9, 8, 7, 9, 8, 9, 3, 9, 8, 7, 9, 8]; // 21 of 23 = 91% ("over 90%")
-export const Cheque: React.FC<{i: number; at: number[]; turn?: number; ring?: boolean; bend?: number; tilt?: number; w?: number}> = ({i, at, turn = 0, ring = false, bend = 0.05, tilt = 0, w = 1.75}) => {
-	const map = useMemo(() => chequeTexture(DIGITS[i % 23], i, ring), [i, ring]);
+export const Cheque: React.FC<{i: number; at: number[]; turn?: number; ring?: boolean | number; bend?: number; tilt?: number; w?: number}> = ({i, at, turn = 0, ring = false, bend = 0.05, tilt = 0, w = 1.75}) => {
+	const drawn = Math.round(Number(ring) * 15) / 15; // the ring can draw itself on (15 steps)
+	const map = useMemo(() => chequeTexture(DIGITS[i % 23], i, drawn), [i, drawn]);
 	const paper = usePBR('acg_paper', [2, 1]);
 	const geo = useMemo(() => {
 		const g = new THREE.PlaneGeometry(w, w * (620 / 1400), 96, 24);
@@ -419,6 +422,61 @@ export const Pen: React.FC<{node?: string; at: number[]; turn?: number; s?: numb
 	return (
 		<group position={at as [number, number, number]} rotation={[0, turn, 0]} scale={s}>
 			<primitive object={o} />
+		</group>
+	);
+};
+
+/** A desk globe: NASA-based Earth map on a glossy ball, brass meridian ring and turned base. */
+export const Globe: React.FC<{at: number[]; spin?: number; r?: number}> = ({at, spin = 0, r = 0.95}) => {
+	const [day, nor] = useLoader(THREE.TextureLoader, [staticFile('assets/earth_day.jpg'), staticFile('assets/earth_normal.jpg')]);
+	const map = useMemo(() => {
+		const t = day.clone();
+		t.colorSpace = THREE.SRGBColorSpace;
+		t.anisotropy = 16;
+		t.needsUpdate = true;
+		return t;
+	}, [day]);
+	const base = useMemo(() => new THREE.LatheGeometry([[0, 0], [0.62, 0], [0.64, 0.04], [0.6, 0.09], [0.4, 0.13], [0.16, 0.2], [0.09, 0.32], [0.12, 0.4], [0.07, 0.47], [0, 0.48]].map(([x, y]) => new THREE.Vector2(x, y)), 64), []);
+	const cy = r * 1.08 + 0.46;
+	return (
+		<group position={at as [number, number, number]}>
+			<mesh geometry={base} castShadow receiveShadow><Brass /></mesh>
+			<group position={[0, cy, 0]} rotation={[0, 0, -0.41]}>
+				<mesh rotation={[0, spin, 0]} castShadow receiveShadow>
+					<sphereGeometry args={[r, 96, 64]} />
+					<meshPhysicalMaterial map={map} normalMap={nor} normalScale={new THREE.Vector2(1.4, 1.4)} color="#fff0d8" roughness={0.55} clearcoat={0.5} clearcoatRoughness={0.25} envMapIntensity={1.2} />
+				</mesh>
+				<mesh castShadow><torusGeometry args={[r * 1.08, 0.028, 20, 120]} /><Brass /></mesh>
+				{[1, -1].map((d) => <mesh key={d} position={[0, d * r * 1.05, 0]} castShadow><cylinderGeometry args={[0.04, 0.04, 0.14, 24]} /><Brass /></mesh>)}
+			</group>
+			<Contact at={[0, 0.002, 0]} w={1.9} d={1.9} o={0.85} />
+		</group>
+	);
+};
+
+/** A growth ruler, 1 to 10, running away from the camera. Each step is as long as steady growth spends on that
+ * first digit: log10(1 + 1/d), so "1" takes 30% of it. `p` 0..1 is how far the marker coin has travelled. */
+export const RULER = 4.5;
+export const Ruler: React.FC<{z0?: number; x?: number; p: number}> = ({z0 = 1.15, x = 0.1, p}) => {
+	const {g, n} = useCoin();
+	const lead = Math.min(9, Math.floor(10 ** Math.min(0.9999, p)));
+	return (
+		<group position={[x, 0, z0]}>
+			{[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => {
+				const a = Math.log10(d) * RULER, b = Math.log10(d + 1) * RULER, on = d === lead;
+				return (
+					<React.Fragment key={d}>
+						<mesh position={[0, 0.03, -(a + b) / 2]} castShadow receiveShadow>
+							<boxGeometry args={[0.62, 0.06, b - a - 0.025]} />
+							<meshPhysicalMaterial color={on ? '#f0b92c' : d % 2 ? '#d8ccb2' : '#b3a487'} roughness={0.45} clearcoat={0.35} clearcoatRoughness={0.3} emissive={on ? '#c98a10' : '#000'} emissiveIntensity={0.35} />
+						</mesh>
+						<Numeral n={d} at={[-0.48, 0.005, -a - 0.1]} h={d === 1 ? 0.34 : 0.26 - d * 0.008} turn={0.15} color={on ? '#ffd65c' : '#d9cdb4'} />
+					</React.Fragment>
+				);
+			})}
+			<mesh geometry={g} position={[0.02, 0.06 + COIN.r, -p * RULER]} rotation={[-p * 30, 0, Math.PI / 2]} castShadow>
+				<meshPhysicalMaterial color="#e6b045" metalness={1} roughness={0.32} normalMap={n} normalScale={new THREE.Vector2(0.5, 0.5)} envMapIntensity={2.6} />
+			</mesh>
 		</group>
 	);
 };
