@@ -105,3 +105,15 @@ taken_at,reel,media_id,hours_live,views,reach,likes,comments,shares,saved,total_
 2026-12-17T06:00Z,012-leidenfrost,18120085220112837,39.6,161,139,3,0,0,0,3,12962,remotion-3d,orpheus_zac,Everyday physics,main,B,macro-material
 2026-12-17T06:00Z,044-rope-round-earth,18024349478739559,34.9,1283,1088,18,0,0,2,20,17916,remotion-3d,maya_female_energetic,Maths,main,B,studio-3d
 2026-12-17T06:00Z,019-three-doors,17947946019091917,9.8,153,138,4,0,0,0,4,11602,remotion-3d,indextts2_british,Maths,main,B,diorama-3d
+2026-12-17T13:19Z,001-sun-vanished,18122876432107218,137.4,200,155,4,0,2,0,6,20761,remotion-3d,maya_deep_deadpan_polished,space,main,A,cinematic-3d
+2026-12-17T13:19Z,048-immortal-jellyfish,18114603755351900,125.7,158,134,5,0,0,0,5,13360,remotion,chatterbox_deep,Biology,main,A,illustrated
+2026-12-17T13:19Z,023-shorter-tonight,18149479474510400,123.4,1665,1315,21,0,3,2,26,15574,remotion,indextts2_british,Brain and body,main,A,blueprint
+2026-12-17T13:19Z,033-hot-water-freezes,18069751829755733,122.3,1453,1216,26,2,3,2,33,21255,remotion,maya_deep_deadpan,Everyday physics,main,A,macro-material
+2026-12-17T13:19Z,053-mammoths-pyramids,18010144667793339,71.7,747,631,17,0,1,1,19,16092,remotion-3d,chatterbox_default,History,main,A,cinematic-3d
+2026-12-17T13:19Z,029-head-in-beam,18042550007854096,69.9,133,112,5,0,0,0,5,12033,remotion-3d,orpheus_tara,Strange science stories,main,A,cinematic-3d
+2026-12-17T13:19Z,036-brain-decides-first,17924550495459878,68.3,119,104,2,0,0,0,2,7643,remotion-3d,chatterbox_turbo_deep,Psychology,main,A,archival-doc
+2026-12-17T13:19Z,015-paper-12-folds,18060243755816346,66.6,1630,1238,46,5,0,0,51,31459,remotion-3d,indextts2_deep,Maths,main,A,macro-material
+2026-12-17T13:19Z,056-space-flask,18111574225966083,50.2,311,253,4,0,0,0,4,16952,remotion-3d,orpheus_dan,"Physics, tech",main,A,illustrated
+2026-12-17T13:19Z,012-leidenfrost,18120085220112837,46.9,161,139,3,0,0,0,3,12962,remotion-3d,orpheus_zac,Everyday physics,main,B,macro-material
+2026-12-17T13:19Z,044-rope-round-earth,18024349478739559,42.2,1283,1088,18,0,0,2,20,17916,remotion-3d,maya_female_energetic,Maths,main,B,studio-3d
+2026-12-17T13:19Z,019-three-doors,17947946019091917,17.1,162,146,4,0,0,0,4,11508,remotion-3d,indextts2_british,Maths,main,B,diorama-3d
