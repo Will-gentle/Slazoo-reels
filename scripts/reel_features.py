@@ -41,7 +41,7 @@ for m in media:
             vid = wav = "/tmp/r.mp4"; urllib.request.urlretrieve(m["media_url"], vid)
             if whisper is None:
                 from faster_whisper import WhisperModel; whisper = WhisperModel("small.en", compute_type="int8")
-            words = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)} for g in whisper.transcribe(vid, word_timestamps=True)[0] for w in g.words]
+            words = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)} for g in whisper.transcribe(pcm(vid, 16000), word_timestamps=True)[0] for w in g.words]
         json.dump(words, open(f"stats/deep/words/{key}.json", "w"))
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", vid], capture_output=True, text=True).stdout)
         cap = m.get("caption") or ""

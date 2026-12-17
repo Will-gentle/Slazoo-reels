@@ -1,0 +1,30 @@
+name: hourly-stats
+# Read-only: how fast each reel gains views, hour by hour, on Instagram and YouTube.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 * * * *"
+permissions: {contents: write}
+concurrency: {group: hourly-stats}
+jobs:
+  hourly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            queue
+            stats
+      - run: python scripts/hourly.py
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - run: |
+          git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
+          git add stats/hourly.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "Hourly views" && git pull --rebase && git push
