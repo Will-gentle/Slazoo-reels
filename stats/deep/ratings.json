@@ -1,0 +1,175 @@
+{
+ "_note": "Script ratings 1-5, mean of two raters who saw only the transcript, never the views (17 Dec 2026). Rate new reels the same way before they post.",
+ "ratings": {
+  "ig-18086840033765287": {
+   "everyday": 5.0,
+   "personal": 3.0,
+   "tryable": 4.5,
+   "surprise": 4.5,
+   "hook_clarity": 5.0,
+   "early_payoff": 5.0,
+   "density": 3.5,
+   "story": 1.0
+  },
+  "015-paper-12-folds": {
+   "everyday": 5.0,
+   "personal": 2.0,
+   "tryable": 4.5,
+   "surprise": 4.0,
+   "hook_clarity": 5.0,
+   "early_payoff": 4.5,
+   "density": 3.0,
+   "story": 5.0
+  },
+  "023-shorter-tonight": {
+   "everyday": 5.0,
+   "personal": 5.0,
+   "tryable": 4.0,
+   "surprise": 4.0,
+   "hook_clarity": 3.0,
+   "early_payoff": 5.0,
+   "density": 3.5,
+   "story": 2.0
+  },
+  "033-hot-water-freezes": {
+   "everyday": 4.0,
+   "personal": 1.0,
+   "tryable": 4.0,
+   "surprise": 5.0,
+   "hook_clarity": 3.0,
+   "early_payoff": 5.0,
+   "density": 2.5,
+   "story": 4.0
+  },
+  "012-leidenfrost": {
+   "everyday": 5.0,
+   "personal": 2.0,
+   "tryable": 5.0,
+   "surprise": 5.0,
+   "hook_clarity": 2.0,
+   "early_payoff": 3.5,
+   "density": 4.0,
+   "story": 2.0
+  },
+  "044-rope-round-earth": {
+   "everyday": 2.0,
+   "personal": 1.0,
+   "tryable": 2.0,
+   "surprise": 5.0,
+   "hook_clarity": 2.0,
+   "early_payoff": 5.0,
+   "density": 4.0,
+   "story": 1.0
+  },
+  "029-head-in-beam": {
+   "everyday": 1.0,
+   "personal": 1.0,
+   "tryable": 1.0,
+   "surprise": 5.0,
+   "hook_clarity": 2.5,
+   "early_payoff": 5.0,
+   "density": 4.0,
+   "story": 5.0
+  },
+  "019-three-doors": {
+   "everyday": 2.0,
+   "personal": 2.0,
+   "tryable": 4.0,
+   "surprise": 5.0,
+   "hook_clarity": 3.5,
+   "early_payoff": 2.0,
+   "density": 4.0,
+   "story": 2.0
+  },
+  "036-brain-decides-first": {
+   "everyday": 4.0,
+   "personal": 5.0,
+   "tryable": 1.0,
+   "surprise": 5.0,
+   "hook_clarity": 4.0,
+   "early_payoff": 4.5,
+   "density": 2.5,
+   "story": 2.0
+  },
+  "001-sun-vanished": {
+   "everyday": 2.0,
+   "personal": 2.0,
+   "tryable": 1.0,
+   "surprise": 3.0,
+   "hook_clarity": 5.0,
+   "early_payoff": 3.5,
+   "density": 4.0,
+   "story": 2.0
+  },
+  "ig-18437311546150126": {
+   "everyday": 4.0,
+   "personal": 3.5,
+   "tryable": 4.5,
+   "surprise": 4.5,
+   "hook_clarity": 5.0,
+   "early_payoff": 3.5,
+   "density": 4.0,
+   "story": 1.0
+  },
+  "048-immortal-jellyfish": {
+   "everyday": 1.0,
+   "personal": 1.0,
+   "tryable": 1.0,
+   "surprise": 5.0,
+   "hook_clarity": 5.0,
+   "early_payoff": 5.0,
+   "density": 2.0,
+   "story": 1.0
+  },
+  "ig-17895511062457089": {
+   "everyday": 5.0,
+   "personal": 4.0,
+   "tryable": 4.5,
+   "surprise": 4.5,
+   "hook_clarity": 5.0,
+   "early_payoff": 5.0,
+   "density": 3.5,
+   "story": 1.0
+  },
+  "ig-18196326376409426": {
+   "everyday": 3.0,
+   "personal": 2.0,
+   "tryable": 1.0,
+   "surprise": 4.0,
+   "hook_clarity": 5.0,
+   "early_payoff": 5.0,
+   "density": 5.0,
+   "story": 1.0
+  },
+  "056-space-flask": {
+   "everyday": 3.0,
+   "personal": 2.0,
+   "tryable": 1.0,
+   "surprise": 4.0,
+   "hook_clarity": 4.0,
+   "early_payoff": 5.0,
+   "density": 3.0,
+   "story": 2.0
+  },
+  "053-mammoths-pyramids": {
+   "everyday": 1.0,
+   "personal": 2.0,
+   "tryable": 1.0,
+   "surprise": 4.0,
+   "hook_clarity": 3.5,
+   "early_payoff": 4.0,
+   "density": 4.0,
+   "story": 3.0
+  },
+  "043-first-digit": {
+   "everyday": 3.0,
+   "personal": 3.0,
+   "tryable": 3.5,
+   "surprise": 4.0,
+   "hook_clarity": 3.5,
+   "early_payoff": 3.0,
+   "density": 5.0,
+   "story": 2.0
+  }
+ }
+}
