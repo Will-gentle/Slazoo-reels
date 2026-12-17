@@ -2,13 +2,13 @@
   "043-first-digit": {
     "ok": true,
     "seconds": 69.61,
-    "heard": "Faked your expenses? The first digit could give you away. Take the size of every country on Earth, and look at just the first digit. You'd think 1 to 9 get an equal share. They don't. About 30 % start with a 1. Under 5 % start with a 9. We doubled a number a thousand times in code to check, and 301 of the answers started with a 1. Here's why. Going from 100 to 200 means doubling, but 900 to 1000 takes just 11 % more, so anything that grows gets stuck on 1 the longest. In 1993, a state manager in Arizona was found guilty of trying to take nearly $2 million, with 23 checks. Over 90 % of them started with a 7, 8, or 9. Oops, that's a bit obvious. Send this to whoever does your expenses, and tell them to check the first digit.",
+    "heard": "Faked your expenses? The first digit could give you away. Take the size of every country on Earth, and look at just the first digit. You'd think 1 to 9 get an equal share. They don't. About 30 % start with a 1. Under 5 % start with a 9. We doubled a number a thousand times in code to check, and 301 of the answers started with a 1. Here's why. Going from 100 to 200 means doubling, but 900 to 1 ,000 takes just 11 % more. So, anything that grows gets stuck on 1 the longest. In 1993, a state manager in Arizona was found guilty of trying to take nearly $2 million, with 23 checks. Over 90 % of them started with a 7, 8, or 9. Send this to whoever does your expenses, and tell them to check the first digit.",
     "transcribed": true
   },
   "043-first-digit__B": {
     "ok": true,
     "seconds": 67.72,
-    "heard": "Why do 30 % of numbers start with a 1? Take the size of every country on Earth, and look at just the first digit. You'd think 1 to 9 get an equal share. They don't. About 30 % start with a 1. Under 5 % start with a 9. We doubled a number a thousand times in code to check, and 301 of the answers started with a 1. Here's why. Going from 100 to 200 means doubling, but 900 to 1000 takes just 11 % more, so anything that grows gets stuck on 1 the longest. In 1993, a state manager in Arizona was found guilty of trying to take nearly $2 million with 23 checks. Over 90 % of them started with a 7, 8, or 9. Oops, that's a bit obvious. Send this to whoever does your expenses, and tell them to check the first digit.",
+    "heard": "Why do 30 % of numbers start with a 1? Take the size of every country on earth and look at just the first digit. You'd think 1 to 9 get an equal share. They don't. About 30 % start with a 1. Under 5 % start with a 9. We doubled a number a thousand times in code to check, and 301 of the answers started with a 1. Here's why. Going from 100 to 200 means doubling, but 900 to 1000 takes just 11 % more. So anything that grows gets stuck on 1 the longest. In 1993, a state manager in Arizona was found guilty of trying to take nearly 2 million dollars with 23 checks. Over 90 % of them started with a 7, 8, or 9. Send this to whoever does your expenses and tell them to check the first digit.",
     "transcribed": true
   }
 }
