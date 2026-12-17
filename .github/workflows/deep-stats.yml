@@ -1,0 +1,23 @@
+name: deep-stats
+# Read-only: everything Instagram and YouTube will tell us about each reel, once a day.
+on:
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: stats}
+jobs:
+  deep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/deep_stats.py
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - run: |
+          git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
+          git add stats
+          git commit -m "Deep stats" || exit 0
+          git pull --rebase && git push
