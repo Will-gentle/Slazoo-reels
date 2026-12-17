@@ -17,6 +17,12 @@
    "source.json",
    "textures"
   ],
+  "binder_notebook": [
+   "binder_notebook.bin",
+   "binder_notebook.gltf",
+   "source.json",
+   "textures"
+  ],
   "book_set": [
    "book_encyclopedia_set_01.bin",
    "book_set.gltf",
@@ -38,6 +44,12 @@
   "brass_pan": [
    "brass_pan.gltf",
    "brass_pan_01.bin",
+   "source.json",
+   "textures"
+  ],
+  "cash_register": [
+   "CashRegister_01.bin",
+   "cash_register.gltf",
    "source.json",
    "textures"
   ],
@@ -107,6 +119,12 @@
    "source.json",
    "textures"
   ],
+  "mantel_clock": [
+   "mantel_clock.gltf",
+   "mantel_clock_01.bin",
+   "source.json",
+   "textures"
+  ],
   "measuring_tape": [
    "measuring_tape.gltf",
    "measuring_tape_01.bin",
@@ -143,6 +161,18 @@
    "source.json",
    "textures"
   ],
+  "stapler": [
+   "source.json",
+   "stapler.gltf",
+   "textures",
+   "vintage_stapler.bin"
+  ],
+  "stationery": [
+   "source.json",
+   "stationery.gltf",
+   "stationery_supplies.bin",
+   "textures"
+  ],
   "table_wood": [
    "source.json",
    "table_wood.gltf",
@@ -166,6 +196,7 @@
   "acg_fur",
   "acg_glass_frosted",
   "acg_ground_mud",
+  "acg_leather",
   "acg_marble",
   "acg_metal_brushed",
   "acg_paper",
