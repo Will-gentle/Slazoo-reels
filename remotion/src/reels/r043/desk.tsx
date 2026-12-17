@@ -35,11 +35,11 @@ const Lamp: React.FC<{at: number[]; from: number[]; intensity: number; angle: nu
 };
 
 /** Desk, leather blotter, shelf of real encyclopedias behind, warm key, cool rim. */
-export const Desk: React.FC<{aim?: number[]; from?: number[]; power?: number; angle?: number; env?: number; books?: number[]; blotter?: number[]}> = ({aim = [0, 0, 0], from = [-3.4, 5.4, 2.4], power = 260, angle = 0.42, env = 0.22, books = [-2.6, 0, -4.6], blotter = [0, 0, 0.4]}) => {
+export const Desk: React.FC<{aim?: number[]; from?: number[]; power?: number; angle?: number; env?: number; books?: number[]; blotter?: number[]}> = ({aim = [0, 0, 0], from = [-3.4, 5.4, 2.4], power = 260, angle = 0.42, env = 0.32, books = [-2.6, 0, -4.6], blotter = [0, 0, 0.4]}) => {
 	const leather = usePBR('acg_leather', [3, 2.2]);
 	return (
 		<>
-			<HdrLight name="hdr_interior_warm" intensity={env} background blur={0.35} bgIntensity={0.16} rotation={0.9} clampMax={10} />
+			<HdrLight name="hdr_interior_warm" intensity={env} background blur={0.35} bgIntensity={0.22} rotation={0.9} clampMax={10} />
 			<Lamp at={aim} from={from} intensity={power} angle={angle} />
 			<directionalLight position={[4.5, 3.2, -5]} intensity={1.5} color="#9fc2ff" />
 			<Block size={[22, 0.5, 14]} at={[0, -0.29, 0]} grain="x" r={0.06} tile={2.6} color="#8a6a52" boost={1.1} seed={3} />
@@ -52,7 +52,10 @@ export const Desk: React.FC<{aim?: number[]; from?: number[]; power?: number; an
 	);
 };
 
-const Brass: React.FC<{c?: string}> = ({c = '#d9a441'}) => <meshStandardMaterial color={c} metalness={1} roughness={0.26} envMapIntensity={1.8} />;
+const Brass: React.FC<{c?: string}> = ({c = '#d9a441'}) => {
+	const b = usePBR('acg_metal_brushed', 0.8);
+	return <meshPhysicalMaterial color={c} metalness={1} roughness={0.34} roughnessMap={b.roughnessMap} normalMap={b.normalMap} normalScale={new THREE.Vector2(0.5, 0.5)} envMapIntensity={4.2} clearcoat={0.5} clearcoatRoughness={0.25} />;
+};
 
 export const Numeral: React.FC<{n: number; at: number[]; h?: number; turn?: number; color?: string}> = ({n, at, h = 0.24, turn = 0, color}) => {
 	const geo = useMemo(() => {
@@ -61,7 +64,7 @@ export const Numeral: React.FC<{n: number; at: number[]; h?: number; turn?: numb
 	}, [n]);
 	return (
 		<mesh geometry={geo} position={at as [number, number, number]} rotation={[0, turn, 0]} scale={h} castShadow receiveShadow>
-			<Brass c={color} />
+			{color ? <meshPhysicalMaterial color={color} roughness={0.32} clearcoat={0.6} clearcoatRoughness={0.2} /> : <Brass />}
 		</mesh>
 	);
 };
@@ -114,13 +117,31 @@ export const Stack: React.FC<{count: number; at: number[]; seed?: number; grow?:
 	);
 };
 
+/** Loose coins on the blotter: one leaning on another. */
+export const Loose: React.FC<{at: number[]}> = ({at}) => {
+	const {g, n} = useCoin();
+	const lay: [number[], number[]][] = [[[0, 0.017, 0], [0, 0.4, 0]], [[0.21, 0.075, 0.03], [0.1, 1, 0.36]], [[-0.46, 0.017, 0.2], [0, 2, 0]]];
+	return (
+		<group position={at as [number, number, number]}>
+			{lay.map(([p, r], i) => (
+				<React.Fragment key={i}>
+					<mesh geometry={g} position={p as [number, number, number]} rotation={r as [number, number, number]} castShadow receiveShadow>
+						<meshPhysicalMaterial color="#a87c34" metalness={1} roughness={0.5} normalMap={n} normalScale={new THREE.Vector2(0.5, 0.5)} envMapIntensity={1.5} />
+					</mesh>
+					<Contact at={[p[0], 0.001, p[2]]} w={0.46} d={0.46} o={0.7} />
+				</React.Fragment>
+			))}
+		</group>
+	);
+};
+
 /** Benford shares, rounded to whole coins (one coin = 1%). */
 export const SHARE = [30, 18, 12, 10, 8, 7, 6, 5, 5];
 
 /** Printed till tape: powers of two, first digit set apart, the leading 1s marked with a highlighter. */
 const useTape = (from: number, rows: number, mark: number) =>
 	useMemo(() => {
-		const W = 640, R = 104;
+		const W = 640, R = 122;
 		const c = document.createElement('canvas');
 		c.width = W;
 		c.height = rows * R;
@@ -135,18 +156,49 @@ const useTape = (from: number, rows: number, mark: number) =>
 		for (let k = 0; k < rows; k++) {
 			const s = String(2 ** (from + k)), y = k * R + R / 2, one = s[0] === '1';
 			if (one && k < mark) {
-				x.fillStyle = 'rgba(255,205,40,0.92)';
+				// highlighter: one felt stroke back and forth, round ends, then dry streaks
+				x.lineCap = x.lineJoin = 'round';
+				x.strokeStyle = '#ffd84a';
+				x.lineWidth = 46;
 				x.beginPath();
-				x.roundRect(44, y - 46, 84, 92, 14);
-				x.fill();
+				x.moveTo(66 + 8 * hash(k, 1), y - 30);
+				x.lineTo(128 + 12 * hash(k, 2), y - 34);
+				x.lineTo(70 + 8 * hash(k, 3), y + 4);
+				x.lineTo(130 + 12 * hash(k, 4), y + 2);
+				x.lineTo(68 + 8 * hash(k, 5), y + 34);
+				x.lineTo(126 + 10 * hash(k, 6), y + 32);
+				x.stroke();
+				for (let q = 0; q < 9; q++) {
+					x.strokeStyle = q % 2 ? 'rgba(240,186,20,0.3)' : 'rgba(255,240,170,0.35)';
+					x.lineWidth = 2 + 3 * hash(k, q);
+					x.beginPath();
+					x.moveTo(58, y - 48 + q * 12);
+					x.lineTo(136, y - 51 + q * 12);
+					x.stroke();
+				}
 			}
 			x.fillStyle = '#15120e';
-			x.font = "800 84px 'JetBrains Mono'";
-			x.fillText(s[0], 60, y + 4);
+			x.font = "800 104px 'JetBrains Mono'";
+			x.fillText(s[0], 68, y + 5);
 			x.fillStyle = 'rgba(24,20,15,0.86)';
-			x.font = "700 50px 'JetBrains Mono'";
+			x.font = "700 66px 'JetBrains Mono'";
 			const rest = Number(s).toLocaleString('en-GB').slice(1);
-			x.fillText(rest.length > 15 ? rest.slice(0, 14) + '…' : rest, 136, y + 8);
+			x.fillText(rest.length > 11 ? rest.slice(0, 10) + '…' : rest, 136, y + 14);
+			// worn print head: thin pale streaks and speckle through the ink
+			for (let i = 0; i < 46; i++) {
+				x.fillStyle = `rgba(233,226,210,${0.12 + 0.4 * hash(i, k + 3)})`;
+				x.fillRect(60 + 500 * hash(i, k), y - 46 + 96 * hash(i, k + 1), 3 + 26 * hash(i, k + 2), 1.6);
+			}
+		}
+		// paper fibres and a red "end of roll" edge line
+		for (let i = 0; i < rows * 40; i++) {
+			x.strokeStyle = `rgba(110,90,60,${0.05 + 0.12 * hash(i, 11)})`;
+			x.lineWidth = 1;
+			const a = W * hash(i, 12), b = c.height * hash(i, 13), q = hash(i, 14) * 6.3;
+			x.beginPath();
+			x.moveTo(a, b);
+			x.quadraticCurveTo(a + 9 * Math.cos(q), b + 9 * Math.sin(q), a + 18 * Math.cos(q + 0.6), b + 18 * Math.sin(q + 0.6));
+			x.stroke();
 		}
 		const t = new THREE.CanvasTexture(c);
 		t.colorSpace = THREE.SRGBColorSpace;
@@ -155,8 +207,11 @@ const useTape = (from: number, rows: number, mark: number) =>
 	}, [from, rows, mark]);
 
 /** The tape as a ribbon along a curve: path points are [y, z] pairs (it runs towards the camera), width along x. */
-export const Tape: React.FC<{path: number[][]; at?: number[]; width?: number; from?: number; rows?: number; mark?: number; turn?: number; curl?: number}> = ({path, at = [0, 0, 0], width = 0.8, from = 10, rows = 24, mark = 99, turn = 0, curl = 0.03}) => {
+export const Tape: React.FC<{path: number[][]; at?: number[]; width?: number; from?: number; rows?: number; mark?: number; turn?: number; curl?: number; phase?: number}> = ({path, at = [0, 0, 0], width = 0.8, from = 10, rows = 24, mark = 99, turn = 0, curl = 0.03, phase = 0}) => {
 	const map = useTape(from, rows, mark);
+	// `phase` feeds the paper through by that many rows (the tape prints and scrolls)
+	map.wrapT = THREE.RepeatWrapping;
+	map.offset.y = phase / rows;
 	const paper = usePBR('acg_paper', [1, 4]);
 	const geo = useMemo(() => {
 		const cv = new THREE.CatmullRomCurve3(path.map(([y, z]) => new THREE.Vector3(0, y, z)), false, 'centripetal');
@@ -185,7 +240,7 @@ export const Tape: React.FC<{path: number[][]; at?: number[]; width?: number; fr
 	}, [JSON.stringify(path), width, curl]); // eslint-disable-line react-hooks/exhaustive-deps
 	return (
 		<mesh geometry={geo} position={at as [number, number, number]} rotation={[0, turn, 0]} castShadow receiveShadow>
-			<meshStandardMaterial map={map} normalMap={paper.normalMap} normalScale={new THREE.Vector2(0.25, 0.25)} roughness={0.92} side={THREE.DoubleSide} />
+			<meshStandardMaterial map={map} normalMap={paper.normalMap} normalScale={new THREE.Vector2(1.1, 1.1)} roughness={0.92} side={THREE.DoubleSide} />
 		</mesh>
 	);
 };
@@ -205,9 +260,20 @@ const chequeTexture = (digit: number, seed: number, ring: boolean) => {
 	// security pattern: fine interfering sine lines
 	x.lineWidth = 1.1;
 	for (let k = 0; k < 60; k++) {
-		x.strokeStyle = `rgba(52,110,86,${0.12 + 0.08 * (k % 2)})`;
+		x.strokeStyle = `rgba(40,104,78,${0.26 + 0.16 * (k % 2)})`;
 		x.beginPath();
 		for (let i = 0; i <= W; i += 10) x.lineTo(i, k * 11 + 16 * Math.sin(i * 0.011 + k * 0.35) * Math.cos(i * 0.0041 - k * 0.2));
+		x.stroke();
+	}
+	// guilloche rosette, like real security print
+	x.strokeStyle = 'rgba(34,104,76,0.4)';
+	x.lineWidth = 1.2;
+	for (let q = 0; q < 16; q++) {
+		x.beginPath();
+		for (let i = 0; i <= 360; i += 2) {
+			const a = (i / 180) * Math.PI, r = 118 + 46 * Math.sin(a * 9 + q * 0.39) + q * 2;
+			x.lineTo(500 + 1.6 * r * Math.cos(a), 330 + r * Math.sin(a));
+		}
 		x.stroke();
 	}
 	x.strokeStyle = 'rgba(28,74,58,0.85)';
@@ -215,7 +281,31 @@ const chequeTexture = (digit: number, seed: number, ring: boolean) => {
 	x.strokeRect(26, 26, W - 52, H - 52);
 	x.lineWidth = 1.5;
 	x.strokeRect(38, 38, W - 76, H - 76);
-	const ink = '#1c2b26', bar = (a: number, b: number, w: number, h: number) => { x.fillStyle = '#16181a'; x.fillRect(a, b, w, h); };
+	const ink = '#1c2b26', bar = (a: number, b: number, w: number, h: number) => {
+		// felt-tip redaction: overlapping strokes with ragged ends and streaks
+		const n = Math.max(2, Math.round(h / 17));
+		x.lineCap = 'round';
+		for (let i = 0; i < n; i++) {
+			const y = b + (h * (i + 0.5)) / n, e = 14 * hash(i + a, seed), f = 22 * hash(i + b, seed + 3);
+			x.strokeStyle = `rgba(18,19,22,${0.86 + 0.12 * hash(i, a)})`;
+			x.lineWidth = (h / n) * 1.3;
+			x.beginPath();
+			x.moveTo(a + e, y + 4 * (hash(i, seed + 5) - 0.5));
+			x.quadraticCurveTo(a + w / 2, y + 7 * (hash(i, seed + 6) - 0.5), a + w - f, y + 5 * (hash(i, seed + 7) - 0.5));
+			x.stroke();
+		}
+		// dry-marker streaks where the paper shows through
+		for (let i = 0; i < 12; i++) {
+			x.strokeStyle = `rgba(150,160,150,${0.1 + 0.25 * hash(i, b)})`;
+			x.lineWidth = 1 + 1.6 * hash(i, 2);
+			const u = a + w * 0.7 * hash(i, seed + 9), v = b + h * (0.08 + 0.84 * hash(i, seed + 10));
+			x.beginPath();
+			x.moveTo(u, v);
+			x.lineTo(u + w * 0.3 * hash(i, 4), v + 1.5);
+			x.stroke();
+		}
+		x.fillStyle = ink;
+	};
 	x.fillStyle = ink;
 	x.textBaseline = 'alphabetic';
 	x.font = "800 34px 'JetBrains Mono'";
@@ -237,30 +327,49 @@ const chequeTexture = (digit: number, seed: number, ring: boolean) => {
 	x.strokeRect(812, 196, 520, 180);
 	x.fillStyle = ink;
 	x.font = "800 92px 'JetBrains Mono'";
-	x.fillText('$', 836, 318);
+	x.fillText('$', 828, 318);
 	x.font = "800 150px 'JetBrains Mono'";
 	x.fillStyle = '#111';
-	x.fillText(String(digit), 908, 338);
-	bar(1012, 246, 296, 84);
-	// signature
+	x.fillText(String(digit), 921, 338);
+	bar(1062, 246, 244, 84);
+	// signature: joined-up loops of changing size, then a flourish
 	x.strokeStyle = '#1d2f6b';
-	x.lineWidth = 4;
+	x.lineCap = x.lineJoin = 'round';
+	let px = 884, py = 500;
+	for (let i = 0; i < 11; i++) {
+		const tall = i === 0 || i === 5 ? 104 : 10 + 52 * hash(i, seed + 1) ** 2, w = i === 0 || i === 5 ? 52 : 16 + 34 * hash(i, seed + 2);
+		x.lineWidth = 3 + 2.4 * hash(i, seed + 8);
+		x.beginPath();
+		x.moveTo(px, py);
+		const ny = 498 + 8 * (hash(i, seed + 4) - 0.5);
+		x.bezierCurveTo(px + w * 1.3, py - tall * 0.5, px + w * 0.9, py - tall * 1.25, px + w * 0.25, py - tall * 0.8);
+		x.bezierCurveTo(px - w * 0.1, py - tall * 0.3, px + w * 0.4, ny + 8, px + w, ny);
+		x.stroke();
+		px += w;
+		py = ny;
+	}
 	x.beginPath();
-	for (let i = 0; i < 70; i++) x.lineTo(880 + i * 5.4, 486 + 30 * Math.sin(i * 0.55 + seed) * Math.cos(i * 0.13 + seed) - i * 0.3);
+	x.moveTo(px, py);
+	x.bezierCurveTo(px + 70, py - 46, px - 60, py + 34, 930, py + 22);
 	x.stroke();
 	x.fillStyle = ink;
 	x.fillRect(850, 526, 470, 2);
-	bar(76, 506, 520, 30);
 	if (ring) {
-		x.strokeStyle = '#d4281c';
-		x.lineWidth = 13;
-		x.lineCap = 'round';
-		x.beginPath();
-		for (let i = 0; i <= 66; i++) {
-			const a = -2.1 + (i / 60) * Math.PI * 2, r = 1 + 0.07 * Math.sin(i * 0.11) + i * 0.0012;
-			x.lineTo(953 + 84 * r * Math.cos(a), 286 + 108 * r * Math.sin(a));
+		// one pencil loop per cheque, each a different size, tilt and overshoot, round the digit only
+		const a0 = -2.4 + 1.6 * hash(seed, 21), rx = 62 + 8 * hash(seed, 22), ry = 88 + 14 * hash(seed, 23), tilt = 0.35 * (hash(seed, 24) - 0.5), turns = 1.08 + 0.16 * hash(seed, 25);
+		for (let i = 0; i < 90; i++) {
+			const at = (k: number) => {
+				const q = k / 90, a = a0 + q * turns * Math.PI * 2, r = 0.94 + 0.13 * q + 0.04 * Math.sin(a * 2 + seed);
+				const u = rx * r * Math.cos(a), v = ry * r * Math.sin(a);
+				return [966 + u * Math.cos(tilt) - v * Math.sin(tilt), 284 + u * Math.sin(tilt) + v * Math.cos(tilt)];
+			};
+			x.strokeStyle = `rgba(206,34,24,${0.82 + 0.18 * hash(i, seed)})`;
+			x.lineWidth = 8 + 5 * Math.sin((i / 90) * Math.PI) + 2 * hash(i, 31);
+			x.beginPath();
+			x.moveTo(at(i)[0], at(i)[1]);
+			x.lineTo(at(i + 1)[0], at(i + 1)[1]);
+			x.stroke();
 		}
-		x.stroke();
 	}
 	const t = new THREE.CanvasTexture(c);
 	t.colorSpace = THREE.SRGBColorSpace;
@@ -273,24 +382,24 @@ export const Cheque: React.FC<{i: number; at: number[]; turn?: number; ring?: bo
 	const map = useMemo(() => chequeTexture(DIGITS[i % 23], i, ring), [i, ring]);
 	const paper = usePBR('acg_paper', [2, 1]);
 	const geo = useMemo(() => {
-		const g = new THREE.PlaneGeometry(w, w * (620 / 1400), 28, 12);
+		const g = new THREE.PlaneGeometry(w, w * (620 / 1400), 96, 24);
 		g.rotateX(-Math.PI / 2);
 		const p = g.attributes.position;
 		for (let k = 0; k < p.count; k++) {
 			const u = p.getX(k) / w, v = p.getZ(k) / w;
-			p.setY(k, bend * (4 * u * u * 0.7 + 0.5 * Math.max(0, u * (hash(i, 5) > 0.5 ? 1 : -1) + v) ** 2));
+			p.setY(k, bend * (4 * u * u * 0.7 + 4.5 * Math.max(0, u + v - 0.35) ** 2 + 3 * Math.max(0, -u - v - 0.4) ** 2 + 0.12 * Math.sin(u * 7 + i) * Math.cos(v * 9)));
 		}
 		g.computeVertexNormals();
 		return g;
 	}, [w, bend, i]);
 	return (
 		<mesh geometry={geo} position={at as [number, number, number]} rotation={[tilt, turn, 0]} castShadow receiveShadow>
-			<meshStandardMaterial map={map} normalMap={paper.normalMap} normalScale={new THREE.Vector2(0.3, 0.3)} roughness={0.88} side={THREE.DoubleSide} />
+			<meshStandardMaterial map={map} normalMap={paper.normalMap} normalScale={new THREE.Vector2(0.9, 0.9)} roughness={0.88} side={THREE.DoubleSide} />
 		</mesh>
 	);
 };
 
-export const Register: React.FC<{at: number[]; turn?: number}> = ({at, turn = 0}) => <Model name="cash_register" position={at} rotation={[0, turn, 0]} scale={10} envBoost={1.3} />;
+export const Register: React.FC<{at: number[]; turn?: number; s?: number}> = ({at, turn = 0, s = 10}) => <Model name="cash_register" position={at} rotation={[0, turn, 0]} scale={s} envBoost={1.3} />;
 
 /** One item from the Poly Haven stationery set. */
 export const Pen: React.FC<{node?: string; at: number[]; turn?: number; s?: number}> = ({node = 'stationery_supplies_pen_red', at, turn = 0, s = 10}) => {

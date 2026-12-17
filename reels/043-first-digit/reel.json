@@ -33,5 +33,10 @@
  "ai_label": true,
  "long_beats_split": true,
  "render_concurrency": 2,
- "render_timeout_ms": 600000
+ "render_timeout_ms": 600000,
+ "audio_id": "2351497798255315",
+ "audio_title": "I'm Totally NOT A Spy!",
+ "audio_artist": "Dren McDonald",
+ "audio_link": "https://www.instagram.com/reels/audio/2351497798255315/",
+ "audio_lufs": -18.8
 }

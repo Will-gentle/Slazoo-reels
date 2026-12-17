@@ -5,5 +5,5 @@ About 30% start with a 1. Under 5% start with a 9.
 We doubled a number 1,000 times in code to check, and 301 of the answers started with a 1.
 Here's why. Going from 100 to 200 means doubling, but 900 to 1,000 takes just 11% more, so anything that grows gets stuck on 1 the longest.
 In 1993, a state manager in Arizona was found guilty of trying to take nearly $2 million with 23 cheques.
-Over 90% of them started with a 7, 8 or 9. Oops, that's a bit obvious.
+Over 90% of them started with a 7, 8 or 9.
 Send this to whoever does your expenses, and tell them to check the first digit.
