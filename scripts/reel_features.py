@@ -42,11 +42,11 @@ for m in media:
             if whisper is None:
                 from faster_whisper import WhisperModel; whisper = WhisperModel("small.en", compute_type="int8")
             words = [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)} for g in whisper.transcribe(pcm(vid, 16000), word_timestamps=True)[0] for w in g.words]
-        json.dump(words, open(f"stats/deep/words/{key}.json", "w"))
+        json.dump(words, open(f"stats/deep/words/{key}.json", "w"), default=lambda o: o.item())
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", vid], capture_output=True, text=True).stdout)
         cap = m.get("caption") or ""
         F[key] = {"v": 1, "media_id": m["id"], "posted": m["timestamp"], "seconds": round(dur, 1), **speech(wav, words), **visual(vid, dur),
                   "caption_chars": len(cap), "caption_question": "?" in cap, "hashtags": cap.count("#"), "caption_emoji": bool(re.search(r"[\U0001F000-\U0001FAFF\u2600-\u27BF]", cap))}
         print(key, {k: F[key][k] for k in ("seconds", "pitch_hz", "wpm", "cuts", "motion_first_3s", "hook_s")}, flush=True)
     except Exception as e: print("FAILED", key, repr(e)[:300], flush=True)
-    json.dump(F, open(P, "w"), indent=1)
+    json.dump(F, open(P, "w"), indent=1, default=lambda o: o.item())

@@ -99,3 +99,17 @@ for fn in (instagram, youtube):
 os.makedirs("stats/deep", exist_ok=True); json.dump(out, open("stats/deep/raw.json", "w"), indent=1)
 for p in ("instagram", "youtube"):
     print(p, "refused:", json.dumps(out[p]["refused"], indent=1))
+
+# one row per reel per pull, so skip rate, watch time and "kept watching" can be followed as a reel ages
+import csv
+H, new = "stats/deep/history.csv", not os.path.exists("stats/deep/history.csv")
+reel = {p["media_id"]: p["reel"] for p in json.load(open("queue/posted.json"))}
+ytid = {str(x["youtube"]).rsplit("/", 1)[-1]: x["reel"] for x in json.load(open("queue/crossposted.json")) if "shorts/" in str(x.get("youtube", ""))}
+with open(H, "a", newline="") as f:
+    w = csv.writer(f)
+    if new: w.writerow("taken_at,platform,id,reel,views,reach,likes,comments,shares,saved,skip_rate,avg_watch_s,engaged_views,avg_view_pct,followers_gained".split(","))
+    for m in out["instagram"].get("media", []):
+        i = m["insights"]; w.writerow([STAMP, "instagram", m["id"], reel.get(m["id"], "ig-" + m["id"]), i.get("views"), i.get("reach"), i.get("likes"), i.get("comments"), i.get("shares"), i.get("saved"), i.get("reels_skip_rate"), round((i.get("ig_reels_avg_watch_time") or 0) / 1000, 1), "", "", ""])
+    bv = out["youtube"].get("reports", {}).get("by_video", {"cols": [], "rows": []})
+    for r in bv["rows"]:
+        d = dict(zip(bv["cols"], r)); w.writerow([STAMP, "youtube", d["video"], ytid.get(d["video"], ""), d["views"], "", d["likes"], d["comments"], d["shares"], "", "", d["averageViewDuration"], d["engagedViews"], round(d["averageViewPercentage"], 1), d["subscribersGained"]])
