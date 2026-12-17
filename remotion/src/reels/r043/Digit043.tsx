@@ -1,5 +1,4 @@
 import React from 'react';
-import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {ReelShell, type Shot} from '../../lib/ReelShell';
 import {Title} from '../../lib/type';
 import {findAnchors, wordTime, type Word} from '../../lib/timing';
@@ -35,25 +34,19 @@ const TAPE_PATH = [[0.5, -2.9], [0.75, -2.3], [0.98, -1.5], [0.9, -0.7], [0.5, 0
 /** Coin stacks run away from the camera on a diagonal: 1 nearest and tallest, 9 farthest. */
 const stackAt = (k: number) => [-0.4 + k * 0.17, 0, 0.75 - k * 0.48];
 
-const Shade: React.FC<{spans: number[][]}> = ({spans}) => {
-	const t = useCurrentFrame() / useVideoConfig().fps;
-	if (!spans.some(([a, b]) => t >= a && t < b)) return null;
-	return <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(8,7,5,0.94) 0%, rgba(8,7,5,0.9) 22%, rgba(8,7,5,0.55) 31%, rgba(8,7,5,0) 40%)'}} />;
-};
-
 /** A glide between two framings over a shot: symmetric smootherstep, then the creep takes over. */
 const move = (a: number[], b: number[], la: number[], lb: number[], fov: number, dur = 2.2, roll = 0): CamKey[] => [{t: 0, pos: a, look: la, fov}, {t: 0.08, pos: b, look: lb, fov, dur, roll}];
 
-const MACRO = move([-0.75, 1.75, 2.9], [-0.6, 1.5, 2.45], [-0.25, 0.42, 0.35], [-0.25, 0.4, 0.3], 34, 2.2);
-const GLOBE = move([1.4, 2.2, 7.6], [0.5, 2.0, 6.7], [0.02, 1.62, 0], [0.02, 1.58, 0], 34, 2.6);
-const COLUMN = move([0.2, 2.3, 3.2], [-0.15, 2.0, 2.5], [-0.15, 0.45, 0.35], [-0.2, 0.45, 0.3], 34, 1.6);
+const MACRO = move([-0.75, 2.75, 3.9], [-0.5, 2.55, 3.45], [-0.12, 1.02, -0.1], [-0.12, 0.98, -0.1], 34, 2.2);
+const GLOBE = move([1.4, 2.2, 7.8], [0.5, 2.0, 7.0], [0.02, 1.74, 0], [0.02, 1.7, 0], 34, 2.6);
+const COLUMN = move([0.6, 2.75, 3.9], [0.35, 2.55, 3.4], [-0.02, 1.02, -0.1], [-0.06, 0.98, -0.1], 34, 1.6);
 const EQUAL = move([1.2, 2.6, 6.0], [0.85, 2.3, 5.8], [0.1, 0.36, -0.6], [0.1, 0.42, -0.6], 37, 2.8);
 const NINE = move([1.9, 1.25, -0.9], [1.62, 1.0, -1.35], [0.92, 0.22, -3.0], [0.93, 0.2, -3.0], 33, 2.2);
 const PRINT = move([1.6, 3.2, 6.2], [0.9, 3.0, 5.6], [0.1, 1.25, -0.4], [0.06, 1.15, 0], 36, 2.8);
-const PAIR = move([0.75, 1.3, 3.2], [0.35, 1.08, 2.75], [0.0, 0.2, 0], [0.0, 0.2, 0], 34, 2.4);
+const PAIR = move([0.7, 1.35, 3.0], [0.35, 1.12, 2.6], [0.0, 0.3, 0], [0.0, 0.3, 0], 34, 2.4);
 const TALL = move([-0.5, 1.45, 3.9], [-0.2, 1.3, 3.5], [0.0, 0.42, 0], [0.0, 0.42, 0], 34, 2.6);
-const RULE1 = move([0.85, 2.3, 4.6], [0.6, 2.15, 4.3], [-0.12, 0.42, 0.0], [-0.12, 0.4, -0.1], 35, 2.2);
-const RULE2 = move([0.6, 2.9, 4.7], [0.2, 3.15, 4.75], [-0.1, 0.4, -0.2], [-0.1, 0.36, -0.3], 35, 2.2);
+const RULE1 = move([0.75, 3.5, 4.0], [0.5, 3.4, 3.75], [-0.1, 0.35, -0.35], [-0.1, 0.33, -0.4], 36, 2.2);
+const RULE2 = move([0.5, 3.8, 4.0], [0.15, 4.0, 3.9], [-0.1, 0.3, -0.45], [-0.1, 0.28, -0.5], 36, 2.2);
 const DEAL = move([0.9, 4.3, 4.0], [0.6, 3.9, 3.5], [0.12, 0, -0.05], [0.13, 0, 0.0], 37, 2.4);
 const HEAP = move([0.0, 2.1, 3.6], [0.2, 1.95, 3.35], [0.2, 0.2, 0.25], [0.26, 0.2, 0.25], 37, 3.2);
 const AMOUNT = move([0.8, 2.3, 2.8], [0.62, 2.05, 2.5], [0.4, 0.34, 0.4], [0.43, 0.36, 0.48], 34, 1.8);
@@ -92,7 +85,7 @@ export const Digit043: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 					<React.Fragment key={k}>
 						<Stack count={most} grow={Math.min(1, c / most)} hop={0} at={p} seed={k * 13} color={k === 0 ? '#eab23c' : '#c9974a'} />
 						<Numeral n={k + 1} at={[p[0], c * COIN.h + 0.004, p[2] - 0.02]} h={k ? 0.2 : 0.26} turn={0.1} color={k ? '#d9cdb4' : '#ded0b0'} />
-						{m(k) === 1 && <Contact at={[p[0] + 0.02, n * COIN.h, p[2] + 0.03]} w={0.3} d={0.18} o={0.7} />}
+						{m(k) === 1 && <Contact at={[p[0] + 0.02, n * COIN.h, p[2] + 0.03]} w={0.36} d={0.24} o={0.95} />}
 					</React.Fragment>
 				);
 			})}
@@ -102,12 +95,18 @@ export const Digit043: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 		</>
 	);
 	/** One coin = 50. `base` coins are there already, `add` more land on top from `at`. */
-	const growth = (lt: number, keys: CamKey[], base: number, add: number, at: number) => (
+	const growth = (lt: number, keys: CamKey[], base: number, add: number, at: number, d0: number, d1: number) => {
+		const landed = new Array(add).fill(0).filter((_, i) => lt >= at + i * 0.16 + 0.22).length, done = landed === add;
+		const top = (base + landed) * COIN.h + 0.004;
+		return (
 		<>
 			<Desk aim={[0, 0.2, 0]} from={[-3.4, 4.8, 3.4]} power={300} angle={0.4} books={[-3.3, 0, -5.4]} />
-			<Stack count={base} at={[-0.24, 0, 0]} seed={5} color="#c9974a" />
+			<Stack count={base} at={[-0.24, 0, 0]} seed={5} color="#dcaa4a" />
+			{/* the first digit of each amount stands on its stack, and changes when the last coin lands */}
+			<Numeral n={d0} at={[-0.24, base * COIN.h + 0.004, -0.02]} h={0.22} turn={0.1} color="#d9cdb4" />
+			<Numeral n={done ? d1 : d0} at={[0.24, top + (lt > at && !done ? 0.12 : 0), -0.02]} h={0.22} turn={0.1} color={done ? '#ffc65a' : '#d9cdb4'} />
 			<group>
-				<Stack count={base} at={[0.24, 0, 0]} seed={21} color="#c9974a" />
+				<Stack count={base} at={[0.24, 0, 0]} seed={21} color="#dcaa4a" />
 				<group position={[0, 0, 0]}>
 					{new Array(add).fill(0).map((_, i) => {
 						const t0 = at + i * 0.16, q = Math.min(1, Math.max(0, (lt - t0) / 0.22));
@@ -118,7 +117,8 @@ export const Digit043: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 			<pointLight position={[1.2, 1.3, 2.4]} color="#ffe2b8" intensity={3.5} distance={6} decay={2} />
 			<View t={lt} keys={keys} shake={kicks(lt, new Array(add).fill(0).map((_, i) => at + i * 0.16 + 0.22), 0.006)} />
 		</>
-	);
+		);
+	};
 	const rule = (lt: number, keys: CamKey[], p: number) => (
 		<>
 			<Desk aim={[0, 0, 0.1]} from={[-3.4, 4.8, 3.4]} power={185} angle={0.5} books={[-3.3, 0, -6.4]} />
@@ -139,12 +139,12 @@ export const Digit043: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 					const top = k < 3;
 					// the heap underneath stays low and spread; the three on top are laid clear of each other
 					const x = top ? [0.1, 0.16, 0.06][k] : 0.1 + 0.75 * Math.sin(i * 2.4), z = top ? [0.66, -0.06, -0.62][k] : -0.25 + 0.62 * Math.cos(i * 1.7);
-					const y = top ? [0.4, 0.29, 0.18][k] : 0.01 + i * 0.006;
+					const y = top ? [0.3, 0.22, 0.145][k] : 0.01 + i * 0.006;
 					const t0 = i * 0.06 - 0.35, q = o.deal ? smoother((lt - t0) / 0.34) : 1;
 					if (o.deal && lt < t0) return null;
 					return <Cheque key={k} i={k} at={[x + (1 - q) * 1.6, y + (1 - q) * 1.5, z + (1 - q) * 1.2]} tilt={(1 - q) * 0.7} bend={(top ? 0.07 : 0.03) + (1 - q) * 0.25} turn={(top ? [0.1, -0.07, 0.12][k] : Math.sin(i * 5.1) * 0.45) + (1 - q) * 0.9} ring={top ? rings[k] : false} w={k === 0 ? 1.55 : 1.75} />;
 				})}
-				{o.pen !== false && <Pen at={[0.99 + d * 0.07 * Math.cos(a), 0.5 + d * 0.02, 1.28 + d * (0.1 * Math.sin(a) - 0.1)]} turn={-0.72} />}
+				{o.pen !== false && <Pen at={[0.99 + d * 0.07 * Math.cos(a), 0.4 + d * 0.02, 1.28 + d * (0.1 * Math.sin(a) - 0.1)]} turn={-0.72} />}
 				<View t={lt} keys={keys} />
 			</>
 		);
@@ -178,8 +178,8 @@ export const Digit043: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 		{start: aDoubled, end: a301, render: (lt, d) => till(lt, PRINT, -17 * smoother(lt / d), 37), lens: track(PRINT, [0, 0.7, 0.7], 4, 1.5)},
 		{start: a301, end: aHere, render: (lt) => till(lt, MACRO, 0.06 + lt * 0.1), lens: track(MACRO, [-0.35, 0.5, 0.5], 4.5, 0.5)},
 		// why: 100 to 200 doubles, 900 to 1,000 barely grows
-		{start: aHere, end: aBut, render: (lt) => growth(lt, PAIR, 2, 2, a200 - aHere - 0.2), lens: track(PAIR, [0, 0.1, 0.1], 4, 0.7)},
-		{start: aBut, end: aAny - 0.4, render: (lt) => growth(lt, TALL, 18, 2, a11 - aBut - 0.2), lens: track(TALL, [0, 0.4, 0.1], 4, 0.7)},
+		{start: aHere, end: aBut, render: (lt) => growth(lt, PAIR, 2, 2, a200 - aHere - 0.2, 1, 2), lens: track(PAIR, [0, 0.1, 0.1], 4, 0.7)},
+		{start: aBut, end: aAny - 0.4, render: (lt) => growth(lt, TALL, 18, 2, a11 - aBut - 0.2, 9, 1), lens: track(TALL, [0, 0.4, 0.1], 4, 0.7)},
 		// steady growth rolls along the ruler and spends longest on 1
 		{start: aAny - 0.4, end: aStuck, render: (lt) => rule(lt, RULE1, 0.02 + lt * 0.1), lens: (lt) => track(RULE1, [0.1, 0.15, 1.1 - lt * 0.1 * RULER], 4, 0.9)(lt)},
 		{start: aStuck, end: a1993, render: (lt) => rule(lt, RULE2, 0.02 + (aStuck - aAny + 0.4) * 0.1 + smoother(lt / 2.2) * 0.8), lens: track(RULE2, [0, 0.15, 0.4], 3.2, 2.6)},
@@ -216,8 +216,6 @@ export const Digit043: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 			overlays={
 				<>
 					<div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(6,6,5,0.5) 0%, rgba(6,6,5,0.34) 24%, rgba(6,6,5,0) 38%)'}} />
-					{/* close on the tape the print runs under the title, so the lamp falls off harder up there */}
-					<Shade spans={[[aHook2, aTake], [aLook, aThink], [a301, aHere]]} />
 					<Title kicker={variant === 'A' ? 'FAKE NUMBERS' : 'REAL NUMBERS'} text="First digit test" at={0} until={aTake} size={112} />
 					<Title kicker="TAKE A REAL LIST" text="Country sizes" at={aTake + 0.15} until={aLook} size={104} />
 					<Title kicker="IGNORE THE REST" text="First digit" at={aLook + 0.1} until={aThink} size={112} />
@@ -235,7 +233,7 @@ export const Digit043: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 					<Title kicker="ARIZONA, 1993" text="Found guilty" at={aState + 0.2} until={aNearly} size={112} />
 					<Title kicker="NEARLY" text="$2 million" at={aNearly + 0.1} until={aWith} size={120} />
 					<Title kicker="ARIZONA, 1993" text="23 cheques" at={aWith + 0.1} until={aOver} size={104} />
-					<Title kicker="FIRST DIGIT" text="Over 90%" at={aOver + 0.15} until={a7 - 0.25} size={130} />
+					<Title kicker="OF THE 23 CHEQUES" text="Over 90%" at={aOver + 0.15} until={a7 - 0.25} size={130} />
 					<Title kicker="OVER 90%" text="7, 8 or 9" at={a7 - 0.2} until={aSend} size={130} />
 					<Title kicker="SEND THIS ON" text="Check digit one" at={aSend + 0.2} until={end} size={112} />
 				</>

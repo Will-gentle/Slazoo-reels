@@ -22,7 +22,7 @@ const Lamp: React.FC<{at: number[]; from: number[]; intensity: number; angle: nu
 		const s = new THREE.SpotLight(color, intensity, 0, angle, 0.85, 2);
 		s.castShadow = true;
 		s.shadow.mapSize.set(2048, 2048);
-		s.shadow.radius = 7;
+		s.shadow.radius = 12;
 		s.shadow.bias = -0.0003;
 		s.shadow.normalBias = 0.012;
 		s.shadow.camera.near = 0.5;
@@ -80,11 +80,11 @@ const useCoin = () =>
 		const g = new THREE.LatheGeometry(pts, 72);
 		const c = document.createElement('canvas');
 		c.width = 8;
-		c.height = 4;
+		c.height = 64;
 		const x = c.getContext('2d')!;
-		const im = x.createImageData(8, 4);
-		for (let i = 0; i < 32; i++) {
-			const s = Math.sin(((i % 8) / 8) * Math.PI * 2);
+		const im = x.createImageData(8, 64);
+		for (let i = 0; i < 512; i++) {
+			const row = Math.floor(i / 8), s = row > 28 && row < 35 ? Math.sin(((i % 8) / 8) * Math.PI * 2) : 0;
 			im.data.set([128 + 110 * s, 128, 200, 255], i * 4);
 		}
 		x.putImageData(im, 0, 0);
@@ -121,7 +121,7 @@ export const Stack: React.FC<{count: number; at: number[]; seed?: number; grow?:
 /** Loose coins on the blotter: one leaning on another. */
 export const Loose: React.FC<{at: number[]}> = ({at}) => {
 	const {g, n} = useCoin();
-	const lay: [number[], number[]][] = [[[0, 0.017, 0], [0, 0.4, 0]], [[0.21, 0.075, 0.03], [0.1, 1, 0.36]], [[-0.46, 0.017, 0.2], [0, 2, 0]]];
+	const lay: [number[], number[]][] = [[[0, 0.017, 0], [0, 0.4, 0]], [[0.14, 0.051, 0.05], [0, 1, 0]], [[-0.42, 0.017, 0.2], [0, 2, 0]]];
 	return (
 		<group position={at as [number, number, number]}>
 			{lay.map(([p, r], i) => (
@@ -182,9 +182,10 @@ const useTape = (from: number, rows: number, mark: number) =>
 			x.font = "800 104px 'JetBrains Mono'";
 			x.fillText(s[0], 68, y + 5);
 			x.fillStyle = 'rgba(24,20,15,0.86)';
-			x.font = "700 66px 'JetBrains Mono'";
+
 			const rest = Number(s).toLocaleString('en-GB').slice(1);
-			x.fillText(rest.length > 11 ? rest.slice(0, 10) + '…' : rest, 136, y + 14);
+			x.font = `700 ${Math.min(66, Math.floor((66 * 11) / rest.length))}px 'JetBrains Mono'`; // long numbers print smaller
+			x.fillText(rest, 136, y + 14);
 			// worn print head: thin pale streaks and speckle through the ink
 			for (let i = 0; i < 46; i++) {
 				x.fillStyle = `rgba(233,226,210,${0.12 + 0.4 * hash(i, k + 3)})`;
@@ -444,7 +445,7 @@ export const Globe: React.FC<{at: number[]; spin?: number; r?: number}> = ({at, 
 			<group position={[0, cy, 0]} rotation={[0, 0, -0.41]}>
 				<mesh rotation={[0, spin, 0]} castShadow receiveShadow>
 					<sphereGeometry args={[r, 96, 64]} />
-					<meshPhysicalMaterial map={map} normalMap={nor} normalScale={new THREE.Vector2(1.4, 1.4)} color="#fff0d8" roughness={0.55} clearcoat={0.5} clearcoatRoughness={0.25} envMapIntensity={1.2} />
+					<meshPhysicalMaterial map={map} normalMap={nor} normalScale={new THREE.Vector2(1.4, 1.4)} color="#fff0d8" roughness={0.7} clearcoat={0.3} clearcoatRoughness={0.55} envMapIntensity={1.2} />
 				</mesh>
 				<mesh castShadow><torusGeometry args={[r * 1.08, 0.028, 20, 120]} /><Brass /></mesh>
 				{[1, -1].map((d) => <mesh key={d} position={[0, d * r * 1.05, 0]} castShadow><cylinderGeometry args={[0.04, 0.04, 0.14, 24]} /><Brass /></mesh>)}
@@ -456,9 +457,10 @@ export const Globe: React.FC<{at: number[]; spin?: number; r?: number}> = ({at, 
 
 /** A growth ruler, 1 to 10, running away from the camera. Each step is as long as steady growth spends on that
  * first digit: log10(1 + 1/d), so "1" takes 30% of it. `p` 0..1 is how far the marker coin has travelled. */
-export const RULER = 4.5;
-export const Ruler: React.FC<{z0?: number; x?: number; p: number}> = ({z0 = 1.15, x = 0.1, p}) => {
+export const RULER = 3.5;
+export const Ruler: React.FC<{z0?: number; x?: number; p: number}> = ({z0 = 0.95, x = 0.1, p}) => {
 	const {g, n} = useCoin();
+	const wood = usePBR('wood', [1, 0.5]);
 	const lead = Math.min(9, Math.floor(10 ** Math.min(0.9999, p)));
 	return (
 		<group position={[x, 0, z0]}>
@@ -468,9 +470,9 @@ export const Ruler: React.FC<{z0?: number; x?: number; p: number}> = ({z0 = 1.15
 					<React.Fragment key={d}>
 						<mesh position={[0, 0.03, -(a + b) / 2]} castShadow receiveShadow>
 							<boxGeometry args={[0.62, 0.06, b - a - 0.025]} />
-							<meshPhysicalMaterial color={on ? '#f0b92c' : d % 2 ? '#d8ccb2' : '#b3a487'} roughness={0.45} clearcoat={0.35} clearcoatRoughness={0.3} emissive={on ? '#c98a10' : '#000'} emissiveIntensity={0.35} />
+							<meshPhysicalMaterial {...wood} color={new THREE.Color(on ? '#ffc04a' : d % 2 ? '#ffe9c8' : '#c79f72').multiplyScalar(on ? 4 : 3.4)} normalScale={new THREE.Vector2(0.9, 0.9)} clearcoat={0.3} clearcoatRoughness={0.35} emissive={on ? '#c8780c' : '#000'} emissiveIntensity={0.3} />
 						</mesh>
-						<Numeral n={d} at={[-0.48, 0.005, -a - 0.1]} h={d === 1 ? 0.34 : 0.26 - d * 0.008} turn={0.15} color={on ? '#ffd65c' : '#d9cdb4'} />
+						<Numeral n={d} at={[-0.46, 0.005, -a - 0.1]} h={0.09 + 0.83 * Math.log10(1 + 1 / d)} turn={0.15} color={on ? '#ffd65c' : '#d9cdb4'} />
 					</React.Fragment>
 				);
 			})}
