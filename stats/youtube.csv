@@ -1,18 +1,18 @@
-taken_at,reel,video_id,hours_live,views,likes,comments,title
-2026-12-17T21:45Z,001-sun-vanished,1koAKgSfZvY,84.1,1750,28,0,"If the Sun vanished, you'd have no idea #Shorts"
-2026-12-17T21:45Z,053-mammoths-pyramids,_Do0w_DNFsU,80.2,22,2,0,Mammoths outlived the pyramids #Shorts
-2026-12-17T21:45Z,ig-18086840033765287,wS3H-2-6pX8,80.1,1021,10,0,"Every time you shuffle a deck, you're almost certainly holding an order that has never exi #Shorts"
-2026-12-17T21:45Z,029-head-in-beam,iwQpxypK37w,78.4,14,2,0,He survived a proton beam #Shorts
-2026-12-17T21:45Z,036-brain-decides-first,G_hr0a-w-rM,76.7,8,1,0,Your brain decided 7 seconds ago #Shorts
-2026-12-17T21:45Z,015-paper-12-folds,TeNo1k4d1Jw,75.0,5,1,0,She folded paper 12 times #Shorts
-2026-12-17T21:45Z,ig-17895511062457089,Vk9gnak-30U,58.8,623,12,0,Shuffle a deck right now and you're holding an order no human has ever seen. Ever. 🃏 Try t #Shorts
-2026-12-17T21:45Z,056-space-flask,eEkDUfyztQE,58.6,801,9,0,Space is a terrible fridge #Shorts
-2026-12-17T21:45Z,012-leidenfrost,_Yx8IK2Z9fI,55.3,1039,11,0,Why water dances on a hot pan #Shorts
-2026-12-17T21:45Z,ig-18437311546150126,hLEQGjX7o2c,54.9,4,1,0,23 people. That’s all it takes for two to probably share a birthday 🎂 Tag someone you thin #Shorts
-2026-12-17T21:45Z,044-rope-round-earth,cZTBeDbNcHo,50.6,4,1,0,One metre lifts a rope round Earth 16 cm #Shorts
-2026-12-17T21:45Z,ig-18196326376409426,7S-BzNeXI6Q,39.0,1086,23,0,There are more possible chess games than atoms in the universe ♟️ Your next game has proba #Shorts
-2026-12-17T21:45Z,048-immortal-jellyfish,5kS3NKXBkKU,36.7,705,15,1,This jellyfish can't die of old age #Shorts
-2026-12-17T21:45Z,019-three-doors,mSRmluge70c,25.5,890,7,0,Never keep your first door #Shorts
-2026-12-17T21:45Z,023-shorter-tonight,QwOX9vh2ltQ,23.9,1,0,0,You're shorter by bedtime #Shorts
-2026-12-17T21:45Z,033-hot-water-freezes,_Biu5W8yRP8,20.6,997,23,0,Hot water can freeze first #Shorts
-2026-12-17T21:45Z,043-first-digit,sEluqmZil7o,5.3,158,3,0,The first digit gives it away #Shorts
+taken_at,reel,video_id,hours_live,views,likes,comments,title,avg_view_s,avg_view_pct,subs_gained,shares
+2026-12-17T21:45Z,001-sun-vanished,1koAKgSfZvY,84.1,1750,28,0,"If the Sun vanished, you'd have no idea #Shorts",,,,
+2026-12-17T21:45Z,053-mammoths-pyramids,_Do0w_DNFsU,80.2,22,2,0,Mammoths outlived the pyramids #Shorts,,,,
+2026-12-17T21:45Z,ig-18086840033765287,wS3H-2-6pX8,80.1,1021,10,0,"Every time you shuffle a deck, you're almost certainly holding an order that has never exi #Shorts",,,,
+2026-12-17T21:45Z,029-head-in-beam,iwQpxypK37w,78.4,14,2,0,He survived a proton beam #Shorts,,,,
+2026-12-17T21:45Z,036-brain-decides-first,G_hr0a-w-rM,76.7,8,1,0,Your brain decided 7 seconds ago #Shorts,,,,
+2026-12-17T21:45Z,015-paper-12-folds,TeNo1k4d1Jw,75.0,5,1,0,She folded paper 12 times #Shorts,,,,
+2026-12-17T21:45Z,ig-17895511062457089,Vk9gnak-30U,58.8,623,12,0,Shuffle a deck right now and you're holding an order no human has ever seen. Ever. 🃏 Try t #Shorts,,,,
+2026-12-17T21:45Z,056-space-flask,eEkDUfyztQE,58.6,801,9,0,Space is a terrible fridge #Shorts,,,,
+2026-12-17T21:45Z,012-leidenfrost,_Yx8IK2Z9fI,55.3,1039,11,0,Why water dances on a hot pan #Shorts,,,,
+2026-12-17T21:45Z,ig-18437311546150126,hLEQGjX7o2c,54.9,4,1,0,23 people. That’s all it takes for two to probably share a birthday 🎂 Tag someone you thin #Shorts,,,,
+2026-12-17T21:45Z,044-rope-round-earth,cZTBeDbNcHo,50.6,4,1,0,One metre lifts a rope round Earth 16 cm #Shorts,,,,
+2026-12-17T21:45Z,ig-18196326376409426,7S-BzNeXI6Q,39.0,1086,23,0,There are more possible chess games than atoms in the universe ♟️ Your next game has proba #Shorts,,,,
+2026-12-17T21:45Z,048-immortal-jellyfish,5kS3NKXBkKU,36.7,705,15,1,This jellyfish can't die of old age #Shorts,,,,
+2026-12-17T21:45Z,019-three-doors,mSRmluge70c,25.5,890,7,0,Never keep your first door #Shorts,,,,
+2026-12-17T21:45Z,023-shorter-tonight,QwOX9vh2ltQ,23.9,1,0,0,You're shorter by bedtime #Shorts,,,,
+2026-12-17T21:45Z,033-hot-water-freezes,_Biu5W8yRP8,20.6,997,23,0,Hot water can freeze first #Shorts,,,,
+2026-12-17T21:45Z,043-first-digit,sEluqmZil7o,5.3,158,3,0,The first digit gives it away #Shorts,,,,

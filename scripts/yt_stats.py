@@ -1,5 +1,5 @@
-"""Read-only: snapshot views, likes and comments of every Short we uploaded into stats/youtube.csv.
-Needs a YouTube token with the youtube.readonly scope (an upload-only token gets a clear message). Never changes anything."""
+"""Read-only: snapshot views, likes, comments and watch time of every Short we uploaded into stats/youtube.csv.
+Needs youtube.readonly and yt-analytics.readonly on the token. Analytics lag views by 2-3 days, so watch time can be blank."""
 import csv, datetime, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 def req(url, data=None, tok=None):
     r = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode() if data else None, headers={"Authorization": f"Bearer {tok}"} if tok else {})
@@ -20,9 +20,19 @@ try:
             rows.append([now.strftime("%Y-%m-%dT%H:%MZ"), ids[v["id"]], v["id"], round((now - pub).total_seconds() / 3600, 1), s.get("viewCount"), s.get("likeCount"), s.get("commentCount"), v["snippet"]["title"]])
 except urllib.error.HTTPError as e:
     print("YouTube refused to read stats:", e.code, json.loads(e.read()).get("error", {}).get("message", "")[:300]); sys.exit(1)
+# watch time (YouTube Analytics); optional, so a hiccup here never loses the view counts
+watch = {}
+try:
+    q = urllib.parse.urlencode({"ids": "channel==MINE", "startDate": "2026-12-01", "endDate": now.strftime("%Y-%m-%d"), "dimensions": "video",
+                                "metrics": "views,averageViewDuration,averageViewPercentage,subscribersGained,shares", "filters": "video==" + ",".join(L), "maxResults": 200, "sort": "-views"})
+    for v in req(f"https://youtubeanalytics.googleapis.com/v2/reports?{q}", tok=t["access_token"]).get("rows", []): watch[v[0]] = v[2:]
+    print("Watch time available for", len(watch), "Shorts")
+except urllib.error.HTTPError as e:
+    print("Watch time unavailable:", e.code, e.read().decode()[:300])
+for r in rows: r += [*watch.get(r[2], ["", "", "", ""])]
 p = "stats/youtube.csv"; new = not os.path.exists(p)
 with open(p, "a", newline="") as f:
     w = csv.writer(f)
-    if new: w.writerow("taken_at,reel,video_id,hours_live,views,likes,comments,title".split(","))
+    if new: w.writerow("taken_at,reel,video_id,hours_live,views,likes,comments,title,avg_view_s,avg_view_pct,subs_gained,shares".split(","))
     w.writerows(rows)
 for r in sorted(rows, key=lambda r: -int(r[4] or 0)): print("ROW", *r[1:], sep=" | ")
