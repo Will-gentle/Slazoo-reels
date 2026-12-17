@@ -1,0 +1,37 @@
+{
+ "title": "The first digit gives it away",
+ "idea": 43,
+ "topic": "Maths",
+ "method": "remotion-3d",
+ "style_family": "macro-material",
+ "voice": "orpheus_tara",
+ "voice_gender": "female",
+ "comp": "Digit043",
+ "music": "assets/music_investigations.mp3",
+ "ig_audio": true,
+ "hooks": {
+  "A": "Faked your expenses? The first digit could give you away.",
+  "B": "Why do 30% of numbers start with a 1?"
+ },
+ "spoken_hooks": {
+  "A": "Faked your expenses? The first digit could give you away.",
+  "B": "Why do thirty percent of numbers start with a one?"
+ },
+ "titles": [
+  "Check digit one",
+  "30% start with 1",
+  "Under 5%",
+  "301 of 1,000",
+  "100 to 200",
+  "900 to 1,000",
+  "23 cheques",
+  "7, 8 or 9"
+ ],
+ "cover_s": 0.6,
+ "caption": "In many real lists of numbers, about 30% start with a 1 and under 5% start with a 9. It's called Benford's law, and auditors can use it to spot lists worth a closer look.\n\nIt doesn't prove fraud, and it doesn't work for everything (heights and phone numbers break it). The Arizona case is a famous textbook example, not one it solved.\n\nTry it on your bank statement. What did you get?\n\n#maths #math #statistics #science",
+ "credits": "3D models and lighting: Poly Haven (CC0). Metal and paper materials: ambientCG (CC0).",
+ "ai_label": true,
+ "long_beats_split": true,
+ "render_concurrency": 2,
+ "render_timeout_ms": 600000
+}

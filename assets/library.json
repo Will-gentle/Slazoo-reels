@@ -264,6 +264,36 @@
       "polyhaven": [
         "postcard_set_01"
       ]
+    },
+    {
+      "name": "cash_register",
+      "polyhaven": [
+        "CashRegister_01"
+      ]
+    },
+    {
+      "name": "binder_notebook",
+      "polyhaven": [
+        "binder_notebook"
+      ]
+    },
+    {
+      "name": "stationery",
+      "polyhaven": [
+        "stationery_supplies"
+      ]
+    },
+    {
+      "name": "stapler",
+      "polyhaven": [
+        "vintage_stapler"
+      ]
+    },
+    {
+      "name": "mantel_clock",
+      "polyhaven": [
+        "mantel_clock_01"
+      ]
     }
   ],
   "materials": [
@@ -354,6 +384,14 @@
         "Rope002"
       ],
       "kw": "rope"
+    },
+    {
+      "name": "acg_leather",
+      "ambientcg": [
+        "Leather026",
+        "Leather034C"
+      ],
+      "kw": "leather"
     }
   ],
   "urls": [],

@@ -361,8 +361,10 @@
    "topic": "Maths",
    "fact_check": "Benford's law; P(1) = log10(2) = 30.1%",
    "round": 2,
-   "status": "approved",
-   "reel": null
+   "status": "in_production",
+   "reel": "043-first-digit",
+   "voice": "orpheus_tara",
+   "style": "macro-material"
   },
   {
    "id": 44,
