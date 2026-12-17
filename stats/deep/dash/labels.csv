@@ -1,0 +1,47 @@
+factor,label
+hour_utc,Hour posted (UTC)
+nth_post_of_day,Which post of the day it was
+hours_since_last_post,Hours since the previous post
+seconds,Length (seconds)
+pitch_hz,Voice pitch (Hz)
+pitch_range_semitones,How much the voice varies (semitones)
+brightness_voice_hz,Voice brightness (Hz)
+wpm,Speaking speed (words a minute)
+words_first_3s,Words in first 3 seconds
+words_first_10s,Words in first 10 seconds
+pause_share,Share of time in pauses
+longest_pause,Longest pause (seconds)
+longest_pause_first_10s,Longest pause in first 10 seconds
+hook_s,First sentence ends at (seconds)
+hook_words,Words in first sentence
+hook_question,Opens with a question (1 = yes)
+hook_number,Number in first sentence (1 = yes)
+hook_you,Says 'you' in first sentence (1 = yes)
+first_number_s,First number heard at (seconds)
+numbers,Numbers spoken
+you_count,Times it says 'you'
+cuts,Scene cuts
+sec_per_shot,Seconds per shot
+cuts_first_5s,Cuts in first 5 seconds
+motion,Movement on screen
+motion_first_3s,Movement in first 3 seconds
+brightness,Picture brightness
+brightness_first_s,Brightness in first second
+contrast,Picture contrast
+saturation,Colour strength
+warmth,Colour warmth
+caption_chars,Caption length (characters)
+caption_question,Question in caption (1 = yes)
+hashtags,Hashtags
+rated_everyday,Everyday subject (rated 1-5)
+rated_personal,About the viewer (rated 1-5)
+rated_tryable,Can try it yourself (rated 1-5)
+rated_surprise,Surprising claim (rated 1-5)
+rated_hook_clarity,Clear first line (rated 1-5)
+rated_early_payoff,Gives the answer early (rated 1-5)
+rated_density,Amount of information (rated 1-5)
+rated_story,Follows a story (rated 1-5)
+ig_skip_rate,Skip rate (%)
+ig_avg_watch_s,Average watch time (seconds)
+ig_watch_share_pct,Average share watched (%)
+yt_nth_upload_of_day,Which YouTube upload of the day

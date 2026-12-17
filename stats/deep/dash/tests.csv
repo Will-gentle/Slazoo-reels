@@ -1,0 +1,168 @@
+id,factor,outcome,reels,link,chance_alone_pct,after_correction_pct,verdict
+ig_views|ig_avg_watch_s,Average watch time (seconds),Instagram views,16,0.71,0.2,20.9,lead worth testing
+ig_views|ig_watch_share_pct,Average share watched (%),Instagram views,16,0.72,0.2,20.9,lead worth testing
+ig_views|ig_skip_rate,Skip rate (%),Instagram views,16,-0.66,0.8,31.7,lead worth testing
+ig_watch_share_pct|rated_surprise,Surprising claim (rated 1-5),Instagram share watched,16,-0.66,0.8,31.7,lead worth testing
+ig_watch_share_pct|caption_chars,Caption length (characters),Instagram share watched,16,-0.61,1.3,37.3,lead worth testing
+ig_watch_share_pct|caption_question,Question in caption (1 = yes),Instagram share watched,16,-0.61,1.3,37.3,lead worth testing
+ig_skip_rate|nth_post_of_day,Which post of the day it was,Instagram skip rate,16,-0.59,1.9,45.3,lead worth testing
+ig_skip_rate|rated_tryable,Can try it yourself (rated 1-5),Instagram skip rate,16,-0.57,2.5,52.4,lead worth testing
+ig_views|motion,Movement on screen,Instagram views,16,-0.51,4.4,67.2,lead worth testing
+yt_views|cuts_first_5s,Cuts in first 5 seconds,YouTube views,10,0.63,5.0,67.2,lead worth testing
+ig_skip_rate|hours_since_last_post,Hours since the previous post,Instagram skip rate,15,0.51,5.2,67.2,no clear link
+ig_watch_share_pct|rated_hook_clarity,Clear first line (rated 1-5),Instagram share watched,16,0.5,5.4,67.2,no clear link
+ig_watch_share_pct|sec_per_shot,Seconds per shot,Instagram share watched,16,0.49,6.0,67.2,no clear link
+ig_views|sec_per_shot,Seconds per shot,Instagram views,16,0.49,6.1,67.2,no clear link
+ig_watch_share_pct|motion,Movement on screen,Instagram share watched,16,-0.47,6.7,67.2,no clear link
+ig_watch_share_pct|brightness,Picture brightness,Instagram share watched,16,0.47,6.9,67.2,no clear link
+ig_watch_share_pct|first_number_s,First number heard at (seconds),Instagram share watched,16,0.46,7.5,67.2,no clear link
+ig_views|cuts_first_5s,Cuts in first 5 seconds,Instagram views,16,-0.46,7.5,67.2,no clear link
+ig_views|rated_surprise,Surprising claim (rated 1-5),Instagram views,16,-0.45,7.6,67.2,no clear link
+ig_skip_rate|sec_per_shot,Seconds per shot,Instagram skip rate,16,-0.43,9.8,81.4,no clear link
+ig_views|nth_post_of_day,Which post of the day it was,Instagram views,16,0.42,10.2,81.4,no clear link
+ig_views|caption_chars,Caption length (characters),Instagram views,16,-0.41,11.3,86.0,no clear link
+ig_skip_rate|numbers,Numbers spoken,Instagram skip rate,16,-0.4,12.8,90.4,no clear link
+yt_views|saturation,Colour strength,YouTube views,10,-0.52,13.1,90.4,no clear link
+ig_watch_share_pct|cuts,Scene cuts,Instagram share watched,16,-0.39,13.5,90.4,no clear link
+ig_skip_rate|you_count,Times it says 'you',Instagram skip rate,16,0.38,14.8,93.1,no clear link
+yt_views|numbers,Numbers spoken,YouTube views,10,0.46,17.5,93.1,no clear link
+ig_skip_rate|rated_everyday,Everyday subject (rated 1-5),Instagram skip rate,16,-0.35,17.6,93.1,no clear link
+yt_views|hook_you,Says 'you' in first sentence (1 = yes),YouTube views,10,-0.49,18.0,93.1,no clear link
+ig_watch_share_pct|hook_words,Words in first sentence,Instagram share watched,16,0.35,18.6,93.1,no clear link
+ig_watch_share_pct|hook_s,First sentence ends at (seconds),Instagram share watched,16,0.35,18.8,93.1,no clear link
+yt_views|rated_density,Amount of information (rated 1-5),YouTube views,10,0.44,20.2,93.1,no clear link
+ig_views|pitch_hz,Voice pitch (Hz),Instagram views,16,0.33,20.4,93.1,no clear link
+ig_watch_share_pct|words_first_3s,Words in first 3 seconds,Instagram share watched,16,0.32,21.7,93.1,no clear link
+ig_watch_share_pct|hook_number,Number in first sentence (1 = yes),Instagram share watched,16,-0.34,21.9,93.1,no clear link
+ig_views|cuts,Scene cuts,Instagram views,16,-0.33,22.0,93.1,no clear link
+ig_watch_share_pct|cuts_first_5s,Cuts in first 5 seconds,Instagram share watched,16,-0.32,22.6,93.1,no clear link
+ig_skip_rate|seconds,Length (seconds),Instagram skip rate,16,-0.32,23.2,93.1,no clear link
+ig_views|motion_first_3s,Movement in first 3 seconds,Instagram views,16,-0.31,23.9,93.1,no clear link
+yt_views|hook_number,Number in first sentence (1 = yes),YouTube views,10,-0.43,25.3,93.1,no clear link
+ig_views|first_number_s,First number heard at (seconds),Instagram views,16,0.3,25.9,93.1,no clear link
+ig_watch_share_pct|words_first_10s,Words in first 10 seconds,Instagram share watched,16,0.29,26.3,93.1,no clear link
+ig_skip_rate|brightness_first_s,Brightness in first second,Instagram skip rate,16,-0.29,26.7,93.1,no clear link
+ig_watch_share_pct|hook_you,Says 'you' in first sentence (1 = yes),Instagram share watched,16,0.3,27.8,93.1,no clear link
+ig_skip_rate|motion,Movement on screen,Instagram skip rate,16,0.29,27.9,93.1,no clear link
+ig_watch_share_pct|hashtags,Hashtags,Instagram share watched,16,0.28,28.8,93.1,no clear link
+ig_skip_rate|caption_chars,Caption length (characters),Instagram skip rate,16,0.27,30.0,93.1,no clear link
+ig_views|rated_everyday,Everyday subject (rated 1-5),Instagram views,16,0.27,30.2,93.1,no clear link
+ig_watch_share_pct|rated_everyday,Everyday subject (rated 1-5),Instagram share watched,16,0.27,30.6,93.1,no clear link
+ig_views|hour_utc,Hour posted (UTC),Instagram views,16,-0.27,30.6,93.1,no clear link
+ig_skip_rate|pitch_hz,Voice pitch (Hz),Instagram skip rate,16,-0.27,31.6,93.1,no clear link
+ig_views|saturation,Colour strength,Instagram views,16,0.26,33.1,93.1,no clear link
+ig_views|hours_since_last_post,Hours since the previous post,Instagram views,15,-0.27,33.3,93.1,no clear link
+yt_views|brightness_first_s,Brightness in first second,YouTube views,10,-0.33,34.7,93.1,no clear link
+ig_views|wpm,Speaking speed (words a minute),Instagram views,16,-0.25,35.4,93.1,no clear link
+ig_skip_rate|first_number_s,First number heard at (seconds),Instagram skip rate,16,-0.24,36.2,93.1,no clear link
+ig_views|caption_question,Question in caption (1 = yes),Instagram views,16,-0.26,36.6,93.1,no clear link
+yt_views|pitch_hz,Voice pitch (Hz),YouTube views,10,-0.32,36.9,93.1,no clear link
+ig_skip_rate|rated_hook_clarity,Clear first line (rated 1-5),Instagram skip rate,16,0.23,37.6,93.1,no clear link
+ig_skip_rate|hook_question,Opens with a question (1 = yes),Instagram skip rate,16,-0.31,37.9,93.1,no clear link
+ig_views|hook_you,Says 'you' in first sentence (1 = yes),Instagram views,16,0.24,38.4,93.1,no clear link
+ig_skip_rate|hook_number,Number in first sentence (1 = yes),Instagram skip rate,16,0.24,38.5,93.1,no clear link
+ig_watch_share_pct|brightness_first_s,Brightness in first second,Instagram share watched,16,0.23,38.7,93.1,no clear link
+ig_watch_share_pct|motion_first_3s,Movement in first 3 seconds,Instagram share watched,16,-0.23,39.0,93.1,no clear link
+ig_views|rated_tryable,Can try it yourself (rated 1-5),Instagram views,16,0.23,39.3,93.1,no clear link
+ig_skip_rate|cuts_first_5s,Cuts in first 5 seconds,Instagram skip rate,16,0.23,39.3,93.1,no clear link
+ig_skip_rate|cuts,Scene cuts,Instagram skip rate,16,0.22,40.4,93.1,no clear link
+ig_skip_rate|rated_story,Follows a story (rated 1-5),Instagram skip rate,16,-0.22,41.0,93.1,no clear link
+ig_watch_share_pct|rated_tryable,Can try it yourself (rated 1-5),Instagram share watched,16,0.21,41.8,93.1,no clear link
+yt_views|rated_everyday,Everyday subject (rated 1-5),YouTube views,10,0.28,42.8,93.1,no clear link
+yt_views|brightness,Picture brightness,YouTube views,10,-0.27,44.6,93.1,no clear link
+yt_views|words_first_3s,Words in first 3 seconds,YouTube views,10,-0.26,46.1,93.1,no clear link
+yt_views|sec_per_shot,Seconds per shot,YouTube views,10,0.26,47.5,93.1,no clear link
+ig_watch_share_pct|contrast,Picture contrast,Instagram share watched,16,0.19,47.9,93.1,no clear link
+ig_views|longest_pause,Longest pause (seconds),Instagram views,16,-0.19,48.8,93.1,no clear link
+yt_views|longest_pause,Longest pause (seconds),YouTube views,10,-0.25,49.0,93.1,no clear link
+yt_views|caption_chars,Caption length (characters),YouTube views,10,0.25,49.5,93.1,no clear link
+yt_views|wpm,Speaking speed (words a minute),YouTube views,10,-0.25,49.6,93.1,no clear link
+ig_skip_rate|caption_question,Question in caption (1 = yes),Instagram skip rate,16,0.19,49.9,93.1,no clear link
+ig_watch_share_pct|hook_question,Opens with a question (1 = yes),Instagram share watched,16,0.25,49.9,93.1,no clear link
+ig_watch_share_pct|pitch_hz,Voice pitch (Hz),Instagram share watched,16,0.18,50.6,93.1,no clear link
+ig_skip_rate|brightness,Picture brightness,Instagram skip rate,16,-0.17,52.6,93.1,no clear link
+yt_views|you_count,Times it says 'you',YouTube views,10,-0.23,52.7,93.1,no clear link
+ig_skip_rate|rated_density,Amount of information (rated 1-5),Instagram skip rate,16,-0.17,52.8,93.1,no clear link
+ig_views|pause_share,Share of time in pauses,Instagram views,16,-0.17,53.2,93.1,no clear link
+yt_views|seconds,Length (seconds),YouTube views,10,0.22,53.2,93.1,no clear link
+yt_views|motion,Movement on screen,YouTube views,10,0.22,53.8,93.1,no clear link
+yt_views|rated_early_payoff,Gives the answer early (rated 1-5),YouTube views,10,-0.22,54.5,93.1,no clear link
+ig_watch_share_pct|rated_density,Amount of information (rated 1-5),Instagram share watched,16,0.16,54.8,93.1,no clear link
+yt_views|hook_words,Words in first sentence,YouTube views,10,-0.21,54.9,93.1,no clear link
+ig_views|brightness,Picture brightness,Instagram views,16,0.16,55.0,93.1,no clear link
+ig_skip_rate|hook_you,Says 'you' in first sentence (1 = yes),Instagram skip rate,16,-0.16,55.6,93.1,no clear link
+ig_skip_rate|rated_personal,About the viewer (rated 1-5),Instagram skip rate,16,0.16,55.7,93.1,no clear link
+ig_views|hook_number,Number in first sentence (1 = yes),Instagram views,16,-0.17,55.9,93.1,no clear link
+ig_watch_share_pct|rated_personal,About the viewer (rated 1-5),Instagram share watched,16,0.15,57.3,93.1,no clear link
+ig_skip_rate|words_first_3s,Words in first 3 seconds,Instagram skip rate,16,-0.15,58.0,93.1,no clear link
+ig_skip_rate|wpm,Speaking speed (words a minute),Instagram skip rate,16,0.15,58.2,93.1,no clear link
+ig_views|rated_early_payoff,Gives the answer early (rated 1-5),Instagram views,16,0.15,58.3,93.1,no clear link
+yt_views|contrast,Picture contrast,YouTube views,10,0.2,58.5,93.1,no clear link
+ig_watch_share_pct|seconds,Length (seconds),Instagram share watched,16,-0.15,58.6,93.1,no clear link
+ig_watch_share_pct|hour_utc,Hour posted (UTC),Instagram share watched,16,-0.15,59.0,93.1,no clear link
+ig_views|brightness_voice_hz,Voice brightness (Hz),Instagram views,16,0.14,59.0,93.1,no clear link
+ig_views|warmth,Colour warmth,Instagram views,16,-0.14,59.7,93.1,no clear link
+ig_watch_share_pct|saturation,Colour strength,Instagram share watched,16,-0.14,60.3,93.1,no clear link
+ig_views|seconds,Length (seconds),Instagram views,16,0.14,60.3,93.1,no clear link
+ig_watch_share_pct|rated_story,Follows a story (rated 1-5),Instagram share watched,16,-0.14,61.0,93.1,no clear link
+yt_views|cuts,Scene cuts,YouTube views,10,-0.18,61.0,93.1,no clear link
+ig_watch_share_pct|pitch_range_semitones,How much the voice varies (semitones),Instagram share watched,16,-0.14,61.2,93.1,no clear link
+yt_views|rated_surprise,Surprising claim (rated 1-5),YouTube views,10,-0.18,61.4,93.1,no clear link
+ig_watch_share_pct|brightness_voice_hz,Voice brightness (Hz),Instagram share watched,16,-0.13,61.8,93.1,no clear link
+ig_watch_share_pct|pause_share,Share of time in pauses,Instagram share watched,16,0.13,61.9,93.1,no clear link
+ig_skip_rate|contrast,Picture contrast,Instagram skip rate,16,-0.13,62.4,93.1,no clear link
+ig_watch_share_pct|nth_post_of_day,Which post of the day it was,Instagram share watched,16,0.13,63.2,93.5,no clear link
+ig_skip_rate|motion_first_3s,Movement in first 3 seconds,Instagram skip rate,16,0.12,65.5,94.5,no clear link
+ig_watch_share_pct|warmth,Colour warmth,Instagram share watched,16,0.12,65.6,94.5,no clear link
+yt_views|words_first_10s,Words in first 10 seconds,YouTube views,10,-0.17,66.3,94.5,no clear link
+yt_views|pause_share,Share of time in pauses,YouTube views,10,0.16,66.4,94.5,no clear link
+ig_skip_rate|longest_pause,Longest pause (seconds),Instagram skip rate,16,0.12,66.8,94.5,no clear link
+ig_watch_share_pct|wpm,Speaking speed (words a minute),Instagram share watched,16,-0.11,68.9,95.0,no clear link
+ig_watch_share_pct|longest_pause,Longest pause (seconds),Instagram share watched,16,0.1,69.5,95.0,no clear link
+ig_watch_share_pct|you_count,Times it says 'you',Instagram share watched,16,-0.1,71.3,95.0,no clear link
+ig_skip_rate|hook_words,Words in first sentence,Instagram skip rate,16,0.09,72.1,95.0,no clear link
+yt_views|pitch_range_semitones,How much the voice varies (semitones),YouTube views,10,0.13,73.1,95.0,no clear link
+ig_views|rated_density,Amount of information (rated 1-5),Instagram views,16,0.09,73.2,95.0,no clear link
+ig_skip_rate|brightness_voice_hz,Voice brightness (Hz),Instagram skip rate,16,0.09,73.7,95.0,no clear link
+yt_views|motion_first_3s,Movement in first 3 seconds,YouTube views,10,0.13,73.7,95.0,no clear link
+ig_watch_share_pct|rated_early_payoff,Gives the answer early (rated 1-5),Instagram share watched,16,0.09,73.7,95.0,no clear link
+ig_views|you_count,Times it says 'you',Instagram views,16,-0.09,74.2,95.0,no clear link
+ig_views|hook_question,Opens with a question (1 = yes),Instagram views,16,0.14,75.0,95.0,no clear link
+ig_views|hook_s,First sentence ends at (seconds),Instagram views,16,0.09,75.3,95.0,no clear link
+yt_views|longest_pause_first_10s,Longest pause in first 10 seconds,YouTube views,10,-0.12,75.5,95.0,no clear link
+ig_skip_rate|longest_pause_first_10s,Longest pause in first 10 seconds,Instagram skip rate,16,-0.08,75.7,95.0,no clear link
+ig_skip_rate|pitch_range_semitones,How much the voice varies (semitones),Instagram skip rate,16,-0.08,76.4,95.0,no clear link
+yt_views|warmth,Colour warmth,YouTube views,10,0.12,76.4,95.0,no clear link
+ig_skip_rate|saturation,Colour strength,Instagram skip rate,16,-0.08,77.1,95.0,no clear link
+ig_skip_rate|hashtags,Hashtags,Instagram skip rate,16,-0.08,77.4,95.0,no clear link
+ig_views|rated_story,Follows a story (rated 1-5),Instagram views,16,0.07,78.4,95.6,no clear link
+yt_views|yt_nth_upload_of_day,Which YouTube upload of the day,YouTube views,10,-0.09,80.7,96.6,no clear link
+yt_views|rated_hook_clarity,Clear first line (rated 1-5),YouTube views,10,0.08,81.6,96.6,no clear link
+ig_views|words_first_10s,Words in first 10 seconds,Instagram views,16,-0.06,81.6,96.6,no clear link
+yt_views|rated_tryable,Can try it yourself (rated 1-5),YouTube views,10,0.08,81.9,96.6,no clear link
+ig_skip_rate|hook_s,First sentence ends at (seconds),Instagram skip rate,16,0.06,82.1,96.6,no clear link
+ig_skip_rate|rated_surprise,Surprising claim (rated 1-5),Instagram skip rate,16,-0.05,83.6,97.0,no clear link
+ig_views|longest_pause_first_10s,Longest pause in first 10 seconds,Instagram views,16,-0.06,83.7,97.0,no clear link
+yt_views|first_number_s,First number heard at (seconds),YouTube views,10,0.08,84.2,97.0,no clear link
+yt_views|rated_story,Follows a story (rated 1-5),YouTube views,10,-0.07,85.4,97.2,no clear link
+ig_views|numbers,Numbers spoken,Instagram views,16,-0.04,87.0,97.2,no clear link
+ig_skip_rate|hour_utc,Hour posted (UTC),Instagram skip rate,16,0.04,87.8,97.2,no clear link
+ig_watch_share_pct|hours_since_last_post,Hours since the previous post,Instagram share watched,15,-0.04,88.0,97.2,no clear link
+yt_views|hook_s,First sentence ends at (seconds),YouTube views,10,-0.05,88.9,97.2,no clear link
+ig_views|pitch_range_semitones,How much the voice varies (semitones),Instagram views,16,-0.03,90.6,97.2,no clear link
+ig_views|hashtags,Hashtags,Instagram views,16,0.03,91.3,97.2,no clear link
+ig_skip_rate|words_first_10s,Words in first 10 seconds,Instagram skip rate,16,0.03,91.3,97.2,no clear link
+ig_skip_rate|warmth,Colour warmth,Instagram skip rate,16,-0.03,92.4,97.2,no clear link
+yt_views|rated_personal,About the viewer (rated 1-5),YouTube views,10,-0.03,92.6,97.2,no clear link
+ig_views|hook_words,Words in first sentence,Instagram views,16,0.03,92.7,97.2,no clear link
+ig_skip_rate|pause_share,Share of time in pauses,Instagram skip rate,16,-0.03,92.9,97.2,no clear link
+ig_skip_rate|rated_early_payoff,Gives the answer early (rated 1-5),Instagram skip rate,16,-0.02,93.1,97.2,no clear link
+ig_watch_share_pct|longest_pause_first_10s,Longest pause in first 10 seconds,Instagram share watched,16,-0.02,93.5,97.2,no clear link
+ig_views|words_first_3s,Words in first 3 seconds,Instagram views,16,0.02,93.6,97.2,no clear link
+ig_watch_share_pct|numbers,Numbers spoken,Instagram share watched,16,-0.02,94.0,97.2,no clear link
+ig_views|brightness_first_s,Brightness in first second,Instagram views,16,-0.02,94.5,97.2,no clear link
+yt_views|brightness_voice_hz,Voice brightness (Hz),YouTube views,10,-0.03,94.9,97.2,no clear link
+ig_views|rated_personal,About the viewer (rated 1-5),Instagram views,16,0.01,96.1,97.9,no clear link
+ig_views|rated_hook_clarity,Clear first line (rated 1-5),Instagram views,16,-0.01,97.5,98.7,no clear link
+ig_views|contrast,Picture contrast,Instagram views,16,0.01,98.7,99.3,no clear link
+yt_views|caption_question,Question in caption (1 = yes),YouTube views,10,0.0,100.0,100,no clear link
