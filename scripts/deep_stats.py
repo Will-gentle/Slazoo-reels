@@ -74,7 +74,7 @@ def youtube():
     for i in range(0, len(ids), 50): vids += api("videos", part="snippet,statistics,contentDetails,status", id=",".join(ids[i:i + 50])).get("items", [])
     Y["videos"] = [{"id": v["id"], "title": v["snippet"]["title"], "published": v["snippet"]["publishedAt"], "duration": v["contentDetails"]["duration"], "privacy": v["status"]["privacyStatus"], "stats": v["statistics"]} for v in vids]
     def rep(key, store=None, **q):
-        r = fetch("https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode({"ids": "channel==MINE", "startDate": "2025-01-01", "endDate": NOW.strftime("%Y-%m-%d"), **q}), tok=tok)
+        r = fetch("https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode({"ids": "channel==MINE", "startDate": "2026-12-01", "endDate": NOW.strftime("%Y-%m-%d"), **q}), tok=tok)
         if "_error" in r: Y["refused"][key] = r["_error"]; return None
         v = {"cols": [c["name"] for c in r.get("columnHeaders", [])], "rows": r.get("rows", [])}
         (Y.setdefault("reports", {}) if store is None else store)[key] = v; return v
