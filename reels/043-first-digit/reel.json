@@ -51,5 +51,8 @@
  "audio_artist": "Dren McDonald",
  "audio_link": "https://www.instagram.com/reels/audio/2351497798255315/",
  "audio_lufs": -18.8,
- "look_approved": true
+ "look_approved": true,
+ "preferred_hook": "A",
+ "hook_choice": "A (recommended; William approved in chat, 17 Dec 2026)",
+ "yt_credits": "Music: Investigations by Kevin MacLeod (incompetech.com), CC BY 4.0."
 }

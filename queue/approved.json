@@ -214,5 +214,28 @@
     "idea": 19,
     "ig_audio": true,
     "hook_choice": "B (William, 16 Dec 2026, in chat)"
+  },
+  {
+    "reel": "043-first-digit",
+    "title": "The first digit gives it away",
+    "caption": "In many real lists of numbers, about 30% start with a 1 and under 5% start with a 9. It's called Benford's law, and auditors can use it to spot lists worth a closer look.\n\nIt doesn't prove fraud, and it doesn't work for everything (heights and phone numbers break it). The Arizona case is a famous textbook example, not one it solved.\n\nTry it on your bank statement. What did you get?\n\n#maths #math #statistics #science",
+    "credits": "3D models and lighting: Poly Haven (CC0). Metal and paper materials: ambientCG (CC0).",
+    "variants": [
+      "A"
+    ],
+    "cover_s": 0.6,
+    "voice": "orpheus_tara",
+    "method": "remotion-3d",
+    "topic": "Maths",
+    "ai_label": true,
+    "style_family": "macro-material",
+    "idea": 43,
+    "ig_audio": true,
+    "audio_id": "2351497798255315",
+    "audio_title": "I'm Totally NOT A Spy!",
+    "audio_artist": "Dren McDonald",
+    "audio_lufs": -18.8,
+    "hook_choice": "A (recommended; William approved in chat, 17 Dec 2026)",
+    "yt_credits": "Music: Investigations by Kevin MacLeod (incompetech.com), CC BY 4.0."
   }
 ]

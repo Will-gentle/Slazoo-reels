@@ -16,7 +16,7 @@ def youtube(item, path):
     tok = json.loads(_post("https://oauth2.googleapis.com/token", {"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
                                                                    "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"})[1])["access_token"]
     title = (item.get("title") or item["reel"])[:90] + " #Shorts"
-    meta = {"snippet": {"title": title, "description": "\n\n".join(x for x in [item.get("caption", ""), item.get("credits", ""), "More: slazoo.com"] if x),
+    meta = {"snippet": {"title": title, "description": "\n\n".join(x for x in [item.get("caption", ""), item.get("credits", ""), item.get("yt_credits", ""), "More: slazoo.com"] if x),
                         "categoryId": "28", "tags": [t.strip("#") for t in item.get("caption", "").split() if t.startswith("#")][:10]},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
     size = os.path.getsize(path)
