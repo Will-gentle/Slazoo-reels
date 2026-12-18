@@ -10,7 +10,7 @@
 | indextts2_deep | 1 | 1631 | 46 | 0 | - | too few reels |
 | maya_deep_deadpan | 1 | 1454 | 26 | 3 | - | too few reels |
 | maya_female_energetic | 1 | 1283 | 18 | 0 | - | too few reels |
-| indextts2_british | 2 | 916 | 12 | 2 | 0.245 | too few reels |
+| indextts2_british | 2 | 916 | 12 | 2 | 0.244 | too few reels |
 | chatterbox_default | 1 | 748 | 17 | 1 | - | too few reels |
 | orpheus_dan | 1 | 312 | 4 | 0 | - | too few reels |
 | maya_deep_deadpan_polished | 1 | 201 | 4 | 2 | - | too few reels |
@@ -26,7 +26,7 @@
 | blueprint | 1 | 1666 | 21 | 3 | - | too few reels |
 | macro-material | 3 | 1454 | 26 | 0 | 0.124 | too few reels |
 | studio-3d | 1 | 1283 | 18 | 0 | - | too few reels |
-| illustrated | 2 | 236 | 4 | 0 | 0.861 | too few reels |
+| illustrated | 2 | 236 | 4 | 0 | 0.860 | too few reels |
 | cinematic-3d | 3 | 201 | 5 | 1 | 1.000 | too few reels |
 | diorama-3d | 1 | 166 | 4 | 0 | - | too few reels |
 | archival-doc | 1 | 120 | 2 | 0 | - | too few reels |
@@ -36,8 +36,8 @@
 | topic | reels | median views | median likes | median shares | vs the rest (p) | verdict |
 |---|---|---|---|---|---|---|
 | Brain and body | 1 | 1666 | 21 | 3 | - | too few reels |
-| Maths | 3 | 1283 | 18 | 0 | 0.230 | too few reels |
-| Everyday physics | 2 | 808 | 14 | 2 | 0.440 | too few reels |
+| Maths | 3 | 1283 | 18 | 0 | 0.242 | too few reels |
+| Everyday physics | 2 | 808 | 14 | 2 | 0.433 | too few reels |
 | History | 1 | 748 | 17 | 1 | - | too few reels |
 | Physics, tech | 1 | 312 | 4 | 0 | - | too few reels |
 | space | 1 | 201 | 4 | 2 | - | too few reels |
@@ -49,5 +49,5 @@
 
 | method | reels | median views | median likes | median shares | vs the rest (p) | verdict |
 |---|---|---|---|---|---|---|
-| remotion | 3 | 1454 | 21 | 3 | 0.127 | too few reels |
-| remotion-3d | 9 | 201 | 4 | 0 | 0.129 | could be luck |
+| remotion | 3 | 1454 | 21 | 3 | 0.130 | too few reels |
+| remotion-3d | 9 | 201 | 4 | 0 | 0.123 | could be luck |
