@@ -20,6 +20,29 @@ for q in sorted(glob.glob("reels/*/qa.json")):
     if not qa.get("ok") or ((rid in decisions or rid in state) and not redo): continue
     if json.load(open(f"{d}/reel.json")).get("test"): continue  # pipeline tests never go to review
     todo.append((rid, d, qa))
+import autonomy
+if autonomy.auto():
+    # William, 18 Dec 2026: no more reel reviews. A reel that passes QA goes straight to the posting queue,
+    # and any reel still waiting in an old review issue is queued too (that issue is closed).
+    approved = load("queue/approved.json", [])
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    pending = [(rid, f"reels/{rid}") for rid in state if rid not in decisions and os.path.exists(f"reels/{rid}/qa.json")]
+    for rid, d in [(r, d) for r, d, _ in todo] + pending:
+        qa = json.load(open(f"{d}/qa.json")); spec = json.load(open(f"{d}/reel.json"))
+        if not qa.get("ok") or any(a["reel"] == rid for a in approved): continue
+        approved.append({"reel": rid, "title": spec.get("title", ""), "caption": spec.get("caption", ""), "credits": spec.get("credits", ""),
+                         "variants": list(qa["variants"].keys()), "cover_s": spec.get("cover_s"), "voice": spec.get("voice", ""),
+                         "method": spec.get("method", ""), "topic": spec.get("topic", ""), "ai_label": spec.get("ai_label", True),
+                         "style_family": spec.get("style_family", ""), "idea": spec.get("idea"), "ig_audio": spec.get("ig_audio", False),
+                         "loop": spec.get("loop", False)})
+        decisions[rid] = {"decision": "approve", "at": now, "by": "claude-auto"}
+        print("auto-queued", rid)
+    for n in sorted({state[r] for r, _ in pending}):
+        try: api("PATCH", f"/issues/{n}", {"state": "closed"})
+        except Exception as e: print("could not close issue", n, e)
+    json.dump(approved, open("queue/approved.json", "w"), indent=2)
+    json.dump(decisions, open("queue/decisions.json", "w"), indent=2)
+    sys.exit(0)
 if not todo:
     print("nothing new to review"); sys.exit(0)
 

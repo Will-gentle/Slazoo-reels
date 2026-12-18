@@ -1,6 +1,6 @@
 """Post to @slazoo.official via the official Instagram Graph API. One action per run (5 slots a day).
 
-Only reels in queue/approved.json are ever posted (William approves them in the daily review issue).
+Only reels in queue/approved.json are ever posted (since 18 Dec 2026 reels that pass QA are queued automatically; William approves ideas).
   1. If a reel's hook-test trial reels have been live 24 h+, pick the variant that held viewers best
      and post it to the main grid, then cross-post it to YouTube Shorts / TikTok.
   2. Otherwise take the next approved reel: with several hook variants, post each as a trial reel
@@ -103,6 +103,10 @@ def retention(mid, seconds):
         print("insights unavailable:", e); return (0, 0)
 
 def main():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import autonomy
+    if autonomy.paused():
+        print("Posting paused (queue/autonomy.json or an open 'pause' issue). Nothing posted."); return
     queue, posted = load("queue/approved.json", []), load("queue/posted.json", [])
     by_reel = {}
     for p in posted: by_reel.setdefault(p["reel"], []).append(p)

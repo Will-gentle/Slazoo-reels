@@ -1,0 +1,6 @@
+{
+  "_note": "William, 18 Dec 2026: Claude runs the accounts. Looks and finished reels no longer wait for William; a reel that passes QA is queued for posting automatically. William still approves video ideas. To stop all posting, set paused to true, or open a GitHub issue titled 'pause' (close it to resume).",
+  "auto": true,
+  "since": "2026-12-18",
+  "paused": false
+}
