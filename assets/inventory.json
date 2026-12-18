@@ -1,5 +1,6 @@
 {
  "hdris": [
+  "hdr_billiard",
   "hdr_desert_sun",
   "hdr_industrial",
   "hdr_interior_warm",
@@ -41,6 +42,12 @@
    "source.json",
    "textures"
   ],
+  "brass_candle": [
+   "brass_candle.gltf",
+   "brass_candleholders.bin",
+   "source.json",
+   "textures"
+  ],
   "brass_pan": [
    "brass_pan.gltf",
    "brass_pan_01.bin",
@@ -68,6 +75,12 @@
   "chair": [
    "SchoolChair_01.bin",
    "chair.gltf",
+   "source.json",
+   "textures"
+  ],
+  "chess_set": [
+   "chess_set.bin",
+   "chess_set.gltf",
    "source.json",
    "textures"
   ],
@@ -116,6 +129,12 @@
   "lamp_desk": [
    "desk_lamp_arm_01.bin",
    "lamp_desk.gltf",
+   "source.json",
+   "textures"
+  ],
+  "magnifier": [
+   "magnifier.gltf",
+   "magnifying_glass_01.bin",
    "source.json",
    "textures"
   ],

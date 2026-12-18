@@ -37433,6 +37433,28 @@
 "wood"
 ]
 },
+"japanese_wooden_wall": {
+"name": "Japanese Wooden Wall",
+"tags": [
+"planks",
+"wood",
+"weathered",
+"old",
+"wooden",
+"overlapping planks",
+"natural wood grain",
+"exterior wall",
+"charred",
+"wood grain",
+"rough",
+"painted"
+],
+"categories": [
+"wood",
+"wall",
+"outdoor"
+]
+},
 "japanese_zelkova_bark": {
 "name": "Japanese Zelkova Bark",
 "tags": [

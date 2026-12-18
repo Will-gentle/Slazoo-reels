@@ -120,3 +120,7 @@ Credit line for reels using Lightless Dawn: "Music: Lightless Dawn by Kevin MacL
 - models/stapler: https://polyhaven.com/a/vintage_stapler (Poly Haven, CC0)
 - models/mantel_clock: https://polyhaven.com/a/mantel_clock_01 (Poly Haven, CC0)
 - acg_leather_*.jpg: https://ambientcg.com/view?id=Leather026 (ambientCG, CC0)
+- hdr_billiard.hdr: https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/billiard_hall_2k.hdr (Poly Haven, CC0)
+- models/chess_set: https://polyhaven.com/a/chess_set (Poly Haven, CC0)
+- models/brass_candle: https://polyhaven.com/a/brass_candleholders (Poly Haven, CC0)
+- models/magnifier: https://polyhaven.com/a/magnifying_glass_01 (Poly Haven, CC0)
