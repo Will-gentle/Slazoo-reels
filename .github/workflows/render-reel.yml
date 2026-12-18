@@ -54,7 +54,7 @@ jobs:
       - working-directory: remotion
         run: |
           npx remotion render ${{ needs.plan.outputs.comp }} /tmp/chunk.mkv \
-            --props='{"reel":"${{ inputs.reel }}","variant":"${{ matrix.variant }}","music":"'"$(python3 -c "import json;print(json.load(open('../reels/${{ inputs.reel }}/reel.json')).get('music',''))")"'","ig_audio":'"$(python3 -c "import json;print(str(bool(json.load(open('../reels/${{ inputs.reel }}/reel.json')).get('ig_audio'))).lower())")"'}' \
+            --props='{"reel":"${{ inputs.reel }}","variant":"${{ matrix.variant }}","music":"'"$(python3 -c "import json;print(json.load(open('../reels/${{ inputs.reel }}/reel.json')).get('music',''))")"'","ig_audio":'"$(python3 -c "import json;print(str(bool(json.load(open('../reels/${{ inputs.reel }}/reel.json')).get('ig_audio'))).lower())")"',"loop":'"$(python3 -c "import json;print(str(bool(json.load(open('../reels/${{ inputs.reel }}/reel.json')).get('loop'))).lower())")"'}' \
             --frames=${{ matrix.frames }} --codec=h264-mkv --crf=18 --pixel-format=yuv420p --gl=swangle --concurrency=${{ needs.plan.outputs.concurrency }} --timeout=${{ needs.plan.outputs.timeout }}
       - uses: actions/upload-artifact@v4
         with:
@@ -82,10 +82,12 @@ jobs:
               -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart "$d/render$sfx.mp4"
             # Instagram-audio reels render without music; YouTube can't attach a track, so its copy gets a quiet bed mixed in
             music=$(python3 -c "import json;s=json.load(open('$d/reel.json'));print(s.get('music','') if s.get('ig_audio') else '')")
+            fade=$(python3 -c "import json;print('' if json.load(open('$d/reel.json')).get('loop') else 'y')")
             if [ -n "$music" ]; then
+              fo=$([ -n "$fade" ] && echo ",afade=t=out:st=$(python3 -c "print(max(0,$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$d/render$sfx.mp4")-1.5))"):d=1.5")
               dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$d/render$sfx.mp4")
               ffmpeg -v error -y -i "$d/render$sfx.mp4" -stream_loop -1 -i "remotion/public/$music" -filter_complex \
-                "[1:a]volume=0.16,afade=t=in:d=0.8,afade=t=out:st=$(python3 -c "print(max(0,$dur-1.5))"):d=1.5[m];[0:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5[a]" \
+                "[1:a]volume=0.16,afade=t=in:d=0.8$fo[m];[0:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5[a]" \
                 -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "$d/render_yt$sfx.mp4"
             fi
           done

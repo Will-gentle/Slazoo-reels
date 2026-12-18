@@ -7,7 +7,7 @@ import {EffectComposer, DepthOfField, Bloom, Vignette, Noise, ChromaticAberratio
 import {ToneMappingMode, BlendFunction} from 'postprocessing';
 import {lightLeak} from '@remotion/effects/light-leak';
 import {Kick} from '../three/Kick';
-import {Captions, EndCard} from './ui';
+import {Captions, CornerMark, EndCard} from './ui';
 import type {Word} from './timing';
 
 /** Everything a 3D reel shares: canvas + post stack, shot switching, light leaks, captions,
@@ -47,6 +47,7 @@ export const ReelShell: React.FC<{
 }> = ({words, voiceSrc, voiceEnd, shots, overlays, leaks = [], sfx = [], music: musicIn, grade = {}, msaa = 0}) => {
 	// William, 14 Dec 2026: Instagram gets a trending track attached at publish time, so those renders carry voice + SFX only
 	const music = (getInputProps() as {ig_audio?: boolean}).ig_audio ? undefined : musicIn;
+	const loop = !!(getInputProps() as {loop?: boolean}).loop; // looped reels: corner mark, no end card, no music fade
 	const frame = useCurrentFrame();
 	const {fps, width, height} = useVideoConfig();
 	const t = frame / fps;
@@ -54,7 +55,7 @@ export const ReelShell: React.FC<{
 	const active = shots.find((s) => t >= s.start && t < s.end) ?? shots[shots.length - 1];
 	const lens = active.lens ? active.lens(t - active.start, active.end - active.start) : null;
 	const bed = music?.bed ?? 0.5, swell = music?.swell ?? 0.95;
-	const musicVol = (f: number) => interpolate(f / fps, [0, 0.8, end - 0.3, end + 0.4, end + 1.6], [0, bed, bed, swell, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+	const musicVol = (f: number) => loop ? interpolate(f / fps, [0, 0.3], [bed, bed], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : interpolate(f / fps, [0, 0.8, end - 0.3, end + 0.4, end + 1.6], [0, bed, bed, swell, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 	return (
 		<AbsoluteFill style={{background: '#000'}}>
 			<ThreeCanvas width={width} height={height} shadows gl={{antialias: true}} camera={{fov: 40, near: 0.05, far: 5000, position: [0, 0, 5]}}>
@@ -75,7 +76,7 @@ export const ReelShell: React.FC<{
 			{leaks.map((l, i) => <LeakAt key={i} {...l} />)}
 			{overlays}
 			<Captions words={words} until={end} />
-			<EndCard at={end} />
+			{loop ? <CornerMark from={Math.max(0, end - 4)} /> : <EndCard at={end} />}
 			<Audio src={staticFile(voiceSrc)} />
 			{music ? <Audio src={staticFile(music.src)} trimBefore={Math.round((music.trimSec ?? 0) * fps)} volume={musicVol} /> : null}
 			{sfx.map((s, i) => (

@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Sequence, Solid, interpolate, staticFile, useCurrentFrame, useVideoConfig, random, getInputProps} from 'remotion';
 import {Audio} from '@remotion/media';
 import {lightLeak} from '@remotion/effects/light-leak';
-import {Captions, EndCard} from './ui';
+import {Captions, CornerMark, EndCard} from './ui';
 import type {Word} from './timing';
 import type {Leak, Sfx, Music} from './ReelShell';
 
@@ -52,12 +52,13 @@ export const ReelShell2D: React.FC<{
 }> = ({words, voiceSrc, voiceEnd, shots, overlays, leaks = [], sfx = [], music: musicIn, background = '#000', grain = 0.08, vignette = 0.6}) => {
 	// William, 14 Dec 2026: Instagram gets a trending track attached at publish time, so those renders carry voice + SFX only
 	const music = (getInputProps() as {ig_audio?: boolean}).ig_audio ? undefined : musicIn;
+	const loop = !!(getInputProps() as {loop?: boolean}).loop; // looped reels: corner mark, no end card, no music fade
 	const {fps} = useVideoConfig();
 	const t = useCurrentFrame() / fps;
 	const end = voiceEnd + 0.35;
 	const active = shots.find((s) => t >= s.start && t < s.end) ?? shots[shots.length - 1];
 	const bed = music?.bed ?? 0.5, swell = music?.swell ?? 0.95;
-	const musicVol = (f: number) => interpolate(f / fps, [0, 0.8, end - 0.3, end + 0.4, end + 1.6], [0, bed, bed, swell, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+	const musicVol = (f: number) => loop ? interpolate(f / fps, [0, 0.3], [bed, bed], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : interpolate(f / fps, [0, 0.8, end - 0.3, end + 0.4, end + 1.6], [0, bed, bed, swell, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 	return (
 		<AbsoluteFill style={{background, overflow: 'hidden'}}>
 			<AbsoluteFill>{active.render(t - active.start, active.end - active.start)}</AbsoluteFill>
@@ -66,7 +67,7 @@ export const ReelShell2D: React.FC<{
 			{leaks.map((l, i) => <LeakAt key={i} {...l} />)}
 			{overlays}
 			<Captions words={words} until={end} />
-			<EndCard at={end} />
+			{loop ? <CornerMark from={Math.max(0, end - 4)} /> : <EndCard at={end} />}
 			<Audio src={staticFile(voiceSrc)} />
 			{music ? <Audio src={staticFile(music.src)} trimBefore={Math.round((music.trimSec ?? 0) * fps)} volume={musicVol} /> : null}
 			{sfx.map((s, i) => (

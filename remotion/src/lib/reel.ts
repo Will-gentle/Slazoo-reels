@@ -22,5 +22,5 @@ export const reelMetadata = async ({props}: {props: ReelProps}) => {
 		try { beats = await fetch(staticFile(props.music.replace(/\.mp3$/, '.beats.json'))).then((r) => r.json()); } catch { beats = null; }
 	}
 	const voiceEnd = words[words.length - 1].e;
-	return {props: {...props, words, voiceEnd, beats}, durationInFrames: Math.ceil((voiceEnd + 0.35 + 1.6) * 30)};
+	return {props: {...props, words, voiceEnd, beats}, durationInFrames: Math.ceil((voiceEnd + ((props as {loop?: boolean}).loop ? 0.3 : 0.35 + 1.6)) * 30)};
 };
