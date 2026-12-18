@@ -1,5 +1,26 @@
 # Ready for TikTok (newest first)
 
+## 017-shuffled-deck · Nobody has ever held your deck
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/017-shuffled-deck/render_yt.mp4)
+
+Caption:
+
+```
+52 cards can be ordered in about 8 x 10^67 ways (that's 52 factorial). Even 8 billion people shuffling a billion decks a second since the Big Bang wouldn't get through a trillionth of a trillionth of them.
+
+The catch: it has to be a real shuffle. Bayer and Diaconis showed it takes about 7 riffle shuffles to mix a deck well. A brand-new deck shuffled twice is nowhere near random.
+
+How many times do you usually shuffle?
+
+#maths #math #cards #probability #science
+3D models and lighting: Poly Haven (CC0). Felt and wood materials: ambientCG (CC0).
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 043-first-digit · The first digit gives it away
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/043-first-digit/render_yt.mp4)
