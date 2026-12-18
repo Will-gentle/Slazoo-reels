@@ -1,7 +1,7 @@
 import React from 'react';
 import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ReelShell, type Shot} from '../../lib/ReelShell';
-import {Title} from '../../lib/type';
+import {Readout, Title} from '../../lib/type';
 import {type Word} from '../../lib/timing';
 import {snapAll} from '../../lib/beats';
 import {voiceFile, type ReelProps} from '../../lib/reel';
@@ -91,17 +91,21 @@ const Riffle: React.FC<{lt: number; t0: number; dt?: number; sq?: number; at?: n
 /* ------------------------------------------------------------------ the ribbon spread */
 
 /** 52 cards spread in a ribbon across the felt; `flip(k)` 0..1 turns card k face up (a wave). `order` = card at k. */
-const Spread: React.FC<{flip: (k: number) => number; order?: number[]; x0?: number; step?: number; z?: number}> = ({flip, order = ORDER, x0 = -2.3, step = 0.09, z = 0}) => (
+const Spread: React.FC<{flip: (k: number) => number; order?: number[]; x0?: number; step?: number; z?: number; yaw?: number}> = ({flip, order = ORDER, x0 = -2.3, step = 0.09, z = 0, yaw = Math.PI / 2}) => (
 	<group>
 		{new Array(52).fill(0).map((_, k) => {
-			const a = Math.PI * smoother(flip(k));
+			const f = flip(k), a = Math.PI * smoother(f);
 			const x = x0 + k * step, zz = z + 0.06 * Math.sin(k * 0.12) - 0.0006 * (k - 26) ** 2;
 			const lift = Math.sin(a) * CARD.w * 0.5 + k * 0.0011;
 			return (
-				<group key={k} position={[x + Math.sin(a) * 0.02, lift + 0.002, zz]} rotation={[0, Math.PI / 2 + 0.03 * Math.sin(k * 0.3), 0]}>
-					<group rotation={[-(a + 0.035), 0, 0]}>
-						<Card pos={[0, 0, 0]} card={order[k]} up={false} curl={0.004} core={false} />
-					</group>
+				<group key={k} position={[x + Math.sin(a) * 0.02, lift + 0.002, zz]} rotation={[0, yaw + 0.03 * Math.sin(k * 0.3), 0]}>
+					{f >= 1 ? (
+						<Card pos={[0, 0.0012, 0]} rot={[0.035, 0, 0]} card={order[k]} up curl={0.004} core={false} matte />
+					) : (
+						<group rotation={[-(a + 0.035), 0, 0]}>
+							<Card pos={[0, 0, 0]} card={order[k]} up={false} curl={0.004} core={false} matte />
+						</group>
+					)}
 				</group>
 			);
 		})}
@@ -172,6 +176,13 @@ const BigNumber: React.FC<{at: number; until: number}> = ({at, until}) => {
 	);
 };
 
+/** The riffle count, 1 to 7, as a HUD readout. */
+const Counter: React.FC<{at: number; until: number; count: (t: number) => number}> = ({at, until, count}) => {
+	const t = useCurrentFrame() / useVideoConfig().fps;
+	const n = count(t);
+	return <Readout label="RIFFLE SHUFFLES" value={`${n} / 7`} at={at} until={until} color={n >= 7 ? YELLOW : '#ffffff'} top={610} />;
+};
+
 /* ------------------------------------------------------------------ cameras */
 
 const HOOK = move([0.75, 1.0, 2.95], [0.5, 0.88, 2.55], [0.1, 0.16, -0.2], [0.09, 0.16, -0.2], 31, 2.6, 0.04);
@@ -179,6 +190,35 @@ const SQUARE = move([1.8, 1.5, 2.6], [1.45, 1.25, 2.2], [0, 0.05, 0], [0, 0.05, 
 const SPREAD_LOW = move([-3.6, 1.05, 2.0], [-3.1, 0.92, 1.7], [-0.9, 0.1, 0], [-0.5, 0.1, 0], 32, 2.6, -0.03);
 const SPREAD_TOP = move([0.35, 7.2, 2.6], [0.1, 6.7, 2.2], [0.0, 0, -0.85], [0.0, 0, -0.8], 40, 2.8, 0.05);
 const GLOBE = move([1.9, 2.4, 8.4], [1.1, 2.15, 7.6], [0.0, 0.95, 0], [-0.05, 0.9, 0], 38, 2.8, 0.03);
+
+const ROWS: number[][] = [[0, 0, 0], [-1.9, -2.2, 0.35], [1.8, -2.6, 0.62], [-0.2, -4.6, 0.18], [2.6, -5.8, 0.8], [-3.0, -5.4, 0.5]];
+const ROWS_CAM = move([1.2, 2.2, 3.9], [0.8, 2.0, 3.4], [0, 0.35, -2.4], [-0.05, 0.3, -2.5], 34, 2.6, 0.03);
+const TICK = move([-0.6, 0.95, 2.45], [-0.4, 0.85, 2.1], [0, 0.12, -0.1], [0, 0.11, -0.1], 31, 2.2, -0.04);
+const CLOCK = move([1.9, 1.6, 5.2], [1.45, 1.35, 4.5], [-0.05, 0.45, 0.3], [0.0, 0.4, 0.3], 34, 1.4);
+const HIGH = move([0.0, 6.0, 1.6], [0.0, 7.6, 2.0], [0, 0, -0.55], [0, 0, -0.6], 40, 2.2);
+const RIBBON = move([-1.7, 1.35, 1.75], [-1.55, 1.15, 1.45], [-1.25, 0.03, -0.05], [-1.2, 0.03, -0.05], 32, 2.2, -0.04);
+const RIBBON_OUT = move([-1.2, 1.15, 1.45], [-2.3, 1.9, 2.6], [-0.9, 0.03, -0.05], [0.9, 0.0, -0.3], 34, 1.6, -0.02);
+const SEVEN = move([1.5, 2.2, 2.9], [1.25, 1.9, 2.5], [0.05, -0.12, -0.15], [0.07, -0.14, -0.13], 32, 1.6, 0.03);
+const COUNT1 = move([0.35, 1.25, 2.6], [0.1, 1.1, 2.25], [0.05, 0.32, -0.1], [0.0, 0.32, -0.15], 31, 2.4, 0.04);
+const RUNS_LOW = move([-1.0, 4.1, 1.5], [-0.6, 3.8, 1.3], [-1.0, 0, -0.35], [-0.6, 0, -0.35], 36, 2.4, 0.0);
+const RUNS_TOP = move([-0.3, 4.1, 1.5], [0.25, 3.8, 1.3], [-0.3, 0, -0.35], [0.25, 0, -0.35], 36, 2.6);
+const WIDE = move([1.4, 1.7, 4.2], [0.95, 1.45, 3.6], [-0.4, 0.45, -1.0], [-0.4, 0.4, -1.0], 34, 2.8, 0.03);
+/** One riffle a second, forever. */
+const loop = (t: number) => ((t % 1) + 1) % 1;
+/** 7 of hearts (suits are S, H, D, C; ranks A..K). */
+const SEVEN_H = 13 + 6;
+/** A brand-new deck (A..K of each suit) after a single riffle: two halves interleaved, slightly unevenly. */
+const ONCE = (() => {
+	const a = new Array(26).fill(0).map((_, i) => i), b = new Array(26).fill(0).map((_, i) => 26 + i), out: number[] = [];
+	let i = 0, j = 0, k = 0;
+	while (i < 26 || j < 26) {
+		const fromA = j >= 26 || (i < 26 && hash(k, 51) < 0.5);
+		const run = 1 + Math.floor(hash(k, 52) * 2.2);
+		for (let r = 0; r < run; r++) if (fromA ? i < 26 : j < 26) out.push(fromA ? a[i++] : b[j++]);
+		k++;
+	}
+	return out;
+})();
 
 /* ------------------------------------------------------------------ the reel */
 
@@ -190,16 +230,24 @@ export const Deck017: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 		['than an'],
 		['So give'],
 		['and have everyone'],
-		['since the Big'],
+		['once a second'],
+		['since the Big', 'Since the Big'],
 		['Wed still'],
 		['We wouldnt'],
-		['Why seven', 'Why 7'],
+		['of a trillionth'],
+		['Why seven', 'Why 7', 'Why'],
 		['Mathematicians'],
+		['riffle shuffles'],
 		['Any fewer'],
+		['and it still'],
 		['Save this'],
 		['Seven shuffles', '7 shuffles'],
 	]);
-	const [aMade, aHow, a52, aThan, aGive, aHave, aSince, aStill, aWouldnt, aWhy, aMath, aFewer, aSave, aSeven] = snapAll(raw, beats, 0, 0.12);
+	const [aMade, aHow, a52, aThan, aGive, aHave, aOnce, aSince, aStill, aWouldnt, aOfA, aWhy, aMath, aRiffle, aFewer, aItStill, aSave, aSeven] = snapAll(raw, beats, 0, 0.12);
+	// seven riffles from "Mathematicians" to "Any fewer": the count ends on 7 as the line ends
+	const c0 = aMath + 0.1, P7 = Math.max(0.6, (aFewer - 0.25 - c0) / 7);
+	const loop7 = (t: number) => (t < 0 ? t : t - Math.min(6, Math.floor(t / P7)) * P7) / P7 * 1.0;
+	const count = (t: number) => Math.min(7, Math.max(1, Math.floor((t - c0) / P7) + 1));
 	const end = voiceEnd + 0.35;
 
 	const room = (props?: Partial<React.ComponentProps<typeof Table>>) => <Table {...props} />;
@@ -250,7 +298,7 @@ export const Deck017: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 			end: aThan,
 			render: (lt) => (
 				<>
-					{room({aim: [0, 0, 0], from: [-1.4, 6.0, 1.6], power: 108, angle: 0.6})}
+					{room({aim: [0, 0, 0], from: [-1.4, 6.0, 1.6], power: 46, angle: 0.6, rimPower: 3})}
 					<Spread flip={(k) => (lt - 0.25 - k * 0.04) / 0.3} />
 					<View t={lt} keys={SPREAD_LOW} />
 				</>
@@ -284,21 +332,185 @@ export const Deck017: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 			),
 			lens: track(GLOBE, [0, 1.4, 0.6], 3.2, 1.6),
 		},
-		// placeholder for the rest of the build (after the look is approved)
+		// have everyone shuffle every deck: rows of decks riffling under the lamps, once a second
 		{
 			start: aHave,
+			end: aOnce,
+			render: (lt) => (
+				<>
+					{room({aim: [0, 0, -1.6], from: [-1.6, 6.4, 1.2], power: 120, angle: 0.62})}
+					{ROWS.map(([x, z, ph], i) => <Riffle key={i} lt={loop(lt + ph)} t0={0.05} dt={0.011} sq={0.56} at={[x, 0, z]} turn={0.15 * Math.sin(i * 1.7)} seed={i + 2} />)}
+					<View t={lt} keys={ROWS_CAM} />
+				</>
+			),
+			lens: track(ROWS_CAM, [0.2, 0.1, 0.1], 3.6, 1.3),
+		},
+		{
+			start: aOnce,
+			end: aSince,
+			render: (lt) => (
+				<>
+					{room({aim: [0, 0, 0], from: [-1.2, 5.5, 1.4], power: 75, angle: 0.42})}
+					<Riffle lt={loop(lt + 0.2)} t0={0.05} dt={0.011} sq={0.56} seed={5} />
+					<View t={lt} keys={TICK} shake={kicks(lt, [0.7, 1.7, 2.7].map((x) => x - 0.2), 0.008)} />
+				</>
+			),
+			lens: track(TICK, [0, 0.1, 0.1], 5, 0.4),
+		},
+		// since the Big Bang: a real mantel clock on the table, the deck beside it
+		{
+			start: aSince,
+			end: aStill,
+			render: (lt) => (
+				<>
+					{room({aim: [0.4, 0.5, 0.3], from: [-1.4, 5.6, 3.2], power: 120, angle: 0.5})}
+					<Model name="mantel_clock" position={[0, 0.32, 0]} rotation={[0, 0.2, 0]} scale={6} />
+					<pointLight position={[0.6, 1.0, 1.6]} intensity={2.2} distance={4} decay={2} color="#ffe0b0" />
+					<Pile n={52} at={[0.75, 0, 1.25]} turn={-0.4} top={ORDER[3]} />
+					<View t={lt} keys={CLOCK} />
+				</>
+			),
+			lens: track(CLOCK, [0.3, 0.6, 0.3], 3, 1.4),
+		},
+		// we'd still fall short: the ring from high above, only a sliver turned up
+		{
+			start: aStill,
+			end: aWouldnt,
+			render: (lt) => (
+				<>
+					{room({aim: [0, 0, 0], from: [-1.4, 6.0, 1.6], power: 108, angle: 0.6})}
+					<Wheel r={0.9} flip={(k) => (k < 2 ? 1 : 0)} spin={0.9 + lt * 0.03} />
+					<View t={lt} keys={HIGH} />
+				</>
+			),
+			lens: track(HIGH, [0, 0, 0], 2, 2.5),
+		},
+		// a trillionth of a trillionth: one card face up in a ribbon that runs off into the dark
+		{
+			start: aWouldnt,
+			end: aOfA,
+			render: (lt) => (
+				<>
+					{room({aim: [0.6, 0, 0], from: [-1.4, 6.0, 1.6], power: 60, angle: 0.55, rimPower: 3})}
+					<Spread x0={4.41} step={-0.11} flip={(k) => (k === 51 ? smoother((lt - 0.2) / 0.5) : 0)} />
+					<View t={lt} keys={RIBBON} />
+				</>
+			),
+			lens: track(RIBBON, [-1.2, 0.05, 0], 4.5, 0.7),
+		},
+		{
+			start: aOfA,
+			end: aWhy,
+			render: (lt) => (
+				<>
+					{room({aim: [0.6, 0, 0], from: [-1.4, 6.0, 1.6], power: 60, angle: 0.55, rimPower: 3})}
+					<Spread x0={4.41} step={-0.11} flip={(k) => (k === 51 ? 1 : 0)} />
+					<View t={lt} keys={RIBBON_OUT} />
+				</>
+			),
+			lens: track(RIBBON_OUT, [-1.2, 0.05, 0], 3, 1.2),
+		},
+		// why seven? the seven of hearts turns over beside the deck
+		{
+			start: aWhy,
+			end: aMath,
+			render: (lt) => {
+				const a = Math.PI * springAt(lt, 0.35);
+				return (
+					<>
+						{room({aim: [0, 0, 0], from: [-1.0, 5.6, 0.8], power: 80, angle: 0.36})}
+						<Pile n={44} at={[-0.95, 0, -0.35]} turn={0.25} top={ORDER[9]} />
+						<group position={[0.25, Math.sin(a) * (CARD.w * 0.5 + 0.03) + 0.002, 0.2]} rotation={[0, Math.PI / 2 - 0.12, 0]}>
+							<group rotation={[a, 0, 0]}>
+								<Card pos={[0, 0, 0]} card={SEVEN_H} core={false} />
+							</group>
+						</group>
+						<Contact at={[0.25, 0, 0.2]} w={0.9} d={1.1} o={0.45} />
+						<View t={lt} keys={SEVEN} shake={kicks(lt, [0.62], 0.01)} />
+					</>
+				);
+			},
+			lens: track(SEVEN, [0.25, 0.02, 0.2], 5, 0.45),
+		},
+		// mathematicians proved: seven riffle shuffles, counted
+		{
+			start: aMath,
+			end: aRiffle,
+			render: (lt) => (
+				<>
+					{room({aim: [0, 0, 0], from: [-1.2, 5.5, 1.4], power: 72, angle: 0.42})}
+					<Riffle lt={loop7(lt + aMath - c0)} t0={0.05} dt={0.011} sq={0.56} seed={9} />
+					<View t={lt} keys={COUNT1} />
+				</>
+			),
+			lens: track(COUNT1, [0, 0.1, 0.1], 5, 0.4),
+		},
+		{
+			start: aRiffle,
+			end: aFewer,
+			render: (lt) => (
+				<>
+					{room({aim: [0, 0, 0], from: [-1.2, 5.5, 1.4], power: 78, angle: 0.45})}
+					<Riffle lt={loop7(lt + aRiffle - c0)} t0={0.05} dt={0.011} sq={0.56} seed={9} />
+					<View t={lt} keys={SQUARE} />
+				</>
+			),
+			lens: track(SQUARE, [0, 0.05, 0], 3.5, 0.9),
+		},
+		// any fewer: a new deck riffled once, face up; long runs of the old order still show
+		{
+			start: aFewer,
+			end: aItStill,
+			render: (lt) => (
+				<>
+					{room({aim: [0, 0, 0], from: [-1.4, 6.0, 1.6], power: 42, angle: 0.6, rimPower: 3})}
+					<Spread order={ONCE} yaw={-Math.PI / 2} x0={-1.6} step={0.16} flip={(k) => (lt + 0.4 - k * 0.025) / 0.22} />
+					<View t={lt} keys={RUNS_LOW} />
+				</>
+			),
+			lens: track(RUNS_LOW, [-1.3, 0, 0], 2.5, 1.6),
+		},
+		{
+			start: aItStill,
+			end: aSave,
+			render: (lt) => (
+				<>
+					{room({aim: [0, 0, 0], from: [-1.4, 6.0, 1.6], power: 42, angle: 0.6, rimPower: 3})}
+					<Spread order={ONCE} yaw={-Math.PI / 2} x0={-1.6} step={0.16} flip={() => 1} />
+					<View t={lt} keys={RUNS_TOP} />
+				</>
+			),
+			lens: track(RUNS_TOP, [0, 0, 0], 2, 2.2),
+		},
+		// save this for card night: the whole table, deck squared, globe and clock in the dark behind
+		{
+			start: aSave,
+			end: aSeven,
+			render: (lt) => (
+				<>
+					{room({aim: [0, 0, 0], from: [-1.2, 6.0, 1.6], power: 95, angle: 0.5})}
+					<Pile n={52} at={[0, 0, 0]} turn={0.12} top={ORDER[0]} />
+					<Globe at={[-2.2, 0, -3.4]} spin={lt * 0.3} />
+					<Model name="mantel_clock" position={[2.4, 0.54, -3.6]} rotation={[0, -0.3, 0]} scale={10} />
+					<View t={lt} keys={WIDE} />
+				</>
+			),
+			lens: track(WIDE, [0, 0.1, 0], 3, 1.4),
+		},
+		// seven shuffles: back to the riffle (the loop)
+		{
+			start: aSeven,
 			end: end + 3,
 			render: (lt) => (
 				<>
 					{room({aim: [0, 0, 0], from: [-1.2, 5.5, 1.4], power: 70, angle: 0.42})}
-					<Riffle lt={lt} t0={0.1} dt={0.03} sq={1.9} />
+					<Riffle lt={lt} t0={0.1} dt={0.036} />
 					<View t={lt} keys={HOOK} />
 				</>
 			),
 			lens: track(HOOK, [0, 0.1, 0.1], 6, 0.32),
 		},
 	];
-	void aSince; void aStill; void aWouldnt; void aWhy; void aMath; void aFewer; void aSave; void aSeven;
 	return (
 		<ReelShell
 			words={words}
@@ -308,7 +520,12 @@ export const Deck017: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 			msaa={4}
 			grade={{bloom: 0.4, threshold: 0.9, saturation: 0, grain: 0.12, vignette: 0.6}}
 			music={music ? {src: music, bed: 0.3} : undefined}
-			leaks={[{at: aMade, hue: 30, seed: 3, strength: 0.16}]}
+			leaks={[{at: aMade, hue: 30, seed: 3, strength: 0.16}, {at: aSince, hue: 25, seed: 7, strength: 0.16}, {at: aWhy, hue: 35, seed: 11, strength: 0.18}, {at: aSeven, hue: 30, seed: 5, strength: 0.16}]}
+			sfx={[
+				{at: aThan + 0.35, src: 'sfx/computerNoise_001.wav', volume: 0.07, dur: 0.8},
+				{at: aWhy + 0.55, src: 'sfx/impactGlass_heavy_002.wav', volume: 0.1, dur: 0.6},
+				{at: aFewer - 0.3, src: 'sfx/impactBell_heavy_001.wav', volume: 0.1, dur: 1.2},
+			]}
 			overlays={
 				<>
 					<div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(5,7,6,0.55) 0%, rgba(5,7,6,0.35) 24%, rgba(5,7,6,0) 40%)'}} />
@@ -318,6 +535,16 @@ export const Deck017: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 					<Title kicker="MORE ORDERS THAN" text="8 with 67 zeros" at={aThan + 0.1} until={aGive} size={112} />
 					<BigNumber at={aThan + 0.35} until={aGive} />
 					<Title kicker="EVERYONE ON EARTH" text="8 billion people" at={aGive + 0.1} until={aHave} size={112} />
+					<Title kicker="EVERY DECK" text="Every deck, every second" at={aHave + 0.1} until={aSince} size={92} />
+					<Title kicker="SINCE THE BIG BANG" text="13.8 billion years" at={aSince + 0.1} until={aStill} size={104} />
+					<Title kicker="STILL" text="Not even close" at={aStill + 0.1} until={aWouldnt} size={120} />
+					<Title kicker="WE'D COVER LESS THAN" text="1 in a trillion trillion" at={aWouldnt + 0.15} until={aWhy} size={88} />
+					<Title kicker="THE CATCH" text="Why seven?" at={aWhy + 0.05} until={aMath} size={140} />
+					<Title kicker="BAYER & DIACONIS, 1992" text="7 riffle shuffles" at={aMath + 0.1} until={aFewer} size={108} />
+					<Counter at={aMath + 0.1} until={aFewer} count={count} />
+					<Title kicker="ONE SHUFFLE" text="Old order still there" at={aFewer + 0.1} until={aSave} size={96} />
+					<Title kicker="CARD NIGHT" text="Save this" at={aSave + 0.1} until={aSeven} size={140} />
+					<Title kicker="7 SHUFFLES" text="Never held before" at={aSeven + 0.1} until={end} size={116} />
 				</>
 			}
 		/>

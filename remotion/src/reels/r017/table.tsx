@@ -266,7 +266,8 @@ const useCardGeo = (bend: number, curl: number) => {
 export type CardPose = {pos: number[]; rot?: number[]; bend?: number; curl?: number; card: number; up?: boolean};
 
 /** One card: face and back are separate sides of the same bent sheet. */
-export const Card: React.FC<CardPose & {shadow?: boolean; core?: boolean}> = ({pos, rot = [0, 0, 0], bend = 0, curl = 0, card, up = false, shadow = true, core = true}) => {
+export const Card: React.FC<CardPose & {shadow?: boolean; core?: boolean; matte?: boolean}> = ({pos, rot = [0, 0, 0], bend = 0, curl = 0, card, up = false, shadow = true, core = true, matte = false}) => {
+	const rough = matte ? 0.62 : 0.42, coat = matte ? 0.08 : 0.35;
 	const art = getArt();
 	const g = useCardGeo(bend, curl);
 	const k = ((card % 52) + 52) % 52;
@@ -274,10 +275,10 @@ export const Card: React.FC<CardPose & {shadow?: boolean; core?: boolean}> = ({p
 		<group position={pos as [number, number, number]} rotation={rot as [number, number, number]}>
 			{/* upper side of the sheet (face when up), then the underside */}
 			<mesh geometry={g} castShadow={shadow} receiveShadow>
-				<meshPhysicalMaterial map={up ? art.faces[k] : art.back} alphaMap={art.alpha} alphaTest={0.5} alphaToCoverage roughness={0.42} clearcoat={0.35} clearcoatRoughness={0.3} side={THREE.FrontSide} />
+				<meshPhysicalMaterial map={up ? art.faces[k] : art.back} alphaMap={art.alpha} alphaTest={0.5} alphaToCoverage roughness={rough} clearcoat={coat} clearcoatRoughness={0.3} side={THREE.FrontSide} />
 			</mesh>
 			<mesh geometry={g} castShadow={false} receiveShadow>
-				<meshPhysicalMaterial map={up ? art.backM : art.facesM[k]} alphaMap={art.alpha} alphaTest={0.5} alphaToCoverage roughness={0.42} clearcoat={0.35} clearcoatRoughness={0.3} side={THREE.BackSide} />
+				<meshPhysicalMaterial map={up ? art.backM : art.facesM[k]} alphaMap={art.alpha} alphaTest={0.5} alphaToCoverage roughness={rough} clearcoat={coat} clearcoatRoughness={0.3} side={THREE.BackSide} />
 			</mesh>
 			{/* paper thickness: a slightly smaller, darker core just under the sheet fills the gap seen edge-on */}
 			{core && <mesh geometry={g} position={[0, -CARD.t * 0.55, 0]} scale={[0.985, 1, 0.975]}>
@@ -350,7 +351,7 @@ const Lamp: React.FC<{at: number[]; from: number[]; intensity: number; angle: nu
 };
 
 /** Felt with a fine fabric weave, a padded leather rail and a wood edge; props far behind for the bokeh. */
-export const Table: React.FC<{aim?: number[]; from?: number[]; power?: number; angle?: number; env?: number; hdr?: string; props?: boolean; hdrRot?: number; rim?: number[]}> = ({aim = [0, 0, 0], from = [-1.6, 6.5, 1.2], power = 260, angle = 0.5, env = 0.28, hdr = 'hdr_billiard', props = true, hdrRot = 2.2, rim = [2.5, 1.6, -4]}) => {
+export const Table: React.FC<{aim?: number[]; from?: number[]; power?: number; angle?: number; env?: number; hdr?: string; props?: boolean; hdrRot?: number; rim?: number[]; rimPower?: number}> = ({aim = [0, 0, 0], from = [-1.6, 6.5, 1.2], power = 260, angle = 0.5, env = 0.28, hdr = 'hdr_billiard', props = true, hdrRot = 2.2, rim = [2.5, 1.6, -4], rimPower = 22}) => {
 	const felt = usePBR('fabric', [42, 42]);
 	const leather = usePBR('acg_leather', [6, 1]);
 	return (
@@ -359,7 +360,7 @@ export const Table: React.FC<{aim?: number[]; from?: number[]; power?: number; a
 			<Lamp at={aim} from={from} intensity={power} angle={angle} />
 			<directionalLight position={[5, 2.6, -5]} intensity={0.8} color="#a9c6ff" />
 			{/* warm rim from behind, low, to separate card edges from the felt */}
-			<spotLight position={rim as [number, number, number]} angle={0.5} penumbra={0.9} intensity={22} distance={12} decay={2} color="#ffc98a" />
+			<spotLight position={rim as [number, number, number]} angle={0.5} penumbra={0.9} intensity={rimPower} distance={12} decay={2} color="#ffc98a" />
 			{/* felt */}
 			<mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
 				<planeGeometry args={[16, 12]} />
