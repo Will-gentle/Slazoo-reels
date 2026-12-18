@@ -237,5 +237,28 @@
     "audio_lufs": -18.8,
     "hook_choice": "A (recommended; William approved in chat, 17 Dec 2026)",
     "yt_credits": "Music: Investigations by Kevin MacLeod (incompetech.com), CC BY 4.0."
+  },
+  {
+    "reel": "017-shuffled-deck",
+    "title": "Nobody has ever held your deck",
+    "caption": "52 cards can be ordered in about 8 x 10^67 ways (that's 52 factorial). Even 8 billion people shuffling a billion decks a second since the Big Bang wouldn't get through a trillionth of a trillionth of them.\n\nThe catch: it has to be a real shuffle. Bayer and Diaconis showed it takes about 7 riffle shuffles to mix a deck well. A brand-new deck shuffled twice is nowhere near random.\n\nHow many times do you usually shuffle?\n\n#maths #math #cards #probability #science",
+    "credits": "3D models and lighting: Poly Haven (CC0). Felt and wood materials: ambientCG (CC0).",
+    "cover_s": 0.6,
+    "voice": "indextts2_deep",
+    "method": "remotion-3d",
+    "topic": "Maths",
+    "ai_label": true,
+    "style_family": "macro-material",
+    "idea": 17,
+    "ig_audio": true,
+    "audio_id": "1486372649453979",
+    "audio_title": "Cool Jazz Hot Nights",
+    "audio_artist": "Global Genius",
+    "audio_lufs": -12.5,
+    "hook_choice": "A (recommended; William approved in chat, 18 Dec 2026)",
+    "yt_credits": "Music: Unanswered Questions by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+    "variants": [
+      "A"
+    ]
   }
 ]

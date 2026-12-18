@@ -75,5 +75,12 @@
     "issue": 20,
     "via": "chat",
     "hook": "A"
+  },
+  "017-shuffled-deck": {
+    "decision": "approve",
+    "at": "2026-12-18T12:50:13Z",
+    "issue": 22,
+    "via": "chat",
+    "hook": "A"
   }
 }
