@@ -36,5 +36,16 @@
  "ai_label": true,
  "long_beats_split": true,
  "render_concurrency": 2,
- "render_timeout_ms": 600000
+ "render_timeout_ms": 600000,
+ "audio_id": "1486372649453979",
+ "audio_title": "Cool Jazz Hot Nights",
+ "audio_artist": "Global Genius",
+ "audio_link": "https://www.instagram.com/reels/audio/1486372649453979/",
+ "audio_lufs": -12.5,
+ "audio_note": "Chosen by title, search ('casino swing') and measurements only (sung_words 0, -12.5 LUFS); not listened to. Alternatives: Roll The Dice (Global Genius, 510484690923516), Pretty Chill (Max Holm, 1089410413517052).",
+ "hero_seconds": [
+  1.2,
+  11.1,
+  14.9
+ ]
 }
