@@ -1,0 +1,40 @@
+{
+ "title": "Nobody has ever held your deck",
+ "idea": 17,
+ "topic": "Maths",
+ "method": "remotion-3d",
+ "style_family": "macro-material",
+ "voice": "indextts2_deep",
+ "voice_gender": "male",
+ "comp": "Deck017",
+ "music": "assets/music_unanswered_questions.mp3",
+ "ig_audio": true,
+ "hooks": {
+  "A": "Shuffle a deck 7 times, and you've made an order nobody has ever held.",
+  "B": "Your shuffled deck of 52 cards has never existed before."
+ },
+ "spoken_hooks": {
+  "A": "Shuffle a deck seven times, and you've made an order nobody has ever held.",
+  "B": "Your shuffled deck of fifty-two cards has never existed before."
+ },
+ "titles": [
+  "Never held before",
+  "How sure?",
+  "8 with 67 zeros",
+  "8 billion people",
+  "1 shuffle a second",
+  "Since the Big Bang",
+  "Still short",
+  "Why seven?",
+  "7 riffle shuffles",
+  "Seven. Then deal."
+ ],
+ "cover_s": 0.6,
+ "caption": "52 cards can be ordered in about 8 x 10^67 ways (that's 52 factorial). Even 8 billion people shuffling a billion decks a second since the Big Bang wouldn't get through a trillionth of a trillionth of them.\n\nThe catch: it has to be a real shuffle. Bayer and Diaconis showed it takes about 7 riffle shuffles to mix a deck well. A brand-new deck shuffled twice is nowhere near random.\n\nHow many times do you usually shuffle?\n\n#maths #math #cards #probability #science",
+ "credits": "3D models and lighting: Poly Haven (CC0). Felt and wood materials: ambientCG (CC0).",
+ "yt_credits": "Music: Unanswered Questions by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+ "ai_label": true,
+ "long_beats_split": true,
+ "render_concurrency": 2,
+ "render_timeout_ms": 600000
+}

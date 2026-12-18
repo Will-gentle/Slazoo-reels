@@ -141,8 +141,10 @@
    "topic": "Maths",
    "fact_check": "52! is about 8 x 10^67 orderings",
    "round": 1,
-   "status": "approved",
-   "reel": null
+   "status": "in_production",
+   "reel": "017-shuffled-deck",
+   "voice": "indextts2_deep",
+   "style": "macro-material"
   },
   {
    "id": 18,

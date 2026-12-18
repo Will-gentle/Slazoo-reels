@@ -1,0 +1,9 @@
+Shuffle a deck 7 times, and you've made an order nobody has ever held.
+How sure are we?
+52 cards have more possible orders than an 8 with 67 zeros.
+So give all 8 billion of us a billion decks each, and have everyone shuffle every deck once a second since the Big Bang.
+We'd still fall short.
+We wouldn't get through a trillionth of a trillionth of them.
+Why seven? Mathematicians proved that's about how many riffle shuffles it takes to really mix a deck.
+Any fewer, and it still remembers its old order.
+Save this for card night. Seven shuffles, and you're holding a deck nobody has ever held.

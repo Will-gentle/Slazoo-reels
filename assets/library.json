@@ -68,6 +68,13 @@
         "kiara_interior",
         "brown_photostudio_05"
       ]
+    },
+    {
+      "name": "hdr_billiard",
+      "polyhaven": [
+        "billiard_hall",
+        "anniversary_lounge"
+      ]
     }
   ],
   "models": [
@@ -294,6 +301,24 @@
       "polyhaven": [
         "mantel_clock_01"
       ]
+    },
+    {
+      "name": "chess_set",
+      "polyhaven": [
+        "chess_set"
+      ]
+    },
+    {
+      "name": "brass_candle",
+      "polyhaven": [
+        "brass_candleholders"
+      ]
+    },
+    {
+      "name": "magnifier",
+      "polyhaven": [
+        "magnifying_glass_01"
+      ]
     }
   ],
   "materials": [
@@ -392,6 +417,15 @@
         "Leather034C"
       ],
       "kw": "leather"
+    },
+    {
+      "name": "acg_felt",
+      "ambientcg": [
+        "Fabric004",
+        "Fabric048",
+        "Fabric030"
+      ],
+      "kw": "fabric"
     }
   ],
   "urls": [],
