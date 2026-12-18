@@ -18,7 +18,7 @@ try:
                                                     "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"})["access_token"]
     ids = {}
     for q in cfg["youtube_queries"]:
-        p = {"part": "id", "type": "video", "videoDuration": "short", "order": "viewCount", "publishedAfter": since, "maxResults": 15, "q": q, "relevanceLanguage": "en"}
+        p = {"part": "id", "type": "video", "videoDuration": "short", "order": "viewCount", "publishedAfter": since, "maxResults": 15, "q": q, "relevanceLanguage": "en", "regionCode": os.environ.get("REGION", "US")}
         for it in get("https://www.googleapis.com/youtube/v3/search?" + urllib.parse.urlencode(p), tok=t).get("items", []):
             ids.setdefault(it["id"]["videoId"], q)
     vids = []
