@@ -17,6 +17,7 @@ import {Fold015} from './reels/r015/Fold015';
 import {Rope044} from './reels/r044/Rope044';
 import {Doors019} from './reels/r019/Doors019';
 import {Digit043} from './reels/r043/Digit043';
+import {Deck017} from './reels/r017/Deck017';
 import {Beam029} from './reels/r029/Beam029';
 import {Flask056} from './reels/r056/Flask056';
 
@@ -49,6 +50,9 @@ export const RemotionRoot: React.FC = () => (
 		calculateMetadata={reelMetadata} />
 	<Composition id="Doors019" component={Doors019} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '019-three-doors', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_investigations.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata} />
+	<Composition id="Deck017" component={Deck017} width={1080} height={1920} fps={30} durationInFrames={300}
+		defaultProps={{reel: '017-shuffled-deck', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_unanswered_questions.mp3'} as ReelProps}
 		calculateMetadata={reelMetadata} />
 	<Composition id="Digit043" component={Digit043} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '043-first-digit', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_investigations.mp3'} as ReelProps}
