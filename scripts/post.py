@@ -93,6 +93,16 @@ def record(posted, item, v, kind, mid, link):
                    "style": item.get("style_family") or (item.get("style") if isinstance(item.get("style"), str) else item.get("style", {}).get("family", "")),
                    "idea": item.get("idea")})
 
+def question_comment(item, mid):
+    """Optional (Claude's choice per reel, 18 Dec 2026): the account posts one question as the first comment on its own reel
+    to start the conversation. reel.json "first_comment". The API can't pin comments; it's simply the first one."""
+    try:
+        text = json.load(open(f"reels/{item['reel']}/reel.json")).get("first_comment")
+        if not text: return
+        call("POST", f"{mid}/comments", message=text); print("First comment posted:", text)
+    except Exception as e:
+        print("First comment skipped:", e)  # never blocks posting
+
 def retention(mid, seconds):
     try:
         d = call("GET", f"{mid}/insights", metric="views,ig_reels_avg_watch_time,reach")
@@ -122,7 +132,7 @@ def main():
             winner = max(scores, key=lambda v: scores[v])
             print("hook test", item["reel"], scores, "->", winner)
             mid, link = publish(item, winner)
-            record(posted, item, winner, "main", mid, link)
+            record(posted, item, winner, "main", mid, link); question_comment(item, mid)
             posted[-1]["hook_test"] = {v: {"retention": round(s[0], 3), "views": s[1]} for v, s in scores.items()}
             json.dump(posted, open("queue/posted.json", "w"), indent=2)
             print("Posted winner:", link); crosspost(item, winner); return
@@ -144,7 +154,7 @@ def main():
                     json.dump(posted, open("queue/posted.json", "w"), indent=2); return
         v0 = "A" if "A" in variants else variants[0]  # a reel may exist only as hook B (e.g. its A voice was late)
         mid, link = publish(item, v0)
-        record(posted, item, v0, "main", mid, link)
+        record(posted, item, v0, "main", mid, link); question_comment(item, mid)
         json.dump(posted, open("queue/posted.json", "w"), indent=2)
         print("Posted:", link); crosspost(item, v0); return
     print("Nothing approved and unposted.")
