@@ -1,5 +1,28 @@
 # Ready for TikTok (newest first)
 
+## 022-nose-deleted · Your brain deletes your nose
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/022-nose-deleted/render_yt.mp4)
+
+Caption:
+
+```
+Your nose sits in the view of both eyes all day, blocking about 15% of each eye's field of view. You don't see it because it never moves and it's far too close to focus on, so your brain treats it as not part of the world and leaves it out.
+
+Try it: close one eye and look straight ahead.
+
+Your brain also fills in the blind spot in each eye, about 5 degrees wide, where the optic nerve leaves the eye.
+
+Could you see it with one eye closed?
+
+#brain #science #vision #psychology #facts
+3D models and lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Moon texture: NASA (public domain).
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 017-shuffled-deck · Nobody has ever held your deck
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/017-shuffled-deck/render_yt.mp4)
