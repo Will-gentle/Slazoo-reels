@@ -89,9 +89,17 @@ const Flames: React.FC<{t: number}> = ({t}) => (
 	</>
 );
 
+/** Loads the Moon texture with the room, so the Moons shot never waits on it mid-render (a chunk renders shots in
+ * sequence, and a texture that suspends mid-chunk leaves the last frame on screen). */
+const PreloadMoon: React.FC = () => {
+	useLoader(THREE.TextureLoader, staticFile('assets/moon.jpg'));
+	return null;
+};
+
 /** The chess table: board mid-game, two brass candlesticks with lit candles, clock, cat, books, desk lamp behind. */
 const Room: React.FC<{t: number; power?: number; env?: number; candles?: boolean}> = ({t, power = 150, env = 0.24, candles = true}) => (
 	<>
+		<PreloadMoon />
 		<HdrLight name="hdr_interior_warm" intensity={env} background blur={0.45} bgIntensity={0.05} rotation={2.6} clampMax={10} />
 		<Block size={[60, 30, 0.6]} at={[0, 8, -16]} finish="plaster" color="#2a1c14" />
 		<fog attach="fog" args={['#1c120c', 14, 42]} />
