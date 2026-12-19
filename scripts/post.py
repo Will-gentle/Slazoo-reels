@@ -34,7 +34,9 @@ def video_url(reel, v):
     return f"https://raw.githubusercontent.com/{REPO}/main/reels/{reel}/render{'' if v == 'A' else '_' + v}.mp4"
 
 def caption(item):
-    return "\n\n".join(x for x in [item.get("caption", "").strip(), item.get("credits", "").strip()] if x)
+    # with no Instagram track, the posted copy carries the royalty-free bed, whose CC BY licence needs its credit
+    bed = item.get("yt_credits", "").strip() if (item.get("ig_audio") and not item.get("audio_id")) else ""
+    return "\n\n".join(x for x in [item.get("caption", "").strip(), item.get("credits", "").strip(), bed] if x)
 
 LAST_AUDIO = {}
 def pick_audio(item):
