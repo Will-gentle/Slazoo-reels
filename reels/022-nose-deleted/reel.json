@@ -1,0 +1,58 @@
+{
+ "title": "Your brain deletes your nose",
+ "idea": 22,
+ "topic": "Brain and body",
+ "method": "remotion-3d",
+ "style_family": "cinematic-3d",
+ "voice": "maya_deep_deadpan",
+ "voice_gender": "female",
+ "comp": "Nose022",
+ "music": "assets/music_unanswered_questions.mp3",
+ "ig_audio": true,
+ "loop": true,
+ "hooks": {
+  "A": "Your brain is deleting your nose from everything you see.",
+  "B": "Right now, your brain is hiding your nose from you."
+ },
+ "spoken_hooks": {
+  "A": "Your brain is deleting your nose from everything you see.",
+  "B": "Right now, your brain is hiding your nose from you."
+ },
+ "titles": [
+  "Your nose, deleted",
+  "Always there",
+  "15% of each eye",
+  "Close one eye",
+  "That's your nose",
+  "Why not all day?",
+  "Too close to focus",
+  "Edited out",
+  "A hole in each eye",
+  "Now you see it"
+ ],
+ "cover_s": 0.6,
+ "caption": "Your nose sits in the view of both eyes all day, blocking about 15% of each eye's field of view. You don't see it because it never moves and it's far too close to focus on, so your brain treats it as not part of the world and leaves it out.\n\nTry it: close one eye and look straight ahead.\n\nYour brain also fills in the blind spot in each eye, about 5 degrees wide, where the optic nerve leaves the eye.\n\nCould you see it with one eye closed?\n\n#brain #science #vision #psychology #facts",
+ "first_comment": "Did you just close one eye? 👀",
+ "credits": "3D models and lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Moon texture: NASA (public domain).",
+ "yt_credits": "Music: Unanswered Questions by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+ "ai_label": true,
+ "long_beats_split": true,
+ "render_concurrency": 2,
+ "render_timeout_ms": 600000,
+ "evolution": "exploit",
+ "genes": {
+  "topic_type": "your body / everyday perception",
+  "format": "tryable trick + how-it-works explainer",
+  "hook_style": "bold 'you' claim you can picture, no jargon",
+  "loop": true,
+  "first_comment": true,
+  "voice": "maya_deep_deadpan (voice 7, as 033)",
+  "length_target_s": 38,
+  "visual_style": "cinematic-3d first-person POV at a real desk",
+  "posting_time": "18:37 UTC slot",
+  "music": "Instagram instrumental via find-audio",
+  "parent": "033 hot water / 023 shorter tonight / 017 deck: everyday-you + tryable genes",
+  "deliberate_change": "loop (none of our winners looped)"
+ },
+ "preferred_hook": "A"
+}
