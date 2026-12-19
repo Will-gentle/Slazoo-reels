@@ -11,24 +11,27 @@
  "ig_audio": true,
  "loop": true,
  "hooks": {
-  "A": "Your brain is deleting your nose from everything you see.",
-  "B": "Right now, your brain is hiding your nose from you."
+  "A": "15% of each eye's view is blocked by your nose, and you never notice.",
+  "B": "Your nose blocks 15% of each eye's view, and you never notice."
  },
  "spoken_hooks": {
-  "A": "Your brain is deleting your nose from everything you see.",
-  "B": "Right now, your brain is hiding your nose from you."
+  "A": "Fifteen percent of each eye's view is blocked by your nose, and you never notice.",
+  "B": "Your nose blocks fifteen percent of each eye's view, and you never notice."
  },
  "titles": [
   "Your nose, deleted",
-  "Always there",
-  "15% of each eye",
+  "Both eyes",
+  "All day long",
+  "15% each",
   "Close one eye",
-  "That's your nose",
-  "Why not all day?",
-  "Too close to focus",
+  "Your nose",
+  "Not all day?",
+  "Can't focus",
+  "Always the same",
   "Edited out",
   "A hole in each eye",
-  "Now you see it"
+  "Nearly 10 Moons",
+  "Can't unsee it"
  ],
  "cover_s": 0.6,
  "caption": "Your nose sits in the view of both eyes all day, blocking about 15% of each eye's field of view. You don't see it because it never moves and it's far too close to focus on, so your brain treats it as not part of the world and leaves it out.\n\nTry it: close one eye and look straight ahead.\n\nYour brain also fills in the blind spot in each eye, about 5 degrees wide, where the optic nerve leaves the eye.\n\nCould you see it with one eye closed?\n\n#brain #science #vision #psychology #facts",
@@ -61,10 +64,5 @@
  "audio_link": "https://www.instagram.com/reels/audio/957411852028579/",
  "audio_lufs": -15.7,
  "audio_note": "Chosen from find-audio (query 'mysterious piano instrumental'): sung_words 0, -15.7 LUFS; by title and measurements, not listened to.",
- "hero_seconds": [
-  0.7,
-  15.7,
-  33.5
- ],
- "critic_note": "Critic 5.5 after 3 rounds; posted under William's 19 Dec rule (post daily; only fix and re-review if it's really bad)."
+ "critic_note": "Critic 5.5 after 3 rounds on hero frames; posted under William's 19 Dec rule. Hook and script rewritten 19 Dec after QA text checks (hook 28 -> 76, human 60 -> 83); voice re-recorded."
 }

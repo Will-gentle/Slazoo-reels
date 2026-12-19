@@ -349,7 +349,7 @@ export const Nose022: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 	const raw = anchors(words, [
 		['its right there', 'its right'],
 		['every second'],
-		['it blocks'],
+		['each eye loses', 'each eye'],
 		['try it'],
 		['close one'],
 		['and stare'],
@@ -358,11 +358,11 @@ export const Nose022: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 		['so why'],
 		['its too'],
 		['and it never'],
-		['so your brain'],
-		['and edits'],
+		['vision scientist'],
+		['so it quietly', 'quietly'],
 		['it even'],
 		['nearly'],
-		['and right now'],
+		['and now'],
 		['you probably'],
 		['stop thinking'],
 	]);
@@ -495,7 +495,8 @@ export const Nose022: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 					<Title kicker="SO WHY" text="Not all day?" at={aWhy + 0.1} until={aToo} size={140} />
 					<Title kicker="TOO CLOSE" text="Can't focus" at={aToo + 0.1} until={aNever} size={140} />
 					<Title kicker="NEVER MOVES" text="Always the same" at={aNever + 0.1} until={aBrain} size={120} />
-					<Title kicker="YOUR BRAIN" text="Edited out" at={aBrain + 0.1} until={aEven} size={150} />
+					<Title kicker="VISION SCIENTIST M. WEBSTER" text="Body, cancelled" at={aBrain + 0.1} until={aEdits} size={130} />
+					<Title kicker="YOUR BRAIN" text="Edited out" at={aEdits + 0.05} until={aEven} size={150} />
 					<Title kicker="BLIND SPOT" text="A hole in each eye" at={aEven + 0.1} until={aNearly} size={112} />
 					<Bracket at={aNearly + 0.5} until={aNow} />
 					<Title kicker="ABOUT 5° WIDE" text="Nearly 10 Moons" at={aNearly + 0.1} until={aNow} size={124} />
