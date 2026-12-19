@@ -104,13 +104,13 @@ const Room: React.FC<{t: number; power?: number; env?: number; candles?: boolean
 		<Block size={[26, 0.6, 13]} at={[0, -0.32, 3.0]} grain="x" r={0.06} tile={2.4} color="#5e4231" boost={0.85} seed={7} />
 		<Model name="chess_set" position={[0, 0, 0]} rotation={[0, 0.06, 0]} scale={10} />
 		<Contact at={[0, 0, 0]} w={6.6} d={6.6} o={0.7} />
-		<Model name="brass_candle" position={[1.2, 0, -4.6]} rotation={[0, -0.4, 0]} scale={3.8} />
+		<Model name="brass_candle" position={[0.6, 0, -4.8]} rotation={[0, -0.4, 0]} scale={3.8} />
 		{candles ? (
-			<group position={[1.2, 0, -4.6]} rotation={[0, -0.4, 0]} scale={3.8}>
+			<group position={[0.6, 0, -4.8]} rotation={[0, -0.4, 0]} scale={3.8}>
 				<Flames t={t} />
 			</group>
 		) : null}
-		{candles ? <Candle at={[1.2, -2.4, -4.4]} t={t} /> : null}
+		{candles ? <Candle at={[0.6, -2.4, -4.6]} t={t} /> : null}
 		<pointLight position={[-2, 6, -8]} intensity={22} distance={14} decay={1.5} color="#d17f45" />
 		<Model name="mantel_clock" position={[4.3, 0.54, -2.9]} rotation={[0, -0.45, 0]} scale={10} />
 		<Contact at={[4.3, 0, -2.9]} w={4} d={1.8} turn={-0.45} o={0.6} />
@@ -471,7 +471,7 @@ export const Nose022: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 			voiceEnd={voiceEnd}
 			shots={shots}
 			msaa={4}
-			grade={{bloom: 0.5, threshold: 0.85, saturation: 0, grain: 0.12, vignette: 0.62}}
+			grade={{bloom: 0.7, threshold: 0.8, saturation: 0, grain: 0.12, vignette: 0.62}}
 			music={music ? {src: music, bed: 0.3} : undefined}
 			leaks={[{at: aWhy, hue: 25, seed: 4, strength: 0.16}, {at: aNearly, hue: 210, seed: 8, strength: 0.14}, {at: aNow, hue: 30, seed: 2, strength: 0.14}]}
 			sfx={[
