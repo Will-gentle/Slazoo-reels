@@ -34,7 +34,9 @@ if autonomy.auto():
                          "variants": list(qa["variants"].keys()), "cover_s": spec.get("cover_s"), "voice": spec.get("voice", ""),
                          "method": spec.get("method", ""), "topic": spec.get("topic", ""), "ai_label": spec.get("ai_label", True),
                          "style_family": spec.get("style_family", ""), "idea": spec.get("idea"), "ig_audio": spec.get("ig_audio", False),
-                         "loop": spec.get("loop", False)})
+                         "loop": spec.get("loop", False),
+                         # the Instagram track and YouTube credits travel with the reel (the 19 Dec post lost its track without them)
+                         **{k: spec[k] for k in ("audio_id", "audio_title", "audio_artist", "audio_lufs", "yt_credits", "first_comment", "hook_choice") if k in spec}})
         decisions[rid] = {"decision": "approve", "at": now, "by": "claude-auto"}
         print("auto-queued", rid)
     for n in sorted({state[r] for r, _ in pending}):
