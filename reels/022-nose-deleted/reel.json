@@ -54,5 +54,17 @@
   "parent": "033 hot water / 023 shorter tonight / 017 deck: everyday-you + tryable genes",
   "deliberate_change": "loop (none of our winners looped)"
  },
- "preferred_hook": "A"
+ "preferred_hook": "A",
+ "audio_id": "957411852028579",
+ "audio_title": "Believable Breath",
+ "audio_artist": "Folk Physics",
+ "audio_link": "https://www.instagram.com/reels/audio/957411852028579/",
+ "audio_lufs": -15.7,
+ "audio_note": "Chosen from find-audio (query 'mysterious piano instrumental'): sung_words 0, -15.7 LUFS; by title and measurements, not listened to.",
+ "hero_seconds": [
+  0.7,
+  15.7,
+  33.5
+ ],
+ "critic_note": "Critic 5.5 after 3 rounds; posted under William's 19 Dec rule (post daily; only fix and re-review if it's really bad)."
 }
