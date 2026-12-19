@@ -84,7 +84,7 @@ jobs:
             music=$(python3 -c "import json;s=json.load(open('$d/reel.json'));print(s.get('music','') if s.get('ig_audio') else '')")
             fade=$(python3 -c "import json;print('' if json.load(open('$d/reel.json')).get('loop') else 'y')")
             if [ -n "$music" ]; then
-              fo=$([ -n "$fade" ] && echo ",afade=t=out:st=$(python3 -c "print(max(0,$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$d/render$sfx.mp4")-1.5))"):d=1.5")
+              fo=""; if [ -n "$fade" ]; then fo=",afade=t=out:st=$(python3 -c "print(max(0,$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$d/render$sfx.mp4")-1.5))"):d=1.5"; fi
               dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$d/render$sfx.mp4")
               ffmpeg -v error -y -i "$d/render$sfx.mp4" -stream_loop -1 -i "remotion/public/$music" -filter_complex \
                 "[1:a]volume=0.16,afade=t=in:d=0.8$fo[m];[0:a][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5[a]" \
