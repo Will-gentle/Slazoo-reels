@@ -440,7 +440,8 @@ export const Nose022: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 		// and it never moves: the view pans across the room, the nose stays put
 		{start: aNever, end: aBrain, render: (lt) => (<><Room t={t} /><View t={lt} keys={PAN} /></>), lens: track(PAN, [0, 1, -1], 4.5, 2.2)},
 		// so your brain treats it as not part of the world, and edits it out
-		{start: aBrain, end: aEdits, render: (lt) => (<><Room t={t} /><View t={lt} keys={CLEAN} /></>), lens: track(CLEAN, [0, 0.8, 0], 5, 1.6)},
+		{start: aBrain, end: (aBrain + aEdits) / 2, render: (lt) => (<><Room t={t} /><View t={lt} keys={CLEAN} /></>), lens: track(CLEAN, [0, 0.8, 0], 5, 1.6)},
+		{start: (aBrain + aEdits) / 2, end: aEdits, render: (lt) => (<><Room t={t} power={140} /><View t={lt} keys={CLOCK} /></>), lens: track(CLOCK, [4.3, 1.2, -2.9], 4, 0.9)},
 		{start: aEdits, end: aEven, render: (lt) => (<><Room t={t} power={170} /><View t={lt} keys={POV_R} shake={kicks(lt, [0.1], 0.008)} /></>), lens: track(POV_R, [0.6, 0.8, -0.6], 5, 1.6)},
 		// it even fills in a hole in each eye
 		{start: aEven, end: aNearly, render: (lt) => (<><Room t={t} /><View t={lt} keys={STARE} /></>), lens: track(STARE, [0.15, 1.2, -0.4], 6, 1.2)},
