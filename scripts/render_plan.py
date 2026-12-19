@@ -11,7 +11,7 @@ jobs, total = [], {}
 for v in variants:
     v = v.strip()
     words = json.load(open(f"{d}/words{'' if v == 'A' else '_' + v}.json"))
-    n = math.ceil((words[-1]["e"] + 0.35 + 1.6) * 30)
+    n = math.ceil((words[-1]["e"] + (0.3 if spec.get("loop") else 0.35 + 1.6)) * 30)  # looped reels end right after the last word (reelMetadata)
     total[v] = n
     size = math.ceil(n / chunks)
     for i in range(chunks):
