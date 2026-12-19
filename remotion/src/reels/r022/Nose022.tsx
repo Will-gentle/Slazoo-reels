@@ -461,7 +461,7 @@ export const Nose022: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 				<>
 					<Stars />
 					<directionalLight position={[-1.5, 0.8, 10]} intensity={3.0} color="#fff3e0" />
-					<Moons t={lt} n={interpolate(lt, [0.0, Math.max(0.6, d * 0.45)], [2, 10.5], clamp)} />
+					<Moons t={lt} n={10.5} />
 					<View t={lt} keys={SKY} />
 				</>
 			),
