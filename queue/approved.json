@@ -260,5 +260,24 @@
     "variants": [
       "A"
     ]
+  },
+  {
+    "reel": "022-nose-deleted",
+    "title": "Your brain deletes your nose",
+    "caption": "Your nose sits in the view of both eyes all day, blocking about 15% of each eye's field of view. You don't see it because it never moves and it's far too close to focus on, so your brain treats it as not part of the world and leaves it out.\n\nTry it: close one eye and look straight ahead.\n\nYour brain also fills in the blind spot in each eye, about 5 degrees wide, where the optic nerve leaves the eye.\n\nCould you see it with one eye closed?\n\n#brain #science #vision #psychology #facts",
+    "credits": "3D models and lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Moon texture: NASA (public domain).",
+    "variants": [
+      "A",
+      "B"
+    ],
+    "cover_s": 0.6,
+    "voice": "maya_deep_deadpan",
+    "method": "remotion-3d",
+    "topic": "Brain and body",
+    "ai_label": true,
+    "style_family": "cinematic-3d",
+    "idea": 22,
+    "ig_audio": true,
+    "loop": true
   }
 ]

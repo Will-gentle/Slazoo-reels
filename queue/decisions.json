@@ -82,5 +82,10 @@
     "issue": 22,
     "via": "chat",
     "hook": "A"
+  },
+  "022-nose-deleted": {
+    "decision": "approve",
+    "at": "2026-12-19T13:45:28Z",
+    "by": "claude-auto"
   }
 }
