@@ -1,5 +1,22 @@
 # Ready for TikTok (newest first)
 
+## 057-fall-through-earth · Never jump through the Earth
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/057-fall-through-earth/render_yt.mp4)
+
+Caption:
+
+```
+Fall straight through the Earth and you'd reach the far side in about 38 minutes. Any straight tunnel, even London to Paris, takes 38 to 42 (Klotz, American Journal of Physics, 2015).
+
+#physics #space #science #earth #whatif
+3D models and lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope, CC BY 4.0.
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 022-nose-deleted · Your brain deletes your nose
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/022-nose-deleted/render_yt.mp4)

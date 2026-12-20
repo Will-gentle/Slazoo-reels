@@ -220,5 +220,22 @@
     "hook": "A",
     "style": "cinematic-3d",
     "idea": 22
+  },
+  {
+    "reel": "057-fall-through-earth",
+    "variant": "A",
+    "kind": "main",
+    "media_id": "17949604290438982",
+    "permalink": "https://www.instagram.com/reel/DhLoTtfAhyh/",
+    "posted_at": "2026-12-20T19:15:27Z",
+    "voice": "indextts2_deep",
+    "audio_id": "1286920055569564",
+    "audio_title": "Space Discovery",
+    "audio_artist": "bbox",
+    "method": "remotion-3d",
+    "topic": "Everyday physics",
+    "hook": "A",
+    "style": "cinematic-3d",
+    "idea": 4
   }
 ]
