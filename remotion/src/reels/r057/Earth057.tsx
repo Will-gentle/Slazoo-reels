@@ -7,8 +7,10 @@
  */
 import React, {useLayoutEffect, useMemo} from 'react';
 import * as THREE from 'three';
-import {useThree} from '@react-three/fiber';
-import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {useLoader, useThree} from '@react-three/fiber';
+import {HDRLoader} from 'three/examples/jsm/loaders/HDRLoader.js';
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ReelShell, type Shot} from '../../lib/ReelShell';
 import {Callout, Readout, Title} from '../../lib/type';
 import {type Word} from '../../lib/timing';
@@ -42,6 +44,20 @@ const anchors = (words: Word[], list: string[][]) => {
 
 const HOLE = 1.6; // shaft radius, m
 const SHAFT = 420; // shaft length rendered, m
+
+
+/** Loads every texture, HDR and model the reel uses with each shot, so nothing suspends mid-chunk on CI (lesson from 022). */
+const Preload: React.FC = () => {
+	usePBR('stone', [5, 1]);
+	usePBR('tundra', 26);
+	usePBR('desert', 26);
+	useTex('earth_day.jpg');
+	useLoader(HDRLoader, staticFile('assets/hdr_overcast.hdr'), (l) => l.setDataType(THREE.FloatType));
+	useLoader(HDRLoader, staticFile('assets/hdr_desert_sun.hdr'), (l) => l.setDataType(THREE.FloatType));
+	useLoader(HDRLoader, staticFile('assets/hdr_night.hdr'), (l) => l.setDataType(THREE.FloatType));
+	useLoader(GLTFLoader, staticFile('assets/models/boulder/boulder.gltf'));
+	return null;
+};
 
 /* ------------------------------------------------------------------ the surface */
 
@@ -355,7 +371,7 @@ export const Earth057: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 		['now it'],
 		['after'],
 		['for a split', 'for a'],
-		['heres the', 'heres'],
+		['heres the', 'here is', 'heres'],
 		['dig a', 'dig'],
 		['even london', 'london'],
 		['and the trip', 'the trip'],
@@ -371,49 +387,49 @@ export const Earth057: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 
 	const shots: Shot[] = [
 		// HOOK: at the edge of the shaft, looking down into the dark
-		{start: 0, end: aAir, render: (lt) => (<><Surface t={t} /><View t={lt} keys={EDGE} /></>), lens: () => ({focus: 3.2, bokeh: 3, range: 2.5})},
+		{start: 0, end: aAir, render: (lt) => (<><Preload /><Surface t={t} /><View t={lt} keys={EDGE} /></>), lens: () => ({focus: 3.2, bokeh: 3, range: 2.5})},
 		// no air, no heat, just a perfect tunnel straight down: the cutaway Earth, the tunnel draws pole to pole
-		{start: aAir, end: aFall, render: (lt) => (<><Globe t={t} tunnel={smoother(clamp01((lt - 0.3) / 1.2))} /><View t={lt} keys={G_TUNNEL} /></>)},
+		{start: aAir, end: aFall, render: (lt) => (<><Preload /><Globe t={t} tunnel={smoother(clamp01((lt - 0.3) / 1.2))} /><View t={lt} keys={G_TUNNEL} /></>)},
 		// you'd fall for nineteen minutes: first person, looking down, walls rushing up
 		{start: aFall, end: mid(aFall, aCentre, 0.45), render: (lt) => {
 			const y = fallY(lt, 6, 14);
-			return (<><Deep camY={y} heat={0} speed={6 + 14 * lt} sky={0.6} /><View t={lt} keys={fallCam(y, 'up', 0.0, lt)} /></>);
+			return (<><Preload /><Deep camY={y} heat={0} speed={6 + 14 * lt} sky={0.6} /><View t={lt} keys={fallCam(y, 'up', 0.0, lt)} /></>);
 		}},
 		{start: mid(aFall, aCentre, 0.45), end: aCentre, render: (lt) => {
 			const y = fallY(lt + 1.5, 6, 18) - 40;
-			return (<><Deep camY={y} heat={0.12 * lt} speed={30 + 20 * lt} /><View t={lt} keys={fallCam(y, 'down', 0.12 * lt, lt * 3)} shake={kicks(lt, [0.1], 0.02)} /></>);
+			return (<><Preload /><Deep camY={y} heat={0.12 * lt} speed={30 + 20 * lt} /><View t={lt} keys={fallCam(y, 'down', 0.12 * lt, lt * 3)} shake={kicks(lt, [0.1], 0.02)} /></>);
 		}},
 		// by the centre, eight kilometres a second: the walls glow with heat, streaks everywhere
 		{start: aCentre, end: aJet, render: (lt) => {
 			const y = -1000 - 120 * lt;
-			return (<><Deep camY={y} heat={0.55 + 0.25 * clamp01(lt / 2)} speed={120} /><View t={lt} keys={fallCam(y, 'down', 0.3 + 0.1 * lt, lt * 6)} shake={kicks(lt, [0.05, 0.6, 1.2], 0.025)} /></>);
+			return (<><Preload /><Deep camY={y} heat={0.55 + 0.25 * clamp01(lt / 2)} speed={120} /><View t={lt} keys={fallCam(y, 'down', 0.3 + 0.1 * lt, lt * 6)} shake={kicks(lt, [0.05, 0.6, 1.2], 0.025)} /></>);
 		}},
 		// thirty times faster than a jet: the cutaway, a slow jet on the surface vs you in the tunnel
 		{start: aJet, end: aFlip, render: (lt, d) => {
 			const p = clamp01(lt / Math.max(0.5, d));
-			return (<><Globe t={t} you={0.12 + 0.36 * p} jet={0.012 * p + 0.004} /><View t={lt} keys={G_JET} /></>);
+			return (<><Preload /><Globe t={t} you={0.12 + 0.36 * p} jet={0.012 * p + 0.004} /><View t={lt} keys={G_JET} /></>);
 		}},
 		// then gravity flips: at the centre, the view rolls over
 		{start: aFlip, end: aPull, render: (lt) => {
 			const r = Math.PI * smoother(clamp01((lt - 0.15) / 0.7));
 			const y = -2000 - 110 * lt;
-			return (<><Deep camY={y} heat={1} speed={110} /><View t={lt} keys={fallCam(y, 'down', r, lt * 6)} shake={kicks(lt, [0.2], 0.05)} /></>);
+			return (<><Preload /><Deep camY={y} heat={1} speed={110} /><View t={lt} keys={fallCam(y, 'down', r, lt * 6)} shake={kicks(lt, [0.2], 0.05)} /></>);
 		}},
 		// now it pulls you back: looking up the shaft, slowing, the far opening ahead
 		{start: aPull, end: mid(aPull, aAfter, 0.55), render: (lt) => {
 			const y = -3000 + 80 * lt - 12 * lt * lt;
-			return (<><Deep camY={y} heat={0.6 - 0.25 * lt} speed={80 - 24 * lt} /><View t={lt} keys={fallCam(y, 'up', 0.05, lt * 3)} /></>);
+			return (<><Preload /><Deep camY={y} heat={0.6 - 0.25 * lt} speed={80 - 24 * lt} /><View t={lt} keys={fallCam(y, 'up', 0.05, lt * 3)} /></>);
 		}},
 		{start: mid(aPull, aAfter, 0.55), end: aAfter, render: (lt) => {
 			const y = -60 + 14 * lt - 2 * lt * lt;
-			return (<><Deep camY={y} heat={0} speed={14 - 4 * lt} sky={0.8 + 0.4 * lt} /><View t={lt} keys={fallCam(y, 'up', 0, lt)} /></>);
+			return (<><Preload /><Deep camY={y} heat={0} speed={14 - 4 * lt} sky={0.8 + 0.4 * lt} /><View t={lt} keys={fallCam(y, 'up', 0, lt)} /></>);
 		}},
 		// after thirty-eight minutes, you reach the far side: rising out into desert daylight
-		{start: aAfter, end: aStop, render: (lt) => (<><Surface side="far" t={t} /><View t={lt} keys={RISE} /></>), lens: () => ({focus: 6, bokeh: 1.5, range: 6})},
+		{start: aAfter, end: aStop, render: (lt) => (<><Preload /><Surface side="far" t={t} /><View t={lt} keys={RISE} /></>), lens: () => ({focus: 6, bokeh: 1.5, range: 6})},
 		// for a split second, you stop: hanging at the top, the dust frozen
-		{start: aStop, end: aWeird, render: (lt) => (<><Surface side="far" t={aStop} /><View t={lt * 0.25} keys={HANG} /></>), lens: () => ({focus: 5, bokeh: 2, range: 5})},
+		{start: aStop, end: aWeird, render: (lt) => (<><Preload /><Surface side="far" t={aStop} /><View t={lt * 0.5} keys={HANG} /></>), lens: () => ({focus: 5, bokeh: 2, range: 5})},
 		// here's the weird part: back out to the cutaway
-		{start: aWeird, end: aDig, render: (lt) => (<><Globe t={t} tunnel={1} spin={0} /><View t={lt} keys={G_WIDE} /></>)},
+		{start: aWeird, end: aDig, render: (lt) => (<><Preload /><Globe t={t} tunnel={1} spin={0} /><View t={lt} keys={G_WIDE} /></>)},
 		// dig a straight tunnel between any two places: chords appear, every faller moves together
 		{start: aDig, end: aLondon, render: (lt) => {
 			const g = (k: number) => smoother(clamp01((lt - 0.15 - 0.22 * k) / 0.5));
@@ -424,10 +440,10 @@ export const Earth057: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 				{a: 70 * deg, b: -60 * deg, phase: ph, grow: g(2)},
 				{a: 51.5 * deg, b: -15 * deg, phase: ph, grow: g(3)},
 			];
-			return (<><Globe t={t} tunnel={1} you={ph} chords={chords} /><View t={lt} keys={G_CHORDS} /></>);
+			return (<><Preload /><Globe t={t} tunnel={1} you={ph} chords={chords} /><View t={lt} keys={G_CHORDS} /></>);
 		}},
 		// even London and Paris: a short chord just under Europe
-		{start: aLondon, end: aTrip, render: (lt) => (<><Globe t={t} tunnel={0} pins={smoother(clamp01(lt / 0.4))} chords={[{a: 51.5 * deg, b: 48.9 * deg, phase: clamp01((lt - 0.8) / 1.6), grow: smoother(clamp01((lt - 0.3) / 0.5)), size: 0.035}]} /><View t={lt} keys={G_EUROPE} /></>)},
+		{start: aLondon, end: aTrip, render: (lt) => (<><Preload /><Globe t={t} tunnel={0} pins={smoother(clamp01(lt / 0.4))} chords={[{a: 51.5 * deg, b: 48.9 * deg, phase: clamp01((lt - 0.8) / 1.6), grow: smoother(clamp01((lt - 0.3) / 0.5)), size: 0.035}]} /><View t={lt} keys={G_EUROPE} /></>)},
 		// and the trip still takes about forty minutes: everyone arrives at once
 		{start: aTrip, end: aBut, render: (lt) => {
 			const ph = clamp01(lt / 2.2);
@@ -437,13 +453,13 @@ export const Earth057: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 				{a: 70 * deg, b: -60 * deg, phase: ph, grow: 1},
 				{a: 51.5 * deg, b: 48.9 * deg, phase: ph, grow: 1},
 			];
-			return (<><Globe t={t} tunnel={1} you={ph} chords={chords} /><View t={lt} keys={G_ALL} /></>);
+			return (<><Preload /><Globe t={t} tunnel={1} you={ph} chords={chords} /><View t={lt} keys={G_ALL} /></>);
 		}},
 		// but with nobody there to grab you: hanging at the far edge, then tipping back down into the hole
-		{start: aBut, end: aDrop, render: (lt) => (<><Surface side="far" t={t} /><View t={lt} keys={HANG} /></>), lens: () => ({focus: 5, bokeh: 2, range: 5})},
-		{start: aDrop, end: mid(aDrop, end, 0.5), render: (lt) => (<><Surface side="far" t={t} /><View t={lt} keys={TIP} /></>), lens: () => ({focus: 3, bokeh: 2.5, range: 3})},
+		{start: aBut, end: aDrop, render: (lt) => (<><Preload /><Surface side="far" t={t} /><View t={lt} keys={HANG} /></>), lens: () => ({focus: 5, bokeh: 2, range: 5})},
+		{start: aDrop, end: mid(aDrop, end, 0.5), render: (lt) => (<><Preload /><Surface side="far" t={t} /><View t={lt} keys={TIP} /></>), lens: () => ({focus: 3, bokeh: 2.5, range: 3})},
 		// So... back at the edge where it began (matches the first frame: the loop)
-		{start: mid(aDrop, end, 0.5), end: end + 3, render: (lt, d) => (<><Surface t={t} /><View t={Math.max(0, lt - Math.max(0, d - 3 - 0.35))} keys={EDGE} /></>), lens: () => ({focus: 3.2, bokeh: 3, range: 2.5})},
+		{start: mid(aDrop, end, 0.5), end: end + 3, render: (lt, d) => (<><Preload /><Surface t={t} /><View t={Math.max(0, lt - Math.max(0, d - 3 - 0.35))} keys={EDGE} /></>), lens: () => ({focus: 3.2, bokeh: 3, range: 2.5})},
 	];
 
 	const timer = (from: number, to: number, a: number, b: number) => {
