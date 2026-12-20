@@ -56,5 +56,29 @@
   "music": "Instagram instrumental via find-audio",
   "new_genes": "what-if format, warning hook, first-person action POV, twist at the end"
  },
- "preferred_hook": "A"
+ "preferred_hook": "A",
+ "audio_id": "1286920055569564",
+ "audio_title": "Space Discovery",
+ "audio_artist": "bbox",
+ "audio_link": "https://www.instagram.com/reels/audio/1286920055569564/",
+ "audio_lufs": -13.5,
+ "audio_note": "Chosen from find-audio (query 'space ambient instrumental'): sung_words 0, -13.5 LUFS; by title and measurements, not listened to. Alternative: Momentum Rising (Auralux, 2569981020089689).",
+ "ratings": {
+  "everyday": 2.5,
+  "personal": 1.5,
+  "tryable": 1.0,
+  "surprise": 4.5,
+  "hook_clarity": 4.5,
+  "early_payoff": 3.5,
+  "density": 4.0,
+  "story": 3.5
+ },
+ "ratings_note": "Two fresh agents rated the transcript blind (no views), 20 Dec 2026.",
+ "voice_note": "Hook B take had a doubled 'stop. Stop.' at 28.1 s; the repeat (0.3 s) was cut by hand and words_B re-transcribed.",
+ "critic_note": "Critic 4.5 then 5.0 on hero frames (2 rounds, William's 19 Dec rule); cheap fixes applied after round 2.",
+ "hero_seconds": [
+  0.6,
+  10.0,
+  33.7
+ ]
 }
