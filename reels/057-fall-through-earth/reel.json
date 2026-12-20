@@ -1,0 +1,60 @@
+{
+ "title": "Never jump through the Earth",
+ "idea": 4,
+ "topic": "Everyday physics",
+ "method": "remotion-3d",
+ "style_family": "cinematic-3d",
+ "voice": "indextts2_deep",
+ "voice_gender": "male",
+ "comp": "Earth057",
+ "music": "assets/music_crossing_the_chasm.mp3",
+ "ig_audio": true,
+ "loop": true,
+ "hooks": {
+  "A": "Never jump into a hole through Earth.",
+  "B": "What if you fell into a hole through Earth and couldn't stop?"
+ },
+ "spoken_hooks": {
+  "A": "Never jump into a hole through Earth.",
+  "B": "What if you fell into a hole through Earth and couldn't stop?"
+ },
+ "titles": [
+  "Never jump in",
+  "A perfect tunnel",
+  "19 minutes falling",
+  "8 km every second",
+  "30x a jet",
+  "Gravity flips",
+  "Slowing down",
+  "38 minutes",
+  "You stop",
+  "The weird part",
+  "London to Paris",
+  "About 40 minutes",
+  "Back in you go"
+ ],
+ "cover_s": 0.6,
+ "caption": "Fall into a hole straight through the Earth (no air, no heat) and you'd reach the far side in about 38 minutes, passing the centre at over 8 km/s. Then you'd fall back, forever.\n\nThe weird part: with a straight tunnel between any two places, even London and Paris, the trip takes between 38 and 42 minutes (Klotz, American Journal of Physics, 2015).\n\nWhich two places would you connect?\n\n#physics #space #science #earth #whatif",
+ "first_comment": "Which two cities would you dig a tunnel between? 👇",
+ "credits": "3D models and lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope, CC BY 4.0.",
+ "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0.",
+ "ai_label": true,
+ "long_beats_split": true,
+ "render_concurrency": 2,
+ "render_timeout_ms": 600000,
+ "evolution": "wild card",
+ "genes": {
+  "topic_type": "physics thought experiment (space/Earth)",
+  "format": "what-if scenario (top outlier format in the 18 Dec viral research)",
+  "hook_style": "command / warning ('Never ...'); B tests a what-if question",
+  "loop": true,
+  "first_comment": true,
+  "voice": "indextts2_deep (voice 17, as 017 and 015, our two best Instagram reels)",
+  "length_target_s": 36,
+  "visual_style": "cinematic-3d: first-person fall down a rock shaft + cutaway Earth",
+  "posting_time": "18:37 UTC slot",
+  "music": "Instagram instrumental via find-audio",
+  "new_genes": "what-if format, warning hook, first-person action POV, twist at the end"
+ },
+ "preferred_hook": "A"
+}
