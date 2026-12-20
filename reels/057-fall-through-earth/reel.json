@@ -34,7 +34,7 @@
   "Back in you go"
  ],
  "cover_s": 0.6,
- "caption": "Fall into a hole straight through the Earth (no air, no heat) and you'd reach the far side in about 38 minutes, passing the centre at over 8 km/s. Then you'd fall back, forever.\n\nThe weird part: with a straight tunnel between any two places, even London and Paris, the trip takes between 38 and 42 minutes (Klotz, American Journal of Physics, 2015).\n\nWhich two places would you connect?\n\n#physics #space #science #earth #whatif",
+ "caption": "Fall straight through the Earth and you'd reach the far side in about 38 minutes. Any straight tunnel, even London to Paris, takes 38 to 42 (Klotz, American Journal of Physics, 2015).\n\n#physics #space #science #earth #whatif",
  "first_comment": "Which two cities would you dig a tunnel between? 👇",
  "credits": "3D models and lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope, CC BY 4.0.",
  "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0.",
@@ -80,5 +80,6 @@
   0.6,
   10.0,
   33.7
- ]
+ ],
+ "caption_note": "Kept short with no question: across 17 reels, longer captions and caption questions went with lower watch share (rho -0.62 / -0.60, q 0.33, a hint only)."
 }
