@@ -279,5 +279,30 @@
     "idea": 22,
     "ig_audio": true,
     "loop": true
+  },
+  {
+    "reel": "057-fall-through-earth",
+    "title": "Never jump through the Earth",
+    "caption": "Fall straight through the Earth and you'd reach the far side in about 38 minutes. Any straight tunnel, even London to Paris, takes 38 to 42 (Klotz, American Journal of Physics, 2015).\n\n#physics #space #science #earth #whatif",
+    "credits": "3D models and lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope, CC BY 4.0.",
+    "variants": [
+      "A",
+      "B"
+    ],
+    "cover_s": 0.6,
+    "voice": "indextts2_deep",
+    "method": "remotion-3d",
+    "topic": "Everyday physics",
+    "ai_label": true,
+    "style_family": "cinematic-3d",
+    "idea": 4,
+    "ig_audio": true,
+    "loop": true,
+    "audio_id": "1286920055569564",
+    "audio_title": "Space Discovery",
+    "audio_artist": "bbox",
+    "audio_lufs": -13.5,
+    "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0.",
+    "first_comment": "Which two cities would you dig a tunnel between? \ud83d\udc47"
   }
 ]
