@@ -80,6 +80,10 @@ jobs:
             sfx=""; [ "$v" != "A" ] && sfx="_$v"
             ffmpeg -v error -y -i /tmp/joined_$v.mkv -map 0:v -map 0:a -c:v copy \
               -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart "$d/render$sfx.mp4"
+            # GitHub refuses files over 100 MB (003, 21 Dec 2026: grain + stars + dust made 104 MB); re-encode big ones under 15 Mbit/s
+            if [ "$(stat -c%s "$d/render$sfx.mp4")" -gt 95000000 ]; then
+              ffmpeg -v error -y -i "$d/render$sfx.mp4" -c:v libx264 -crf 20 -preset veryfast -maxrate 15M -bufsize 30M -pix_fmt yuv420p -c:a copy -movflags +faststart /tmp/small.mp4 && mv /tmp/small.mp4 "$d/render$sfx.mp4"
+            fi
             # Instagram-audio reels render without music; YouTube can't attach a track, so its copy gets a quiet bed mixed in
             music=$(python3 -c "import json;s=json.load(open('$d/reel.json'));print(s.get('music','') if s.get('ig_audio') else '')")
             fade=$(python3 -c "import json;print('' if json.load(open('$d/reel.json')).get('loop') else 'y')")

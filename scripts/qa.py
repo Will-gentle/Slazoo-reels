@@ -38,8 +38,19 @@ def words_for_numbers(s):
     s = re.sub(r"(\d+)\s*°?\s*C\b", lambda m: m.group(1) + " degrees", s)
     return re.sub(r"\d+", lambda m: say(int(m.group())), s.replace("-", " ").replace("−", " minus "))
 
+# Whisper writes contractions out in full ("here's" -> "here is") and US spellings ("kilometres" -> "kilometers");
+# those are the same spoken words, so both sides are expanded before comparing (lesson from 003, 21 Dec 2026).
+CONTRACT = {"it's": "it is", "you're": "you are", "that's": "that is", "here's": "here is", "there's": "there is",
+            "what's": "what is", "they're": "they are", "we're": "we are", "i'm": "i am", "you'd": "you would",
+            "don't": "do not", "doesn't": "does not", "can't": "cannot", "won't": "will not", "isn't": "is not",
+            "you've": "you have", "who'd": "who would", "let's": "let us"}
+def _expand(s):
+    s = s.lower().replace("\u2019", "'")
+    s = re.sub(r"\b[a-z]+'[a-z]+\b", lambda m: CONTRACT.get(m.group(), m.group()), s)
+    return re.sub(r"(\w)tres\b", r"\1ters", s)
+
 def wer(ref, hyp):
-    norm = lambda s: re.sub(r"[^a-z0-9' ]", " ", words_for_numbers(s).lower().replace(" and ", " ")).split()
+    norm = lambda s: re.sub(r"[^a-z0-9' ]", " ", _expand(words_for_numbers(s)).replace(" and ", " ")).split()
     r, h = norm(ref), norm(hyp)
     sm = difflib.SequenceMatcher(a=r, b=h, autojunk=False)
     errors = 0
