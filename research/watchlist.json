@@ -1,6 +1,34 @@
 {
   "_note": "Viral research inputs (Claude edits these). YouTube queries are searched for the most-viewed Shorts of the last 30 days; Instagram accounts must be business or creator accounts for Business Discovery.",
-  "youtube_queries": ["science facts", "physics facts", "space facts", "history facts", "maths facts", "psychology facts", "biology facts", "mind blowing facts", "did you know science"],
-  "instagram_accounts": ["nasa", "natgeo", "sciencechannel", "discovery", "smithsonian", "neildegrassetyson", "physicsfun", "science", "historycoolkids", "interestingengineering"],
-  "hashtags": ["sciencefacts", "physics"]
+  "youtube_queries": [
+    "science facts",
+    "physics facts",
+    "space facts",
+    "history facts",
+    "maths facts",
+    "psychology facts",
+    "biology facts",
+    "mind blowing facts",
+    "did you know science",
+    "what if science",
+    "how it works shorts"
+  ],
+  "instagram_accounts": [
+    "nasa",
+    "natgeo",
+    "sciencechannel",
+    "discovery",
+    "smithsonian",
+    "physicsfun",
+    "science",
+    "historycoolkids",
+    "interestingengineering",
+    "kurzgesagt",
+    "zack.d.films",
+    "sciencealert"
+  ],
+  "hashtags": [
+    "sciencefacts",
+    "physics"
+  ]
 }
