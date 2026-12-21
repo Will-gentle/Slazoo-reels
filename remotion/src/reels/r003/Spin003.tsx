@@ -50,12 +50,12 @@ const hash = (i: number, k: number) => ((Math.sin(i * 91.7 + k * 47.3) * 43758.5
 const Preload: React.FC = () => {
 	usePBR('desert', 30);
 	usePBR('concrete', [3, 40]);
-	usePBR('snow', 30);
+	usePBR('acg_snow', 24);
 	useTex('earth_day.jpg');
 	useTex('earth_night.jpg');
 	useTex('earth_clouds.jpg', false);
 	useLoader(HDRLoader, staticFile('assets/hdr_desert_sun.hdr'), (l) => l.setDataType(THREE.FloatType));
-	useLoader(HDRLoader, staticFile('assets/hdr_overcast.hdr'), (l) => l.setDataType(THREE.FloatType));
+	useLoader(HDRLoader, staticFile('assets/hdr_tundra.hdr'), (l) => l.setDataType(THREE.FloatType));
 	useLoader(HDRLoader, staticFile('assets/hdr_night.hdr'), (l) => l.setDataType(THREE.FloatType));
 	useLoader(HDRLoader, staticFile('assets/hdr_studio.hdr'), (l) => l.setDataType(THREE.FloatType));
 	for (const m of ['covered_car', 'crate', 'barrel', 'boulder']) useLoader(GLTFLoader, staticFile(`assets/models/${m}/${m === 'crate' ? 'crate' : m === 'barrel' ? 'barrel' : m}.gltf`));
@@ -65,7 +65,7 @@ const Preload: React.FC = () => {
 /* ------------------------------------------------------------------ space */
 
 const R = 10;
-const SUN = new THREE.Vector3(0.8, 0.35, 0.55).normalize();
+const SUN = new THREE.Vector3(0.9, 0.3, 0.12).normalize();
 const TILT = 0.25;
 /** rotation angle of the ground at time t: spins at `rate` rad/s until `stopAt`, then halts over `brake` s */
 const spinAt = (t: number, rate: number, stopAt = 1e9, brake = 0.25) => {
@@ -136,7 +136,7 @@ const Space: React.FC<{t: number; ang: number; band?: number; pin?: number; air?
 	<>
 		<HdrLight name="hdr_night" intensity={0.04} background="#02030a" />
 		<Stars t={t} count={6000} radius={500} brightness={0.85} />
-		<Earth radius={R} tilt={TILT} sunDir={SUN} lit={1} city={0.9} frost={0} spin={ang} t={t * 6} />
+		<Earth radius={R} tilt={TILT} sunDir={SUN} lit={1} city={1.1} frost={0} spin={ang} t={t * 6} spec={0.55} />
 		<Band on={band} t={t} />
 		<YouPin ang={ang} s={pin} />
 		<AirShell ang={airAng} o={air} />
@@ -169,17 +169,18 @@ const thrown = (th: Thing, u: number, i: number) => {
 /** Dust: drifting slowly while calm, streaking east once the stop has happened. */
 const Dust: React.FC<{t: number; rush: number}> = ({t, rush}) => {
 	const n = 900;
-	const base = useMemo(() => new Array(n).fill(0).map((_, i) => [(hash(i, 1) - 0.5) * 60, hash(i, 2) * hash(i, 2) * 3.2, (hash(i, 3) - 0.5) * 30 - 4]), []);
-	const len = 0.02 + 1.8 * rush;
+	const base = useMemo(() => new Array(n).fill(0).map((_, i) => [(hash(i, 1) - 0.5) * 60, 0.05 + hash(i, 2) * hash(i, 2) * 1.1, (hash(i, 3) - 0.5) * 30 - 4]), []);
+	const len = 0.02 + 1.2 * rush;
 	return (
 		<group>
 			{base.map((b, i) => {
 				if (i % 3 !== 0 && rush < 0.05) return null;
+				if (i % 2 === 1) return null;
 				const x = ((b[0] + t * (0.15 + 60 * rush) + 30) % 60 + 60) % 60 - 30;
 				return (
 					<mesh key={i} position={[x, b[1] + 0.05 * Math.sin(t + i), b[2]]}>
-						<boxGeometry args={[len, 0.012, 0.012]} />
-						<meshBasicMaterial color="#ffe6c2" transparent opacity={0.16 + 0.12 * rush} depthWrite={false} toneMapped={false} />
+						<boxGeometry args={[len, 0.008, 0.008]} />
+						<meshBasicMaterial color="#ffe6c2" transparent opacity={0.1 + 0.08 * rush} depthWrite={false} toneMapped={false} />
 					</mesh>
 				);
 			})}
@@ -255,20 +256,22 @@ const Wind: React.FC<{t: number; rec: number; eq: number}> = ({t, rec, eq}) => (
 const useStripe = () =>
 	useMemo(() => {
 		const c = document.createElement('canvas');
-		c.width = 64;
-		c.height = 512;
+		c.width = 256;
+		c.height = 2048;
 		const x = c.getContext('2d')!;
 		for (let i = 0; i < 16; i++) {
 			x.fillStyle = i % 2 ? '#f4f1ea' : '#c8202a';
 			x.save();
-			x.translate(0, i * 32);
+			x.translate(0, i * 128);
 			x.transform(1, -0.35, 0, 1, 0, 0);
-			x.fillRect(-64, 0, 256, 32);
+			x.fillRect(-256, 0, 1024, 128);
 			x.restore();
 		}
 		const t = new THREE.CanvasTexture(c);
 		t.colorSpace = THREE.SRGBColorSpace;
 		t.wrapS = t.wrapT = THREE.RepeatWrapping;
+		t.anisotropy = 8;
+		t.generateMipmaps = true;
 		return t;
 	}, []);
 
@@ -278,8 +281,8 @@ const Snowfall: React.FC<{t: number}> = ({t}) => {
 		<group>
 			{base.map((b, i) => (
 				<mesh key={i} position={[b[0] + 0.3 * Math.sin(t * 0.7 + i), ((b[1] - t * 0.35) % 9 + 9) % 9, b[2]]}>
-					<sphereGeometry args={[0.018, 6, 4]} />
-					<meshBasicMaterial color="#ffffff" transparent opacity={0.55} depthWrite={false} />
+					<sphereGeometry args={[0.012, 6, 4]} />
+					<meshBasicMaterial color="#ffffff" transparent opacity={0.4} depthWrite={false} />
 				</mesh>
 			))}
 		</group>
@@ -287,17 +290,17 @@ const Snowfall: React.FC<{t: number}> = ({t}) => {
 };
 
 const Pole: React.FC<{t: number}> = ({t}) => {
-	const snow = usePBR('snow', 30);
+	const snow = usePBR('acg_snow', 24);
 	const stripe = useStripe();
-	const flags = useMemo(() => [0.4, 1.2, 2.0, 2.8, 3.6, 4.4, 5.2, 6.0].map((a, i) => ({a, r: 4.2, c: ['#2d5fa8', '#d8d2c4', '#3a7d44', '#b8862b', '#6b4aa0', '#c44a2a', '#2a8a8a', '#8a2a4a'][i]})), []);
+	const flags = useMemo(() => [0.4, 1.2, 2.0, 2.8, 3.6, 4.4, 5.2, 6.0].map((a, i) => ({a, r: 4.2, c: ['#3a5f8a', '#d8d2c4', '#4a6b52', '#b0874a', '#7a8790', '#a8473a', '#4f7f86', '#c9c2b2'][i]})), []);
 	return (
 		<>
-			<HdrLight name="hdr_overcast" intensity={0.75} background="#9fb0c4" rotation={1.2} />
+			<HdrLight name="hdr_tundra" intensity={0.8} background="#9fb0c4" rotation={1.2} />
 			<fog attach="fog" args={['#a9b8ca', 25, 140]} />
-			<KeyLight position={[12, 7, 8]} intensity={1.5} color="#ffe9cc" size={14} />
+			<KeyLight position={[14, 3.2, 6]} intensity={2.6} color="#ffdcb0" size={10} />
 			<mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
 				<planeGeometry args={[200, 200, 1, 1]} />
-				<meshStandardMaterial {...snow} roughness={0.9} />
+				<meshStandardMaterial {...snow} roughness={0.85} color={[1.25, 1.3, 1.38] as unknown as THREE.Color} />
 			</mesh>
 			{/* the striped marker with a chrome ball */}
 			<mesh position={[0, 0.65, 0]} castShadow>
@@ -306,7 +309,7 @@ const Pole: React.FC<{t: number}> = ({t}) => {
 			</mesh>
 			<mesh position={[0, 1.55, 0]} castShadow>
 				<sphereGeometry args={[0.26, 64, 48]} />
-				<meshStandardMaterial color="#ffffff" metalness={1} roughness={0.05} envMapIntensity={0.9} />
+				<meshStandardMaterial color="#ffffff" metalness={1} roughness={0.2} envMapIntensity={0.9} />
 			</mesh>
 			{/* a ring of plain flags on poles (no real national flags) */}
 			{flags.map((f, i) => {
@@ -348,14 +351,14 @@ const G_OUT = [{t: 0, pos: [3, -14, 6], look: [0, -9.5, 0], fov: 46, roll: 0}, {
 
 const R_CALM = move([5.5, 1.5, 7.5], [4.6, 1.4, 6.8], [0, 0.8, -1], [0, 0.8, -1], 46, 2.6);
 const R_JOLT = move([-2, 1.3, 7.2], [-1.6, 1.25, 6.8], [0.5, 0.7, -0.6], [0.5, 0.7, -0.6], 50, 1.0);
-const R_FLY = move([-1, 1.3, 7.5], [9, 1.7, 7], [4, 0.9, -0.5], [15, 1.1, -0.5], 50, 1.8);
+const R_FLY = move([-1, 0.75, 8.5], [9, 0.85, 8], [4, 1.0, -0.5], [15, 1.1, -0.5], 50, 1.8);
 const R_WIDE = move([-6, 3.2, 12], [-4, 3, 11], [6, 0.8, -2], [10, 0.8, -2], 48, 2.0);
 
 const W_A = move([0, 0.6, 14], [0, 0.7, 12.8], [0, 0.6, 0], [0, 0.7, 0], 40, 2.0);
 const W_B = move([3.0, -0.6, 11.5], [2.4, -0.4, 11.0], [0, 0.8, 0], [0, 0.8, 0], 40, 2.0, 0.04);
 
 const P_WIDE = move([7, 2.2, 8], [5.5, 1.9, 6.6], [0, 1, -0.5], [0, 1.1, -0.5], 46, 2.6);
-const P_BALL = move([1.3, 1.6, 1.4], [0.9, 1.65, 1.0], [0, 1.5, 0], [0, 1.55, 0], 40, 2.4);
+const P_BALL = move([2.9, 1.75, 3.0], [2.4, 1.75, 2.5], [0, 1.6, 0], [0, 1.65, 0], 40, 2.4);
 const P_RISE = move([1.2, 2.0, 2.0], [2.5, 8, 6], [0, 1.4, 0], [0, 0.6, -0.5], 50, 2.4);
 
 /* ------------------------------------------------------------------ the reel */
@@ -399,7 +402,7 @@ export const Spin003: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 		// you don't: the roadside jolts, everything starts to move east
 		{start: aDont, end: aCars, render: (lt) => (<><Preload /><Roadside t={t} u={lt * 0.6} rush={clamp01(lt * 2)} /><View t={lt} keys={R_JOLT} shake={kicks(lt, [0.02, 0.2], 0.09)} /></>), lens: () => ({focus: 6, bokeh: 1.4, range: 6})},
 		// cars, crates...: thrown past the camera
-		{start: aCars, end: aSea, render: (lt) => (<><Preload /><Roadside t={t} u={0.5 + lt * 0.9} rush={1} /><View t={lt} keys={R_FLY} shake={kicks(lt, [0.1, 0.5], 0.05)} /></>)},
+		{start: aCars, end: aSea, render: (lt) => (<><Preload /><Roadside t={t} u={0.5 + lt * 0.9} rush={1} /><View t={lt} keys={R_FLY} shake={kicks(lt, [0.1, 0.5], 0.05)} /></>), lens: () => ({focus: 8.5, bokeh: 1.8, range: 4})},
 		// even the sea fly east, faster than sound: back in space, the air and water shell racing on over a stopped Earth
 		{start: aSea, end: aAir, render: (lt) => (<><Preload /><Space t={t} ang={0.6} air={0.9} airAng={0.6 + 1.1 * lt} /><View t={lt} keys={G_AIR} /></>)},
 		{start: aAir, end: aWind, render: (lt) => (<><Preload /><Roadside t={t} u={2.4 + lt} rush={1} /><View t={lt} keys={R_WIDE} shake={kicks(lt, [0.05], 0.03)} /></>)},
@@ -410,7 +413,7 @@ export const Spin003: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 		{start: aTwist, end: aPole, render: (lt) => (<><Preload /><Space t={t} ang={0.6} /><View t={lt} keys={G_TWIST} /></>)},
 		// at the South Pole, the ground barely moves: the marker in the snow
 		{start: aPole, end: aOnly, render: (lt) => (<><Preload /><Pole t={t} /><View t={lt} keys={P_WIDE} /></>), lens: () => ({focus: 7, bokeh: 1.2, range: 6})},
-		{start: aOnly, end: aOn, render: (lt) => (<><Preload /><Pole t={t} /><View t={lt} keys={P_BALL} /></>), lens: () => ({focus: 1.5, bokeh: 3, range: 1.2})},
+		{start: aOnly, end: aOn, render: (lt) => (<><Preload /><Pole t={t} /><View t={lt} keys={P_BALL} /></>), lens: () => ({focus: 3.6, bokeh: 2.2, range: 1.5})},
 		// on the pole, wondering: rise away, out to the wide globe of the first frame (loop)
 		{start: aOn, end: mid(aOn, end, 0.45), render: (lt) => (<><Preload /><Pole t={t} /><View t={lt} keys={P_RISE} /></>)},
 		{start: mid(aOn, end, 0.45), end: end + 3, render: (lt) => (<><Preload /><Space t={t} ang={spinAt(t, RATE)} /><View t={lt} keys={G_OUT} /></>)},
@@ -445,8 +448,8 @@ export const Spin003: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 					<Readout label="RECORD GUST" value="408 KM/H" at={aWind + 0.3} until={aRec + 0.6} color="#9cc4ff" top={250} />
 					<Title kicker="BARROW ISLAND, 1996" text="4x the record gust" at={aRec + 0.6} until={aTwist} size={112} />
 					<Title kicker="BUT" text="The twist" at={aTwist + 0.1} until={aPole} size={140} />
-					<Title kicker="GROUND SPEED: ALMOST 0" text="The South Pole" at={aPole + 0.1} until={aOnly} size={124} />
-					<Title kicker="THE ONLY ONES" text="Left standing" at={aOnly + 0.1} until={aOn + 0.4} size={130} />
+					<Title kicker="BUT HERE" text="The South Pole" at={aPole + 0.1} until={aOnly} size={124} />
+					<Title kicker="THE SAFEST SPOT" text="Ground speed: zero" at={aOnly + 0.1} until={aOn + 0.4} size={130} />
 				</>
 			}
 		/>
