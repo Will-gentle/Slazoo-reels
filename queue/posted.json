@@ -237,5 +237,22 @@
     "hook": "A",
     "style": "cinematic-3d",
     "idea": 4
+  },
+  {
+    "reel": "003-earth-stops",
+    "variant": "A",
+    "kind": "main",
+    "media_id": "18164532214456723",
+    "permalink": "https://www.instagram.com/reel/DhNrZpgyTWW/",
+    "posted_at": "2026-12-21T14:20:58Z",
+    "voice": "indextts2_deep",
+    "audio_id": "2066265554252666",
+    "audio_title": "Slow Spin",
+    "audio_artist": "Afterlight",
+    "method": "remotion-3d",
+    "topic": "Everyday physics",
+    "hook": "A",
+    "style": "cinematic-3d",
+    "idea": 3
   }
 ]

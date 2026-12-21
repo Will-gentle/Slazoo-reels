@@ -1,5 +1,24 @@
 # Ready for TikTok (newest first)
 
+## 003-earth-stops · If Earth stopped for 1 second
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/003-earth-stops/render_yt.mp4)
+
+Caption:
+
+```
+Right now the ground at the equator is moving east at about 1,670 km/h. Stop the planet for one second and everything loose keeps going, air included: about four times the strongest gust ever recorded (408 km/h, Barrow Island, 1996, WMO). At the poles, the ground barely moves.
+
+Where would you want to be standing?
+
+#physics #earth #science #space #whatif
+3D models and lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope, CC BY 4.0.
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 057-fall-through-earth · Never jump through the Earth
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/057-fall-through-earth/render_yt.mp4)
