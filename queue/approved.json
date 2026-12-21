@@ -304,5 +304,29 @@
     "audio_lufs": -13.5,
     "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0.",
     "first_comment": "Which two cities would you dig a tunnel between? \ud83d\udc47"
+  },
+  {
+    "reel": "003-earth-stops",
+    "title": "If Earth stopped for 1 second",
+    "caption": "Right now the ground at the equator is moving east at about 1,670 km/h. Stop the planet for one second and everything loose keeps going, air included: about four times the strongest gust ever recorded (408 km/h, Barrow Island, 1996, WMO). At the poles, the ground barely moves.\n\nWhere would you want to be standing?\n\n#physics #earth #science #space #whatif",
+    "credits": "3D models and lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope, CC BY 4.0.",
+    "variants": [
+      "A"
+    ],
+    "cover_s": 0.6,
+    "voice": "indextts2_deep",
+    "method": "remotion-3d",
+    "topic": "Everyday physics",
+    "ai_label": true,
+    "style_family": "cinematic-3d",
+    "idea": 3,
+    "ig_audio": true,
+    "loop": true,
+    "audio_id": "2066265554252666",
+    "audio_title": "Slow Spin",
+    "audio_artist": "Afterlight",
+    "audio_lufs": -12.2,
+    "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0.",
+    "first_comment": "Where would you be standing when it stopped? \ud83d\udc47"
   }
 ]
