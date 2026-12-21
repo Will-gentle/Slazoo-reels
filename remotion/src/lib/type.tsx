@@ -56,6 +56,48 @@ export const Readout: React.FC<{value: string; label: string; at: number; until:
 	);
 };
 
+/**
+ * Running counter: one big number that rolls between stages, with a short landmark label per stage
+ * ("1,071 atm" / "BOTTOM OF THE OCEAN"). Viral research 21 Dec 2026: 4 of 5 hits used one.
+ * stages: [{t, value, label?}] in time order. The number rolls from one stage's value to the next over
+ * `roll` seconds ending at the next stage's t (log scale when `log`, for values spanning powers of ten),
+ * then the label swaps with a small pop. Sits at the top of the safe zone, clear of the right UI strip.
+ */
+export type CounterStage = {t: number; value: number; label?: string};
+export const Counter: React.FC<{stages: CounterStage[]; unit?: string; until: number; roll?: number; log?: boolean; decimals?: number; color?: string; top?: number; sub?: (v: number) => string}> = ({stages, unit = '', until, roll = 0.8, log = false, decimals = 0, color = '#fff', top = 250, sub}) => {
+	const t = useT();
+	if (!stages.length || t < stages[0].t - 0.02 || t > until + 0.02) return null;
+	let i = 0;
+	while (i + 1 < stages.length && t >= stages[i + 1].t) i++;
+	const cur = stages[i];
+	const next = stages[i + 1];
+	let v = cur.value;
+	if (next) {
+		const p = interpolate(t, [next.t - roll, next.t], [0, 1], {...clamp, easing: ease});
+		v = log && cur.value > 0 && next.value > 0 ? Math.exp(Math.log(cur.value) + (Math.log(next.value) - Math.log(cur.value)) * p) : cur.value + (next.value - cur.value) * p;
+	}
+	const text = v.toLocaleString('en-GB', {minimumFractionDigits: decimals, maximumFractionDigits: decimals});
+	const inP = interpolate(t, [stages[0].t, stages[0].t + 0.3], [0, 1], {...clamp, easing: ease});
+	const out = interpolate(t, [until - 0.15, until], [1, 0], clamp);
+	const since = t - cur.t;
+	const pop = 1 + 0.08 * Math.max(0, 1 - since / 0.25);
+	const lp = interpolate(since, [0, 0.3], [0, 1], {...clamp, easing: ease});
+	return (
+		<div style={{position: 'absolute', top, left: 70, right: 250, textAlign: 'center', opacity: inP * out}}>
+			<div style={{fontFamily: INTER, fontWeight: 900, fontSize: 132, lineHeight: 1, letterSpacing: -3, color, transform: `scale(${pop})`, fontVariantNumeric: 'tabular-nums', textShadow: '0 6px 28px rgba(0,0,0,0.55)'}}>
+				{text}{unit && <span style={{fontSize: 84, marginLeft: 14}}>{unit}</span>}
+			</div>
+			{sub && <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 30, letterSpacing: 3, color: YELLOW, marginTop: 6}}>{sub(v)}</div>}
+			{cur.label && (
+				<div style={{display: 'inline-flex', alignItems: 'center', gap: 16, marginTop: 18, opacity: lp, transform: `translateY(${(1 - lp) * 14}px)`}}>
+					<div style={{width: 48, height: 4, background: YELLOW}} />
+					<div style={{fontFamily: INTER, fontWeight: 900, fontSize: 52, letterSpacing: -0.5, color: '#fff', whiteSpace: 'nowrap', textTransform: 'uppercase', textShadow: '0 4px 18px rgba(0,0,0,0.6)'}}>{cur.label}</div>
+				</div>
+			)}
+		</div>
+	);
+};
+
 /** Small label pinned at a screen position, with a leader line (used to point at the vent). */
 export const Callout: React.FC<{text: string; x: number; y: number; at: number; until: number; color?: string; dx?: number; dy?: number}> = ({text, x, y, at, until, color = '#ffb070', dx = -160, dy = -120}) => {
 	const t = useT();
