@@ -59,5 +59,22 @@
  "audio_artist": "Afterlight",
  "audio_link": "https://www.instagram.com/reels/audio/2066265554252666/",
  "audio_lufs": -12.2,
- "audio_note": "From find-audio 21 Dec (query 'space ambient instrumental'): sung_words 0, -12.2 LUFS; chosen by title/measurements, not listened to. Alternative: Momentum Rising (Auralux, 2569981020089689)."
+ "audio_note": "From find-audio 21 Dec (query 'space ambient instrumental'): sung_words 0, -12.2 LUFS; chosen by title/measurements, not listened to. Alternative: Momentum Rising (Auralux, 2569981020089689).",
+ "ratings": {
+  "everyday": 2.5,
+  "personal": 4.0,
+  "tryable": 1.0,
+  "surprise": 4.5,
+  "hook_clarity": 5.0,
+  "early_payoff": 4.5,
+  "density": 4.0,
+  "story": 4.0
+ },
+ "ratings_note": "Two fresh agents rated the transcript blind (no views), 21 Dec 2026.",
+ "critic_note": "Critic 4.5 then 5.5 on hero frames (2 rounds, William's 19 Dec rule); cheap fixes applied after round 2.",
+ "hero_seconds": [
+  0.6,
+  20.4,
+  41.5
+ ]
 }

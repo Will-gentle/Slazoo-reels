@@ -344,10 +344,12 @@ const move = (a: number[], b: number[], la: number[], lb: number[], fov: number,
 const G_HOOK = move([10, 9, 46], [8, 7, 40], [0, 0.5, 0], [0, 0.5, 0], 40, 3.2);
 const G_YOU = move([16, 6, 26], [8, 4, 22], [0, 2, 6], [0, 2, 8], 38, 2.4);
 const G_EQ = move([-6, 5, 28], [-12, 3, 24], [0, 0, 2], [2, 0, 0], 36, 2.4, -0.06);
+const G_EQ2 = move([18, -2, 18], [20, -1, 14], [0, 0, 0], [0, 0.5, 0], 38, 2.2, 0.07);
 const G_STOP = move([4, 3, 30], [3, 2.5, 27], [0, 0, 0], [0, 0, 0], 40, 2.0);
 const G_AIR = move([20, 12, 22], [16, 10, 20], [0, 0, 0], [0, 0, 0], 42, 2.4, 0.05);
 const G_TWIST = move([8, 4, 30], [16, -20, 18], [0, 0, 0], [0, -3, 0], 42, 1.4, 0.0, 0);
-const G_OUT = [{t: 0, pos: [3, -14, 6], look: [0, -9.5, 0], fov: 46, roll: 0}, {t: 0.05, pos: [10, 9, 46], look: [0, 0.5, 0], fov: 40, dur: 2.0, roll: 0}] as CamKey[];
+/** pull out from the pole to the opening framing, arriving `d` s after the shot starts (the loop point) */
+const outKeys = (d: number) => [{t: 0, pos: [3, -14, 6], look: [0, -9.5, 0], fov: 46, roll: 0}, {t: 0.02, pos: [10, 9, 46], look: [0, 0.5, 0], fov: 40, dur: Math.max(0.6, d - 0.06), roll: 0}] as CamKey[];
 
 const R_CALM = move([5.5, 1.5, 7.5], [4.6, 1.4, 6.8], [0, 0.8, -1], [0, 0.8, -1], 46, 2.6);
 const R_JOLT = move([-2, 1.3, 7.2], [-1.6, 1.25, 6.8], [0.5, 0.7, -0.6], [0.5, 0.7, -0.6], 50, 1.0);
@@ -355,6 +357,7 @@ const R_FLY = move([-1, 0.75, 8.5], [9, 0.85, 8], [4, 1.0, -0.5], [15, 1.1, -0.5
 const R_WIDE = move([-6, 3.2, 12], [-4, 3, 11], [6, 0.8, -2], [10, 0.8, -2], 48, 2.0);
 
 const W_A = move([0, 0.6, 14], [0, 0.7, 12.8], [0, 0.6, 0], [0, 0.7, 0], 40, 2.0);
+const W_C = move([-3.2, 1.6, 10.5], [-2.6, 1.4, 10.0], [0.4, 1.1, 0], [0.4, 1.1, 0], 40, 2.2, -0.05);
 const W_B = move([3.0, -0.6, 11.5], [2.4, -0.4, 11.0], [0, 0.8, 0], [0, 0.8, 0], 40, 2.0, 0.04);
 
 const P_WIDE = move([7, 2.2, 8], [5.5, 1.9, 6.6], [0, 1, -0.5], [0, 1.1, -0.5], 46, 2.6);
@@ -383,6 +386,7 @@ export const Spin003: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 	]);
 	const [aNow, aEq, aFeel, aWith, aStop, aCars, aSea, aAir, aWind, aRec, aTwist, aPole, aOnly, aOn] = snapAll(raw, beats, 0, 0.12);
 	const end = voiceEnd + 0.35;
+	const LOOP = voiceEnd + 0.3; // looped reels end here (reelMetadata)
 	const mid = (a: number, b: number, f = 0.5) => a + (b - a) * f;
 	const RATE = 0.22; // visual spin rate (rad/s), far faster than real so you can see it
 	const aDont = mid(aStop, aCars, 0.55); // "You don't."
@@ -393,7 +397,8 @@ export const Spin003: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 		// the ground under you is racing east: a marker riding the surface
 		{start: aNow, end: aEq, render: (lt) => (<><Preload /><Space t={t} ang={spinAt(t, RATE)} pin={smoother(clamp01(lt / 0.35))} /><View t={lt} keys={G_YOU} /></>)},
 		// at the equator, 1,670 km/h: the band lights up
-		{start: aEq, end: aFeel, render: (lt) => (<><Preload /><Space t={t} ang={spinAt(t, RATE)} band={clamp01(lt / 1.0)} pin={1} /><View t={lt} keys={G_EQ} /></>)},
+		{start: aEq, end: mid(aEq, aFeel, 0.5), render: (lt) => (<><Preload /><Space t={t} ang={spinAt(t, RATE)} band={clamp01(lt / 1.0)} pin={1} /><View t={lt} keys={G_EQ} /></>)},
+		{start: mid(aEq, aFeel, 0.5), end: aFeel, render: (lt) => (<><Preload /><Space t={t} ang={spinAt(t, RATE)} band={1} pin={1} /><View t={lt} keys={G_EQ2} /></>)},
 		// you don't feel a thing: a calm roadside, dust drifting
 		{start: aFeel, end: aWith, render: (lt) => (<><Preload /><Roadside t={t} u={0} rush={0} /><View t={lt} keys={R_CALM} /></>), lens: () => ({focus: 6.5, bokeh: 1.6, range: 5})},
 		{start: aWith, end: aStop, render: (lt) => (<><Preload /><Roadside t={t} u={0} rush={0} /><View t={lt} keys={R_WIDE} /></>)},
@@ -407,7 +412,8 @@ export const Spin003: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 		{start: aSea, end: aAir, render: (lt) => (<><Preload /><Space t={t} ang={0.6} air={0.9} airAng={0.6 + 1.1 * lt} /><View t={lt} keys={G_AIR} /></>)},
 		{start: aAir, end: aWind, render: (lt) => (<><Preload /><Roadside t={t} u={2.4 + lt} rush={1} /><View t={lt} keys={R_WIDE} shake={kicks(lt, [0.05], 0.03)} /></>)},
 		// four times faster than the worst gust ever recorded: bars
-		{start: aWind, end: aRec, render: (lt) => (<><Preload /><Wind t={t} rec={clamp01(lt / 0.5)} eq={clamp01((lt - 0.4) / 1.4)} /><View t={lt} keys={W_A} /></>)},
+		{start: aWind, end: mid(aWind, aRec, 0.5), render: (lt) => (<><Preload /><Wind t={t} rec={clamp01(lt / 0.5)} eq={clamp01((lt - 0.5) / 1.6)} /><View t={lt} keys={W_A} /></>)},
+		{start: mid(aWind, aRec, 0.5), end: aRec, render: (lt) => (<><Preload /><Wind t={t} rec={1} eq={1} /><View t={lt} keys={W_C} /></>)},
 		{start: aRec, end: aTwist, render: (lt) => (<><Preload /><Wind t={t} rec={1} eq={1} /><View t={lt} keys={W_B} /></>)},
 		// but here's the twist: the camera swings under the stopped Earth to the South Pole
 		{start: aTwist, end: aPole, render: (lt) => (<><Preload /><Space t={t} ang={0.6} /><View t={lt} keys={G_TWIST} /></>)},
@@ -415,8 +421,9 @@ export const Spin003: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 		{start: aPole, end: aOnly, render: (lt) => (<><Preload /><Pole t={t} /><View t={lt} keys={P_WIDE} /></>), lens: () => ({focus: 7, bokeh: 1.2, range: 6})},
 		{start: aOnly, end: aOn, render: (lt) => (<><Preload /><Pole t={t} /><View t={lt} keys={P_BALL} /></>), lens: () => ({focus: 3.6, bokeh: 2.2, range: 1.5})},
 		// on the pole, wondering: rise away, out to the wide globe of the first frame (loop)
-		{start: aOn, end: mid(aOn, end, 0.45), render: (lt) => (<><Preload /><Pole t={t} /><View t={lt} keys={P_RISE} /></>)},
-		{start: mid(aOn, end, 0.45), end: end + 3, render: (lt) => (<><Preload /><Space t={t} ang={spinAt(t, RATE)} /><View t={lt} keys={G_OUT} /></>)},
+		{start: aOn, end: aOn + 0.45, render: (lt) => (<><Preload /><Pole t={t} /><View t={lt} keys={P_RISE} /></>)},
+		// ends on exactly the opening frame: same camera, same rotation, same clouds (loop)
+		{start: aOn + 0.45, end: end + 3, render: (lt) => (<><Preload /><Space t={t - LOOP} ang={RATE * (t - LOOP)} /><View t={lt} keys={outKeys(LOOP - aOn - 0.45)} /></>)},
 	];
 
 	return (
