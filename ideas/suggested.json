@@ -1,0 +1,89 @@
+{
+  "note": "Suggested ideas only. Nothing here may be made until William approves it (then it moves to ideas.json as status 'approved'). Facts marked to_verify must be sourced before scripting.",
+  "ideas": [
+    {
+      "id": "vr-1221-1",
+      "hook": "What if you kept heating a diamond?",
+      "format": "escalation what-if (one counter, landmark label per stage)",
+      "gene_source": "Hypotheta 'We Squeezed Water Until It Turned Black' (58.7x)",
+      "topic": "Chemistry",
+      "angle": "Temperature counter climbs; the diamond glows, then burns in air and disappears into CO2. Twist: the 'forever' stone simply vanishes.",
+      "to_verify": "ignition temperature of diamond in air (~700-900 °C); burns to CO2; graphitises without oxygen",
+      "status": "suggested",
+      "source": "viral research",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "vr-1221-2",
+      "hook": "What if you kept cooling the air around you?",
+      "format": "escalation what-if (one counter, landmark label per stage)",
+      "gene_source": "Hypotheta (58.7x)",
+      "topic": "Physics",
+      "angle": "-40 °C where Celsius and Fahrenheit agree, -78 °C CO2 snows out as dry ice, -183 °C oxygen rains down as a pale blue liquid, -196 °C nitrogen, the air in the room becomes a puddle.",
+      "to_verify": "CO2 deposition -78.5 °C, O2 boiling point -183 °C and pale blue colour, N2 -196 °C",
+      "status": "suggested",
+      "source": "viral research",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "vr-1221-3",
+      "hook": "What if you dropped a penny from the Empire State Building?",
+      "format": "simulation drop with live HUD (speed, height, energy), myth-bust anticlimax",
+      "gene_source": "themachinelab 'Tungsten From Space' (28.1x)",
+      "topic": "Physics myth",
+      "angle": "Live speed readout climbs then flattens at terminal velocity; it would sting, not kill. Twist: a tumbling penny is too light and flat to keep speeding up.",
+      "to_verify": "penny terminal velocity (Louis Bloomfield, UVA tests); building height 381 m roof",
+      "status": "suggested",
+      "source": "viral research",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "vr-1221-4",
+      "hook": "What if a lift could take you to the bottom of the ocean?",
+      "format": "second-person journey with depth counter, looped to the first frame",
+      "gene_source": "Slowed Down Science 'floor 9000' (27x)",
+      "topic": "Ocean / pressure",
+      "angle": "You in a lift going down: sunlight ends, a whale's deepest dive, the Titanic, then Challenger Deep, with the pressure shown as things you can feel. Loop back to the lift doors.",
+      "to_verify": "sunlight zone ~200 m, Titanic ~3,800 m, deepest whale dives, Challenger Deep ~10,900 m and its pressure",
+      "status": "suggested",
+      "source": "viral research",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "vr-1221-5",
+      "hook": "So you want to build a fridge.",
+      "format": "build-it-yourself, one problem per part, name reveal at the end",
+      "gene_source": "So You Built 'Mechanical Watch' (23.2x, 6.95M)",
+      "topic": "How it works",
+      "angle": "Start with evaporating liquid that chills your hand, add a pump, coils, a valve; the twist is that a fridge pumps heat out of the box and so heats your kitchen overall.",
+      "to_verify": "vapour-compression cycle steps; an open fridge warms a closed room",
+      "status": "suggested",
+      "source": "viral research",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "vr-1221-6",
+      "hook": "So you want to build a lock no one can open without the key.",
+      "format": "build-it-yourself, one problem per part, macro-material style",
+      "gene_source": "So You Built (23.2x)",
+      "topic": "How it works / history",
+      "angle": "Pins, springs and a shear line built up part by part in macro; reveal that the design is about 4,000 years old (Egyptian wooden pin locks) and Yale only shrank it.",
+      "to_verify": "ancient Egyptian pin lock dating; Linus Yale Sr/Jr pin-tumbler patents",
+      "status": "suggested",
+      "source": "viral research",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "vr-1221-7",
+      "hook": "What happens to you if you stop sleeping? Hour by hour.",
+      "format": "timeline what-if with a running clock and a twist ending",
+      "gene_source": "What If Insider 'survive without the Sun' (30.6x)",
+      "topic": "Biology / psychology",
+      "angle": "Clock counts up: 24 h, 48 h microsleeps, hallucinations; ends on the 1964 record (Randy Gardner, 11 days) and the twist that he recovered after sleeping only about 14 hours.",
+      "to_verify": "Gardner 264 h record and first sleep length; microsleep onset; Guinness stopped tracking the record",
+      "status": "suggested",
+      "source": "viral research",
+      "date": "2026-12-21"
+    }
+  ]
+}
