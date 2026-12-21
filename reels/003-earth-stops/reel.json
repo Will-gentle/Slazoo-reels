@@ -10,12 +10,28 @@
  "music": "assets/music_crossing_the_chasm.mp3",
  "ig_audio": true,
  "loop": true,
- "hooks": {"A": "What would kill you if Earth stopped spinning for one second?"},
- "spoken_hooks": {"A": "What would kill you if Earth stopped spinning for one second?"},
- "titles": ["Earth stops for 1 second", "Racing east", "1,670 km/h", "You feel nothing", "The planet stops", "Faster than sound", "The air keeps going", "4x the record gust", "The twist", "The South Pole", "Left standing"],
+ "hooks": {
+  "A": "What would kill you if Earth stopped spinning for one second?"
+ },
+ "spoken_hooks": {
+  "A": "What would kill you if Earth stopped spinning for one second?"
+ },
+ "titles": [
+  "Earth stops for 1 second",
+  "Racing east",
+  "1,670 km/h",
+  "You feel nothing",
+  "The planet stops",
+  "Faster than sound",
+  "The air keeps going",
+  "4x the record gust",
+  "The twist",
+  "The South Pole",
+  "Left standing"
+ ],
  "cover_s": 0.6,
  "caption": "Right now the ground at the equator is moving east at about 1,670 km/h. Stop the planet for one second and everything loose keeps going, air included: about four times the strongest gust ever recorded (408 km/h, Barrow Island, 1996, WMO). At the poles, the ground barely moves.\n\nWhere would you want to be standing?\n\n#physics #earth #science #space #whatif",
- "first_comment": "Where would you be standing when it stopped? \ud83d\udc47",
+ "first_comment": "Where would you be standing when it stopped? 👇",
  "credits": "3D models and lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope, CC BY 4.0.",
  "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0.",
  "ai_label": true,
@@ -37,5 +53,11 @@
   "parent": "057 fall through Earth (best views per hour on both platforms so far)",
   "deliberate_change": "hook style: what-if question instead of a 'Never...' warning; single hook, no trial variants"
  },
- "preferred_hook": "A"
+ "preferred_hook": "A",
+ "audio_id": "2066265554252666",
+ "audio_title": "Slow Spin",
+ "audio_artist": "Afterlight",
+ "audio_link": "https://www.instagram.com/reels/audio/2066265554252666/",
+ "audio_lufs": -12.2,
+ "audio_note": "From find-audio 21 Dec (query 'space ambient instrumental'): sung_words 0, -12.2 LUFS; chosen by title/measurements, not listened to. Alternative: Momentum Rising (Auralux, 2569981020089689)."
 }
