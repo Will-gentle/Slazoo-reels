@@ -1,0 +1,60 @@
+{
+ "title": "Falling into a black hole",
+ "idea": 34,
+ "topic": "Space",
+ "method": "remotion-3d",
+ "style_family": "cinematic-3d",
+ "voice": "indextts2_deep",
+ "voice_gender": "male",
+ "comp": "Hole034",
+ "music": "assets/music_crossing_the_chasm.mp3",
+ "ig_audio": true,
+ "loop": true,
+ "hooks": {
+  "A": "What would you see before a black hole kills you?"
+ },
+ "spoken_hooks": {
+  "A": "What would you see before a black hole kills you?"
+ },
+ "titles": [
+  "Falling into a black hole",
+  "Small ones shred you",
+  "4 million Suns",
+  "25 million km wide",
+  "3 hour fall",
+  "The sky shrinks",
+  "Rings of light",
+  "Frozen at the edge",
+  "You keep falling",
+  "No way back",
+  "12.8 seconds",
+  "Nobody will know"
+ ],
+ "cover_s": 0.6,
+ "caption": "NASA simulated this fall: a black hole about as heavy as the one at the centre of our galaxy (4.3 million Suns), an edge 25 million km across, a 3-hour plunge. A friend watching would see you freeze at the edge. You wouldn't. From the moment you cross, spaghettification is 12.8 seconds away.\n\nWould you take the trip to see it?\n\nSource: NASA Goddard, Jeremy Schnittman's 2024 black hole plunge simulation.\n\n#space #blackhole #physics #science #whatif",
+ "first_comment": "Would you take the trip if you could see it? 👇",
+ "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Facts: NASA Goddard (2024 plunge simulation).",
+ "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Facts: NASA Goddard (2024 plunge simulation).",
+ "ai_label": true,
+ "long_beats_split": true,
+ "render_concurrency": 2,
+ "render_timeout_ms": 600000,
+ "evolution": "exploit",
+ "genes": {
+  "topic_type": "space thought experiment",
+  "format": "what-if scenario (second-person journey)",
+  "hook_style": "plain what-if question with 'you' and stakes ('What would you see before a black hole kills you?')",
+  "ending": "premise-flip twist + exact loop to frame 1 ('...what you saw' -> 'What would you see...')",
+  "loop": true,
+  "first_comment": true,
+  "voice": "indextts2_deep (voice 17)",
+  "length_target_s": 40,
+  "visual_style": "cinematic-3d: first-person fall toward a black hole with lensed starfield, accretion disk and photon ring",
+  "posting_time": "18:37 UTC slot",
+  "music": "Instagram instrumental via find-audio",
+  "research_gene": "running Counter (distance to the edge, then a 12.8 s countdown) with landmark labels",
+  "parent": "003 earth stops (best views per hour ever on both platforms) and 057 fall through Earth",
+  "deliberate_change": "adds the running-counter research gene (viral research 21 Dec); topic moves from Earth to space"
+ },
+ "preferred_hook": "A"
+}
