@@ -68,5 +68,16 @@
   25.3,
   45.5
  ],
- "critic_note": "Critic 6 on hero frames (1 round, William's 19 Dec rule); cheap fixes applied."
+ "critic_note": "Critic 6 on hero frames (1 round, William's 19 Dec rule); cheap fixes applied.",
+ "ratings": {
+  "everyday": 1.0,
+  "personal": 4.75,
+  "tryable": 1.0,
+  "surprise": 4.0,
+  "hook_clarity": 4.75,
+  "early_payoff": 3.75,
+  "density": 4.0,
+  "story": 4.75
+ },
+ "ratings_note": "Two fresh agents rated the transcript blind (no views), 22 Dec 2026."
 }
