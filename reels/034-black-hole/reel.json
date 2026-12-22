@@ -56,5 +56,17 @@
   "parent": "003 earth stops (best views per hour ever on both platforms) and 057 fall through Earth",
   "deliberate_change": "adds the running-counter research gene (viral research 21 Dec); topic moves from Earth to space"
  },
- "preferred_hook": "A"
+ "preferred_hook": "A",
+ "audio_id": "297719304615733",
+ "audio_title": "Deep Space",
+ "audio_artist": "Middle Mountain",
+ "audio_link": "https://www.instagram.com/reels/audio/297719304615733/",
+ "audio_lufs": -13.6,
+ "audio_note": "From find-audio 22 Dec (query 'dark space ambient'): sung_words 0, -13.6 LUFS; chosen by title/measurements, not listened to. Alternatives: Understory (Ross Lara, 1866485437031985), Deep Dark Secrets (Daria Novo, 933329764668111).",
+ "hero_seconds": [
+  0.6,
+  25.3,
+  45.5
+ ],
+ "critic_note": "Critic 6 on hero frames (1 round, William's 19 Dec rule); cheap fixes applied."
 }
