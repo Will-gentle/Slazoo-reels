@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -qq imagemagick
       - run: python assets/fetch_library.py
+      - run: pip install --quiet OpenEXR numpy pillow && python assets/exr2jpg.py
       - run: |
           du -sh remotion/public/assets
           git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
