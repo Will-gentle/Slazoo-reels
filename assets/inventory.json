@@ -150,6 +150,9 @@
    "source.json",
    "textures"
   ],
+  "nasa_starmap": [
+   "starmap_2020_4k_gal.exr"
+  ],
   "onion": [
    "onion.gltf",
    "source.json",
@@ -212,6 +215,7 @@
   ]
  },
  "materials": [
+  "acg_felt",
   "acg_fur",
   "acg_glass_frosted",
   "acg_ground_mud",

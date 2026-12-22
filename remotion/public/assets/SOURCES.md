@@ -124,3 +124,5 @@ Credit line for reels using Lightless Dawn: "Music: Lightless Dawn by Kevin MacL
 - models/chess_set: https://polyhaven.com/a/chess_set (Poly Haven, CC0)
 - models/brass_candle: https://polyhaven.com/a/brass_candleholders (Poly Haven, CC0)
 - models/magnifier: https://polyhaven.com/a/magnifying_glass_01 (Poly Haven, CC0)
+- acg_felt_*.jpg: https://ambientcg.com/view?id=Fabric004 (ambientCG, CC0)
+- models/nasa_starmap/starmap_2020_4k_gal.exr: https://svs.gsfc.nasa.gov/4851 (NASA SVS, credit: NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: ESA/Gaia/DPAC)

@@ -27147,6 +27147,26 @@
 "midday"
 ]
 },
+"troodos_pond_footbridge": {
+"name": "Troodos Pond Footbridge",
+"tags": [
+"bridge",
+"tree",
+"pond",
+"dusk",
+"foot bridge",
+"metal railing",
+"garden"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"sunrise-sunset"
+]
+},
 "tucker_wreck": {
 "name": "Tucker Wreck",
 "tags": [
