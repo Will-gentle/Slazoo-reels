@@ -1,5 +1,26 @@
 # Ready for TikTok (newest first)
 
+## 034-black-hole · Falling into a black hole
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/034-black-hole/render_yt.mp4)
+
+Caption:
+
+```
+NASA simulated this fall: a black hole about as heavy as the one at the centre of our galaxy (4.3 million Suns), an edge 25 million km across, a 3-hour plunge. A friend watching would see you freeze at the edge. You wouldn't. From the moment you cross, spaghettification is 12.8 seconds away.
+
+Would you take the trip to see it?
+
+Source: NASA Goddard, Jeremy Schnittman's 2024 black hole plunge simulation.
+
+#space #blackhole #physics #science #whatif
+3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Facts: NASA Goddard (2024 plunge simulation).
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 003-earth-stops · If Earth stopped for 1 second
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/003-earth-stops/render_yt.mp4)
