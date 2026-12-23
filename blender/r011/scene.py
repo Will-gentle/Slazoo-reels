@@ -6,7 +6,7 @@ Physical choices, so the pictures tell the truth:
 - Saturn is flattened (polar radius 0.902 of equatorial) and tilted 26.7 deg; ring radii from
   the D ring (1.11 R) to the F ring (2.33 R), so in the bath part of the ring pokes out of the water.
 """
-import bpy, bmesh, math, os, sys
+import bpy, bmesh, math, os, sys, random
 from mathutils import Vector, Matrix
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import lib
@@ -18,7 +18,7 @@ RING_IN, RING_OUT = 1.11, 2.33
 
 
 # ---------------------------------------------------------------- Saturn
-def saturn(radius=1.0, loc=(0, 0, 0), name="saturn", ring_alpha=1.0, spin_deg=0.0):
+def saturn(radius=1.0, loc=(0, 0, 0), name="saturn", ring_alpha=1.3, spin_deg=0.0):
     rig = bpy.data.objects.new(name, None)
     bpy.context.scene.collection.objects.link(rig)
     rig.location = loc
@@ -96,6 +96,7 @@ def saturn(radius=1.0, loc=(0, 0, 0), name="saturn", ring_alpha=1.0, spin_deg=0.
     am = nt.nodes.new("ShaderNodeMath")
     am.operation = "MULTIPLY"
     am.inputs[1].default_value = ring_alpha
+    am.use_clamp = True
     nt.links.new(it.outputs["Alpha"], am.inputs[0])
     nt.links.new(am.outputs["Value"], pr.inputs["Alpha"])
     r.data.materials.append(rm)
@@ -122,12 +123,12 @@ def orient_for_view(rig, cam_loc, lat_deg=18.0, sun_dir=None):
     return z
 
 
-def wet(rig, coat=0.6):
+def wet(rig, coat=0.14):
     """A thin film of bath water on Saturn: clear coat that catches the window."""
     body = [c for c in rig.children if c.name.endswith("_body")][0]
     pr = body.data.materials[0].node_tree.nodes.get("Principled BSDF")
     pr.inputs["Coat Weight"].default_value = coat
-    pr.inputs["Coat Roughness"].default_value = 0.06
+    pr.inputs["Coat Roughness"].default_value = 0.22
     pr.inputs["Coat IOR"].default_value = 1.33
 
 
@@ -221,8 +222,8 @@ def water_material(ripple_center=(0, 0), start_frame=1, strength=1.0):
     pr.inputs["Roughness"].default_value = 0.01
     pr.inputs["IOR"].default_value = 1.333
     vol = nt.nodes.new("ShaderNodeVolumeAbsorption")
-    vol.inputs["Color"].default_value = (0.86, 0.96, 0.95, 1)
-    vol.inputs["Density"].default_value = 0.6
+    vol.inputs["Color"].default_value = (0.62, 0.88, 0.84, 1)
+    vol.inputs["Density"].default_value = 1.7
     nt.links.new(vol.outputs["Volume"], out.inputs["Volume"])
     # time from the frame number (simple-expression driver, no Python needed at render)
     tval = nt.nodes.new("ShaderNodeValue")
@@ -356,7 +357,7 @@ def bathroom(sc, preview=False, haze=True):
     sky = bpy.data.materials.new("sky")
     em = sky.node_tree.nodes.new("ShaderNodeEmission")
     em.inputs["Color"].default_value = (*lib.kelvin(4300), 1)
-    em.inputs["Strength"].default_value = 6.0
+    em.inputs["Strength"].default_value = 3.2
     sky.node_tree.links.new(em.outputs["Emission"], sky.node_tree.nodes["Material Output"].inputs["Surface"])
     skyp = lib.plane("sky", 6, 6, (WALL_X - 2.5, 0, 2), rot, mat=sky)
     skyp.visible_shadow = False  # glowing backdrop only: it must not block the sun
@@ -413,7 +414,7 @@ def space(sc, sun_dir=(1.0, 0.35, -0.12), sun_power=4.2, stars=0.05):
     return sn
 
 
-def ghost(rig, alpha=0.16, rim=2.2):
+def ghost(rig, alpha=0.07, rim=3.2):
     """See-through Saturn: faint banded shell with a warm glowing rim."""
     body = [c for c in rig.children if c.name.endswith("_body")][0]
     m = body.data.materials[0]
@@ -473,7 +474,8 @@ def fill_earths(rig, f0, f1, count=763, R=1.0):
         o.parent = body
         o.matrix_parent_inverse = body.matrix_world.inverted()  # placed in Saturn's frame, flattened shell
         fi = f0 + (f1 - f0) * (i / max(1, n - 1)) ** 0.8
-        o.rotation_euler = (math.radians(23.4), 0, (i * 2.39996) % 6.283)
+        rr = random.Random(i)
+        o.rotation_euler = (rr.uniform(0, 6.283), rr.uniform(0, 6.283), rr.uniform(0, 6.283))
         world = rig.matrix_world @ Vector((p[0], p[1], p[2]))
         for frame, s, dz in ((fi - 1, 0.0, 0.25 * R), (fi + 3, r * 1.08, -0.01 * R), (fi + 6, r, 0.0)):
             o.location = world + Vector((0, 0, dz))
@@ -526,6 +528,18 @@ def water_planet(radius, loc, name="water_planet"):
     ant.links.new(vs.outputs["Volume"], ant.nodes["Material Output"].inputs["Volume"])
     at.data.materials.append(am)
     pr.inputs["Sheen Weight"].default_value = 0.0
+    # wisps of water-vapour cloud
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=128, ring_count=64, radius=radius * 1.008, location=loc)
+    cl = bpy.context.object; cl.name = name + "_clouds"; bpy.ops.object.shade_smooth()
+    cm = bpy.data.materials.new("clouds")
+    cn = cm.node_tree; cp = cn.nodes.get("Principled BSDF")
+    cp.inputs["Base Color"].default_value = (0.95, 0.96, 1.0, 1); cp.inputs["Roughness"].default_value = 0.9
+    ctc = cn.nodes.new("ShaderNodeTexCoord"); cnz = cn.nodes.new("ShaderNodeTexNoise")
+    cnz.inputs["Scale"].default_value = 3.2; cnz.inputs["Detail"].default_value = 12; cnz.inputs["Roughness"].default_value = 0.6
+    cn.links.new(ctc.outputs["Object"], cnz.inputs["Vector"])
+    cr = cn.nodes.new("ShaderNodeMapRange"); cr.inputs["From Min"].default_value = 0.56; cr.inputs["From Max"].default_value = 0.72
+    cn.links.new(cnz.outputs["Fac"], cr.inputs["Value"]); cn.links.new(cr.outputs["Result"], cp.inputs["Alpha"])
+    cl.data.materials.append(cm)
     return w
 
 
@@ -547,9 +561,9 @@ def cosmic_tub(scale, loc=(0, 0, 0)):
 def studio(sc):
     lib.world_hdri(sc, A("hdri", "en_suite.hdr"), strength=0.04)
     # dark seamless backdrop
-    bd = lib.principled("backdrop", (0.018, 0.02, 0.022, 1), rough=0.6)
-    bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 4, 0))
-    p = bpy.context.object; p.data.materials.append(bd)
+    bd = lib.principled("backdrop", (0.012, 0.016, 0.024, 1), rough=0.7)
+    stone = lib.pbr("table_stone", "marble_01", scale=0.6, bump=0.25, rough_mul=0.25, tint=(0.05, 0.048, 0.046, 1), coat=0.9)
+    lib.plane("table", 6, 6, (0, 0.6, 0), mat=stone, uv_size=2.0)
     bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 8, 6), rotation=(math.radians(90), 0, 0))
     bpy.context.object.data.materials.append(bd)
     lib.area_light("key", (-1.2, -1.6, 2.6), _dir_rot((0.4, 0.55, -0.75)), 1.0, 420, lib.kelvin(4400), shape="DISK")
@@ -562,8 +576,13 @@ def balance(tilt_deg=0.0, arm=0.34, height=0.9):
     Negative tilt lowers the LEFT pan."""
     br = brass()
     dark = lib.principled("walnut", (0.025, 0.012, 0.006, 1), rough=0.3)
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.22, depth=0.05, location=(0, 0, 0.025), vertices=96)
-    bpy.context.object.data.materials.append(dark); bpy.ops.object.shade_smooth()
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.2, depth=0.05, location=(0, 0, 0.025), vertices=96)
+    b0 = bpy.context.object; b0.data.materials.append(dark); bpy.ops.object.shade_smooth()
+    bv = b0.modifiers.new("bev", "BEVEL"); bv.width = 0.012; bv.segments = 4
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.2, minor_radius=0.007, location=(0, 0, 0.05))
+    bpy.context.object.data.materials.append(br); bpy.ops.object.shade_smooth()
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.05, depth=0.03, location=(0, 0, 0.065), vertices=64)
+    bpy.context.object.data.materials.append(br); bpy.ops.object.shade_smooth()
     bpy.ops.mesh.primitive_cylinder_add(radius=0.022, depth=height, location=(0, 0, height / 2), vertices=48)
     bpy.context.object.data.materials.append(br); bpy.ops.object.shade_smooth()
     piv = bpy.data.objects.new("beam_pivot", None); bpy.context.scene.collection.objects.link(piv)
@@ -614,7 +633,7 @@ def cube_of(kind, size=0.13):
         m = lib.principled("glass_water", (1, 1, 1, 1), rough=0.0, **{"Transmission Weight": 1.0, "IOR": 1.333})
         nt = m.node_tree
         va = nt.nodes.new("ShaderNodeVolumeAbsorption")
-        va.inputs["Color"].default_value = (0.55, 0.8, 0.95, 1); va.inputs["Density"].default_value = 6
+        va.inputs["Color"].default_value = (0.35, 0.68, 0.95, 1); va.inputs["Density"].default_value = 11
         nt.links.new(va.outputs["Volume"], nt.nodes["Material Output"].inputs["Volume"])
     else:
         m = bpy.data.materials.new("saturn_stuff")
@@ -636,8 +655,8 @@ def cube_of(kind, size=0.13):
         nt.links.new(t.outputs["Color"], dk.inputs["A"])
         nt.links.new(dk.outputs["Result"], pr.inputs["Base Color"])
         pr.inputs["Roughness"].default_value = 0.55
-        pr.inputs["Subsurface Weight"].default_value = 0.3
-        pr.inputs["Subsurface Radius"].default_value = (0.05, 0.04, 0.03)
+        pr.inputs["Subsurface Weight"].default_value = 0.04
+        pr.inputs["Subsurface Radius"].default_value = (0.02, 0.016, 0.012)
     c.data.materials.append(m)
     bpy.ops.object.shade_smooth()
     return c

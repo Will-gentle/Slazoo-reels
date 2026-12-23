@@ -1,0 +1,150 @@
+{
+ "kernel": "slazoo-blender",
+ "blender": "5.3",
+ "jobs": [
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S01",
+    "out",
+    "still=38"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S02",
+    "out",
+    "still=105"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S03",
+    "out",
+    "still=178"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S04",
+    "out",
+    "still=314"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S05",
+    "out",
+    "still=372"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S06",
+    "out",
+    "still=430"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S07a",
+    "out",
+    "still=520"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S07b",
+    "out",
+    "still=624"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S08a",
+    "out",
+    "still=722"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S08b",
+    "out",
+    "still=810"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S09",
+    "out",
+    "still=891"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S10a",
+    "out",
+    "still=974"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S10b",
+    "out",
+    "still=1062"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S11",
+    "out",
+    "still=1155"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S12",
+    "out",
+    "still=1275"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S13",
+    "out",
+    "still=1336"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S14",
+    "out",
+    "still=1401"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S15",
+    "out",
+    "still=1468"
+   ]
+  }
+ ]
+}
