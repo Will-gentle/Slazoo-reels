@@ -1,0 +1,24 @@
+{
+ "setup_s": 44,
+ "jobs": [
+  {
+   "script": "r011/hero_bath.py",
+   "args": [
+    "out/hero_bath.jpg"
+   ],
+   "ok": true,
+   "seconds": 47,
+   "tail": ""
+  },
+  {
+   "script": "r011/hero_space.py",
+   "args": [
+    "out/hero_space.jpg"
+   ],
+   "ok": true,
+   "seconds": 8,
+   "tail": ""
+  }
+ ],
+ "total_s": 99
+}
