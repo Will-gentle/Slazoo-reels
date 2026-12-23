@@ -25,7 +25,7 @@ else:
     sat = S.saturn(0.075, (0, 0, 0)); sat.parent = rp; sat.location = (0, 0, 0.083)
     S.orient_for_view(sat, (0.9, -2.6, 1.35), 18)
 cam = lib.camera(sc, lens=45, fstop=5.6, focus=piv)
-cam.location = (0.2, -2.7, 0.95)
+cam.location = (0.2, -3.05, 0.98)
 lib.look_at(cam, (0.0, 0, 0.52))
 sc.render.filepath = out
 bpy.ops.render.render(write_still=True)

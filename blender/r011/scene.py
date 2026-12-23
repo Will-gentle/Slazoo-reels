@@ -258,7 +258,7 @@ def water_material(ripple_center=(0, 0), start_frame=1, strength=1.0):
     wave = math("SINE", phase)
     env = math("MULTIPLY", math("EXPONENT", math("MULTIPLY", r, -4.0)), math("EXPONENT", math("MULTIPLY", t, -0.45)))
     front = math("GREATER_THAN", math("MULTIPLY", t, 0.35), r)  # nothing ahead of the first ring
-    rip = math("MULTIPLY", math("MULTIPLY", wave, env), front)
+    rip = math("MULTIPLY", math("MULTIPLY", wave, env), front)  # ring waves
     noise = nt.nodes.new("ShaderNodeTexNoise")
     noise.inputs["Scale"].default_value = 60.0
     noise.inputs["Detail"].default_value = 2.0
@@ -494,22 +494,22 @@ def water_planet(radius, loc, name="water_planet"):
     m = bpy.data.materials.new("ocean")
     nt = m.node_tree
     pr = nt.nodes.get("Principled BSDF")
-    pr.inputs["Base Color"].default_value = (0.004, 0.035, 0.11, 1)
-    pr.inputs["Roughness"].default_value = 0.08
-    pr.inputs["Specular IOR Level"].default_value = 0.6
+    pr.inputs["Base Color"].default_value = (0.002, 0.02, 0.07, 1)
+    pr.inputs["Roughness"].default_value = 0.22
+    pr.inputs["Specular IOR Level"].default_value = 0.7
     pr.inputs["IOR"].default_value = 1.333
-    pr.inputs["Coat Weight"].default_value = 0.5
-    pr.inputs["Coat Roughness"].default_value = 0.02
+    pr.inputs["Coat Weight"].default_value = 0.0
     pr.inputs["Sheen Weight"].default_value = 0.8
     pr.inputs["Sheen Tint"].default_value = (0.55, 0.75, 1.0, 1)
     pr.inputs["Sheen Roughness"].default_value = 0.25
     tc = nt.nodes.new("ShaderNodeTexCoord")
     nz = nt.nodes.new("ShaderNodeTexNoise")
-    nz.inputs["Scale"].default_value = 45.0
-    nz.inputs["Detail"].default_value = 8.0
+    nz.inputs["Scale"].default_value = 9.0
+    nz.inputs["Detail"].default_value = 12.0
+    nz.inputs["Roughness"].default_value = 0.62
     nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.08
+    bp.inputs["Strength"].default_value = 0.35
     nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], pr.inputs["Normal"])
     nt.links.new(bp.outputs["Normal"], pr.inputs["Coat Normal"])
@@ -533,7 +533,6 @@ def cosmic_tub(scale, loc=(0, 0, 0)):
     """The same bathtub, scaled up so Saturn floats in it, hanging in space."""
     t = tub(ceramic())
     wtr = water_body(water_material(strength=0.4), WATER_Z)
-    tp = tap(brass())
     root = bpy.data.objects.new("cosmic_tub", None)
     bpy.context.scene.collection.objects.link(root)
     for o in list(bpy.context.scene.objects):

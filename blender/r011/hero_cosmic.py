@@ -19,7 +19,7 @@ if mode == "tub":
     sat = S.saturn(1.0, (0.08 * k, 0.02 * k, 0))
     S.orient_for_view(sat, (14.0, -22.0, 12.5), 20, SUN)
     S.float_pose(sat, 1.0, S.WATER_Z * k, 40)
-    S.earth(S.EARTH_R, (8.2, -1.0, S.WATER_Z * k + 1.2))
+    S.earth(S.EARTH_R, (-2.6, -0.6, S.WATER_Z * k + 2.4))
     cam = lib.camera(sc, lens=30)
     cam.location = (14.0, -22.0, 12.5)
     lib.look_at(cam, (0.0, 0.5, 2.2))
@@ -30,6 +30,7 @@ else:
     S.water_planet(0.93, (-0.55, 0, -0.8))
     cam = lib.camera(sc, lens=38)
     cam.location = CAM
+    S.space(sc, sun_dir=(-0.35, 0.85, -0.3), sun_power=4.0) if False else None
     lib.look_at(cam, (0.4, 0, -0.1), roll=math.radians(-5))
 sc.render.filepath = out
 bpy.ops.render.render(write_still=True)
