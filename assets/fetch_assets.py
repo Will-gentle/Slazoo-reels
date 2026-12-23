@@ -14,6 +14,9 @@ WANT = {} if os.environ.get("MUSIC_ONLY") else {
   "moon.jpg": [S + "lroc_color_poles_4k.tif", S + "lroc_color_poles_2k.tif", S + "lroc_color_poles_4k.tif", T + "moon_1024.jpg"],
   "earth_normal.jpg": [T + "earth_normal_2048.jpg"],
 }
+# Saturn for reel 011 (Solar System Scope, CC BY 4.0, based on NASA/Cassini imagery); fetched even with MUSIC_ONLY
+for _n, _u in {"saturn.jpg": [SSS + "8k_saturn.jpg", SSS + "2k_saturn.jpg"], "saturn_ring.png": [SSS + "8k_saturn_ring_alpha.png", SSS + "2k_saturn_ring_alpha.png"]}.items():
+    if not os.path.exists(f"{OUT}/{_n}"): WANT[_n] = _u
 MUSIC = ["Ice Flow", "Interloper", "Cipher", "Volatile Reaction", "Deliberate Thought", "Clash Defiant", "Crossing the Chasm",
          "Static Motion", "Investigations", "Mining by Moonlight", "Unanswered Questions", "Truth of the Legend", "Darkest Child"]
 MUSIC = [m for m in MUSIC if not os.path.exists(f"{OUT}/music_" + m.lower().replace(" ", "_").replace("-", "").replace("__", "_") + ".mp3")]
