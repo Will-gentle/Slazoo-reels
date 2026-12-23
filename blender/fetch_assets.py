@@ -1,0 +1,31 @@
+"""Fetch the assets for a Blender reel into blender/assets/ (run on GitHub Actions; sources logged in SOURCES.md)."""
+import json, os, sys, urllib.request as U
+UA = "slazoo-reels/1.0 (github.com/Will-gentle/Slazoo-reels)"
+OUT = "blender/assets"; os.makedirs(OUT, exist_ok=True)
+def J(u): return json.load(U.urlopen(U.Request(u, headers={"User-Agent": UA}), timeout=60))
+def get(url, path):
+    if os.path.exists(path): return
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with U.urlopen(U.Request(url, headers={"User-Agent": UA}), timeout=300) as r, open(path, "wb") as f: f.write(r.read())
+    print("got", path, os.path.getsize(path) // 1024, "KB")
+log = []
+spec = json.load(open(sys.argv[1]))
+for h in spec.get("hdris", []):
+    f = J(f"https://api.polyhaven.com/files/{h}")["hdri"]["2k"]["hdr"]["url"]
+    get(f, f"{OUT}/hdri/{h}.hdr"); log.append(f"hdri/{h}.hdr: https://polyhaven.com/a/{h} (Poly Haven, CC0)")
+for t in spec.get("textures", []):
+    f = J(f"https://api.polyhaven.com/files/{t}")
+    for kind, key in (("diff", "Diffuse"), ("nor", "nor_gl"), ("rough", "Rough"), ("disp", "Displacement"), ("ao", "AO")):
+        if key in f and "2k" in f[key]:
+            e = f[key]["2k"].get("jpg") or f[key]["2k"].get("png")
+            get(e["url"], f"{OUT}/tex/{t}_{kind}.{e['url'].rsplit('.', 1)[1]}")
+    log.append(f"tex/{t}_*: https://polyhaven.com/a/{t} (Poly Haven, CC0)")
+for m in spec.get("models", []):
+    g = J(f"https://api.polyhaven.com/files/{m}")["gltf"]["2k"]["gltf"]
+    get(g["url"], f"{OUT}/models/{m}/{m}.gltf")
+    for rel, inc in g.get("include", {}).items(): get(inc["url"], f"{OUT}/models/{m}/{rel}")
+    log.append(f"models/{m}: https://polyhaven.com/a/{m} (Poly Haven, CC0)")
+for u in spec.get("urls", []):
+    get(u["url"], f"{OUT}/{u['name']}"); log.append(f"{u['name']}: {u['url']} ({u['license']})")
+old = open(f"{OUT}/SOURCES.md").read() if os.path.exists(f"{OUT}/SOURCES.md") else "# Blender asset sources\n"
+open(f"{OUT}/SOURCES.md", "w").write(old + "".join(f"- {l}\n" for l in log if l not in old))

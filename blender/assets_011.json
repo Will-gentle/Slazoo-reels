@@ -1,0 +1,11 @@
+{
+ "hdris": ["modern_bathroom", "en_suite"],
+ "textures": ["marble_01", "herringbone_parquet", "rounded_square_tiled_wall", "long_white_tiles"],
+ "models": ["rubber_duck_toy"],
+ "urls": [
+  {"name": "planets/8k_saturn.jpg", "url": "https://www.solarsystemscope.com/textures/download/8k_saturn.jpg", "license": "Solar System Scope, CC BY 4.0 (based on NASA imagery)"},
+  {"name": "planets/8k_saturn_ring_alpha.png", "url": "https://www.solarsystemscope.com/textures/download/8k_saturn_ring_alpha.png", "license": "Solar System Scope, CC BY 4.0"},
+  {"name": "planets/8k_earth_daymap.jpg", "url": "https://www.solarsystemscope.com/textures/download/8k_earth_daymap.jpg", "license": "Solar System Scope, CC BY 4.0 (based on NASA imagery)"},
+  {"name": "planets/8k_stars_milky_way.jpg", "url": "https://www.solarsystemscope.com/textures/download/8k_stars_milky_way.jpg", "license": "Solar System Scope, CC BY 4.0"}
+ ]
+}

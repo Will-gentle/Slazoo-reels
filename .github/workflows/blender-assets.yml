@@ -1,0 +1,13 @@
+name: blender-assets
+on: {workflow_dispatch: {inputs: {spec: {default: "blender/assets_011.json"}}}}
+permissions: {contents: write}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python blender/fetch_assets.py "${{ inputs.spec }}" && du -sh blender/assets && find blender/assets -size +90M
+      - run: |
+          git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
+          git add blender/assets; git commit -m "Blender assets" || exit 0
+          git pull --rebase && git push
