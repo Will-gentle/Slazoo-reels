@@ -126,3 +126,6 @@ Credit line for reels using Lightless Dawn: "Music: Lightless Dawn by Kevin MacL
 - models/magnifier: https://polyhaven.com/a/magnifying_glass_01 (Poly Haven, CC0)
 - acg_felt_*.jpg: https://ambientcg.com/view?id=Fabric004 (ambientCG, CC0)
 - models/nasa_starmap/starmap_2020_4k_gal.exr: https://svs.gsfc.nasa.gov/4851 (NASA SVS, credit: NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: ESA/Gaia/DPAC)
+- saturn.jpg: https://www.solarsystemscope.com/textures/download/8k_saturn.jpg
+- saturn_ring.png: https://www.solarsystemscope.com/textures/download/8k_saturn_ring_alpha.png
+- music_cipher.mp3: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cipher.mp3
