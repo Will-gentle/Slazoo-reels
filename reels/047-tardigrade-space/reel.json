@@ -1,0 +1,59 @@
+{
+ "title": "The animal that survived space",
+ "idea": 47,
+ "topic": "Biology",
+ "method": "remotion-3d",
+ "style_family": "macro-material",
+ "voice": "maya_female_energetic",
+ "voice_gender": "female",
+ "comp": "Bear047",
+ "music": "assets/music_crossing_the_chasm.mp3",
+ "ig_audio": true,
+ "loop": true,
+ "hooks": {
+  "A": "This tiny animal survived 10 days in space with no suit."
+ },
+ "spoken_hooks": {
+  "A": "This tiny animal survived ten days in space with no suit."
+ },
+ "titles": [
+  "Survived space. No suit.",
+  "1 millimetre long",
+  "Frozen: it lives",
+  "Boiled: fine",
+  "10 years dry",
+  "3,000 sent to orbit",
+  "10 days in vacuum",
+  "Most came back",
+  "Eggs that hatched",
+  "The twist",
+  "It plays dead",
+  "Just add water"
+ ],
+ "cover_s": 0.6,
+ "caption": "In September 2007, ESA's FOTON-M3 mission carried about 3,000 tardigrades into orbit. For 10 days they sat in the open vacuum of space. The ones shielded from sunlight came back about as healthy as the ones left on Earth, and some laid eggs that hatched. Their secret: they dry out into a dormant 'tun' and wait for water.\n\nWhich would you rather survive: space or 10 years with no water?\n\nSources: ESA (2008); Jönsson et al., Current Biology (2008); National Geographic; Scientific American.\n\n#tardigrade #waterbear #space #biology #science",
+ "first_comment": "Did you know about these before today? 👇",
+ "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope (CC BY 4.0). Tardigrade: stylised model. Facts: ESA; Jönsson et al. 2008.",
+ "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Facts: ESA; Jönsson et al., Current Biology 2008.",
+ "ai_label": true,
+ "long_beats_split": true,
+ "render_concurrency": 2,
+ "render_timeout_ms": 600000,
+ "evolution": "wild card",
+ "genes": {
+  "topic_type": "animal superpower (biology), new for our recent run",
+  "format": "escalation (what it survives, pushed further each beat) ending in a true story",
+  "hook_style": "bold claim about a creature in frame 1, with a number ('survived 10 days in space')",
+  "ending": "premise-flip twist ('their trick isn't being tough') + loop into the hook ('...all it takes to wake up / this tiny animal')",
+  "loop": true,
+  "first_comment": true,
+  "voice": "maya_female_energetic (voice 9, female; tests William's female-voice hunch, last used on 044)",
+  "length_target_s": 36,
+  "visual_style": "macro-material 3D: one stylised tardigrade fixed in the centre while its world changes (ice, heat, cracked mud, orbit, water drop)",
+  "posting_time": "18:37 UTC slot",
+  "music": "Instagram instrumental via find-audio",
+  "research_gene": "one fixed subject while the world changes (viral research 21 Dec); running Counter kept from 034",
+  "new_genes": "biology topic, escalation format, female voice, macro-material style, fixed-subject gene"
+ },
+ "preferred_hook": "A"
+}
