@@ -1,0 +1,29 @@
+{
+ "title": "Don't drop Saturn in your bath",
+ "idea": 11,
+ "topic": "space",
+ "method": "blender",
+ "style_family": "cinematic-blender",
+ "voice": "indextts2_deep",
+ "hold": true,
+ "loop": true,
+ "ig_audio": true,
+ "hooks": {"A": "Don't drop Saturn in your bath. It actually floats."},
+ "titles": [],
+ "caption": "Saturn weighs 95 Earths but averages 0.687 g/cm\u00b3, about 30% less dense than water, so in a big enough bath it would float (NASA Saturn fact sheet). The catch: a floating object pushes aside its own weight in water, so the bath water would outweigh Saturn and collapse into a planet of its own.\n\n#space #saturn #physics #science #whatif",
+ "first_comment": "What would you drop in the bath next? \ud83d\udc47",
+ "credits": "Made in Blender. 3D models, materials and lighting: Poly Haven (CC0).",
+ "ai_label": true,
+ "evolution": "wild card",
+ "genes": {
+  "topic_type": "space / planet comparison",
+  "format": "what-if scenario with a twist that overturns the premise",
+  "hook_style": "warning ('Don't ...') + payoff in the hook",
+  "loop": true,
+  "first_comment": true,
+  "voice": "indextts2_deep",
+  "length_target_s": 38,
+  "visual_style": "cinematic-blender (Method 3 test: Cycles path tracing)",
+  "new_genes": "Blender Cycles photoreal look"
+ }
+}

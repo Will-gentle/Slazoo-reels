@@ -30,6 +30,7 @@ if autonomy.auto():
     for rid, d in [(r, d) for r, d, _ in todo] + pending:
         qa = json.load(open(f"{d}/qa.json")); spec = json.load(open(f"{d}/reel.json"))
         if not qa.get("ok") or any(a["reel"] == rid for a in approved): continue
+        if spec.get("hold"): print("held for William:", rid); continue  # e.g. the Method 3 test (William, 23 Dec 2026: let me watch it first)
         approved.append({"reel": rid, "title": spec.get("title", ""), "caption": spec.get("caption", ""), "credits": spec.get("credits", ""),
                          "variants": list(qa["variants"].keys()), "cover_s": spec.get("cover_s"), "voice": spec.get("voice", ""),
                          "method": spec.get("method", ""), "topic": spec.get("topic", ""), "ai_label": spec.get("ai_label", True),
