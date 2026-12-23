@@ -1,0 +1,20 @@
+{
+ "kernel": "slazoo-blender-a",
+ "blender": "5.3",
+ "jobs": [
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S09",
+    "out/frames"
+   ]
+  }
+ ],
+ "encode": [
+  {
+   "pattern": "out/frames/S09_%04d.jpg",
+   "start": 855,
+   "out": "out/S09.mp4"
+  }
+ ]
+}

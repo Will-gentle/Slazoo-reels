@@ -193,18 +193,39 @@ def tub(mat):
     return ob
 
 
+def _inner_ab(z):
+    """Half-length/width of the tub's inner surface at height z (same profile as tub())."""
+    s = _flare(z)
+    a, b = TUB_A * s - TUB_WALL, TUB_B * s - TUB_WALL
+    if z < 0.2:
+        f = 0.7 + 1.5 * (z - 0.11)
+        if z >= 0.14:  # tub() rings are at 0.25 and 0.14: interpolate between them linearly
+            s25 = _flare(0.25); a25, b25 = TUB_A * s25 - TUB_WALL, TUB_B * s25 - TUB_WALL
+            s14 = _flare(0.14); a14, b14 = (TUB_A * s14 - TUB_WALL) * 0.745, (TUB_B * s14 - TUB_WALL) * 0.745
+            t = (z - 0.14) / 0.11
+            return a14 + (a25 - a14) * t, b14 + (b25 - b14) * t
+        a, b = a * f, b * f
+    return a, b
+
+
 def water_body(mat, z=WATER_Z, ripple=True):
+    """Water volume that follows the tub's inner surface, so no part of it pokes through the
+    rounded floor (seen from above in the S09 crane, the old cone leaked)."""
     k = 160
     bm = bmesh.new()
     s = _flare(z)
-    a, b = TUB_A * s - TUB_WALL + 0.004, TUB_B * s - TUB_WALL + 0.004  # tucked just inside the wall
-    top = [bm.verts.new((x, y, z)) for x, y in _superellipse(a, b, TUB_N, k)]
-    bot = [bm.verts.new((x * 0.72, y * 0.72, 0.115)) for x, y in _superellipse(a, b, TUB_N, k)]
-    bm.faces.new(top)
-    bm.faces.new(list(reversed(bot)))
-    for i in range(k):
-        j = (i + 1) % k
-        bm.faces.new((top[j], top[i], bot[i], bot[j]))
+    a, b = TUB_A * s - TUB_WALL + 0.004, TUB_B * s - TUB_WALL + 0.004  # top tucked just into the wall
+    rings = [[bm.verts.new((x, y, z)) for x, y in _superellipse(a, b, TUB_N, k)]]
+    for zz in (0.45, 0.35, 0.25, 0.2, 0.16, 0.14, 0.125, 0.115):
+        ia, ib = _inner_ab(zz)
+        ia, ib = ia - 0.004, ib - 0.004
+        rings.append([bm.verts.new((x, y, zz)) for x, y in _superellipse(ia, ib, TUB_N, k)])
+    bm.faces.new(rings[0])
+    bm.faces.new(list(reversed(rings[-1])))
+    for r0, r1 in zip(rings, rings[1:]):
+        for i in range(k):
+            j = (i + 1) % k
+            bm.faces.new((r0[j], r0[i], r1[i], r1[j]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     ob = lib.obj_from_bm("water", bm, mat, smooth=False)
     return ob
