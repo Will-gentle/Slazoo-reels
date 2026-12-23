@@ -295,7 +295,7 @@ export const Bear047: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 		['dry it out', 'dry it', 'dry'],
 		['nope', 'still alive'],
 		['so in', 'two thousand', '2007'],
-		['strapped', 'satellite'],
+		['satellite', 'to a satellite', 'strapped'],
 		['ten days', '10 days', 'open vacuum'],
 		['the ones', 'kept out', 'sunlight'],
 		['and some', 'some even', 'laid eggs'],
@@ -305,7 +305,7 @@ export const Bear047: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 		['and they wait', 'they wait', 'wait'],
 		['one drop', 'drop of water', 'drop'],
 	]);
-	const [aIts, aMm, aFreeze, aLives, aHeat, aDry, aNope, aSo, , aTen, aOnes, aEggs, aTwist, , aDryUp, aWait, aDrop] = snapAll(raw, beats, 0, 0.12);
+	const [aIts, aMm, aFreeze, aLives, aHeat, aDry, aNope, aSo, aStrap, aTen, aOnes, aEggs, aTwist, , aDryUp, aWait, aDrop] = snapAll(raw, beats, 0, 0.12);
 	const end = voiceEnd + 0.35;
 	const LOOP = voiceEnd + 0.3;
 	const mid = (a: number, b: number, f = 0.5) => a + (b - a) * f;
@@ -326,7 +326,9 @@ export const Bear047: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 		// nope, still alive: a drop lands, it pops back open
 		{start: aNope, end: aSo, render: (lt) => (<><Preload /><HdrLight name="hdr_desert_sun" intensity={0.8} background="#1d140c" /><KeyLight position={[5, 7, 2]} intensity={4.5} color="#ffe2b8" size={2} /><Floor name="acg_ground_mud" repeat={5} color="#b09a80" /><Tardigrade tun={1 - clamp01(pop(lt, 0.1))} wake={Math.sin(clamp01(lt / 0.6) * Math.PI)} walk={t} /><View t={lt} keys={move([0.8, 3.2, 7.8], [-0.9, 2.1, 7.0], L0, L0, 34, 1.6)} shake={kicks(lt, [0.12], 0.025)} /></>), lens: macro(7.4, 1.2, 3)},
 		// so in 2007, scientists sent about 3,000 into orbit: the capsule over the Earth
-		{start: aSo, end: aTen, render: (lt) => (<><Preload /><Space t={t} spin={0.4} env="hdr_studio" envI={0.55} /><Capsule position={[0, 0, 0]} rotation={[0.15, 0.4 + lt * 0.05, 0.1]} /><View t={lt} keys={C_ORBIT} /></>), lens: SHARP},
+		{start: aSo, end: aStrap, render: (lt) => (<><Preload /><Space t={t} spin={0.4} env="hdr_studio" envI={0.55} /><Capsule position={[0, 0, 0]} rotation={[0.15, 0.4 + lt * 0.05, 0.1]} /><View t={lt} keys={C_ORBIT} /></>), lens: SHARP},
+		// to a satellite and sent them into orbit: low angle under the capsule, sliding past, Earth turning behind
+		{start: aStrap, end: aTen, render: (lt) => (<><Preload /><Space t={t} spin={0.5 + lt * 0.05} env="hdr_studio" envI={0.55} /><Capsule position={[0, 0, 0]} rotation={[0.15, 0.6 + lt * 0.05, 0.1]} /><View t={lt} keys={move([4.5, 8.0, 5.0], [2.0, 6.8, 7.4], [-0.6, 0, 0], [-0.3, 0, 0], 38, 2.4, -0.05, 0.02)} /></>), lens: SHARP},
 		// ten days in open vacuum: the open tray of tuns, the Earth turning below
 		{start: aTen, end: aOnes, render: (lt) => (<><Preload /><Space t={t + 40} spin={0.6 + lt * 0.08} env="hdr_studio" envI={0.6} /><Tray t={t} /><View t={lt} keys={C_TRAY} /></>), lens: macro(9, 0.9, 5)},
 		// kept out of sunlight, most came back alive: the shaded half wakes up
@@ -373,7 +375,7 @@ export const Bear047: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 			overlays={
 				<>
 					<div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(4,4,6,0.5) 0%, rgba(4,4,6,0.22) 22%, rgba(4,4,6,0) 38%)'}} />
-					<Title kicker="10 DAYS IN SPACE" text="Survived space. No suit." at={0} until={aIts} size={104} />
+					<Title kicker="10 DAYS IN SPACE" text="Survived space. No suit." at={-0.6} until={aIts} size={104} />
 					<Readout label="TARDIGRADE, ACTUAL LENGTH" value="1 MM" at={aMm} until={aFreeze} color={YELLOW} top={250} />
 					<Counter unit="°C" top={250} until={aDry} roll={0.9}
 						stages={[
