@@ -21,14 +21,18 @@ sh("nvidia-smi --query-gpu=name,memory.total --format=csv", check=False)
 hdri = os.path.join(W, "studio.hdr")
 urllib.request.urlretrieve("https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/studio_small_09_2k.hdr", hdri)
 results = {"blender": url, "setup_seconds": round(setup)}
-for eng, s in [("CYCLES", 64), ("CYCLES", 256), ("EEVEE", 64)]:
-    out = f"{W}/bench_{eng.lower()}_{s}.png"
-    p = subprocess.run([B, "-b", "-P", "/kaggle/src/bench_scene.py" if os.path.exists("/kaggle/src/bench_scene.py") else "bench_scene.py", "--", eng, str(s), out, hdri],
-                       capture_output=True, text=True, timeout=1800)
+sh("ls /usr/share/glvnd/egl_vendor.d/ /etc/vulkan/icd.d/ /usr/share/vulkan/icd.d/ 2>&1; ldconfig -p | grep -iE 'libEGL_nvidia|libGLX_nvidia|vulkan' | head", check=False)
+nv_egl = {"__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json"}
+runs = [("CYCLES", 32, [], {}), ("CYCLES", 128, [], {}), ("EEVEE", 64, [], nv_egl), ("EEVEE", 64, ["--gpu-backend", "vulkan"], {})]
+for eng, s, extra, env in runs:
+    tag = f"{eng.lower()}_{s}" + ("_vulkan" if extra else "")
+    out = f"{W}/bench_{tag}.png"
+    p = subprocess.run([B, "-b", *extra, "-P", "bench_scene.py", "--", eng, str(s), out, hdri],
+                       capture_output=True, text=True, timeout=1500, env={**os.environ, **env})
     log = p.stdout + p.stderr
     m = re.findall(r"RENDER_SECONDS \S+ \d+ ([\d.]+)", log)
     dev = re.findall(r"DEVICES .*", log)
-    results[f"{eng}_{s}"] = {"seconds": float(m[-1]) if m else None, "ok": os.path.exists(out), "devices": dev[:1], "tail": log[-600:] if not m else ""}
-    print(eng, s, results[f"{eng}_{s}"], flush=True)
+    results[tag] = {"seconds": float(m[-1]) if m else None, "ok": os.path.exists(out), "devices": dev[:1], "gpu": re.findall(r"GPU_RENDERER .*", log)[:1], "tail": log[-900:] if not m else ""}
+    print(tag, results[tag], flush=True)
 json.dump(results, open(f"{W}/timings.json", "w"), indent=2)
 sh(f"rm -rf {os.path.dirname(B)}", check=False)

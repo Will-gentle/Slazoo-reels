@@ -42,12 +42,15 @@ if engine == "CYCLES":
         except Exception: pass
     for d in prefs.devices: d.use = d.type != "CPU"
     sc.cycles.device = "GPU"; sc.cycles.samples = samples; sc.cycles.use_denoising = True
-    try: sc.cycles.denoiser = "OPTIX" if prefs.compute_device_type == "OPTIX" else "OPENIMAGEDENOISE"
-    except Exception: pass
+    sc.cycles.denoiser = "OPENIMAGEDENOISE"  # the OptiX denoiser fails to start on Kaggle's T4s
+    if hasattr(sc.cycles, "denoising_use_gpu"): sc.cycles.denoising_use_gpu = True
     print("DEVICES", prefs.compute_device_type, [(d.name, d.type, d.use) for d in prefs.devices])
 else:
     sc.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items] else "BLENDER_EEVEE"
     e = sc.eevee; e.taa_render_samples = samples
     for a in ("use_raytracing", "use_shadows"):
         if hasattr(e, a): setattr(e, a, True)
+try:
+    import gpu; print("GPU_RENDERER", gpu.platform.renderer_get(), gpu.platform.backend_type_get())
+except Exception as e: print("GPU_RENDERER unknown", e)
 t = time.time(); bpy.ops.render.render(write_still=True); print(f"RENDER_SECONDS {engine} {samples} {time.time() - t:.2f}")
