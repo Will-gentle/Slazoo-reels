@@ -1,0 +1,12 @@
+# Blender asset sources
+- hdri/modern_bathroom.hdr: https://polyhaven.com/a/modern_bathroom (Poly Haven, CC0)
+- hdri/en_suite.hdr: https://polyhaven.com/a/en_suite (Poly Haven, CC0)
+- tex/marble_01_*: https://polyhaven.com/a/marble_01 (Poly Haven, CC0)
+- tex/herringbone_parquet_*: https://polyhaven.com/a/herringbone_parquet (Poly Haven, CC0)
+- tex/rounded_square_tiled_wall_*: https://polyhaven.com/a/rounded_square_tiled_wall (Poly Haven, CC0)
+- tex/long_white_tiles_*: https://polyhaven.com/a/long_white_tiles (Poly Haven, CC0)
+- models/rubber_duck_toy: https://polyhaven.com/a/rubber_duck_toy (Poly Haven, CC0)
+- planets/8k_saturn.jpg: https://www.solarsystemscope.com/textures/download/8k_saturn.jpg (Solar System Scope, CC BY 4.0 (based on NASA imagery))
+- planets/8k_saturn_ring_alpha.png: https://www.solarsystemscope.com/textures/download/8k_saturn_ring_alpha.png (Solar System Scope, CC BY 4.0)
+- planets/8k_earth_daymap.jpg: https://www.solarsystemscope.com/textures/download/8k_earth_daymap.jpg (Solar System Scope, CC BY 4.0 (based on NASA imagery))
+- planets/8k_stars_milky_way.jpg: https://www.solarsystemscope.com/textures/download/8k_stars_milky_way.jpg (Solar System Scope, CC BY 4.0)
