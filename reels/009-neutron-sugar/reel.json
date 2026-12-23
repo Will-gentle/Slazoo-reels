@@ -63,5 +63,15 @@
   18.7,
   33.3
  ],
- "critic_note": "Critic 5.8 on hero frames (1 round); cheap fixes applied, shipped under William's 19 Dec rule."
+ "critic_note": "Critic 5.8 on hero frames (1 round); cheap fixes applied, shipped under William's 19 Dec rule.",
+ "ratings": {
+  "everyday": 4.0,
+  "personal": 3.0,
+  "tryable": 1.0,
+  "surprise": 5.0,
+  "hook_clarity": 3.5,
+  "early_payoff": 5.0,
+  "density": 5.0,
+  "story": 3.0
+ }
 }
