@@ -1,5 +1,5 @@
 name: blender-render
-on: {workflow_dispatch: {inputs: {jobs: {description: "jobs json", required: true}, dest: {description: "where outputs go in the repo", required: true}}}}
+on: {workflow_dispatch: {inputs: {jobs: {description: "jobs json", required: true}, dest: {description: "where outputs go in the repo", required: true}, fetch_only: {description: "just download the last Kaggle output", default: "false"}}}}
 permissions: {contents: write}
 concurrency: {group: "blender-${{ inputs.jobs }}"}
 jobs:
@@ -18,8 +18,10 @@ jobs:
         run: python blender/build_kernel.py "${{ inputs.jobs }}"
       - name: Render on Kaggle
         run: |
+          if [ "${{ inputs.fetch_only }}" != "true" ]; then
           kaggle kernels push -p blender/kernel
           sleep 60
+          fi
           for i in $(seq 1 330); do
             s=$(kaggle kernels status "$KAGGLE_USERNAME/${{ steps.k.outputs.slug }}" 2>&1 | tr 'A-Z' 'a-z'); echo "$(date +%T) $s"
             case "$s" in *complete*|*error*|*cancel*) break;; esac; sleep 60
@@ -30,4 +32,4 @@ jobs:
       - run: |
           git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
           git add "${{ inputs.dest }}"; git commit -m "Blender render: ${{ inputs.jobs }}" || exit 0
-          git pull --rebase && git push
+          git checkout -- . ; git clean -fdq blender/kernel; git pull --rebase && git push

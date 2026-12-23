@@ -401,3 +401,122 @@ def space(sc, sun_dir=(1.0, 0.35, -0.12), sun_power=4.2, stars=0.05):
     sn = lib.sun("sun", _dir_rot(sun_dir), sun_power, lib.kelvin(5800), angle_deg=0.06)
     sn.visible_camera = False
     return sn
+
+
+def ghost(rig, alpha=0.16, rim=2.2):
+    """See-through Saturn: faint banded shell with a warm glowing rim."""
+    body = [c for c in rig.children if c.name.endswith("_body")][0]
+    m = body.data.materials[0]
+    nt = m.node_tree
+    pr = nt.nodes.get("Principled BSDF")
+    pr.inputs["Alpha"].default_value = alpha
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.25
+    mul = nt.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = rim
+    nt.links.new(lw.outputs["Facing"], mul.inputs[0])
+    pr.inputs["Emission Color"].default_value = (1.0, 0.82, 0.55, 1)
+    nt.links.new(mul.outputs["Value"], pr.inputs["Emission Strength"])
+    return body
+
+
+def earth_packing(R=1.0, flat=0.902, count=763):
+    """FCC lattice points inside Saturn's (flattened) shell; the Earth radius is tuned so exactly
+    `count` fit. Returns (earth_radius, points sorted bottom to top)."""
+    import itertools
+    lo, hi, best = 0.02, 0.2, []
+    for _ in range(40):
+        r = (lo + hi) / 2
+        d = 2 * r
+        pts = []
+        n = int(1.2 * R / d) + 2
+        for i, j, k in itertools.product(range(-n, n + 1), repeat=3):
+            for ox, oy, oz in ((0, 0, 0), (0.5, 0.5, 0), (0.5, 0, 0.5), (0, 0.5, 0.5)):
+                x, y, z = (i + ox) * d * 1.414, (j + oy) * d * 1.414, (k + oz) * d * 1.414
+                a, c = R - r * 1.02, R * flat - r * 1.02
+                if (x * x + y * y) / (a * a) + z * z / (c * c) <= 1:
+                    pts.append((x, y, z))
+        if len(pts) >= count: lo, best = r, pts
+        else: hi = r
+    r, pts = lo, best
+    pts.sort(key=lambda p: (p[2], p[0], p[1]))
+    return r, pts[:count]
+
+
+def fill_earths(rig, f0, f1, count=763, R=1.0):
+    """Earths drop into the shell bottom-first between frames f0 and f1 (linked duplicates, keyed scale)."""
+    r, pts = earth_packing(R, 0.902, count)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)
+    proto = bpy.context.object
+    bpy.ops.object.shade_smooth()
+    em = earth(1.0, (0, 0, 0), "earth_tmp").data.materials[0]
+    bpy.data.objects.remove(bpy.data.objects["earth_tmp"])
+    proto.data.materials.append(em)
+    proto.hide_render = True
+    body = [c for c in rig.children if c.name.endswith("_body")][0]
+    objs = []
+    n = len(pts)
+    bpy.context.view_layer.update()
+    pts = sorted(pts, key=lambda p: (rig.matrix_world @ Vector(p)).z)  # pile up under "gravity"
+    for i, p in enumerate(pts):
+        o = bpy.data.objects.new(f"e{i:03d}", proto.data)
+        bpy.context.scene.collection.objects.link(o)
+        o.parent = body
+        o.matrix_parent_inverse = body.matrix_world.inverted()  # placed in Saturn's frame, flattened shell
+        fi = f0 + (f1 - f0) * (i / max(1, n - 1)) ** 0.8
+        o.rotation_euler = (math.radians(23.4), 0, (i * 2.39996) % 6.283)
+        world = rig.matrix_world @ Vector((p[0], p[1], p[2]))
+        for frame, s, dz in ((fi - 1, 0.0, 0.25 * R), (fi + 3, r * 1.08, -0.01 * R), (fi + 6, r, 0.0)):
+            o.location = world + Vector((0, 0, dz))
+            o.scale = (s, s, s)
+            o.keyframe_insert("location", frame=int(round(frame)))
+            o.keyframe_insert("scale", frame=int(round(frame)))
+        objs.append(o)
+    return r, objs
+
+
+def water_planet(radius, loc, name="water_planet"):
+    """A self-gravitating ball of water: deep blue ocean all the way down, sun glint, ripples of waves,
+    and a faint vapour haze at the limb."""
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=192, ring_count=96, radius=radius, location=loc)
+    w = bpy.context.object
+    w.name = name
+    bpy.ops.object.shade_smooth()
+    m = bpy.data.materials.new("ocean")
+    nt = m.node_tree
+    pr = nt.nodes.get("Principled BSDF")
+    pr.inputs["Base Color"].default_value = (0.004, 0.035, 0.11, 1)
+    pr.inputs["Roughness"].default_value = 0.08
+    pr.inputs["Specular IOR Level"].default_value = 0.6
+    pr.inputs["IOR"].default_value = 1.333
+    pr.inputs["Coat Weight"].default_value = 0.5
+    pr.inputs["Coat Roughness"].default_value = 0.02
+    pr.inputs["Sheen Weight"].default_value = 0.8
+    pr.inputs["Sheen Tint"].default_value = (0.55, 0.75, 1.0, 1)
+    pr.inputs["Sheen Roughness"].default_value = 0.25
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 45.0
+    nz.inputs["Detail"].default_value = 8.0
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.08
+    nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], pr.inputs["Normal"])
+    nt.links.new(bp.outputs["Normal"], pr.inputs["Coat Normal"])
+    w.data.materials.append(m)
+    return w
+
+
+def cosmic_tub(scale, loc=(0, 0, 0)):
+    """The same bathtub, scaled up so Saturn floats in it, hanging in space."""
+    t = tub(ceramic())
+    wtr = water_body(water_material(strength=0.4), WATER_Z)
+    tp = tap(brass())
+    root = bpy.data.objects.new("cosmic_tub", None)
+    bpy.context.scene.collection.objects.link(root)
+    for o in list(bpy.context.scene.objects):
+        if o.name.startswith(("tub", "water", "tap", "Cylinder")) and o.parent is None and o is not root:
+            o.parent = root
+    root.scale = (scale,) * 3
+    root.location = loc
+    return root, wtr
