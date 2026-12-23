@@ -1,0 +1,44 @@
+{
+ "kernel": "slazoo-blender-b",
+ "blender": "5.3",
+ "jobs": [
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S08a",
+    "out/frames"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S08b",
+    "out/frames"
+   ]
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S10a",
+    "out/frames"
+   ]
+  }
+ ],
+ "encode": [
+  {
+   "pattern": "out/frames/S08a_%04d.jpg",
+   "start": 678,
+   "out": "out/S08a.mp4"
+  },
+  {
+   "pattern": "out/frames/S08b_%04d.jpg",
+   "start": 765,
+   "out": "out/S08b.mp4"
+  },
+  {
+   "pattern": "out/frames/S10a_%04d.jpg",
+   "start": 927,
+   "out": "out/S10a.mp4"
+  }
+ ]
+}

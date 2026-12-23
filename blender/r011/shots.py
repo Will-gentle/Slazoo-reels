@@ -105,13 +105,13 @@ def shot_S02(sc, f0, f1, preview):
 def shot_S05(sc, f0, f1, preview):
     """'Still floats.' The duck drifts in and nudges Saturn; it bobs on."""
     sat = bath_scene(sc, preview, ripple_start=F(DROP_T))
-    cam_pos = (0.95, -0.95, 0.88)
-    S.orient_for_view(sat, cam_pos, 18, SUN_BATH)
+    cam_pos = (0.92, -0.9, 1.1)
+    S.orient_for_view(sat, cam_pos, 22, SUN_BATH)
     for f in range(f0, f1 + 3):
         S.float_pose(sat, R_BATH, S.WATER_Z, f); sat.keyframe_insert("location", frame=f); sat.keyframe_insert("rotation_euler", frame=f)
     d = S.duck((-0.2, -0.2, S.WATER_Z - 0.004), rot_z=math.radians(-20), scale=0.36)
-    lib.key_cam_path(lib.camera(sc, lens=55, fstop=2.2, focus=sat), f0, f1 + 2, (0.97, -0.98, 0.9), (0.9, -0.9, 0.86),
-                     (0.0, 0.02, S.WATER_Z + 0.06), (0.0, 0.02, S.WATER_Z + 0.06))
+    lib.key_cam_path(lib.camera(sc, lens=55, fstop=2.2, focus=sat), f0, f1 + 2, (0.97, -0.96, 1.13), (0.88, -0.86, 1.08),
+                     (-0.02, 0.02, S.WATER_Z + 0.03), (0.0, 0.02, S.WATER_Z + 0.03))
     for f in range(f0, f1 + 3):
         u = lib.smoother((f - f0) / max(1, f1 - f0))
         d.location = (-0.22 + 0.13 * u, -0.2 + 0.07 * u, S.WATER_Z - 0.004 + 0.004 * math.sin(f * 0.3))
@@ -132,6 +132,12 @@ def shot_S08(sc, f0, f1, preview, close=False):
     va = [n for n in bpy.data.objects["water"].data.materials[0].node_tree.nodes if n.type == "VOLUME_ABSORPTION"][0]
     va.inputs["Color"].default_value = (0.55, 0.86, 0.86, 1); va.inputs["Density"].default_value = 2.6
     sat = S.saturn(R_BATH, (0.0, 0.17, 0)); S.wet(sat)
+    rings = [c for c in sat.children if c.name.endswith("_rings")][0]
+    rb = rings.modifiers.new("cut", "BOOLEAN"); rb.operation = "DIFFERENCE"; rb.object = cutter; rb.solver = "EXACT"
+    solid = rings.modifiers.new("thick", "SOLIDIFY"); solid.thickness = 0.0008
+    rings.modifiers.move(1, 0)
+    ram = [n for n in rings.data.materials[0].node_tree.nodes if n.type == "MATH" and n.operation == "MULTIPLY"][0]
+    ram.inputs[1].default_value = 0.45   # fainter rings: in the diagram the waterline is the subject
     cam_pos = (0.38, -1.25, 0.74)
     S.orient_for_view(sat, cam_pos, 22, SUN_BATH)
     for f in range(f0, f1 + 3):
@@ -207,8 +213,8 @@ def shot_S06(sc, f0, f1, preview):
     S.space(sc, sun_dir=(-0.95, 0.25, -0.1), sun_power=4.6)
     sat = S.saturn(1.0, (0, 0, 0))
     sat.rotation_euler = (0, math.radians(8), 0)
-    cam = lib.camera(sc, lens=50)
-    lib.key_cam_path(cam, f0, f1 + 2, (0.55, -1.32, 0.55), (0.15, -1.38, 0.62), (1.2, 2.0, 0.1), (0.7, 2.2, 0.2), roll0=math.radians(-12), roll1=math.radians(-6))
+    cam = lib.camera(sc, lens=30)
+    lib.key_cam_path(cam, f0, f1 + 2, (0.35, -1.55, 0.78), (0.05, -1.5, 0.85), (0.15, 0.4, 1.25), (-0.15, 0.5, 1.3), roll0=math.radians(-18), roll1=math.radians(-10))
     spin(sat, f0, f1, 0.004)
 
 
@@ -283,7 +289,7 @@ def blob(mat, k):
     ob.data.shape_keys.key_blocks["basis"].data.foreach_set("co", [c for v in ob.data.vertices for c in v.co])
     ball = ob.shape_key_add(name="ball")
     for i, p in enumerate(base):
-        ball.data[i].co = Vector((0, 0, 0.95)) + p * 0.5
+        ball.data[i].co = Vector((0, 0, 0.95)) + p * (1.05 / k)   # crushed to about Saturn's size (S13 matches)
     ob.scale = (k,) * 3
     return ob, ball
 
@@ -303,10 +309,11 @@ def shot_S12(sc, f0, f1, preview):
         u = lib.smoother(min(1.0, (f - f0) / max(1, f1 - f0) * 1.2))
         ball.value = u; ball.keyframe_insert("value", frame=f)
         S.float_pose(sat, 1.0, S.WATER_Z * k, f)
-        sat.location += Vector((1.8 * u, -0.4 * u, 1.5 * u))        # pushed aside as the water rises
+        base = Vector((0.08 * k, 0.02 * k, sat.location.z))
+        sat.location = base + Vector((4.2 * u, -0.6 * u, 2.2 * u))   # pushed aside as the water rises
         sat.keyframe_insert("location", frame=f); sat.keyframe_insert("rotation_euler", frame=f)
     cam = lib.camera(sc, lens=30)
-    lib.key_cam_path(cam, f0, f1 + 2, (14.5, -23.0, 12.8), (17.0, -27.0, 11.0), (0.0, 0.5, 2.2), (1.0, 0.5, 5.0))
+    lib.key_cam_path(cam, f0, f1 + 2, (13.5, -23.0, 12.0), (14.0, -25.5, 10.0), (0.6, 0.5, 2.6), (2.6, 0.0, 6.6))
 
 
 def shot_S13(sc, f0, f1, preview):

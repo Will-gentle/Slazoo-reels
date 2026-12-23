@@ -26,6 +26,7 @@ import {Hole034} from './reels/r034/Hole034';
 import {Bear047} from './reels/r047/Bear047';
 import {Beam029} from './reels/r029/Beam029';
 import {Flask056} from './reels/r056/Flask056';
+import {Saturn011} from './reels/r011/Saturn011';
 
 export const RemotionRoot: React.FC = () => (
 	<>
@@ -33,6 +34,9 @@ export const RemotionRoot: React.FC = () => (
 	{/* New reels: one Composition each, all using reelMetadata (props: reel folder + hook variant). */}
 	<Composition id="Jellyfish048" component={Jellyfish048} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '048-immortal-jellyfish', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_ether_vox.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata} />
+	<Composition id="Saturn011" component={Saturn011} width={1080} height={1920} fps={30} durationInFrames={300}
+		defaultProps={{reel: '011-saturn-bath', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_ice_flow.mp3'} as ReelProps}
 		calculateMetadata={reelMetadata} />
 	<Composition id="Leiden012" component={Leiden012} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '012-leidenfrost', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_deliberate_thought.mp3'} as ReelProps}
