@@ -271,5 +271,22 @@
     "hook": "A",
     "style": "cinematic-3d",
     "idea": 34
+  },
+  {
+    "reel": "047-tardigrade-space",
+    "variant": "A",
+    "kind": "main",
+    "media_id": "18122985482329113",
+    "permalink": "https://www.instagram.com/reel/DhTYe5sO7jd/",
+    "posted_at": "2026-12-23T19:31:10Z",
+    "voice": "maya_female_energetic",
+    "audio_id": "625421059808125",
+    "audio_title": "This Is Cool",
+    "audio_artist": "Giulio Cercato",
+    "method": "remotion-3d",
+    "topic": "Biology",
+    "hook": "A",
+    "style": "macro-material",
+    "idea": 47
   }
 ]

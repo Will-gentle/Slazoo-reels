@@ -1,5 +1,26 @@
 # Ready for TikTok (newest first)
 
+## 047-tardigrade-space · The animal that survived space
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/047-tardigrade-space/render_yt.mp4)
+
+Caption:
+
+```
+In September 2007, ESA's FOTON-M3 mission carried about 3,000 tardigrades into orbit. For 10 days they sat in the open vacuum of space. The ones shielded from sunlight came back about as healthy as the ones left on Earth, and some laid eggs that hatched. Their secret: they dry out into a dormant 'tun' and wait for water.
+
+Which would you rather survive: space or 10 years with no water?
+
+Sources: ESA (2008); Jönsson et al., Current Biology (2008); National Geographic; Scientific American.
+
+#tardigrade #waterbear #space #biology #science
+3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope (CC BY 4.0). Tardigrade: stylised model. Facts: ESA; Jönsson et al. 2008.
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 034-black-hole · Falling into a black hole
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/034-black-hole/render_yt.mp4)
