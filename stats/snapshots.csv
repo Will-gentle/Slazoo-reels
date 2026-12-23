@@ -386,3 +386,21 @@ taken_at,reel,media_id,hours_live,views,reach,likes,comments,shares,saved,total_
 2026-12-22T23:16Z,057-fall-through-earth,17949604290438982,52.0,367,271,3,0,0,0,3,15680,remotion-3d,indextts2_deep,Everyday physics,main,A,cinematic-3d
 2026-12-22T23:16Z,003-earth-stops,18164532214456723,32.9,1049,750,10,0,0,0,10,34722,remotion-3d,indextts2_deep,Everyday physics,main,A,cinematic-3d
 2026-12-22T23:16Z,034-black-hole,18514423375102706,3.8,425,335,5,0,0,0,5,15699,remotion-3d,indextts2_deep,Space,main,A,cinematic-3d
+2026-12-23T06:09Z,001-sun-vanished,18122876432107218,274.2,202,157,5,0,2,0,7,20555,remotion-3d,maya_deep_deadpan_polished,space,main,A,cinematic-3d
+2026-12-23T06:09Z,048-immortal-jellyfish,18114603755351900,262.5,160,136,6,0,0,0,6,13218,remotion,chatterbox_deep,Biology,main,A,illustrated
+2026-12-23T06:09Z,023-shorter-tonight,18149479474510400,260.3,1667,1317,22,0,3,2,27,15546,remotion,indextts2_british,Brain and body,main,A,blueprint
+2026-12-23T06:09Z,033-hot-water-freezes,18069751829755733,259.1,1455,1218,27,2,3,2,34,21206,remotion,maya_deep_deadpan,Everyday physics,main,A,macro-material
+2026-12-23T06:09Z,053-mammoths-pyramids,18010144667793339,208.6,749,634,18,0,1,1,20,16024,remotion-3d,chatterbox_default,History,main,A,cinematic-3d
+2026-12-23T06:09Z,029-head-in-beam,18042550007854096,206.8,136,115,6,0,0,0,6,11687,remotion-3d,orpheus_tara,Strange science stories,main,A,cinematic-3d
+2026-12-23T06:09Z,036-brain-decides-first,17924550495459878,205.1,121,106,3,0,0,0,3,7446,remotion-3d,chatterbox_turbo_deep,Psychology,main,A,archival-doc
+2026-12-23T06:09Z,015-paper-12-folds,18060243755816346,203.4,1633,1242,47,5,0,0,52,31341,remotion-3d,indextts2_deep,Maths,main,A,macro-material
+2026-12-23T06:09Z,056-space-flask,18111574225966083,187.0,313,255,5,0,0,0,5,16727,remotion-3d,orpheus_dan,"Physics, tech",main,A,illustrated
+2026-12-23T06:09Z,012-leidenfrost,18120085220112837,183.8,164,142,4,0,0,0,4,12566,remotion-3d,orpheus_zac,Everyday physics,main,B,macro-material
+2026-12-23T06:09Z,044-rope-round-earth,18024349478739559,179.1,1287,1091,19,0,0,2,21,17877,remotion-3d,maya_female_energetic,Maths,main,B,studio-3d
+2026-12-23T06:09Z,019-three-doors,17947946019091917,153.9,171,154,5,0,0,0,5,11267,remotion-3d,indextts2_british,Maths,main,B,diorama-3d
+2026-12-23T06:09Z,043-first-digit,18045299651909713,133.7,170,141,3,0,0,0,3,13886,remotion-3d,orpheus_tara,Maths,main,A,macro-material
+2026-12-23T06:09Z,017-shuffled-deck,17945417730394905,113.3,1276,1115,17,0,0,1,19,19281,remotion-3d,indextts2_deep,Maths,main,A,macro-material
+2026-12-23T06:09Z,022-nose-deleted,18168575821451363,85.2,127,106,2,0,0,0,2,8940,remotion-3d,maya_deep_deadpan,Brain and body,main,A,cinematic-3d
+2026-12-23T06:09Z,057-fall-through-earth,17949604290438982,58.9,367,271,3,0,0,0,3,15680,remotion-3d,indextts2_deep,Everyday physics,main,A,cinematic-3d
+2026-12-23T06:09Z,003-earth-stops,18164532214456723,39.8,1049,750,10,0,0,0,10,34722,remotion-3d,indextts2_deep,Everyday physics,main,A,cinematic-3d
+2026-12-23T06:09Z,034-black-hole,18514423375102706,10.7,617,471,9,0,0,0,9,17585,remotion-3d,indextts2_deep,Space,main,A,cinematic-3d
