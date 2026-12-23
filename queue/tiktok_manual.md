@@ -1,28 +1,5 @@
 # Ready for TikTok (newest first)
 
-## 002-moon-vanished · If the Moon vanished tonight
-
-[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/002-moon-vanished/render_yt.mp4)
-
-Caption:
-
-```
-If the Moon vanished, the first thing you'd notice wouldn't be the sky. It would be the sea: tides about a third as high. Then darker nights, lost turtle hatchlings, and over hundreds of thousands of years, a wobbling tilt and wild seasons.
-
-The twist: the Moon really is leaving. Lasers bounced off mirrors astronauts left there show it drifting about 3.8 cm further away every year.
-
-What would you miss most?
-
-Sources: AIP Inside Science; Popular Science (NASA JPL's Matt Siegler); Astronomy.com; Space.com / The Conversation.
-
-#moon #space #science #astronomy #whatif
-3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope (CC BY 4.0). Moon: NASA SVS.
-```
-
-Tip: add a trending sound at low volume in the TikTok editor.
-
----
-
 ## 047-tardigrade-space · The animal that survived space
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/047-tardigrade-space/render_yt.mp4)

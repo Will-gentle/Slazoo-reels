@@ -138,6 +138,12 @@ def main():
             posted[-1]["hook_test"] = {v: {"retention": round(s[0], 3), "views": s[1]} for v, s in scores.items()}
             json.dump(posted, open("queue/posted.json", "w"), indent=2)
             print("Posted winner:", link); crosspost(item, winner); return
+    # One new reel a day (William, 14 Dec 2026). GitHub's 18:37 cron can fire hours late, after a manual run has already
+    # posted that day's reel: on 23 Dec 2026 that posted 002 four hours after 047. So skip if anything went out recently.
+    gap = float(os.environ.get("MIN_GAP_HOURS", "16"))
+    recent = [p for p in posted if p.get("posted_at") and (now() - datetime.datetime.fromisoformat(p["posted_at"].rstrip("Z"))).total_seconds() / 3600 < gap]
+    if recent and os.environ.get("FORCE") != "1":
+        print(f"Already posted {recent[-1]['reel']} at {recent[-1]['posted_at']} (under {gap:.0f} h ago). One reel a day: nothing new posted."); return
     # 2) next approved reel not yet posted
     for item in queue:
         if item["reel"] in by_reel: continue
