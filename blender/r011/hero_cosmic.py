@@ -17,12 +17,12 @@ if mode == "tub":
     k = 1 / 0.13                      # same proportions as the real bath shot
     root, wtr = S.cosmic_tub(k)
     sat = S.saturn(1.0, (0.08 * k, 0.02 * k, 0))
-    S.orient_for_view(sat, (6.5, -11, 7.5), 20, SUN)
+    S.orient_for_view(sat, (14.0, -22.0, 12.5), 20, SUN)
     S.float_pose(sat, 1.0, S.WATER_Z * k, 40)
     S.earth(S.EARTH_R, (8.2, -1.0, S.WATER_Z * k + 1.2))
-    cam = lib.camera(sc, lens=35)
-    cam.location = (8.0, -13.5, 9.0)
-    lib.look_at(cam, (0.6, 0.3, 2.6))
+    cam = lib.camera(sc, lens=30)
+    cam.location = (14.0, -22.0, 12.5)
+    lib.look_at(cam, (0.0, 0.5, 2.2))
 else:
     sat = S.saturn(1.0, (2.6, 1.5, 0.6))
     CAM = (-1.2, -8.2, 0.6)

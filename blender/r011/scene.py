@@ -122,6 +122,15 @@ def orient_for_view(rig, cam_loc, lat_deg=18.0, sun_dir=None):
     return z
 
 
+def wet(rig, coat=0.6):
+    """A thin film of bath water on Saturn: clear coat that catches the window."""
+    body = [c for c in rig.children if c.name.endswith("_body")][0]
+    pr = body.data.materials[0].node_tree.nodes.get("Principled BSDF")
+    pr.inputs["Coat Weight"].default_value = coat
+    pr.inputs["Coat Roughness"].default_value = 0.06
+    pr.inputs["Coat IOR"].default_value = 1.33
+
+
 def float_pose(rig, radius, water_z, f, phase=0.0):
     """Bobbing pose for a Saturn floating at 68.7% submersion."""
     t = f / lib.FPS
@@ -212,8 +221,8 @@ def water_material(ripple_center=(0, 0), start_frame=1, strength=1.0):
     pr.inputs["Roughness"].default_value = 0.01
     pr.inputs["IOR"].default_value = 1.333
     vol = nt.nodes.new("ShaderNodeVolumeAbsorption")
-    vol.inputs["Color"].default_value = (0.78, 0.93, 0.92, 1)
-    vol.inputs["Density"].default_value = 1.2
+    vol.inputs["Color"].default_value = (0.86, 0.96, 0.95, 1)
+    vol.inputs["Density"].default_value = 0.6
     nt.links.new(vol.outputs["Volume"], out.inputs["Volume"])
     # time from the frame number (simple-expression driver, no Python needed at render)
     tval = nt.nodes.new("ShaderNodeValue")
@@ -251,16 +260,16 @@ def water_material(ripple_center=(0, 0), start_frame=1, strength=1.0):
     front = math("GREATER_THAN", math("MULTIPLY", t, 0.35), r)  # nothing ahead of the first ring
     rip = math("MULTIPLY", math("MULTIPLY", wave, env), front)
     noise = nt.nodes.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 18.0
-    noise.inputs["Detail"].default_value = 4.0
+    noise.inputs["Scale"].default_value = 60.0
+    noise.inputs["Detail"].default_value = 2.0
     noise.noise_dimensions = "4D"
     nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
     nt.links.new(math("MULTIPLY", t, 0.25), noise.inputs["W"])
-    idle = math("MULTIPLY", noise.outputs["Fac"], 0.25)
+    idle = math("MULTIPLY", noise.outputs["Fac"], 0.04)
     h = math("ADD", math("MULTIPLY", rip, strength), idle)
     bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.35
-    bump.inputs["Distance"].default_value = 0.004
+    bump.inputs["Strength"].default_value = 0.22
+    bump.inputs["Distance"].default_value = 0.002
     nt.links.new(h, bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], pr.inputs["Normal"])
     return m
@@ -325,8 +334,8 @@ WIN_Y0, WIN_Y1, WIN_Z0, WIN_Z1, WALL_X = -0.75, 0.55, 0.85, 2.55, -1.7
 def bathroom(sc, preview=False, haze=True):
     """Golden-hour bathroom: travertine walls, herringbone oak, low sun through a tall window on the left."""
     lib.world_hdri(sc, A("hdri", "modern_bathroom.hdr"), strength=0.12, rot_z=math.radians(70))
-    trav = lib.pbr("travertine", "marble_01", scale=1.0, bump=0.35, rough_mul=0.9)
-    floor_m = lib.pbr("oak", "herringbone_parquet", scale=1.0, bump=0.5, rough_mul=0.85, coat=0.3)
+    trav = lib.pbr("green_tile", "rounded_square_tiled_wall", scale=1.0, bump=0.8, rough_mul=0.35, tint=(0.32, 0.62, 0.5, 1), coat=0.7)
+    floor_m = lib.pbr("oak", "herringbone_parquet", scale=1.0, bump=0.5, rough_mul=0.85, coat=0.3, tint=(0.55, 0.45, 0.38, 1))
     lib.plane("floor", 8, 8, (0, 0, 0), mat=floor_m, uv_size=1.6)
     lib.plane("back_wall", 8, 4, (0, 1.05, 2), (math.radians(90), 0, 0), mat=trav, uv_size=1.2)
     rot = (math.radians(90), 0, math.radians(90))
@@ -349,9 +358,10 @@ def bathroom(sc, preview=False, haze=True):
     em.inputs["Color"].default_value = (*lib.kelvin(4300), 1)
     em.inputs["Strength"].default_value = 6.0
     sky.node_tree.links.new(em.outputs["Emission"], sky.node_tree.nodes["Material Output"].inputs["Surface"])
-    lib.plane("sky", 6, 6, (WALL_X - 2.5, 0, 2), rot, mat=sky)
+    skyp = lib.plane("sky", 6, 6, (WALL_X - 2.5, 0, 2), rot, mat=sky)
+    skyp.visible_shadow = False  # glowing backdrop only: it must not block the sun
     # low sun streaming in from the left, down onto the tub and the back wall
-    lib.sun("sun", _dir_rot((0.8, 0.3, -0.42)), 6.0, lib.kelvin(3200), angle_deg=0.8)
+    lib.sun("sun", _dir_rot((0.8, 0.3, -0.42)), 5.5, lib.kelvin(3200), angle_deg=0.8)
     lib.area_light("window_fill", (WALL_X + 0.05, (WIN_Y0 + WIN_Y1) / 2, (WIN_Z0 + WIN_Z1) / 2), (0, math.radians(-90), 0),
                    1.3, 70, lib.kelvin(5600), size_y=1.7)
     lib.area_light("bounce", (1.8, -2.4, 1.6), (math.radians(70), 0, math.radians(35)), 2.5, 25, lib.kelvin(4200))
@@ -361,7 +371,7 @@ def bathroom(sc, preview=False, haze=True):
         hm = bpy.data.materials.new("haze")
         nt = hm.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
         v = nt.nodes.new("ShaderNodeVolumePrincipled")
-        v.inputs["Density"].default_value = 0.035
+        v.inputs["Density"].default_value = 0.008
         v.inputs["Anisotropy"].default_value = 0.55
         nt.links.new(v.outputs["Volume"], nt.nodes["Material Output"].inputs["Volume"])
         hz.data.materials.append(hm)
@@ -504,6 +514,18 @@ def water_planet(radius, loc, name="water_planet"):
     nt.links.new(bp.outputs["Normal"], pr.inputs["Normal"])
     nt.links.new(bp.outputs["Normal"], pr.inputs["Coat Normal"])
     w.data.materials.append(m)
+    # thin vapour envelope: scattering shell gives the blue glowing limb real ocean worlds have
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=48, radius=radius * 1.035, location=loc)
+    at = bpy.context.object; at.name = name + "_air"; bpy.ops.object.shade_smooth()
+    am = bpy.data.materials.new("vapour")
+    ant = am.node_tree; ant.nodes.remove(ant.nodes["Principled BSDF"])
+    vs = ant.nodes.new("ShaderNodeVolumeScatter")
+    vs.inputs["Color"].default_value = (0.45, 0.7, 1.0, 1)
+    vs.inputs["Density"].default_value = 1.4 / radius
+    vs.inputs["Anisotropy"].default_value = 0.3
+    ant.links.new(vs.outputs["Volume"], ant.nodes["Material Output"].inputs["Volume"])
+    at.data.materials.append(am)
+    pr.inputs["Sheen Weight"].default_value = 0.0
     return w
 
 
