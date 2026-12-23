@@ -28,7 +28,9 @@ jobs:
           done
           mkdir -p /tmp/out && kaggle kernels output "$KAGGLE_USERNAME/${{ steps.k.outputs.slug }}" -p /tmp/out || true
           mkdir -p "${{ inputs.dest }}" && cp -r /tmp/out/out/* "${{ inputs.dest }}/" 2>/dev/null || cp /tmp/out/*.* "${{ inputs.dest }}/" 2>/dev/null || true
-          ls -la "${{ inputs.dest }}"; cat "${{ inputs.dest }}/log.json" || true
+          [ -f "${{ inputs.dest }}/log.json" ] && mv "${{ inputs.dest }}/log.json" "${{ inputs.dest }}/log_${{ steps.k.outputs.slug }}.json"
+          rm -rf "${{ inputs.dest }}/frames"
+          ls -la "${{ inputs.dest }}"; cat "${{ inputs.dest }}"/log_*.json || true
       - run: |
           git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
           git add "${{ inputs.dest }}"; git commit -m "Blender render: ${{ inputs.jobs }}" || exit 0
