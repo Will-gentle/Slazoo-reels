@@ -1,0 +1,26 @@
+{
+  "blender": "https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz",
+  "setup_seconds": 40,
+  "CYCLES_64": {
+    "seconds": null,
+    "ok": false,
+    "devices": [
+      "DEVICES OPTIX [('Tesla T4', 'CUDA', True), ('Tesla T4', 'CUDA', True), ('Intel Xeon CPU @ 2.00GHz', 'CPU', False), ('Tesla T4', 'OPTIX', True), ('Tesla T4', 'OPTIX', True)]"
+    ],
+    "tail": "= True\n/kaggle/working/bench_scene.py:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0\n  m = bpy.data.materials.new(name); m.use_nodes = True; p = m.node_tree.nodes[\"Principled BSDF\"]\nTraceback (most recent call last):\n  File \"/kaggle/working/bench_scene.py\", line 53, in <module>\n    t = time.time(); bpy.ops.render.render(write_still=True); print(f\"RENDER_SECONDS {engine} {samples} {time.time() - t:.2f}\")\n                     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nRuntimeError: Error: Failed to create OptiX denoiser\nError: Failed to create OptiX denoiser\n\n"
+  },
+  "CYCLES_256": {
+    "seconds": null,
+    "ok": false,
+    "devices": [
+      "DEVICES OPTIX [('Tesla T4', 'CUDA', True), ('Tesla T4', 'CUDA', True), ('Intel Xeon CPU @ 2.00GHz', 'CPU', False), ('Tesla T4', 'OPTIX', True), ('Tesla T4', 'OPTIX', True)]"
+    ],
+    "tail": "= True\n/kaggle/working/bench_scene.py:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0\n  m = bpy.data.materials.new(name); m.use_nodes = True; p = m.node_tree.nodes[\"Principled BSDF\"]\nTraceback (most recent call last):\n  File \"/kaggle/working/bench_scene.py\", line 53, in <module>\n    t = time.time(); bpy.ops.render.render(write_still=True); print(f\"RENDER_SECONDS {engine} {samples} {time.time() - t:.2f}\")\n                     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nRuntimeError: Error: Failed to create OptiX denoiser\nError: Failed to create OptiX denoiser\n\n"
+  },
+  "EEVEE_64": {
+    "seconds": 251.0,
+    "ok": true,
+    "devices": [],
+    "tail": ""
+  }
+}
