@@ -1,0 +1,84 @@
+{
+ "setup_s": 43,
+ "jobs": [
+  {
+   "script": "r011/hero_bath.py",
+   "args": [
+    "out/h1_bath_wide.jpg",
+    "wide"
+   ],
+   "ok": true,
+   "seconds": 39,
+   "tail": ""
+  },
+  {
+   "script": "r011/hero_bath.py",
+   "args": [
+    "out/h2_bath_close.jpg"
+   ],
+   "ok": true,
+   "seconds": 46,
+   "tail": ""
+  },
+  {
+   "script": "r011/hero_space.py",
+   "args": [
+    "out/h3_space.jpg"
+   ],
+   "ok": true,
+   "seconds": 9,
+   "tail": ""
+  },
+  {
+   "script": "r011/hero_fill.py",
+   "args": [
+    "out/h4_fill.jpg",
+    "frame=70"
+   ],
+   "ok": true,
+   "seconds": 12,
+   "tail": ""
+  },
+  {
+   "script": "r011/hero_balance.py",
+   "args": [
+    "out/h5_balance.jpg",
+    "mode=density"
+   ],
+   "ok": true,
+   "seconds": 8,
+   "tail": ""
+  },
+  {
+   "script": "r011/hero_balance.py",
+   "args": [
+    "out/h6_balance_bath.jpg",
+    "mode=bath"
+   ],
+   "ok": true,
+   "seconds": 27,
+   "tail": ""
+  },
+  {
+   "script": "r011/hero_cosmic.py",
+   "args": [
+    "out/h7_cosmic_tub.jpg",
+    "mode=tub"
+   ],
+   "ok": true,
+   "seconds": 30,
+   "tail": ""
+  },
+  {
+   "script": "r011/hero_cosmic.py",
+   "args": [
+    "out/h8_water_planet.jpg",
+    "mode=planet"
+   ],
+   "ok": true,
+   "seconds": 10,
+   "tail": ""
+  }
+ ],
+ "total_s": 224
+}
