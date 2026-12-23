@@ -542,3 +542,103 @@ def cosmic_tub(scale, loc=(0, 0, 0)):
     root.scale = (scale,) * 3
     root.location = loc
     return root, wtr
+
+
+# ---------------------------------------------------------------- balance (studio)
+def studio(sc):
+    lib.world_hdri(sc, A("hdri", "en_suite.hdr"), strength=0.04)
+    # dark seamless backdrop
+    bd = lib.principled("backdrop", (0.018, 0.02, 0.022, 1), rough=0.6)
+    bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 4, 0))
+    p = bpy.context.object; p.data.materials.append(bd)
+    bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 8, 6), rotation=(math.radians(90), 0, 0))
+    bpy.context.object.data.materials.append(bd)
+    lib.area_light("key", (-1.2, -1.6, 2.6), _dir_rot((0.4, 0.55, -0.75)), 1.0, 420, lib.kelvin(4400), shape="DISK")
+    lib.area_light("rim", (2.2, 2.4, 2.2), _dir_rot((-0.6, -0.6, -0.5)), 1.0, 500, lib.kelvin(6500), shape="DISK")
+    lib.area_light("fill", (2.5, -3.0, 1.2), _dir_rot((-0.6, 0.7, -0.1)), 3.0, 40, lib.kelvin(5000))
+
+
+def balance(tilt_deg=0.0, arm=0.34, height=0.9):
+    """A brass beam balance. Returns (beam pivot empty, left pan empty, right pan empty).
+    Negative tilt lowers the LEFT pan."""
+    br = brass()
+    dark = lib.principled("walnut", (0.025, 0.012, 0.006, 1), rough=0.3)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.22, depth=0.05, location=(0, 0, 0.025), vertices=96)
+    bpy.context.object.data.materials.append(dark); bpy.ops.object.shade_smooth()
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.022, depth=height, location=(0, 0, height / 2), vertices=48)
+    bpy.context.object.data.materials.append(br); bpy.ops.object.shade_smooth()
+    piv = bpy.data.objects.new("beam_pivot", None); bpy.context.scene.collection.objects.link(piv)
+    piv.location = (0, 0, height)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.012, depth=2 * arm, location=(0, 0, height), rotation=(0, math.radians(90), 0), vertices=32)
+    beam = bpy.context.object; beam.data.materials.append(br); bpy.ops.object.shade_smooth()
+    beam.parent = piv; beam.matrix_parent_inverse = piv.matrix_world.inverted()
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.035, location=(0, 0, height))
+    bpy.context.object.data.materials.append(br); bpy.ops.object.shade_smooth()
+    pans = []
+    for side in (-1, 1):
+        hook = bpy.data.objects.new(f"hook{side}", None); bpy.context.scene.collection.objects.link(hook)
+        hook.parent = piv; hook.location = (side * arm, 0, 0)
+        pan = bpy.data.objects.new(f"pan{side}", None); bpy.context.scene.collection.objects.link(pan)
+        pan.location = (side * arm, 0, height - 0.55)
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.15, depth=0.012, location=(0, 0, 0), vertices=96)
+        dish = bpy.context.object; dish.data.materials.append(br); bpy.ops.object.shade_smooth()
+        dish.parent = pan
+        for k in range(3):  # three suspension rods
+            a = 2 * math.pi * k / 3 + 0.5
+            x0, y0 = 0.145 * math.cos(a), 0.145 * math.sin(a)
+            v = Vector((-x0, -y0, 0.55)); L = v.length
+            bpy.ops.mesh.primitive_cylinder_add(radius=0.003, depth=L, location=(x0 + v.x / 2, y0 + v.y / 2, v.z / 2), vertices=12)
+            rod = bpy.context.object; rod.data.materials.append(br)
+            rod.rotation_euler = v.to_track_quat("Z", "Y").to_euler(); rod.parent = pan
+        pans.append((hook, pan))
+    set_balance(piv, pans, tilt_deg)
+    return piv, pans
+
+
+def set_balance(piv, pans, tilt_deg, frame=None):
+    piv.rotation_euler = (0, math.radians(tilt_deg), 0)
+    bpy.context.view_layer.update()
+    for hook, pan in pans:
+        pan.location = hook.matrix_world.translation - Vector((0, 0, 0.55))
+        if frame is not None:
+            pan.keyframe_insert("location", frame=frame)
+    if frame is not None:
+        piv.keyframe_insert("rotation_euler", frame=frame)
+
+
+def cube_of(kind, size=0.13):
+    """'water': a glass cube full of water. 'saturn': a cube carved from Saturn's average stuff."""
+    bpy.ops.mesh.primitive_cube_add(size=size)
+    c = bpy.context.object
+    bev = c.modifiers.new("bev", "BEVEL"); bev.width = size * 0.06; bev.segments = 5
+    if kind == "water":
+        m = lib.principled("glass_water", (1, 1, 1, 1), rough=0.0, **{"Transmission Weight": 1.0, "IOR": 1.333})
+        nt = m.node_tree
+        va = nt.nodes.new("ShaderNodeVolumeAbsorption")
+        va.inputs["Color"].default_value = (0.55, 0.8, 0.95, 1); va.inputs["Density"].default_value = 6
+        nt.links.new(va.outputs["Volume"], nt.nodes["Material Output"].inputs["Volume"])
+    else:
+        m = bpy.data.materials.new("saturn_stuff")
+        nt = m.node_tree
+        pr = nt.nodes.get("Principled BSDF")
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        t = nt.nodes.new("ShaderNodeTexImage")
+        t.image = bpy.data.images.load(A("planets", "8k_saturn.jpg"))
+        sx = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(tc.outputs["Object"], sx.inputs["Vector"])
+        mz = nt.nodes.new("ShaderNodeMath"); mz.operation = "MULTIPLY_ADD"
+        mz.inputs[1].default_value = 2.2 / size; mz.inputs[2].default_value = 0.5   # bands run across the cube
+        nt.links.new(sx.outputs["Z"], mz.inputs[0])
+        cb = nt.nodes.new("ShaderNodeCombineXYZ"); cb.inputs["X"].default_value = 0.3
+        nt.links.new(mz.outputs["Value"], cb.inputs["Y"])
+        nt.links.new(cb.outputs["Vector"], t.inputs["Vector"])
+        dk = nt.nodes.new("ShaderNodeMix"); dk.data_type = "RGBA"; dk.blend_type = "MULTIPLY"
+        dk.inputs["Factor"].default_value = 1.0; dk.inputs["B"].default_value = (0.62, 0.58, 0.52, 1)
+        nt.links.new(t.outputs["Color"], dk.inputs["A"])
+        nt.links.new(dk.outputs["Result"], pr.inputs["Base Color"])
+        pr.inputs["Roughness"].default_value = 0.55
+        pr.inputs["Subsurface Weight"].default_value = 0.3
+        pr.inputs["Subsurface Radius"].default_value = (0.05, 0.04, 0.03)
+    c.data.materials.append(m)
+    bpy.ops.object.shade_smooth()
+    return c
