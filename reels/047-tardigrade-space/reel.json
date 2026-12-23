@@ -7,7 +7,7 @@
  "voice": "maya_female_energetic",
  "voice_gender": "female",
  "comp": "Bear047",
- "music": "assets/music_crossing_the_chasm.mp3",
+ "music": "assets/music_investigations.mp3",
  "ig_audio": true,
  "loop": true,
  "hooks": {
@@ -34,7 +34,7 @@
  "caption": "In September 2007, ESA's FOTON-M3 mission carried about 3,000 tardigrades into orbit. For 10 days they sat in the open vacuum of space. The ones shielded from sunlight came back about as healthy as the ones left on Earth, and some laid eggs that hatched. Their secret: they dry out into a dormant 'tun' and wait for water.\n\nWhich would you rather survive: space or 10 years with no water?\n\nSources: ESA (2008); Jönsson et al., Current Biology (2008); National Geographic; Scientific American.\n\n#tardigrade #waterbear #space #biology #science",
  "first_comment": "Did you know about these before today? 👇",
  "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope (CC BY 4.0). Tardigrade: stylised model. Facts: ESA; Jönsson et al. 2008.",
- "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Facts: ESA; Jönsson et al., Current Biology 2008.",
+ "yt_credits": "Music: Investigations by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Facts: ESA; Jönsson et al., Current Biology 2008.",
  "ai_label": true,
  "long_beats_split": true,
  "render_concurrency": 2,
@@ -55,5 +55,17 @@
   "research_gene": "one fixed subject while the world changes (viral research 21 Dec); running Counter kept from 034",
   "new_genes": "biology topic, escalation format, female voice, macro-material style, fixed-subject gene"
  },
- "preferred_hook": "A"
+ "preferred_hook": "A",
+ "audio_id": "625421059808125",
+ "audio_title": "This Is Cool",
+ "audio_artist": "Giulio Cercato",
+ "audio_link": "https://www.instagram.com/reels/audio/625421059808125/",
+ "audio_lufs": -12.6,
+ "audio_note": "From find-audio 23 Dec (query 'quirky science'): sung_words 0, -12.6 LUFS; chosen by title/measurements, not listened to. Alternatives: Bring The Lights (Instrumental) (Jazmine, 1193260955869259), Glimmers (Jason Lesser, 6292848014114761).",
+ "hero_seconds": [
+  0.6,
+  11.0,
+  44.6
+ ],
+ "critic_note": "Critic 4.5 then 5.3 on hero frames (2 rounds: under 5 allowed one re-review, William's 19 Dec rule); cheap fixes applied."
 }
