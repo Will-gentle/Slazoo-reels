@@ -376,5 +376,29 @@
     "audio_lufs": -12.6,
     "yt_credits": "Music: Investigations by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Facts: ESA; J\u00f6nsson et al., Current Biology 2008.",
     "first_comment": "Did you know about these before today? \ud83d\udc47"
+  },
+  {
+    "reel": "002-moon-vanished",
+    "title": "If the Moon vanished tonight",
+    "caption": "If the Moon vanished, the first thing you'd notice wouldn't be the sky. It would be the sea: tides about a third as high. Then darker nights, lost turtle hatchlings, and over hundreds of thousands of years, a wobbling tilt and wild seasons.\n\nThe twist: the Moon really is leaving. Lasers bounced off mirrors astronauts left there show it drifting about 3.8 cm further away every year.\n\nWhat would you miss most?\n\nSources: AIP Inside Science; Popular Science (NASA JPL's Matt Siegler); Astronomy.com; Space.com / The Conversation.\n\n#moon #space #science #astronomy #whatif",
+    "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope (CC BY 4.0). Moon: NASA SVS.",
+    "variants": [
+      "A"
+    ],
+    "cover_s": 0.6,
+    "voice": "indextts2_deep",
+    "method": "remotion-3d",
+    "topic": "Space",
+    "ai_label": true,
+    "style_family": "cinematic-3d",
+    "idea": 2,
+    "ig_audio": true,
+    "loop": true,
+    "audio_id": "1211414204067053",
+    "audio_title": "Drift Away (Instrumental)",
+    "audio_artist": "Giulio Cercato",
+    "audio_lufs": -15.3,
+    "yt_credits": "Music: Mining by Moonlight by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Moon: NASA SVS.",
+    "first_comment": "What would you notice first? \ud83d\udc47"
   }
 ]
