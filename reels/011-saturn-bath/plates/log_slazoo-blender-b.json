@@ -1,0 +1,36 @@
+{
+ "setup_s": 47,
+ "jobs": [
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S08a",
+    "out/frames"
+   ],
+   "ok": true,
+   "seconds": 972,
+   "tail": ""
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S08b",
+    "out/frames"
+   ],
+   "ok": true,
+   "seconds": 933,
+   "tail": ""
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S10a",
+    "out/frames"
+   ],
+   "ok": true,
+   "seconds": 1021,
+   "tail": ""
+  }
+ ],
+ "total_s": 3023
+}
