@@ -7,3 +7,5 @@ for w in "$d"/voice*.wav; do
   ffmpeg -v error -y -i "$w" -af "$(cat voice/polish.txt)" "$dst/$(basename "$w")"
 done
 cp "$d"/words*.json "$dst/"
+# Method 3 (Blender) reels: the rendered picture plates
+if [ -d "$d/plates" ]; then mkdir -p "$dst/plates" && cp "$d"/plates/*.mp4 "$dst/plates/" 2>/dev/null || true; fi
