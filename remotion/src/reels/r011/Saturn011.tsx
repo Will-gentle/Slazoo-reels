@@ -79,9 +79,9 @@ export const Saturn011: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 					<Readout value="96%" label="HYDROGEN" at={14.1} until={15.6} top={330} />
 					<Readout value="0.69" label="SATURN · g/cm³" at={17.55} until={18.95} top={330} />
 					<Callout text="0.69 g/cm³" x={760} y={760} at={19.1} until={22.55} />
-					<Callout text="WATER 1.00" x={300} y={900} at={21.55} until={22.55} />
+					<Callout text="WATER 1.00" x={300} y={900} at={21.55} until={22.55} dx={150} dy={-170} />
 					<Waterline y={1010} at={23.2} until={28.4} above={26.4} below={23.6} />
-					<Callout text="BATH WATER" x={300} y={980} at={35.0} until={36.75} />
+					<Callout text="BATH WATER" x={300} y={980} at={35.0} until={36.75} dx={150} dy={-170} />
 					<Callout text="SATURN" x={800} y={860} at={36.4} until={36.75} />
 					<Readout value="> SATURN" label="WEIGHT OF THE WATER" at={44.2} until={45.55} top={330} />
 				</>
