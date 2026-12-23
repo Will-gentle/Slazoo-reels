@@ -18,12 +18,11 @@
   "Made of neutron star",
   "1 billion tonnes",
   "20 km across",
-  "2 Suns in a city",
+  "The size of a city",
+  "Up to 2 Suns",
   "1,000 hydrogen bombs",
-  "43,000 spins a minute",
-  "2x your blender",
   "The twist",
-  "A billion of them"
+  "Maybe a billion"
  ],
  "cover_s": 0.6,
  "caption": "NASA: one sugar cube of neutron star material would weigh about 1 billion tonnes on Earth, as much as a mountain. The whole star is only about 20 km across but holds up to two Suns of mass. The fastest known, PSR J1748-2446ad, spins about 43,000 times a minute.\n\nAnd there may be a billion neutron stars in the Milky Way.\n\nWhat would you do with a billion-tonne sugar cube?\n\nSources: NASA Science; NASA Imagine the Universe; Space.com.\n\n#neutronstar #space #science #astronomy #physics",
@@ -57,5 +56,12 @@
  "audio_artist": "Ross Lara",
  "audio_link": "https://www.instagram.com/reels/audio/1866485437031985/",
  "audio_lufs": -13.3,
- "audio_note": "From find-audio 23 Dec (query 'space ambient instrumental'): sung_words 0, -13.3 LUFS; chosen by mood and measurements, not listened to. Alternatives: Mesmer (Austin Woodward, Adam Griffith, 244026519601076), Evidence (Dhruv Goel, 275476500527361)."
+ "audio_note": "From find-audio 23 Dec (query 'space ambient instrumental'): sung_words 0, -13.3 LUFS; chosen by mood and measurements, not listened to. Alternatives: Mesmer (Austin Woodward, Adam Griffith, 244026519601076), Evidence (Dhruv Goel, 275476500527361).",
+ "hero_seconds": [
+  0.6,
+  10.0,
+  18.7,
+  33.3
+ ],
+ "critic_note": "Critic 5.8 on hero frames (1 round); cheap fixes applied, shipped under William's 19 Dec rule."
 }

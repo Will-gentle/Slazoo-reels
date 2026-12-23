@@ -18,7 +18,6 @@ import {type Word} from '../../lib/timing';
 import {snapAll} from '../../lib/beats';
 import {voiceFile, type ReelProps} from '../../lib/reel';
 import {camPath, clamp01, kicks, smoother, type CamKey} from '../../lib/motion';
-import {YELLOW} from '../../lib/ui';
 import {Cam} from '../../three/camera';
 import {HdrLight, KeyLight} from '../../three/assets';
 import {usePBR} from '../../three/pbr';
@@ -86,7 +85,7 @@ const SugarCube: React.FC<{glow: number; sink: number; t: number}> = ({glow, sin
 		<group position={[0, CUBE / 2 - sink, 0]} rotation={[0, 0.5, 0]}>
 			<mesh geometry={geo} castShadow receiveShadow>
 				<meshPhysicalMaterial color="#d9d5cd" roughness={0.72} bumpMap={bump} bumpScale={1.2}
-					emissive={[0.55, 0.75, 1.6] as unknown as THREE.Color} emissiveIntensity={glow * 0.75 * flick} />
+					emissive={[0.55, 0.75, 1.6] as unknown as THREE.Color} emissiveIntensity={glow * 0.4 * flick} />
 			</mesh>
 			{/* loose grains around it */}
 			{new Array(26).fill(0).map((_, i) => (
@@ -151,7 +150,7 @@ const Kitchen: React.FC<{t: number; glow?: number; sink?: number; crack?: number
 			</mesh>
 			<Cracks p={crack} />
 			<SugarCube glow={glow} sink={sink} t={t} />
-			{glow > 0.01 && <pointLight position={[0, 0.45, 0]} color="#9cc4ff" intensity={6 * glow} distance={4} decay={2} />}
+			{glow > 0.01 && <pointLight position={[0, 0.9, 0.3]} color="#9cc4ff" intensity={1.8 * glow} distance={4} decay={2} />}
 		</>
 	);
 };
@@ -160,7 +159,7 @@ const Kitchen: React.FC<{t: number; glow?: number; sink?: number; crack?: number
 
 const NS_R = 1;
 /** hot blue-white surface with moving hotspots, bright rim */
-const NeutronStar: React.FC<{t: number; position?: number[]; r?: number; spin?: number; bright?: number}> = ({t, position = [0, 0, 0], r = NS_R, spin = 0, bright = 1}) => {
+const NeutronStar: React.FC<{t: number; position?: number[]; r?: number; spin?: number; bright?: number; lines?: number}> = ({t, position = [0, 0, 0], r = NS_R, spin = 0, bright = 1, lines = 0.35}) => {
 	const mat = useMemo(
 		() =>
 			new THREE.ShaderMaterial({
@@ -186,13 +185,13 @@ const NeutronStar: React.FC<{t: number; position?: number[]; r?: number; spin?: 
 			<mesh material={mat}>
 				<sphereGeometry args={[1, 96, 64]} />
 			</mesh>
-			<FieldLines t={t} />
+			<FieldLines t={t} o={lines} />
 		</group>
 	);
 };
 
 /** dipole field lines r = L sin^2(theta), in several planes around the magnetic axis */
-const FieldLines: React.FC<{t: number}> = ({t}) => {
+const FieldLines: React.FC<{t: number; o?: number}> = ({t, o = 0.35}) => {
 	const tubes = useMemo(() => {
 		const out: THREE.TubeGeometry[] = [];
 		for (const L of [2.0, 3.0, 4.4]) {
@@ -214,7 +213,7 @@ const FieldLines: React.FC<{t: number}> = ({t}) => {
 		<group rotation={[0, t * 0.1, 0]}>
 			{tubes.map((g, i) => (
 				<mesh key={i} geometry={g}>
-					<meshBasicMaterial color={[0.35, 0.6, 1.6] as unknown as THREE.Color} toneMapped={false} transparent opacity={0.35} blending={THREE.AdditiveBlending} depthWrite={false} />
+					<meshBasicMaterial color={[0.35, 0.6, 1.6] as unknown as THREE.Color} toneMapped={false} transparent opacity={o} blending={THREE.AdditiveBlending} depthWrite={false} />
 				</mesh>
 			))}
 		</group>
@@ -222,17 +221,33 @@ const FieldLines: React.FC<{t: number}> = ({t}) => {
 };
 
 /** two pulsar beams along the magnetic axis */
-const Beams: React.FC<{o: number}> = ({o}) =>
-	o <= 0.002 ? null : (
+const useBeamTex = () =>
+	useMemo(() => {
+		const c = document.createElement('canvas');
+		c.width = 4;
+		c.height = 256;
+		const x = c.getContext('2d')!;
+		const g = x.createLinearGradient(0, 0, 0, 256);
+		g.addColorStop(0, 'rgba(0,0,0,1)');
+		g.addColorStop(0.55, 'rgba(90,90,90,1)');
+		g.addColorStop(1, 'rgba(255,255,255,1)');
+		x.fillStyle = g;
+		x.fillRect(0, 0, 4, 256);
+		return new THREE.CanvasTexture(c);
+	}, []);
+const Beams: React.FC<{o: number}> = ({o}) => {
+	const grad = useBeamTex();
+	return o <= 0.002 ? null : (
 		<group>
 			{[1, -1].map((s) => (
 				<mesh key={s} position={[0, s * 6, 0]} rotation={[s > 0 ? Math.PI : 0, 0, 0]}>
 					<coneGeometry args={[1.1, 10, 48, 1, true]} />
-					<meshBasicMaterial color={[0.6, 0.8, 2.2] as unknown as THREE.Color} toneMapped={false} transparent opacity={0.22 * o} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} />
+					<meshBasicMaterial color={[0.6, 0.8, 2.2] as unknown as THREE.Color} alphaMap={grad} toneMapped={false} transparent opacity={0.35 * o} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} />
 				</mesh>
 			))}
 		</group>
 	);
+};
 
 const useHaloTex = () =>
 	useMemo(() => {
@@ -272,7 +287,7 @@ const Space: React.FC<{t: number; children?: React.ReactNode}> = ({t, children})
 const Pulsar: React.FC<{t: number; rate?: number; beams?: number; bright?: number}> = ({t, rate = 0.3, beams = 0, bright = 1}) => (
 	<group>
 		<group rotation={[0, t * rate, 0.42]}>
-			<NeutronStar t={t} bright={bright} />
+			<NeutronStar t={t} bright={bright} lines={0.35 - 0.2 * beams} />
 			<Beams o={beams} />
 		</group>
 		<Halo size={5} o={0.5 * bright} />
@@ -405,7 +420,7 @@ const K_HOOK = move([2.3, 1.2, 3.3], [2.0, 1.05, 2.9], [0, 0.3, 0], [0, 0.3, 0],
 const K_CAN = move([0.6, 0.42, 2.5], [0.5, 0.38, 2.2], [0, 0.15, 0], [0, 0.12, 0], 40, 1.4, 0.04);
 const K_GLOW = move([1.4, 1.9, 2.4], [1.1, 1.5, 2.0], [0, 0.15, 0], [0, 0.15, 0], 38, 2.6, -0.03);
 const S_STAR = move([0, 0.5, 9], [0.4, 0.4, 7.6], [0, 0, 0], [0, 0, 0], 40, 2.6);
-const S_CITY = move([44, 24, 62], [40, 22, 56], [0, 7, 0], [0, 7, 0], 42, 2.8);
+const S_CITY = move([56, 22, 78], [51, 20, 71], [0, 11, 0], [0, 11, 0], 42, 2.8);
 const S_SUNS = move([0, 2, 30], [0, 1.5, 24], [0, 0, 0], [0, 0, 0], 42, 3.0);
 const S_MALLOW = move([3.5, 1.5, 6.5], [3.0, 1.2, 5.5], [0, 0.6, 0], [0, 0.3, 0], 40, 2.0, 0.04);
 const S_SPIN = move([0, 1.2, 14], [0.5, 0.8, 12], [0, 0, 0], [0, 0, 0], 44, 2.6);
@@ -444,7 +459,7 @@ export const Sugar009: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 		// the whole star: 20 km across
 		{start: aWhole, end: aCity, render: (lt) => (<><Preload /><Space t={t}><Pulsar t={t} /></Space><View t={lt} keys={S_STAR} /></>)},
 		// a city you could walk across: the star over a city of the same width
-		{start: aCity, end: aCrams, render: (lt) => (<><Preload /><Space t={t}><City t={t} /><group position={[0, 13, 0]} scale={10}><Pulsar t={t} bright={0.9} /></group><pointLight position={[0, 9, 0]} color="#9cc4ff" intensity={140} distance={60} decay={1.5} /></Space><View t={lt} keys={S_CITY} /></>)},
+		{start: aCity, end: aCrams, render: (lt) => (<><Preload /><Space t={t}><City t={t} /><group position={[0, 24, 0]} scale={10}><Pulsar t={t} bright={0.9} /></group><pointLight position={[0, 9, 0]} color="#9cc4ff" intensity={140} distance={60} decay={1.5} /></Space><View t={lt} keys={S_CITY} /></>)},
 		// two Suns crammed in: two Suns shrink into the star
 		{start: aCrams, end: aMallow, render: (lt, d) => {
 			const p = smoother(clamp01(lt / d));
@@ -496,7 +511,7 @@ export const Sugar009: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, b
 					<div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(4,4,6,0.5) 0%, rgba(4,4,6,0.22) 22%, rgba(4,4,6,0) 38%)'}} />
 					<Title kicker="WHAT IF" text="A sugar cube = a mountain?" at={0} until={aCan} size={108} />
 					<Title kicker="IT CAN" text="Made of neutron star" at={aMake + 0.05} until={aNasa} size={108} />
-					<Readout label="ONE SUGAR CUBE (NASA)" value="1 BILLION TONNES" at={aNasa + 0.3} until={aWhole} color={YELLOW} top={250} />
+					<Title kicker="ONE SUGAR CUBE (NASA)" text="1 billion tonnes" at={aNasa + 0.3} until={aWhole} size={112} />
 					<Readout label="THE WHOLE STAR" value="20 KM ACROSS" at={aWhole + 0.2} until={aCity} color="#9cc4ff" top={250} />
 					<Title kicker="ABOUT 4 HOURS ON FOOT" text="The size of a city" at={aCity + 0.05} until={aCrams} size={108} />
 					<Title kicker="INSIDE THAT CITY" text="Up to 2 Suns" at={aCrams + 0.05} until={aMallow} size={124} />
