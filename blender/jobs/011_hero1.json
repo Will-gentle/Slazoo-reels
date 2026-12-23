@@ -1,0 +1,3 @@
+{"kernel": "slazoo-blender", "blender": "5.3",
+ "jobs": [{"script": "r011/hero_bath.py", "args": ["out/hero_bath.jpg"]},
+          {"script": "r011/hero_space.py", "args": ["out/hero_space.jpg"]}]}
