@@ -21,6 +21,7 @@ import {Deck017} from './reels/r017/Deck017';
 import {Nose022} from './reels/r022/Nose022';
 import {Earth057} from './reels/r057/Earth057';
 import {Spin003} from './reels/r003/Spin003';
+import {Moon002} from './reels/r002/Moon002';
 import {Hole034} from './reels/r034/Hole034';
 import {Bear047} from './reels/r047/Bear047';
 import {Beam029} from './reels/r029/Beam029';
@@ -64,6 +65,9 @@ export const RemotionRoot: React.FC = () => (
 		calculateMetadata={reelMetadata} />
 	<Composition id="Hole034" component={Hole034} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '034-black-hole', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_crossing_the_chasm.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata} />
+	<Composition id="Moon002" component={Moon002} width={1080} height={1920} fps={30} durationInFrames={300}
+		defaultProps={{reel: '002-moon-vanished', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_mining_by_moonlight.mp3'} as ReelProps}
 		calculateMetadata={reelMetadata} />
 	<Composition id="Spin003" component={Spin003} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '003-earth-stops', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_crossing_the_chasm.mp3'} as ReelProps}

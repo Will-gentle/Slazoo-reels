@@ -16,15 +16,15 @@
  "titles": [
   "What if the Moon vanished?",
   "Not the sky",
-  "Tides: a third",
-  "Stranded",
+  "Next high tide",
+  "A third as high",
+  "Left stranded",
   "Night goes black",
-  "1,000x brighter than Venus",
   "Lost turtles",
-  "Tilt swings wildly",
+  "Tilt swings",
   "The twist",
   "Already leaving",
-  "~4 cm a year"
+  "Mirrors on the Moon"
  ],
  "cover_s": 0.6,
  "caption": "If the Moon vanished, the first thing you'd notice wouldn't be the sky. It would be the sea: tides about a third as high. Then darker nights, lost turtle hatchlings, and over hundreds of thousands of years, a wobbling tilt and wild seasons.\n\nThe twist: the Moon really is leaving. Lasers bounced off mirrors astronauts left there show it drifting about 3.8 cm further away every year.\n\nWhat would you miss most?\n\nSources: AIP Inside Science; Popular Science (NASA JPL's Matt Siegler); Astronomy.com; Space.com / The Conversation.\n\n#moon #space #science #astronomy #whatif",
@@ -52,5 +52,18 @@
   "parent": "034 black hole and 003 Earth stops (top two final/provisional totals among 3D what-ifs)",
   "deliberate_change": "format: timeline what-if with a running time counter (research gene, timeline variant), instead of 003's single-moment what-if",
   "research_gene": "timeline what-if with Counter clock + landmark labels"
- }
+ },
+ "audio_id": "1211414204067053",
+ "audio_title": "Drift Away (Instrumental)",
+ "audio_artist": "Giulio Cercato",
+ "audio_link": "https://www.instagram.com/reels/audio/1211414204067053/",
+ "audio_lufs": -15.3,
+ "audio_note": "From find-audio 23 Dec (query 'moonlight ambient'): sung_words 0, -15.3 LUFS; chosen by title/mood and measurements, not listened to. Alternatives: Nostalgic Piano Reverie (Daria Novo, 954265876232572), Understory (Ross Lara, 1866485437031985).",
+ "hero_seconds": [
+  0.6,
+  14.0,
+  26.3,
+  44.7
+ ],
+ "critic_note": "Critic 5.0 then 4.8 on hero frames (2 rounds); cheap fixes applied, shipped under William's 19 Dec rule (critic is a guide)."
 }
