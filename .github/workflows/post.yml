@@ -6,6 +6,10 @@ on:
         description: post hook A straight to the grid (no 24 h trial)
         required: false
         default: '0'
+      force:
+        description: post even if a reel went out in the last 16 h (only when William asks)
+        required: false
+        default: '0'
   schedule:
     # 5 slots a day (UTC): 08:07, 11:37, 15:07, 18:37, 21:07
     # one reel a day (William, 14 Dec 2026)
@@ -31,6 +35,7 @@ jobs:
           TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
           TT_MODE: ${{ vars.TT_MODE }}
           DIRECT: ${{ inputs.direct || '0' }}
+          FORCE: ${{ inputs.force || '0' }}
       - run: |
           git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
           git add queue

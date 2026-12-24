@@ -142,6 +142,9 @@ def main():
     # posted that day's reel: on 23 Dec 2026 that posted 002 four hours after 047. So skip if anything went out recently.
     gap = float(os.environ.get("MIN_GAP_HOURS", "16"))
     recent = [p for p in posted if p.get("posted_at") and (now() - datetime.datetime.fromisoformat(p["posted_at"].rstrip("Z"))).total_seconds() / 3600 < gap]
+    # Also at most one new reel per UTC day: a reel posted by hand early in the day means the 18:37 slot skips
+    # (William, 24 Dec 2026, asked for 002 at ~01:00 UTC; without this the 18:37 run would post 009 the same day).
+    recent += [p for p in posted if p.get("posted_at", "").startswith(now().date().isoformat()) and p not in recent]
     if recent and os.environ.get("FORCE") != "1":
         print(f"Already posted {recent[-1]['reel']} at {recent[-1]['posted_at']} (under {gap:.0f} h ago). One reel a day: nothing new posted."); return
     # 2) next approved reel not yet posted
