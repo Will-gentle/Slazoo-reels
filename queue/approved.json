@@ -400,5 +400,29 @@
     "audio_lufs": -15.3,
     "yt_credits": "Music: Mining by Moonlight by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Moon: NASA SVS.",
     "first_comment": "What would you notice first? \ud83d\udc47"
+  },
+  {
+    "reel": "009-neutron-sugar",
+    "title": "A sugar cube that weighs a mountain",
+    "caption": "NASA: one sugar cube of neutron star material would weigh about 1 billion tonnes on Earth, as much as a mountain. The whole star is only about 20 km across but holds up to two Suns of mass. The fastest known, PSR J1748-2446ad, spins about 43,000 times a minute.\n\nAnd there may be a billion neutron stars in the Milky Way.\n\nWhat would you do with a billion-tonne sugar cube?\n\nSources: NASA Science; NASA Imagine the Universe; Space.com.\n\n#neutronstar #space #science #astronomy #physics",
+    "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Facts: NASA.",
+    "variants": [
+      "A"
+    ],
+    "cover_s": 0.6,
+    "voice": "indextts2_deep",
+    "method": "remotion-3d",
+    "topic": "Space",
+    "ai_label": true,
+    "style_family": "cinematic-3d",
+    "idea": 9,
+    "ig_audio": true,
+    "loop": true,
+    "audio_id": "1866485437031985",
+    "audio_title": "Understory",
+    "audio_artist": "Ross Lara",
+    "audio_lufs": -13.3,
+    "yt_credits": "Music: Echoes of Time v2 by Kevin MacLeod (incompetech.com), CC BY 4.0. Facts: NASA.",
+    "first_comment": "Did you know these existed? \ud83d\udc47"
   }
 ]
