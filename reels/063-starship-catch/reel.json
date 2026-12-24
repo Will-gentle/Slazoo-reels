@@ -1,0 +1,57 @@
+{
+ "title": "Catching a skyscraper with chopsticks",
+ "idea": 63,
+ "topic": "Space",
+ "method": "remotion-3d",
+ "style_family": "cinematic-3d",
+ "voice": "indextts2_deep",
+ "voice_gender": "male",
+ "comp": "Catch063",
+ "music": "assets/music_crossing_the_chasm.mp3",
+ "ig_audio": true,
+ "loop": true,
+ "hooks": {
+  "A": "Could you catch a falling 20-storey skyscraper with chopsticks?"
+ },
+ "spoken_hooks": {
+  "A": "Could you catch a falling 20-storey skyscraper with chopsticks?"
+ },
+ "titles": [
+  "A skyscraper. Chopsticks.",
+  "Did it twice",
+  "72 m booster",
+  "Caught in mid-air",
+  "52 m ship",
+  "8 km a second",
+  "1,400 °C",
+  "22.5 hours later",
+  "Same tower",
+  "Both fly again"
+ ],
+ "cover_s": 0.6,
+ "caption": "On 21 Dec 2026, Starship Flight 16: the tower's \"chopstick\" arms caught the 72 m Super Heavy booster minutes after launch, then caught the 52 m ship 22½ hours later, back from orbit after re-entry heat of up to 1,425 °C. The first time both halves were caught, on the same tower they launched from. Musk: \"Both ship and booster are in good shape and will be reflown.\"\n\nWould you have stood under the tower? 👇\n\nSources: Universe Today (22 Dec 2026), SpaceX webcast, NASA (orbital speed), USGS (lava).\n\n#spacex #starship #rocket #space #engineering",
+ "first_comment": "Would you stand under the tower for the catch? 👇",
+ "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope, CC BY 4.0. Facts: Universe Today, NASA, USGS.",
+ "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Facts: Universe Today, NASA, USGS.",
+ "ai_label": true,
+ "long_beats_split": true,
+ "render_concurrency": 2,
+ "render_timeout_ms": 600000,
+ "evolution": "exploit",
+ "genes": {
+  "topic_type": "space / engineering news",
+  "format": "news reaction (fast reaction reel) told as a what-if",
+  "hook_style": "'Could you' question with 'you', a number and a picturable absurd image (skyscraper + chopsticks), scenario visible in frame 1",
+  "ending": "premise-flip twist (same tower, both fly again) + loop back to the hook",
+  "loop": true,
+  "first_comment": true,
+  "voice": "indextts2_deep (voice 17)",
+  "length_target_s": 40,
+  "visual_style": "cinematic-3d: stainless rocket and lattice tower at dusk on the coast, re-entry plasma over Earth",
+  "posting_time": "18:37 UTC slot",
+  "music": "Instagram instrumental via find-audio",
+  "parent": "034 black hole / 003 Earth stops (voice 17, loop, space, cinematic-3d)",
+  "deliberate_change": "format: first news reaction reel (real event 2-3 days old) instead of a timeless what-if",
+  "research_gene": "running Counter (speed, then hours since launch) with landmark labels"
+ }
+}

@@ -543,6 +543,17 @@
    "round": 3,
    "status": "approved",
    "reel": null
+  },
+  {
+   "id": 63,
+   "hook": "Could you catch a falling 20-storey skyscraper with chopsticks? (Starship double catch, Flight 16, 21-22 Dec 2026)",
+   "format": "News reaction",
+   "topic": "Space, engineering",
+   "fact_check": "Universe Today 22 Dec 2026; NASA orbital speed",
+   "round": "reaction",
+   "status": "in_production",
+   "reel": "063-starship-catch",
+   "approved": "William in chat, 24 Dec 2026 (fast reaction pitch)"
   }
  ],
  "style_rule": "William, 11 Dec 2026: families give contrast for testing, never at the cost of the professional finish. Every family keeps the Sun-v2 house style: same typography (mono kicker, masked titles, HUD readouts), same captions, grade, grain/vignette, light leaks, word-anchored cuts, moving camera and end card. Only the world/look of the shots changes, and only as much as needed to tell styles apart.",
