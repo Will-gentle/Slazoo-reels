@@ -22,7 +22,7 @@ T = {  # shot start/end seconds on the reel timeline (words.json after tightenin
 F = lambda s: int(round(s * FPS))
 def rng(k):
     a, b = T[k]; return F(a), F(b) + 1
-SHELL = (0.66, -0.3, 0.0)
+SHELL = (0.74, -0.42, 0.0)
 OCTO = (0.0, 0.0, 0.0)
 
 
@@ -60,7 +60,7 @@ def build(sc, preview, snow_center=(0.0, 0.0, 0.8), snow_size=(4.0, 4.0, 1.8), g
     if kelp: env.kelp()
     env.marine_snow(center=snow_center, size=snow_size, count=2600 if not preview else 900)
     mats = dict(skin=env.skin_material(), sucker=env.sucker_material(), cords=env.neural_material("cords"),
-                ring=env.neural_material("ring", (0.45, 1.0, 0.8)), brain=env.brain_material(), eye=env.eye_material())
+                ring=env.neural_material("ring", (1.0, 0.72, 0.25)), brain=env.brain_material(), eye=env.eye_material())
     o = octo.Octopus(mats["skin"], mats["sucker"], mats["cords"], mats["brain"], mats["eye"], loc=OCTO)
     o.ring.data.materials.clear(); o.ring.data.materials.append(mats["ring"])
     env.compositor(sc, fog=(0.03, 0.22, 0.26) if FAST else None)
@@ -123,22 +123,21 @@ def S01(sc, a, b, preview):
 
 
 def S02(sc, a, b, preview):
-    o, m = build(sc, preview, snow_center=(0.6, -0.9, 0.5), snow_size=(2.5, 2.5, 1.2))
-    cam = lib.camera(sc, lens=26, fstop=2.4, focus=0.6)
-    lib.key_cam_path(cam, a, b + 2, (0.72, -0.62, 0.09), (0.62, -0.52, 0.11), (-0.05, 0.05, 0.26), (-0.05, 0.05, 0.24), roll0=math.radians(-4), roll1=math.radians(2))
-    focus_keys(cam, [(a, 0.35), (a + 18, 0.35), (b, 0.82)])   # rack from a rising arm tip to the eye
+    o, m = build(sc, preview, snow_center=(0.7, -0.9, 0.5), snow_size=(2.5, 2.5, 1.2))
+    cam = lib.camera(sc, lens=35, fstop=3.2, focus=0.95)
+    lib.key_cam_path(cam, a, b + 2, (0.78, -0.62, 0.22), (0.68, -0.55, 0.24), (0.0, 0.0, 0.17), (0.0, 0.02, 0.2), roll0=math.radians(-3), roll1=math.radians(1))
     def pose(p, f):
         idle(p, f, 0.8)
         for i in range(8):
-            p.lift[i] = 0.9 * ramp(f, a + i * 3, a + i * 3 + 30) * (0.6 + 0.4 * math.sin(i * 2.1))
-        p.curl = 1.0 - 0.4 * ramp(f, a, b)
+            p.lift[i] = 0.75 * ramp(f, a + i * 2, a + i * 2 + 28) * (0.55 + 0.45 * math.sin(i * 2.1 + 0.6))
+        p.curl = 1.0 + 0.3 * ramp(f, a, b)
     drive(o, pose)
 
 
 def S03(sc, a, b, preview):
     o, m = build(sc, preview, snow_center=(0.5, -0.4, 0.4), snow_size=(1.6, 1.6, 0.9), grass=900)
-    cam = lib.camera(sc, lens=50, fstop=4.0, focus=0.95)
-    lib.key_cam_path(cam, a, b + 2, (0.82, -0.5, 0.36), (0.7, -0.43, 0.33), (-0.04, 0.0, 0.17), (-0.04, 0.0, 0.17))
+    cam = lib.camera(sc, lens=50, fstop=4.5, focus=1.05)
+    lib.key_cam_path(cam, a, b + 2, (0.95, -0.55, 0.34), (0.82, -0.47, 0.31), (-0.03, 0.0, 0.18), (-0.02, 0.0, 0.17))
     x0 = F(4.42)   # "brain"
     dim([(a, 1.0), (x0, 1.0), (x0 + 16, 0.18)])
     for mm in (m["skin"], m["sucker"]): key(mm, "xray", [(a, 0.0), (x0, 0.0), (x0 + 16, 0.92)])
@@ -193,65 +192,80 @@ def S06(sc, a, b, preview):
 
 
 def S07(sc, a, b, preview):
-    """Macro tracking along the suckers of a raised, curling arm."""
-    o, m = build(sc, preview, snow_center=(0.7, -0.6, 0.3), snow_size=(1.5, 1.5, 0.8), grass=900)
+    """Macro over a coiled arm tip: on the curl the two sucker rows face up at the camera; it tracks along them."""
+    o, m = build(sc, preview, snow_center=(0.7, -0.6, 0.4), snow_size=(1.5, 1.5, 0.8), grass=900)
     def pose(p, f):
-        idle(p, f, 0.5); p.lift[:] = 0.0
-        p.lift[7] = 1.25; p.curl = 1.15
+        idle(p, f, 0.2); p.lift[:] = 0.0
+        p.lift[7] = 0.35; p.curl = 1.55
     drive(o, pose)
     s0, p0, _ = octo.centreline(o.pose, 7)
-    tgt0, tgt1 = p0[35], p0[85]
-    side = np.array([0.18, -0.2, -0.02])
-    cam = lib.camera(sc, lens=60, fstop=2.2, focus=0.28)
-    lib.key_cam_path(cam, a, b + 2, tuple(tgt0 + side), tuple(tgt1 + side), tuple(tgt0), tuple(tgt1))
+    t, n, bn = octo.frames(p0)
+    k0, k1 = 92, 106    # on the coiled tip the oral side (n) faces out and up
+    cam = lib.camera(sc, lens=50, fstop=4.0, focus=0.16)
+    off = lambda k: p0[k] + n[k] * 0.15 + np.array([0, 0, 0.03]) - t[k] * 0.03
+    lib.key_cam_path(cam, a, b + 2, tuple(off(k0)), tuple(off(k1)), tuple(p0[k0]), tuple(p0[min(k1, 108)]))
 
 
 def S08(sc, a, b, preview):
-    """An arm tip touches the shell; the suckers in contact flash warm ('taste')."""
-    o, m = build(sc, preview, snow_center=(0.7, -0.6, 0.25), snow_size=(1.2, 1.2, 0.6), grass=900)
-    cam = lib.camera(sc, lens=70, fstop=2.4, focus=0.42)
+    """An arm tip reaches the shell; only the suckers touching it light up ('taste')."""
+    o, m = build(sc, preview, snow_center=(0.75, -0.6, 0.25), snow_size=(1.2, 1.2, 0.6), grass=900)
     sx, sy, _ = SHELL
-    lib.key_cam_path(cam, a, b + 2, (sx + 0.22, sy - 0.32, 0.12), (sx + 0.16, sy - 0.26, 0.1), (sx - 0.04, sy, 0.03), (sx - 0.03, sy, 0.03))
+    cam = lib.camera(sc, lens=55, fstop=3.2, focus=0.42)
+    lib.key_cam_path(cam, a, b + 2, (sx + 0.22, sy - 0.33, 0.14), (sx + 0.17, sy - 0.27, 0.12), (sx - 0.05, sy + 0.02, 0.03), (sx - 0.04, sy + 0.02, 0.03))
     t0 = F(18.3)   # "touches"
-    key(m["sucker"], "taste", [(a, 0.0), (t0, 0.0), (t0 + 6, 1.0), (t0 + 30, 0.35), (b, 0.25)])
+    key(m["sucker"], "taste", [(a, 0.0), (t0 - 2, 0.0), (t0 + 4, 1.0), (t0 + 30, 0.55), (b, 0.45)])
     def pose(p, f):
-        idle(p, f, 0.35)
+        idle(p, f, 0.3)
         p.reach_arm = 0; p.reach_target = (sx, sy, 0.03)
-        p.reach_bend = 0.7 + 0.35 * ramp(f, a, t0); p.reach_grab = 0.0
+        p.reach_bend = 0.85 + 0.25 * ramp(f, a, t0); p.reach_grab = 0.35 * ramp(f, t0, b)
+        p.touch = (sx, sy, 0.02); p.touch_r = 0.09
     drive(o, pose)
 
 
+def _reach_cam(o):
+    """Camera perpendicular to arm 0's line to the shell, so the travelling bend reads in profile."""
+    th = (0.5) * 2 * math.pi / 8
+    base = np.array([octo.BASE_RING * math.cos(th), octo.BASE_RING * math.sin(th), 0.0])
+    tgt = np.array(SHELL)
+    mid = (base + tgt) / 2; d = tgt - base; d /= np.linalg.norm(d)
+    side = np.array([-d[1], d[0], 0.0])
+    if side[1] > 0: side = -side            # look from the -y side (where the light falls)
+    return mid, side, d
+
+
 def S09(sc, a, b, preview):
-    """Wide: the octopus and its shell; the head goes half see-through, the brain stays dim; the reach begins."""
-    o, m = build(sc, preview, snow_center=(0.6, -1.4, 0.6), snow_size=(3, 3, 1.4))
-    cam = lib.camera(sc, lens=34, fstop=4.5, focus=1.5)
-    lib.key_cam_path(cam, a, b + 2, (1.25, -1.35, 0.42), (1.1, -1.2, 0.38), (0.25, -0.1, 0.12), (0.3, -0.12, 0.1))
-    for mm in (m["skin"],): key(mm, "xray", [(a, 0.0), (a + 15, 0.55)])
-    dim([(a, 1.0), (a + 15, 0.55)])
-    key(m["brain"], "glow", [(a, 0.0), (a + 15, 0.45), (b - 12, 0.45), (b, 0.08)])
+    """The octopus eyes the shell; the reach begins (a bend forms at the base of the arm)."""
+    o, m = build(sc, preview, snow_center=(0.6, -1.0, 0.5), snow_size=(2.5, 2.5, 1.2))
+    mid, side, d = _reach_cam(o)
+    sh = np.array(SHELL)
+    # over the octopus's shoulder toward the shell: head soft in the foreground, shell sharp beyond
+    cam = lib.camera(sc, lens=34, fstop=4.0, focus=1.6)
+    c0 = -d * 0.7 + side * 0.55 + np.array([0, 0, 0.5]); c1 = -d * 0.62 + side * 0.5 + np.array([0, 0, 0.46])
+    lib.key_cam_path(cam, a, b + 2, tuple(c0), tuple(c1), tuple(sh + np.array([0, 0, 0.02])), tuple(sh + np.array([0, 0, 0.03])))
     sx, sy, _ = SHELL
     def pose(p, f):
-        idle(p, f, 0.6)
+        idle(p, f, 0.5)
         p.reach_arm = 0; p.reach_target = (sx, sy, 0.03)
-        p.reach_bend = 0.3 * ramp(f, a + 15, b + 2)
+        p.reach_bend = 0.28 * ramp(f, a + 10, b + 2)
     drive(o, pose)
 
 
 def S10(sc, a, b, preview):
-    """Side view of the reach: a bend travels from base to tip, the arm unrolls and wraps the shell (Sumbre 2001)."""
+    """Side view of the reach: a bend travels from base to tip, unrolling the arm onto the shell (Sumbre 2001)."""
     o, m = build(sc, preview, snow_center=(0.4, -1.0, 0.4), snow_size=(2.2, 2.2, 1.0))
+    mid, side, d = _reach_cam(o)
+    sh = np.array(SHELL)
+    # from just beyond the shell, looking back: the arm unrolls toward the lens and lands on the shell in the foreground
+    cam = lib.camera(sc, lens=30, fstop=4.0, focus=0.5)
+    c0 = sh + d * 0.42 + side * 0.18 + np.array([0, 0, 0.2]); c1 = sh + d * 0.36 + side * 0.15 + np.array([0, 0, 0.16])
+    lib.key_cam_path(cam, a, b + 2, tuple(c0), tuple(c1), tuple(sh - d * 0.35 + np.array([0, 0, 0.08])), tuple(sh - d * 0.2 + np.array([0, 0, 0.03])))
+    focus_keys(cam, [(a, 0.85), (b + 2, 0.48)])
     sx, sy, _ = SHELL
-    cam = lib.camera(sc, lens=40, fstop=3.5, focus=0.95)
-    lib.key_cam_path(cam, a, b + 2, (0.55, -1.05, 0.2), (0.48, -0.95, 0.18), (0.38, -0.15, 0.1), (0.5, -0.25, 0.06))
-    for mm in (m["skin"],): key(mm, "xray", [(a, 0.5)])
-    dim([(a, 0.55)])
-    key(m["cords"], "glow", [(a, 0.6)]); key(m["cords"], "phase", [(a, 0.0), (b + 2, -3.5)])
-    key(m["brain"], "glow", [(a, 0.08)])
     def pose(p, f):
-        idle(p, f, 0.5)
+        idle(p, f, 0.4)
         p.reach_arm = 0; p.reach_target = (sx, sy, 0.03)
-        p.reach_bend = 0.3 + 0.75 * ramp(f, a, a + int(0.75 * (b - a)))
-        p.reach_grab = ramp(f, a + int(0.7 * (b - a)), b)
+        p.reach_bend = 0.28 + 0.8 * ramp(f, a, a + int(0.72 * (b - a)))
+        p.reach_grab = ramp(f, a + int(0.68 * (b - a)), b)
     drive(o, pose)
 
 
@@ -272,11 +286,11 @@ def S12(sc, a, b, preview):
     """Close top-down on the crown: the nerve ring glows, pulses run round it; the brain above stays dark."""
     o, m = build(sc, preview, snow_center=(0.0, 0.0, 0.6), snow_size=(1.2, 1.2, 0.6), kelp=False, grass=900)
     cam = lib.camera(sc, lens=45, fstop=4.0, focus=0.6)
-    lib.key_cam_path(cam, a, b + 2, (0.18, -0.38, 0.6), (0.1, -0.24, 0.52), (0.0, 0.0, 0.08), (0.0, 0.0, 0.08), roll0=math.radians(-6), roll1=math.radians(8))
+    lib.key_cam_path(cam, a, b + 2, (0.16, -0.32, 0.95), (0.1, -0.22, 0.82), (0.0, 0.0, 0.07), (0.0, 0.0, 0.07), roll0=math.radians(-6), roll1=math.radians(8))
     dim([(a, 0.18)])
     for mm in (m["skin"], m["sucker"]): key(mm, "xray", [(a, 0.97)])
-    key(m["ring"], "glow", [(a, 1.5)]); key(m["ring"], "phase", [(a, 0.0), (b + 2, 6.0)])
-    key(m["cords"], "glow", [(a, 0.5)]); key(m["cords"], "phase", [(a, 0.0), (b + 2, 3.0)])
+    key(m["ring"], "glow", [(a, 0.3), (a + 12, 2.2)]); key(m["ring"], "phase", [(a, 0.0), (b + 2, 6.0)])
+    key(m["cords"], "glow", [(a, 0.35)]); key(m["cords"], "phase", [(a, 0.0), (b + 2, 3.0)])
     key(m["brain"], "glow", [(a, 0.0)])
     def pose(p, f): idle(p, f, 0.6)
     drive(o, pose)
@@ -302,8 +316,8 @@ def S13(sc, a, b, preview):
 def S14(sc, a, b, preview):
     """Close on the eye: the lid closes; the skin keeps flushing in the light."""
     o, m = build(sc, preview, snow_center=(0.4, -0.3, 0.3), snow_size=(1, 1, 0.6), grass=900)
-    cam = lib.camera(sc, lens=85, fstop=2.8, focus=0.33)
-    lib.key_cam_path(cam, a, b + 2, (0.33, -0.28, 0.24), (0.29, -0.25, 0.23), (0.064, -0.086, 0.191), (0.064, -0.086, 0.191))
+    cam = lib.camera(sc, lens=70, fstop=3.2, focus=0.4)
+    lib.key_cam_path(cam, a, b + 2, (0.36, -0.36, 0.26), (0.32, -0.32, 0.24), (0.06, -0.08, 0.19), (0.06, -0.08, 0.19))
     key(m["skin"], "flush", [(a, 0.6), (a + 12, 1.0), (b - 6, 0.5), (b, 0.9)])
     c0 = F(33.62)  # "eyes"
     lid(o, a, 0.0); lid(o, c0, 0.0); lid(o, c0 + 9, 1.0)
@@ -379,10 +393,16 @@ def ink(sc, a, b, i0, preview):
 
 def ink_proc(sc, a, b, i0):
     """Procedural ink: a volume whose density is billowing 4D noise inside an expanding, drifting blob."""
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(0.35, -0.45, 0.35)); v = bpy.context.object; v.name = "ink_vol"
-    v.scale = (1.4, 1.4, 1.0)
-    m, nt = env.mat("ink_p")
-    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    # one volume only: overlapping volumes crashed CUDA (integrator_shade_volume), so the ink is added into the
+    # water volume's own shader when it exists; otherwise (fast mode) it gets its own box
+    wv = bpy.data.objects.get("water_volume")
+    if wv is not None:
+        m = wv.data.materials[0]; nt = m.node_tree
+    else:
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0.35, -0.45, 0.35)); v = bpy.context.object; v.name = "ink_vol"
+        v.scale = (1.4, 1.4, 1.0)
+        m, nt = env.mat("ink_p")
+        nt.nodes.remove(nt.nodes["Principled BSDF"])
     N = nt.nodes; L = nt.links
     tc = N.new("ShaderNodeTexCoord")
     # blob centre moves from the siphon toward the camera; radius grows
@@ -406,11 +426,23 @@ def ink_proc(sc, a, b, i0):
     dens = N.new("ShaderNodeMath"); dens.operation = "MULTIPLY"; L.new(fall.outputs[0], dens.inputs[0]); L.new(n2.outputs[0], dens.inputs[1])
     amt = env.value(nt, "amt", 0.0)
     d2 = N.new("ShaderNodeMath"); d2.operation = "MULTIPLY"; L.new(dens.outputs[0], d2.inputs[0]); L.new(amt.outputs[0], d2.inputs[1])
-    pv = N.new("ShaderNodeVolumePrincipled"); pv.inputs["Color"].default_value = (0.04, 0.025, 0.03, 1)
-    pv.inputs["Absorption Color"].default_value = (0.06, 0.035, 0.05, 1)
-    L.new(d2.outputs[0], pv.inputs["Density"])
-    L.new(pv.outputs[0], N["Material Output"].inputs["Volume"])
-    v.data.materials.append(m)
+    if wv is not None:
+        pv = next(n for n in N if n.bl_idname == "ShaderNodeVolumePrincipled")
+        base = pv.inputs["Density"].default_value
+        tot = N.new("ShaderNodeMath"); tot.operation = "ADD"; tot.inputs[0].default_value = base; L.new(d2.outputs[0], tot.inputs[1])
+        L.new(tot.outputs[0], pv.inputs["Density"])
+        # colour: water where clear, near-black ink where dense
+        fr = N.new("ShaderNodeMath"); fr.operation = "DIVIDE"; L.new(d2.outputs[0], fr.inputs[0]); L.new(tot.outputs[0], fr.inputs[1])
+        for sock, ink_c in (("Color", (0.04, 0.025, 0.03, 1)), ("Absorption Color", (0.06, 0.035, 0.05, 1))):
+            mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; L.new(fr.outputs[0], mx.inputs["Factor"])
+            mx.inputs[6].default_value = tuple(pv.inputs[sock].default_value); mx.inputs[7].default_value = ink_c
+            L.new(mx.outputs[2], pv.inputs[sock])
+    else:
+        pv = N.new("ShaderNodeVolumePrincipled"); pv.inputs["Color"].default_value = (0.04, 0.025, 0.03, 1)
+        pv.inputs["Absorption Color"].default_value = (0.06, 0.035, 0.05, 1)
+        L.new(d2.outputs[0], pv.inputs["Density"])
+        L.new(pv.outputs[0], N["Material Output"].inputs["Volume"])
+        v.data.materials.append(m)
     for f in range(i0 - 1, b + 3):
         t = max(0.0, (f - i0) / 30.0)
         g = 1 - math.exp(-t * 1.3)                      # billows out, slowing down

@@ -107,10 +107,10 @@ def skin_material():
     bp = node(nt, "ShaderNodeBump", Strength=0.32, Distance=0.004); link(nt, hs.outputs[0], bp.inputs["Height"])
     link(nt, bp.outputs["Normal"], pr.inputs["Normal"]); link(nt, bp.outputs["Normal"], pr.inputs["Coat Normal"])
     # X-ray: a dark ghost of the skin: mostly see-through, with a cyan fresnel rim and faint glass highlights
-    tr = node(nt, "ShaderNodeBsdfTransparent")
+    tr = node(nt, "ShaderNodeBsdfTransparent"); tr.inputs["Color"].default_value = (0.96, 0.74, 0.7, 1)
     lw = node(nt, "ShaderNodeLayerWeight", Blend=0.18)
     pw = node(nt, "ShaderNodeMath", operation="POWER"); pw.inputs[1].default_value = 3.0; link(nt, lw.outputs["Fresnel"], pw.inputs[0])
-    rim = node(nt, "ShaderNodeEmission", Strength=0.45); rim.inputs["Color"].default_value = (0.55, 0.78, 1.0, 1)
+    rim = node(nt, "ShaderNodeEmission", Strength=0.16); rim.inputs["Color"].default_value = (1.0, 0.7, 0.65, 1)
     gls = node(nt, "ShaderNodeBsdfGlossy"); gls.inputs["Roughness"].default_value = 0.12
     gm = node(nt, "ShaderNodeMixShader"); gm.inputs[0].default_value = 0.12; link(nt, tr.outputs[0], gm.inputs[1]); link(nt, gls.outputs[0], gm.inputs[2])
     rmix = node(nt, "ShaderNodeMixShader"); link(nt, pw.outputs[0], rmix.inputs[0]); link(nt, gm.outputs[0], rmix.inputs[1]); link(nt, rim.outputs[0], rmix.inputs[2])
@@ -134,7 +134,9 @@ def sucker_material():
     sep = node(nt, "ShaderNodeSeparateXYZ"); link(nt, pos.outputs["Object"], sep.inputs[0])
     # 'taste' glow: emission on the cup when 'taste' > 0
     tv = value(nt, "taste", 0.0)
-    em = node(nt, "ShaderNodeMath", operation="MULTIPLY"); em.inputs[1].default_value = 6.0; link(nt, tv.outputs[0], em.inputs[0])
+    near = node(nt, "ShaderNodeAttribute"); near.attribute_name = "near"; near.attribute_type = "INSTANCER"
+    em0 = node(nt, "ShaderNodeMath", operation="MULTIPLY"); link(nt, tv.outputs[0], em0.inputs[0]); link(nt, near.outputs["Fac"], em0.inputs[1])
+    em = node(nt, "ShaderNodeMath", operation="MULTIPLY"); em.inputs[1].default_value = 3.0; link(nt, em0.outputs[0], em.inputs[0])
     pr.inputs["Emission Color"].default_value = (1.0, 0.75, 0.35, 1)
     link(nt, em.outputs[0], pr.inputs["Emission Strength"])
     xr = value(nt, "xray", 0.0)
@@ -193,9 +195,13 @@ def eye_material():
 
 def brain_material():
     m, nt = mat("octo_brain")
-    em = node(nt, "ShaderNodeEmission"); em.inputs["Color"].default_value = (1.0, 0.55, 0.85, 1)
+    em = node(nt, "ShaderNodeEmission"); em.inputs["Color"].default_value = (1.0, 0.62, 0.78, 1)
     gv = value(nt, "glow", 0.0)
-    s = node(nt, "ShaderNodeMath", operation="MULTIPLY"); s.inputs[1].default_value = 2.5; link(nt, gv.outputs[0], s.inputs[0]); link(nt, s.outputs[0], em.inputs["Strength"])
+    tcb = node(nt, "ShaderNodeTexCoord")
+    vb = node(nt, "ShaderNodeTexVoronoi", Scale=900.0, feature="DISTANCE_TO_EDGE"); link(nt, tcb.outputs["Object"], vb.inputs["Vector"])
+    vm = node(nt, "ShaderNodeMapRange"); vm.inputs["From Max"].default_value = 0.08; vm.inputs["To Min"].default_value = 3.0; vm.inputs["To Max"].default_value = 0.8
+    link(nt, vb.outputs["Distance"], vm.inputs["Value"])
+    s = node(nt, "ShaderNodeMath", operation="MULTIPLY"); link(nt, gv.outputs[0], s.inputs[0]); link(nt, vm.outputs[0], s.inputs[1]); link(nt, s.outputs[0], em.inputs["Strength"])
     tr = node(nt, "ShaderNodeBsdfTransparent")
     vis = node(nt, "ShaderNodeMath", operation="MINIMUM"); vis.inputs[1].default_value = 1.0
     g2 = node(nt, "ShaderNodeMath", operation="MULTIPLY"); g2.inputs[1].default_value = 6.0; link(nt, gv.outputs[0], g2.inputs[0]); link(nt, g2.outputs[0], vis.inputs[0])

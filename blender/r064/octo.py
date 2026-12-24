@@ -47,6 +47,8 @@ class Pose:
         self.rise = 0.0          # body lift off the sand (m)
         self.yaw = 0.0           # whole-animal heading (rad)
         self.splay = np.zeros(N_ARM)  # per-arm heading offset (rad)
+        self.touch = None        # (x, y, z) a point being tasted: suckers near it light up ('near' attribute)
+        self.touch_r = 0.07
 
 
 def arm_angles(pose, i, s):
@@ -66,11 +68,13 @@ def arm_angles(pose, i, s):
         d = np.array([bx, by]) - base
         th_t = math.atan2(d[1], d[0])
         dist = np.hypot(*d)
-        el = math.atan2(pose.reach_target[2] + 0.05 - BASE_Z, dist) + 0.35
+        el = math.atan2(pose.reach_target[2] - BASE_Z, dist)
+        s_hit = min(0.92, dist / ARM_L * 1.04)
+        arc = el + 0.42 * (1 - 2 * np.clip(s / s_hit, 0, 1.2))  # rise then come down onto the target
         k = smooth((pose.reach_bend * 1.15 - s) / 0.09)          # 1 behind the bend (unrolled), 0 ahead (still folded)
-        folded = a + 1.9 * smooth(s / 0.25)                       # coiled back over itself before the reach
-        a = k * el + (1 - k) * folded
-        a = a + pose.reach_grab * 3.0 * smooth((s - 0.8) / 0.2)   # tip wraps round the target
+        folded = a + 5.2 * s + 0.6 * smooth(s / 0.15)             # coiled up tight near the body before the reach
+        a = k * arc + (1 - k) * folded
+        a = a - pose.reach_grab * 2.6 * smooth((s - s_hit) / (1 - s_hit + 1e-3))   # tip curls down round the target
         dth = math.atan2(math.sin(th_t - th), math.cos(th_t - th))
         b = b * (1 - k) + k * dth
         b = b * 1.0
@@ -190,7 +194,7 @@ class Octopus:
         # suckers: point cloud + GN instancing
         npts = N_ARM * SUCK_PER_ARM * 2
         mp = bpy.data.meshes.new(name + "_suckpts"); mp.vertices.add(npts)
-        for nm, tp in (("rot", "FLOAT_VECTOR"), ("scl", "FLOAT")):
+        for nm, tp in (("rot", "FLOAT_VECTOR"), ("scl", "FLOAT"), ("near", "FLOAT")):
             mp.attributes.new(nm, tp, "POINT")
         self.suck_pts = bpy.data.objects.new(name + "_suckers", mp)
         bpy.context.scene.collection.objects.link(self.suck_pts)
@@ -280,6 +284,12 @@ class Octopus:
         mp.vertices.foreach_set("co", SP.ravel())
         mp.attributes["rot"].data.foreach_set("vector", np.concatenate(srot).ravel())
         mp.attributes["scl"].data.foreach_set("value", np.concatenate(sscl))
+        if P.touch is not None:
+            dd = np.linalg.norm(SP - (np.array(P.touch) - self.loc), axis=1)
+            near = np.clip(1 - dd / P.touch_r, 0, 1) ** 1.5
+        else:
+            near = np.zeros(len(SP))
+        mp.attributes["near"].data.foreach_set("value", near)
         mp.update()
         # web
         n, m = self.WEB_N, self.WEB_M
@@ -370,24 +380,19 @@ def eyes(eye_mat, skin_mat, name):
 
 
 def brain(mat, name):
-    """Central brain: a ring of lobes round the oesophagus plus two big optic lobes (emissive in X-ray)."""
-    import bmesh
-    bm = bmesh.new()
-    for (cx, cy, cz, rx, ry, rz) in ((0.03, 0, BASE_Z + 0.08, 0.03, 0.026, 0.022), (0.0, 0, BASE_Z + 0.105, 0.026, 0.022, 0.02),
-                                    (0.045, 0.04, BASE_Z + 0.09, 0.014, 0.02, 0.018), (0.045, -0.04, BASE_Z + 0.09, 0.014, 0.02, 0.018)):
-        geom = bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, radius=1.0)
-        for v in geom["verts"]:
-            v.co.x = v.co.x * rx + cx; v.co.y = v.co.y * ry + cy; v.co.z = v.co.z * rz + cz
-    me = bpy.data.meshes.new(name + "_brain"); bm.to_mesh(me); bm.free()
+    """Central brain (ring of lobes round the oesophagus) + kidney-shaped optic lobes: SDF mesh from gen_brain.py."""
+    import os
+    d = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "brain.npz"))
+    me = bpy.data.meshes.new(name + "_brain"); me.from_pydata(d["v"].astype(float).tolist(), [], d["f"].tolist()); me.update()
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
     o = bpy.data.objects.new(name + "_brain", me); bpy.context.scene.collection.objects.link(o)
-    for p in me.polygons: p.use_smooth = True
     me.materials.append(mat)
     return o
 
 
 def nerve_ring(mat, name):
     """The interarm nerve ring at the arms' base (Chang & Hale 2023): a torus joining the 8 cords."""
-    bpy.ops.mesh.primitive_torus_add(major_radius=BASE_RING * 0.92, minor_radius=0.006, major_segments=96, minor_segments=10,
+    bpy.ops.mesh.primitive_torus_add(major_radius=BASE_RING * 0.92, minor_radius=0.0095, major_segments=96, minor_segments=10,
                                      location=(0, 0, BASE_Z + 0.004))
     o = bpy.context.object; o.name = name + "_ring"
     bpy.ops.object.shade_smooth()
