@@ -288,5 +288,22 @@
     "hook": "A",
     "style": "macro-material",
     "idea": 47
+  },
+  {
+    "reel": "002-moon-vanished",
+    "variant": "A",
+    "kind": "main",
+    "media_id": "17968819497256362",
+    "permalink": "https://www.instagram.com/reel/DhU_nr6SkZn/",
+    "posted_at": "2026-12-24T10:32:22Z",
+    "voice": "indextts2_deep",
+    "audio_id": "1211414204067053",
+    "audio_title": "Drift Away (Instrumental)",
+    "audio_artist": "Giulio Cercato",
+    "method": "remotion-3d",
+    "topic": "Space",
+    "hook": "A",
+    "style": "cinematic-3d",
+    "idea": 2
   }
 ]
