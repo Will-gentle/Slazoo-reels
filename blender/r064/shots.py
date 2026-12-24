@@ -459,8 +459,10 @@ def S16(sc, a, b, preview):
     o, m = build(sc, preview, snow_center=(0.4, -1.4, 0.7), snow_size=(3.5, 3.5, 1.6))
     cam = lib.camera(sc, lens=30, fstop=3.2, focus=2.4)
     lib.key_cam_path(cam, a, b + 2, (1.42, -2.1, 0.29), (1.25, -1.85, 0.3), (0.0, 0.11, 0.21), (0.0, 0.1, 0.2))
+    end = F(T["S16"][1])
     def pose(p, f):
         idle(p, f); p.lift[:] = 0.0
+        p.t = (f - end) / FPS       # arm wave phase reaches S01's frame-0 pose exactly at the loop point
     drive(o, pose)
 
 
