@@ -1,452 +1,452 @@
 [
-  {
-    "reel": "001-sun-vanished",
-    "title": "If the Sun vanished, you'd have no idea",
-    "caption": "If the Sun disappeared right now, you'd get 8 minutes and 20 seconds of normal life before anything changed.\n\nWhat would you do with them?\n\n#space #physics #science",
-    "credits": "Music: Lightless Dawn by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Moon: NASA SVS.",
-    "variants": [
-      "A"
-    ],
-    "cover_s": 0.4,
-    "voice": "maya_deep_deadpan_polished",
-    "method": "remotion-3d",
-    "topic": "space",
-    "style": {
-      "look": "cinematic 3D, real textures",
-      "palette": "dark space, warm sun, blue Earth",
-      "camera": "slow push, orbit, chase",
-      "type": "mono kicker + masked title + HUD readouts"
-    },
-    "ai_label": true,
-    "style_family": "cinematic-3d",
-    "idea": 1
+ {
+  "reel": "001-sun-vanished",
+  "title": "If the Sun vanished, you'd have no idea",
+  "caption": "If the Sun disappeared right now, you'd get 8 minutes and 20 seconds of normal life before anything changed.\n\nWhat would you do with them?\n\n#space #physics #science",
+  "credits": "Music: Lightless Dawn by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Moon: NASA SVS.",
+  "variants": [
+   "A"
+  ],
+  "cover_s": 0.4,
+  "voice": "maya_deep_deadpan_polished",
+  "method": "remotion-3d",
+  "topic": "space",
+  "style": {
+   "look": "cinematic 3D, real textures",
+   "palette": "dark space, warm sun, blue Earth",
+   "camera": "slow push, orbit, chase",
+   "type": "mono kicker + masked title + HUD readouts"
   },
-  {
-    "reel": "048-immortal-jellyfish",
-    "title": "This jellyfish can't die of old age",
-    "caption": "Turritopsis dohrnii can turn itself back into a baby, again and again.\n\nIf you could do this once, at what age would you reset?\n\n#biology #nature #science",
-    "credits": "Music: Ether Vox by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-    "variants": [
-      "A",
-      "B",
-      "C"
-    ],
-    "cover_s": 0.6,
-    "voice": "chatterbox_deep",
-    "method": "remotion",
-    "topic": "Biology",
-    "ai_label": true,
-    "style_family": "illustrated",
-    "idea": 48
-  },
-  {
-    "reel": "023-shorter-tonight",
-    "title": "You're shorter by bedtime",
-    "caption": "You're tallest the moment you wake up. Gravity spends the day squeezing your spine.\n\nTry it: measure yourself tonight and tomorrow morning. How much did you lose?\n\n#science #humanbody #space",
-    "credits": "Music: Space Fighter Loop by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-    "variants": [
-      "A",
-      "B"
-    ],
-    "cover_s": 0.6,
-    "voice": "indextts2_british",
-    "method": "remotion",
-    "topic": "Brain and body",
-    "ai_label": true,
-    "style_family": "blueprint",
-    "idea": 23
-  },
-  {
-    "reel": "033-hot-water-freezes",
-    "title": "Hot water can freeze first",
-    "caption": "Hot water can sometimes freeze before cold water. The kid who proved it was told he was confused.\n\nHave you ever tested this?\n\n#physics #science #mpembaeffect",
-    "credits": "Music: Ouroboros by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-    "variants": [
-      "A",
-      "B",
-      "C"
-    ],
-    "cover_s": 0.8,
-    "voice": "maya_deep_deadpan",
-    "method": "remotion",
-    "topic": "Everyday physics",
-    "ai_label": true,
-    "style_family": "macro-material",
-    "idea": 33
-  },
-  {
-    "reel": "053-mammoths-pyramids",
-    "title": "Mammoths outlived the pyramids",
-    "caption": "When the Great Pyramid was brand new, woolly mammoths were still alive on an Arctic island.\n\nWhat else do you think overlapped that shouldn't?\n\n#history #mammoths #science",
-    "credits": "Music: Ice Flow by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-    "variants": [
-      "A",
-      "B",
-      "C"
-    ],
-    "cover_s": 0.6,
-    "voice": "chatterbox_default",
-    "method": "remotion-3d",
-    "topic": "History",
-    "ai_label": true,
-    "style_family": "cinematic-3d",
-    "idea": 53
-  },
-  {
-    "reel": "029-head-in-beam",
-    "title": "He survived a proton beam",
-    "caption": "In 1978, a proton beam from the Soviet Union's biggest particle accelerator went straight through Anatoli Bugorski's head. He finished his PhD.\n\nWould you have gone back to work there?\n\n#physics #science #history",
-    "credits": "Music: Volatile Reaction by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-    "variants": [
-      "A",
-      "B"
-    ],
-    "cover_s": 0.6,
-    "voice": "orpheus_tara",
-    "method": "remotion-3d",
-    "topic": "Strange science stories",
-    "ai_label": true,
-    "style_family": "cinematic-3d",
-    "idea": 29
-  },
-  {
-    "reel": "036-brain-decides-first",
-    "title": "Your brain decided 7 seconds ago",
-    "caption": "In 2008, brain scans predicted a simple left-or-right choice seconds before people said they'd made it. Not perfectly, but better than chance.\n\nDoes this change how you think about free will?\n\n#psychology #neuroscience #science",
-    "credits": "Music: Deliberate Thought by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-    "variants": [
-      "A",
-      "B"
-    ],
-    "cover_s": 0.6,
-    "voice": "chatterbox_turbo_deep",
-    "method": "remotion-3d",
-    "topic": "Psychology",
-    "ai_label": true,
-    "style_family": "archival-doc",
-    "idea": 36
-  },
-  {
-    "reel": "015-paper-12-folds",
-    "title": "She folded paper 12 times",
-    "caption": "Everyone said paper can't be folded more than 7 times. In 2002, a high school student folded it 12, with a 1.2 km roll of toilet paper.\n\nHow many folds do you think you could manage?\n\n#maths #science #records",
-    "credits": "Music: Hyperfun by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-    "variants": [
-      "A",
-      "B",
-      "C"
-    ],
-    "cover_s": 0.6,
-    "voice": "indextts2_deep",
-    "method": "remotion-3d",
-    "topic": "Maths",
-    "ai_label": true,
-    "style_family": "macro-material",
-    "idea": 15
-  },
-  {
-    "reel": "056-space-flask",
-    "title": "Space is a terrible fridge",
-    "caption": "Space is about minus 270 degrees, but it's one of the hardest places to cool a computer. There's no air, so heat can only leave as light.\n\nWould you put a data centre in orbit?\n\n#space #physics #science",
-    "credits": "Music: Mining by Moonlight by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth map: Solar System Scope, CC BY 4.0.",
-    "variants": [
-      "A",
-      "B",
-      "C"
-    ],
-    "cover_s": 0.6,
-    "voice": "orpheus_dan",
-    "method": "remotion-3d",
-    "topic": "Physics, tech",
-    "ai_label": true,
-    "style_family": "illustrated",
-    "idea": 56
-  },
-  {
-    "reel": "012-leidenfrost",
-    "title": "Why water dances on a hot pan",
-    "caption": "Water skating around a pan means the pan is too hot, not too cold. At 202 \u00b0C a drop can last 152 seconds; at 168 \u00b0C it's gone in an instant.\n\nHave you seen this in your kitchen?\n\n#physics #science #cooking",
-    "credits": "Music: Deliberate Thought by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-    "variants": [
-      "B"
-    ],
-    "cover_s": 0.6,
-    "voice": "orpheus_zac",
-    "method": "remotion-3d",
-    "topic": "Everyday physics",
-    "ai_label": true,
-    "style_family": "macro-material",
-    "idea": 12,
-    "ig_audio": false
-  },
-  {
-    "reel": "044-rope-round-earth",
-    "title": "One metre lifts a rope round Earth 16 cm",
-    "caption": "Wrap a rope tight around the Earth's equator, add just one metre, and lift it evenly. It rises about 16 cm all the way round, and it would be the same for a football or the Sun.\n\nWhat did you guess?\n\n#maths #math #puzzle #science",
-    "credits": "Earth maps: Solar System Scope, CC BY 4.0. 3D models and lighting: Poly Haven (CC0). Rope material: ambientCG (CC0).",
-    "variants": [
-      "B"
-    ],
-    "cover_s": 0.5,
-    "voice": "maya_female_energetic",
-    "method": "remotion-3d",
-    "topic": "Maths",
-    "ai_label": true,
-    "style_family": "studio-3d",
-    "idea": 44,
-    "ig_audio": true,
-    "hook_choice": "B (William, 15 Dec 2026, in chat)"
-  },
-  {
-    "reel": "019-three-doors",
-    "variants": [
-      "B"
-    ],
-    "title": "Never keep your first door",
-    "caption": "Three doors, one car. You pick a door, and a host who knows where the car is always opens a different one to show a duck (it's a goat in the original). Switching wins 2 times in 3.\n\nWould you have switched?\n\n#maths #math #puzzle #probability",
-    "credits": "3D models and lighting: Poly Haven (CC0). Wood and metal materials: ambientCG and Poly Haven (CC0).",
-    "cover_s": 0.6,
-    "voice": "indextts2_british",
-    "method": "remotion-3d",
-    "topic": "Maths",
-    "ai_label": true,
-    "style_family": "diorama-3d",
-    "idea": 19,
-    "ig_audio": true,
-    "hook_choice": "B (William, 16 Dec 2026, in chat)"
-  },
-  {
-    "reel": "043-first-digit",
-    "title": "The first digit gives it away",
-    "caption": "In many real lists of numbers, about 30% start with a 1 and under 5% start with a 9. It's called Benford's law, and auditors can use it to spot lists worth a closer look.\n\nIt doesn't prove fraud, and it doesn't work for everything (heights and phone numbers break it). The Arizona case is a famous textbook example, not one it solved.\n\nTry it on your bank statement. What did you get?\n\n#maths #math #statistics #science",
-    "credits": "3D models and lighting: Poly Haven (CC0). Metal and paper materials: ambientCG (CC0).",
-    "variants": [
-      "A"
-    ],
-    "cover_s": 0.6,
-    "voice": "orpheus_tara",
-    "method": "remotion-3d",
-    "topic": "Maths",
-    "ai_label": true,
-    "style_family": "macro-material",
-    "idea": 43,
-    "ig_audio": true,
-    "audio_id": "2351497798255315",
-    "audio_title": "I'm Totally NOT A Spy!",
-    "audio_artist": "Dren McDonald",
-    "audio_lufs": -18.8,
-    "hook_choice": "A (recommended; William approved in chat, 17 Dec 2026)",
-    "yt_credits": "Music: Investigations by Kevin MacLeod (incompetech.com), CC BY 4.0."
-  },
-  {
-    "reel": "017-shuffled-deck",
-    "title": "Nobody has ever held your deck",
-    "caption": "52 cards can be ordered in about 8 x 10^67 ways (that's 52 factorial). Even 8 billion people shuffling a billion decks a second since the Big Bang wouldn't get through a trillionth of a trillionth of them.\n\nThe catch: it has to be a real shuffle. Bayer and Diaconis showed it takes about 7 riffle shuffles to mix a deck well. A brand-new deck shuffled twice is nowhere near random.\n\nHow many times do you usually shuffle?\n\n#maths #math #cards #probability #science",
-    "credits": "3D models and lighting: Poly Haven (CC0). Felt and wood materials: ambientCG (CC0).",
-    "cover_s": 0.6,
-    "voice": "indextts2_deep",
-    "method": "remotion-3d",
-    "topic": "Maths",
-    "ai_label": true,
-    "style_family": "macro-material",
-    "idea": 17,
-    "ig_audio": true,
-    "audio_id": "1486372649453979",
-    "audio_title": "Cool Jazz Hot Nights",
-    "audio_artist": "Global Genius",
-    "audio_lufs": -12.5,
-    "hook_choice": "A (recommended; William approved in chat, 18 Dec 2026)",
-    "yt_credits": "Music: Unanswered Questions by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-    "variants": [
-      "A"
-    ]
-  },
-  {
-    "reel": "022-nose-deleted",
-    "title": "Your brain deletes your nose",
-    "caption": "Your nose sits in the view of both eyes all day, blocking about 15% of each eye's field of view. You don't see it because it never moves and it's far too close to focus on, so your brain treats it as not part of the world and leaves it out.\n\nTry it: close one eye and look straight ahead.\n\nYour brain also fills in the blind spot in each eye, about 5 degrees wide, where the optic nerve leaves the eye.\n\nCould you see it with one eye closed?\n\n#brain #science #vision #psychology #facts",
-    "credits": "3D models and lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Moon texture: NASA (public domain).",
-    "variants": [
-      "A",
-      "B"
-    ],
-    "cover_s": 0.6,
-    "voice": "maya_deep_deadpan",
-    "method": "remotion-3d",
-    "topic": "Brain and body",
-    "ai_label": true,
-    "style_family": "cinematic-3d",
-    "idea": 22,
-    "ig_audio": true,
-    "loop": true
-  },
-  {
-    "reel": "057-fall-through-earth",
-    "title": "Never jump through the Earth",
-    "caption": "Fall straight through the Earth and you'd reach the far side in about 38 minutes. Any straight tunnel, even London to Paris, takes 38 to 42 (Klotz, American Journal of Physics, 2015).\n\n#physics #space #science #earth #whatif",
-    "credits": "3D models and lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope, CC BY 4.0.",
-    "variants": [
-      "A",
-      "B"
-    ],
-    "cover_s": 0.6,
-    "voice": "indextts2_deep",
-    "method": "remotion-3d",
-    "topic": "Everyday physics",
-    "ai_label": true,
-    "style_family": "cinematic-3d",
-    "idea": 4,
-    "ig_audio": true,
-    "loop": true,
-    "audio_id": "1286920055569564",
-    "audio_title": "Space Discovery",
-    "audio_artist": "bbox",
-    "audio_lufs": -13.5,
-    "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0.",
-    "first_comment": "Which two cities would you dig a tunnel between? \ud83d\udc47"
-  },
-  {
-    "reel": "003-earth-stops",
-    "title": "If Earth stopped for 1 second",
-    "caption": "Right now the ground at the equator is moving east at about 1,670 km/h. Stop the planet for one second and everything loose keeps going, air included: about four times the strongest gust ever recorded (408 km/h, Barrow Island, 1996, WMO). At the poles, the ground barely moves.\n\nWhere would you want to be standing?\n\n#physics #earth #science #space #whatif",
-    "credits": "3D models and lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope, CC BY 4.0.",
-    "variants": [
-      "A"
-    ],
-    "cover_s": 0.6,
-    "voice": "indextts2_deep",
-    "method": "remotion-3d",
-    "topic": "Everyday physics",
-    "ai_label": true,
-    "style_family": "cinematic-3d",
-    "idea": 3,
-    "ig_audio": true,
-    "loop": true,
-    "audio_id": "2066265554252666",
-    "audio_title": "Slow Spin",
-    "audio_artist": "Afterlight",
-    "audio_lufs": -12.2,
-    "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0.",
-    "first_comment": "Where would you be standing when it stopped? \ud83d\udc47"
-  },
-  {
-    "reel": "034-black-hole",
-    "title": "Falling into a black hole",
-    "caption": "NASA simulated this fall: a black hole about as heavy as the one at the centre of our galaxy (4.3 million Suns), an edge 25 million km across, a 3-hour plunge. A friend watching would see you freeze at the edge. You wouldn't. From the moment you cross, spaghettification is 12.8 seconds away.\n\nWould you take the trip to see it?\n\nSource: NASA Goddard, Jeremy Schnittman's 2024 black hole plunge simulation.\n\n#space #blackhole #physics #science #whatif",
-    "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Facts: NASA Goddard (2024 plunge simulation).",
-    "variants": [
-      "A"
-    ],
-    "cover_s": 0.6,
-    "voice": "indextts2_deep",
-    "method": "remotion-3d",
-    "topic": "Space",
-    "ai_label": true,
-    "style_family": "cinematic-3d",
-    "idea": 34,
-    "ig_audio": true,
-    "loop": true,
-    "audio_id": "297719304615733",
-    "audio_title": "Deep Space",
-    "audio_artist": "Middle Mountain",
-    "audio_lufs": -13.6,
-    "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Facts: NASA Goddard (2024 plunge simulation).",
-    "first_comment": "Would you take the trip if you could see it? \ud83d\udc47"
-  },
-  {
-    "reel": "047-tardigrade-space",
-    "title": "The animal that survived space",
-    "caption": "In September 2007, ESA's FOTON-M3 mission carried about 3,000 tardigrades into orbit. For 10 days they sat in the open vacuum of space. The ones shielded from sunlight came back about as healthy as the ones left on Earth, and some laid eggs that hatched. Their secret: they dry out into a dormant 'tun' and wait for water.\n\nWhich would you rather survive: space or 10 years with no water?\n\nSources: ESA (2008); J\u00f6nsson et al., Current Biology (2008); National Geographic; Scientific American.\n\n#tardigrade #waterbear #space #biology #science",
-    "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope (CC BY 4.0). Tardigrade: stylised model. Facts: ESA; J\u00f6nsson et al. 2008.",
-    "variants": [
-      "A"
-    ],
-    "cover_s": 0.6,
-    "voice": "maya_female_energetic",
-    "method": "remotion-3d",
-    "topic": "Biology",
-    "ai_label": true,
-    "style_family": "macro-material",
-    "idea": 47,
-    "ig_audio": true,
-    "loop": true,
-    "audio_id": "625421059808125",
-    "audio_title": "This Is Cool",
-    "audio_artist": "Giulio Cercato",
-    "audio_lufs": -12.6,
-    "yt_credits": "Music: Investigations by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Facts: ESA; J\u00f6nsson et al., Current Biology 2008.",
-    "first_comment": "Did you know about these before today? \ud83d\udc47"
-  },
-  {
-    "reel": "002-moon-vanished",
-    "title": "If the Moon vanished tonight",
-    "caption": "If the Moon vanished, the first thing you'd notice wouldn't be the sky. It would be the sea: tides about a third as high. Then darker nights, lost turtle hatchlings, and over hundreds of thousands of years, a wobbling tilt and wild seasons.\n\nThe twist: the Moon really is leaving. Lasers bounced off mirrors astronauts left there show it drifting about 3.8 cm further away every year.\n\nWhat would you miss most?\n\nSources: AIP Inside Science; Popular Science (NASA JPL's Matt Siegler); Astronomy.com; Space.com / The Conversation.\n\n#moon #space #science #astronomy #whatif",
-    "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope (CC BY 4.0). Moon: NASA SVS.",
-    "variants": [
-      "A"
-    ],
-    "cover_s": 0.6,
-    "voice": "indextts2_deep",
-    "method": "remotion-3d",
-    "topic": "Space",
-    "ai_label": true,
-    "style_family": "cinematic-3d",
-    "idea": 2,
-    "ig_audio": true,
-    "loop": true,
-    "audio_id": "1211414204067053",
-    "audio_title": "Drift Away (Instrumental)",
-    "audio_artist": "Giulio Cercato",
-    "audio_lufs": -15.3,
-    "yt_credits": "Music: Mining by Moonlight by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Moon: NASA SVS.",
-    "first_comment": "What would you notice first? \ud83d\udc47"
-  },
-  {
-    "reel": "009-neutron-sugar",
-    "title": "A sugar cube that weighs a mountain",
-    "caption": "NASA: one sugar cube of neutron star material would weigh about 1 billion tonnes on Earth, as much as a mountain. The whole star is only about 20 km across but holds up to two Suns of mass. The fastest known, PSR J1748-2446ad, spins about 43,000 times a minute.\n\nAnd there may be a billion neutron stars in the Milky Way.\n\nWhat would you do with a billion-tonne sugar cube?\n\nSources: NASA Science; NASA Imagine the Universe; Space.com.\n\n#neutronstar #space #science #astronomy #physics",
-    "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Facts: NASA.",
-    "variants": [
-      "A"
-    ],
-    "cover_s": 0.6,
-    "voice": "indextts2_deep",
-    "method": "remotion-3d",
-    "topic": "Space",
-    "ai_label": true,
-    "style_family": "cinematic-3d",
-    "idea": 9,
-    "ig_audio": true,
-    "loop": true,
-    "audio_id": "1866485437031985",
-    "audio_title": "Understory",
-    "audio_artist": "Ross Lara",
-    "audio_lufs": -13.3,
-    "yt_credits": "Music: Echoes of Time v2 by Kevin MacLeod (incompetech.com), CC BY 4.0. Facts: NASA.",
-    "first_comment": "Did you know these existed? \ud83d\udc47"
-  },
-  {
-    "reel": "063-starship-catch",
-    "title": "Catching a skyscraper with chopsticks",
-    "caption": "On 21 Dec 2026, Starship Flight 16: the tower's \"chopstick\" arms caught the 72 m Super Heavy booster minutes after launch, then caught the 52 m ship 22\u00bd hours later, back from orbit after re-entry heat of up to 1,425 \u00b0C. The first time both halves were caught, on the same tower they launched from. Musk: \"Both ship and booster are in good shape and will be reflown.\"\n\nWould you have stood under the tower? \ud83d\udc47\n\nSources: Universe Today (22 Dec 2026), SpaceX webcast, NASA (orbital speed), USGS (lava).\n\n#spacex #starship #rocket #space #engineering",
-    "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope, CC BY 4.0. Facts: Universe Today, NASA, USGS.",
-    "variants": [
-      "A"
-    ],
-    "cover_s": 0.6,
-    "voice": "indextts2_deep",
-    "method": "remotion-3d",
-    "topic": "Space",
-    "ai_label": true,
-    "style_family": "cinematic-3d",
-    "idea": 63,
-    "ig_audio": true,
-    "loop": true,
-    "audio_id": "916513053110066",
-    "audio_title": "Shuttle Departure",
-    "audio_artist": "Apesaw",
-    "audio_lufs": -15.3,
-    "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Facts: Universe Today, NASA, USGS.",
-    "first_comment": "Would you stand under the tower for the catch? \ud83d\udc47"
-  }
+  "ai_label": true,
+  "style_family": "cinematic-3d",
+  "idea": 1
+ },
+ {
+  "reel": "048-immortal-jellyfish",
+  "title": "This jellyfish can't die of old age",
+  "caption": "Turritopsis dohrnii can turn itself back into a baby, again and again.\n\nIf you could do this once, at what age would you reset?\n\n#biology #nature #science",
+  "credits": "Music: Ether Vox by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "variants": [
+   "A",
+   "B",
+   "C"
+  ],
+  "cover_s": 0.6,
+  "voice": "chatterbox_deep",
+  "method": "remotion",
+  "topic": "Biology",
+  "ai_label": true,
+  "style_family": "illustrated",
+  "idea": 48
+ },
+ {
+  "reel": "023-shorter-tonight",
+  "title": "You're shorter by bedtime",
+  "caption": "You're tallest the moment you wake up. Gravity spends the day squeezing your spine.\n\nTry it: measure yourself tonight and tomorrow morning. How much did you lose?\n\n#science #humanbody #space",
+  "credits": "Music: Space Fighter Loop by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "variants": [
+   "A",
+   "B"
+  ],
+  "cover_s": 0.6,
+  "voice": "indextts2_british",
+  "method": "remotion",
+  "topic": "Brain and body",
+  "ai_label": true,
+  "style_family": "blueprint",
+  "idea": 23
+ },
+ {
+  "reel": "033-hot-water-freezes",
+  "title": "Hot water can freeze first",
+  "caption": "Hot water can sometimes freeze before cold water. The kid who proved it was told he was confused.\n\nHave you ever tested this?\n\n#physics #science #mpembaeffect",
+  "credits": "Music: Ouroboros by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "variants": [
+   "A",
+   "B",
+   "C"
+  ],
+  "cover_s": 0.8,
+  "voice": "maya_deep_deadpan",
+  "method": "remotion",
+  "topic": "Everyday physics",
+  "ai_label": true,
+  "style_family": "macro-material",
+  "idea": 33
+ },
+ {
+  "reel": "053-mammoths-pyramids",
+  "title": "Mammoths outlived the pyramids",
+  "caption": "When the Great Pyramid was brand new, woolly mammoths were still alive on an Arctic island.\n\nWhat else do you think overlapped that shouldn't?\n\n#history #mammoths #science",
+  "credits": "Music: Ice Flow by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "variants": [
+   "A",
+   "B",
+   "C"
+  ],
+  "cover_s": 0.6,
+  "voice": "chatterbox_default",
+  "method": "remotion-3d",
+  "topic": "History",
+  "ai_label": true,
+  "style_family": "cinematic-3d",
+  "idea": 53
+ },
+ {
+  "reel": "029-head-in-beam",
+  "title": "He survived a proton beam",
+  "caption": "In 1978, a proton beam from the Soviet Union's biggest particle accelerator went straight through Anatoli Bugorski's head. He finished his PhD.\n\nWould you have gone back to work there?\n\n#physics #science #history",
+  "credits": "Music: Volatile Reaction by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "variants": [
+   "A",
+   "B"
+  ],
+  "cover_s": 0.6,
+  "voice": "orpheus_tara",
+  "method": "remotion-3d",
+  "topic": "Strange science stories",
+  "ai_label": true,
+  "style_family": "cinematic-3d",
+  "idea": 29
+ },
+ {
+  "reel": "036-brain-decides-first",
+  "title": "Your brain decided 7 seconds ago",
+  "caption": "In 2008, brain scans predicted a simple left-or-right choice seconds before people said they'd made it. Not perfectly, but better than chance.\n\nDoes this change how you think about free will?\n\n#psychology #neuroscience #science",
+  "credits": "Music: Deliberate Thought by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "variants": [
+   "A",
+   "B"
+  ],
+  "cover_s": 0.6,
+  "voice": "chatterbox_turbo_deep",
+  "method": "remotion-3d",
+  "topic": "Psychology",
+  "ai_label": true,
+  "style_family": "archival-doc",
+  "idea": 36
+ },
+ {
+  "reel": "015-paper-12-folds",
+  "title": "She folded paper 12 times",
+  "caption": "Everyone said paper can't be folded more than 7 times. In 2002, a high school student folded it 12, with a 1.2 km roll of toilet paper.\n\nHow many folds do you think you could manage?\n\n#maths #science #records",
+  "credits": "Music: Hyperfun by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "variants": [
+   "A",
+   "B",
+   "C"
+  ],
+  "cover_s": 0.6,
+  "voice": "indextts2_deep",
+  "method": "remotion-3d",
+  "topic": "Maths",
+  "ai_label": true,
+  "style_family": "macro-material",
+  "idea": 15
+ },
+ {
+  "reel": "056-space-flask",
+  "title": "Space is a terrible fridge",
+  "caption": "Space is about minus 270 degrees, but it's one of the hardest places to cool a computer. There's no air, so heat can only leave as light.\n\nWould you put a data centre in orbit?\n\n#space #physics #science",
+  "credits": "Music: Mining by Moonlight by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth map: Solar System Scope, CC BY 4.0.",
+  "variants": [
+   "A",
+   "B",
+   "C"
+  ],
+  "cover_s": 0.6,
+  "voice": "orpheus_dan",
+  "method": "remotion-3d",
+  "topic": "Physics, tech",
+  "ai_label": true,
+  "style_family": "illustrated",
+  "idea": 56
+ },
+ {
+  "reel": "012-leidenfrost",
+  "title": "Why water dances on a hot pan",
+  "caption": "Water skating around a pan means the pan is too hot, not too cold. At 202 °C a drop can last 152 seconds; at 168 °C it's gone in an instant.\n\nHave you seen this in your kitchen?\n\n#physics #science #cooking",
+  "credits": "Music: Deliberate Thought by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "variants": [
+   "B"
+  ],
+  "cover_s": 0.6,
+  "voice": "orpheus_zac",
+  "method": "remotion-3d",
+  "topic": "Everyday physics",
+  "ai_label": true,
+  "style_family": "macro-material",
+  "idea": 12,
+  "ig_audio": false
+ },
+ {
+  "reel": "044-rope-round-earth",
+  "title": "One metre lifts a rope round Earth 16 cm",
+  "caption": "Wrap a rope tight around the Earth's equator, add just one metre, and lift it evenly. It rises about 16 cm all the way round, and it would be the same for a football or the Sun.\n\nWhat did you guess?\n\n#maths #math #puzzle #science",
+  "credits": "Earth maps: Solar System Scope, CC BY 4.0. 3D models and lighting: Poly Haven (CC0). Rope material: ambientCG (CC0).",
+  "variants": [
+   "B"
+  ],
+  "cover_s": 0.5,
+  "voice": "maya_female_energetic",
+  "method": "remotion-3d",
+  "topic": "Maths",
+  "ai_label": true,
+  "style_family": "studio-3d",
+  "idea": 44,
+  "ig_audio": true,
+  "hook_choice": "B (William, 15 Dec 2026, in chat)"
+ },
+ {
+  "reel": "019-three-doors",
+  "variants": [
+   "B"
+  ],
+  "title": "Never keep your first door",
+  "caption": "Three doors, one car. You pick a door, and a host who knows where the car is always opens a different one to show a duck (it's a goat in the original). Switching wins 2 times in 3.\n\nWould you have switched?\n\n#maths #math #puzzle #probability",
+  "credits": "3D models and lighting: Poly Haven (CC0). Wood and metal materials: ambientCG and Poly Haven (CC0).",
+  "cover_s": 0.6,
+  "voice": "indextts2_british",
+  "method": "remotion-3d",
+  "topic": "Maths",
+  "ai_label": true,
+  "style_family": "diorama-3d",
+  "idea": 19,
+  "ig_audio": true,
+  "hook_choice": "B (William, 16 Dec 2026, in chat)"
+ },
+ {
+  "reel": "043-first-digit",
+  "title": "The first digit gives it away",
+  "caption": "In many real lists of numbers, about 30% start with a 1 and under 5% start with a 9. It's called Benford's law, and auditors can use it to spot lists worth a closer look.\n\nIt doesn't prove fraud, and it doesn't work for everything (heights and phone numbers break it). The Arizona case is a famous textbook example, not one it solved.\n\nTry it on your bank statement. What did you get?\n\n#maths #math #statistics #science",
+  "credits": "3D models and lighting: Poly Haven (CC0). Metal and paper materials: ambientCG (CC0).",
+  "variants": [
+   "A"
+  ],
+  "cover_s": 0.6,
+  "voice": "orpheus_tara",
+  "method": "remotion-3d",
+  "topic": "Maths",
+  "ai_label": true,
+  "style_family": "macro-material",
+  "idea": 43,
+  "ig_audio": true,
+  "audio_id": "2351497798255315",
+  "audio_title": "I'm Totally NOT A Spy!",
+  "audio_artist": "Dren McDonald",
+  "audio_lufs": -18.8,
+  "hook_choice": "A (recommended; William approved in chat, 17 Dec 2026)",
+  "yt_credits": "Music: Investigations by Kevin MacLeod (incompetech.com), CC BY 4.0."
+ },
+ {
+  "reel": "017-shuffled-deck",
+  "title": "Nobody has ever held your deck",
+  "caption": "52 cards can be ordered in about 8 x 10^67 ways (that's 52 factorial). Even 8 billion people shuffling a billion decks a second since the Big Bang wouldn't get through a trillionth of a trillionth of them.\n\nThe catch: it has to be a real shuffle. Bayer and Diaconis showed it takes about 7 riffle shuffles to mix a deck well. A brand-new deck shuffled twice is nowhere near random.\n\nHow many times do you usually shuffle?\n\n#maths #math #cards #probability #science",
+  "credits": "3D models and lighting: Poly Haven (CC0). Felt and wood materials: ambientCG (CC0).",
+  "cover_s": 0.6,
+  "voice": "indextts2_deep",
+  "method": "remotion-3d",
+  "topic": "Maths",
+  "ai_label": true,
+  "style_family": "macro-material",
+  "idea": 17,
+  "ig_audio": true,
+  "audio_id": "1486372649453979",
+  "audio_title": "Cool Jazz Hot Nights",
+  "audio_artist": "Global Genius",
+  "audio_lufs": -12.5,
+  "hook_choice": "A (recommended; William approved in chat, 18 Dec 2026)",
+  "yt_credits": "Music: Unanswered Questions by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+  "variants": [
+   "A"
+  ]
+ },
+ {
+  "reel": "022-nose-deleted",
+  "title": "Your brain deletes your nose",
+  "caption": "Your nose sits in the view of both eyes all day, blocking about 15% of each eye's field of view. You don't see it because it never moves and it's far too close to focus on, so your brain treats it as not part of the world and leaves it out.\n\nTry it: close one eye and look straight ahead.\n\nYour brain also fills in the blind spot in each eye, about 5 degrees wide, where the optic nerve leaves the eye.\n\nCould you see it with one eye closed?\n\n#brain #science #vision #psychology #facts",
+  "credits": "3D models and lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Moon texture: NASA (public domain).",
+  "variants": [
+   "A",
+   "B"
+  ],
+  "cover_s": 0.6,
+  "voice": "maya_deep_deadpan",
+  "method": "remotion-3d",
+  "topic": "Brain and body",
+  "ai_label": true,
+  "style_family": "cinematic-3d",
+  "idea": 22,
+  "ig_audio": true,
+  "loop": true
+ },
+ {
+  "reel": "057-fall-through-earth",
+  "title": "Never jump through the Earth",
+  "caption": "Fall straight through the Earth and you'd reach the far side in about 38 minutes. Any straight tunnel, even London to Paris, takes 38 to 42 (Klotz, American Journal of Physics, 2015).\n\n#physics #space #science #earth #whatif",
+  "credits": "3D models and lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope, CC BY 4.0.",
+  "variants": [
+   "A",
+   "B"
+  ],
+  "cover_s": 0.6,
+  "voice": "indextts2_deep",
+  "method": "remotion-3d",
+  "topic": "Everyday physics",
+  "ai_label": true,
+  "style_family": "cinematic-3d",
+  "idea": 4,
+  "ig_audio": true,
+  "loop": true,
+  "audio_id": "1286920055569564",
+  "audio_title": "Space Discovery",
+  "audio_artist": "bbox",
+  "audio_lufs": -13.5,
+  "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0.",
+  "first_comment": "Which two cities would you dig a tunnel between? 👇"
+ },
+ {
+  "reel": "003-earth-stops",
+  "title": "If Earth stopped for 1 second",
+  "caption": "Right now the ground at the equator is moving east at about 1,670 km/h. Stop the planet for one second and everything loose keeps going, air included: about four times the strongest gust ever recorded (408 km/h, Barrow Island, 1996, WMO). At the poles, the ground barely moves.\n\nWhere would you want to be standing?\n\n#physics #earth #science #space #whatif",
+  "credits": "3D models and lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope, CC BY 4.0.",
+  "variants": [
+   "A"
+  ],
+  "cover_s": 0.6,
+  "voice": "indextts2_deep",
+  "method": "remotion-3d",
+  "topic": "Everyday physics",
+  "ai_label": true,
+  "style_family": "cinematic-3d",
+  "idea": 3,
+  "ig_audio": true,
+  "loop": true,
+  "audio_id": "2066265554252666",
+  "audio_title": "Slow Spin",
+  "audio_artist": "Afterlight",
+  "audio_lufs": -12.2,
+  "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0.",
+  "first_comment": "Where would you be standing when it stopped? 👇"
+ },
+ {
+  "reel": "034-black-hole",
+  "title": "Falling into a black hole",
+  "caption": "NASA simulated this fall: a black hole about as heavy as the one at the centre of our galaxy (4.3 million Suns), an edge 25 million km across, a 3-hour plunge. A friend watching would see you freeze at the edge. You wouldn't. From the moment you cross, spaghettification is 12.8 seconds away.\n\nWould you take the trip to see it?\n\nSource: NASA Goddard, Jeremy Schnittman's 2024 black hole plunge simulation.\n\n#space #blackhole #physics #science #whatif",
+  "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Facts: NASA Goddard (2024 plunge simulation).",
+  "variants": [
+   "A"
+  ],
+  "cover_s": 0.6,
+  "voice": "indextts2_deep",
+  "method": "remotion-3d",
+  "topic": "Space",
+  "ai_label": true,
+  "style_family": "cinematic-3d",
+  "idea": 34,
+  "ig_audio": true,
+  "loop": true,
+  "audio_id": "297719304615733",
+  "audio_title": "Deep Space",
+  "audio_artist": "Middle Mountain",
+  "audio_lufs": -13.6,
+  "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Facts: NASA Goddard (2024 plunge simulation).",
+  "first_comment": "Would you take the trip if you could see it? 👇"
+ },
+ {
+  "reel": "047-tardigrade-space",
+  "title": "The animal that survived space",
+  "caption": "In September 2007, ESA's FOTON-M3 mission carried about 3,000 tardigrades into orbit. For 10 days they sat in the open vacuum of space. The ones shielded from sunlight came back about as healthy as the ones left on Earth, and some laid eggs that hatched. Their secret: they dry out into a dormant 'tun' and wait for water.\n\nWhich would you rather survive: space or 10 years with no water?\n\nSources: ESA (2008); Jönsson et al., Current Biology (2008); National Geographic; Scientific American.\n\n#tardigrade #waterbear #space #biology #science",
+  "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope (CC BY 4.0). Tardigrade: stylised model. Facts: ESA; Jönsson et al. 2008.",
+  "variants": [
+   "A"
+  ],
+  "cover_s": 0.6,
+  "voice": "maya_female_energetic",
+  "method": "remotion-3d",
+  "topic": "Biology",
+  "ai_label": true,
+  "style_family": "macro-material",
+  "idea": 47,
+  "ig_audio": true,
+  "loop": true,
+  "audio_id": "625421059808125",
+  "audio_title": "This Is Cool",
+  "audio_artist": "Giulio Cercato",
+  "audio_lufs": -12.6,
+  "yt_credits": "Music: Investigations by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Facts: ESA; Jönsson et al., Current Biology 2008.",
+  "first_comment": "Did you know about these before today? 👇"
+ },
+ {
+  "reel": "002-moon-vanished",
+  "title": "If the Moon vanished tonight",
+  "caption": "If the Moon vanished, the first thing you'd notice wouldn't be the sky. It would be the sea: tides about a third as high. Then darker nights, lost turtle hatchlings, and over hundreds of thousands of years, a wobbling tilt and wild seasons.\n\nThe twist: the Moon really is leaving. Lasers bounced off mirrors astronauts left there show it drifting about 3.8 cm further away every year.\n\nWhat would you miss most?\n\nSources: AIP Inside Science; Popular Science (NASA JPL's Matt Siegler); Astronomy.com; Space.com / The Conversation.\n\n#moon #space #science #astronomy #whatif",
+  "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope (CC BY 4.0). Moon: NASA SVS.",
+  "variants": [
+   "A"
+  ],
+  "cover_s": 0.6,
+  "voice": "indextts2_deep",
+  "method": "remotion-3d",
+  "topic": "Space",
+  "ai_label": true,
+  "style_family": "cinematic-3d",
+  "idea": 2,
+  "ig_audio": true,
+  "loop": true,
+  "audio_id": "1211414204067053",
+  "audio_title": "Drift Away (Instrumental)",
+  "audio_artist": "Giulio Cercato",
+  "audio_lufs": -15.3,
+  "yt_credits": "Music: Mining by Moonlight by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Moon: NASA SVS.",
+  "first_comment": "What would you notice first? 👇"
+ },
+ {
+  "reel": "063-starship-catch",
+  "title": "Catching a skyscraper with chopsticks",
+  "caption": "On 21 Dec 2026, Starship Flight 16: the tower's \"chopstick\" arms caught the 72 m Super Heavy booster minutes after launch, then caught the 52 m ship 22½ hours later, back from orbit after re-entry heat of up to 1,425 °C. The first time both halves were caught, on the same tower they launched from. Musk: \"Both ship and booster are in good shape and will be reflown.\"\n\nWould you have stood under the tower? 👇\n\nSources: Universe Today (22 Dec 2026), SpaceX webcast, NASA (orbital speed), USGS (lava).\n\n#spacex #starship #rocket #space #engineering",
+  "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope, CC BY 4.0. Facts: Universe Today, NASA, USGS.",
+  "variants": [
+   "A"
+  ],
+  "cover_s": 0.6,
+  "voice": "indextts2_deep",
+  "method": "remotion-3d",
+  "topic": "Space",
+  "ai_label": true,
+  "style_family": "cinematic-3d",
+  "idea": 63,
+  "ig_audio": true,
+  "loop": true,
+  "audio_id": "916513053110066",
+  "audio_title": "Shuttle Departure",
+  "audio_artist": "Apesaw",
+  "audio_lufs": -15.3,
+  "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Facts: Universe Today, NASA, USGS.",
+  "first_comment": "Would you stand under the tower for the catch? 👇"
+ },
+ {
+  "reel": "009-neutron-sugar",
+  "title": "A sugar cube that weighs a mountain",
+  "caption": "NASA: one sugar cube of neutron star material would weigh about 1 billion tonnes on Earth, as much as a mountain. The whole star is only about 20 km across but holds up to two Suns of mass. The fastest known, PSR J1748-2446ad, spins about 43,000 times a minute.\n\nAnd there may be a billion neutron stars in the Milky Way.\n\nWhat would you do with a billion-tonne sugar cube?\n\nSources: NASA Science; NASA Imagine the Universe; Space.com.\n\n#neutronstar #space #science #astronomy #physics",
+  "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Facts: NASA.",
+  "variants": [
+   "A"
+  ],
+  "cover_s": 0.6,
+  "voice": "indextts2_deep",
+  "method": "remotion-3d",
+  "topic": "Space",
+  "ai_label": true,
+  "style_family": "cinematic-3d",
+  "idea": 9,
+  "ig_audio": true,
+  "loop": true,
+  "audio_id": "1866485437031985",
+  "audio_title": "Understory",
+  "audio_artist": "Ross Lara",
+  "audio_lufs": -13.3,
+  "yt_credits": "Music: Echoes of Time v2 by Kevin MacLeod (incompetech.com), CC BY 4.0. Facts: NASA.",
+  "first_comment": "Did you know these existed? 👇"
+ }
 ]
