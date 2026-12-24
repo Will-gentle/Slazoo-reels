@@ -80,7 +80,7 @@ export const Saturn011: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 					<Counter top={300} stages={[{t: 8.25, value: 0, label: 'Earths inside'}, {t: 11.2, value: 763, label: 'Earths inside'}]} until={11.45} roll={2.9} />
 					<Readout value="96%" label="HYDROGEN" at={14.1} until={15.6} top={330} />
 					<Readout value="0.69" label="SATURN · g/cm³" at={17.55} until={18.95} top={330} />
-					<Callout text="0.69 g/cm³" x={895} y={1000} at={19.1} until={22.55} dx={-140} dy={-210} />
+					<Callout text="SATURN 0.69" x={895} y={1000} at={19.1} until={22.55} dx={-60} dy={-380} />
 					<Callout text="WATER 1.00" x={182} y={1000} at={21.55} until={22.55} dx={270} dy={-210} />
 					<Waterline ys={[[23.0, 912], [24.5, 882], [25.49, 869], [25.51, 1022], [27.0, 1018], [28.4, 1010]]} at={23.2} until={28.4} above={26.4} below={23.6} />
 					<Callout text="BATH WATER" x={165} y={1035} at={35.0} until={36.75} dx={300} dy={-220} />
