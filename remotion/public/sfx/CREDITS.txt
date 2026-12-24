@@ -1,3 +1,4 @@
 Sound effects: Kenney (kenney.nl), CC0, via github.com/kapishdima/soundcn
 
 s011_*.wav: synthesised for reel 011 by Claude (numpy; splash = noise burst + Minnaert bubbles; whoosh, brass clunk, bloop, rumble, drip). No third-party audio. Free to use.
+s064_*.wav: synthesised in code for reel 064 (make_s064.py), no third-party audio

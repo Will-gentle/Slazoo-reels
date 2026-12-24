@@ -13,11 +13,11 @@ import numpy as np
 import lib, env, octo
 
 FPS = 30
-T = {  # shot start/end seconds (updated from words.json)
-    "S01": (0.0, 1.5), "S02": (1.5, 3.4), "S03": (3.4, 6.0), "S04": (6.0, 7.6), "S05": (7.6, 10.4),
-    "S06": (10.4, 13.6), "S07": (13.6, 15.6), "S08": (15.6, 19.4), "S09": (19.4, 22.0), "S10": (22.0, 24.6),
-    "S11": (24.6, 26.0), "S12": (26.0, 29.8), "S13": (29.8, 31.9), "S14": (31.9, 33.4), "S15": (33.4, 38.4),
-    "S16": (38.4, 39.4),
+T = {  # shot start/end seconds on the reel timeline (words.json after tightening: 39.3 s)
+    "S01": (0.0, 1.70), "S02": (1.70, 3.65), "S03": (3.65, 5.88), "S04": (5.88, 7.42), "S05": (7.42, 10.05),
+    "S06": (10.05, 13.55), "S07": (13.55, 16.62), "S08": (16.62, 20.85), "S09": (20.85, 23.80), "S10": (23.80, 25.97),
+    "S11": (25.97, 27.60), "S12": (27.60, 31.50), "S13": (31.50, 33.50), "S14": (33.50, 34.72), "S15": (34.72, 39.02),
+    "S16": (39.02, 39.80),
 }
 F = lambda s: int(round(s * FPS))
 def rng(k):
@@ -134,7 +134,7 @@ def S03(sc, a, b, preview):
     o, m = build(sc, preview, snow_center=(0.5, -0.4, 0.4), snow_size=(1.6, 1.6, 0.9), grass=900)
     cam = lib.camera(sc, lens=50, fstop=4.0, focus=0.95)
     lib.key_cam_path(cam, a, b + 2, (0.82, -0.5, 0.36), (0.7, -0.43, 0.33), (-0.04, 0.0, 0.17), (-0.04, 0.0, 0.17))
-    x0 = a + int(0.35 * (b - a))
+    x0 = F(4.42)   # "brain"
     dim([(a, 1.0), (x0, 1.0), (x0 + 16, 0.18)])
     for mm in (m["skin"], m["sucker"]): key(mm, "xray", [(a, 0.0), (x0, 0.0), (x0 + 16, 0.92)])
     key(m["brain"], "glow", [(a, 0.0), (x0 + 6, 0.0), (x0 + 22, 1.0)])
@@ -151,7 +151,7 @@ def S04(sc, a, b, preview):
     dim([(a, 0.18)])
     for mm in (m["skin"], m["sucker"]): key(mm, "xray", [(a, 0.92), (b, 0.92)])
     key(m["brain"], "glow", [(a, 1.0), (a + 10, 0.35)])
-    key(m["cords"], "glow", [(a, 0.0), (a + 4, 0.0), (a + 20, 1.0)])
+    key(m["cords"], "glow", [(a, 0.0), (F(6.2), 0.0), (F(6.55), 1.0)])   # lights on "arms"
     key(m["cords"], "phase", [(a, 0.0), (b + 2, -2.5)])
     def pose(p, f): idle(p, f, 0.8)
     drive(o, pose)
@@ -207,7 +207,7 @@ def S08(sc, a, b, preview):
     cam = lib.camera(sc, lens=70, fstop=2.4, focus=0.42)
     sx, sy, _ = SHELL
     lib.key_cam_path(cam, a, b + 2, (sx + 0.22, sy - 0.32, 0.12), (sx + 0.16, sy - 0.26, 0.1), (sx - 0.04, sy, 0.03), (sx - 0.03, sy, 0.03))
-    t0 = a + int(0.45 * (b - a))
+    t0 = F(18.3)   # "touches"
     key(m["sucker"], "taste", [(a, 0.0), (t0, 0.0), (t0 + 6, 1.0), (t0 + 30, 0.35), (b, 0.25)])
     def pose(p, f):
         idle(p, f, 0.35)
@@ -288,7 +288,7 @@ def S13(sc, a, b, preview):
         bo.location = (x, -0.6, 5.5); lib.look_at(bo, (x * 0.8, -0.35, 0.1)); bo.keyframe_insert("location", frame=f); bo.keyframe_insert("rotation_euler", frame=f)
     cam = lib.camera(sc, lens=42, fstop=3.5, focus=0.9)
     lib.key_cam_path(cam, a, b + 2, (0.95, -1.05, 0.3), (0.85, -0.95, 0.26), (0.35, -0.3, 0.15), (0.45, -0.32, 0.12))
-    key(m["skin"], "flush", [(a, 0.0), (a + int(0.4 * (b - a)), 0.0), (b, 1.0)])
+    key(m["skin"], "flush", [(a, 0.0), (F(32.5), 0.0), (b, 1.0)])   # flushes on "light"
     def pose(p, f):
         idle(p, f, 0.5); p.lift[:] = 0.0; p.lift[0] = 0.7; p.lift[7] = 0.4
     drive(o, pose)
@@ -300,7 +300,7 @@ def S14(sc, a, b, preview):
     cam = lib.camera(sc, lens=85, fstop=2.8, focus=0.33)
     lib.key_cam_path(cam, a, b + 2, (0.33, -0.28, 0.24), (0.29, -0.25, 0.23), (0.064, -0.086, 0.191), (0.064, -0.086, 0.191))
     key(m["skin"], "flush", [(a, 0.6), (a + 12, 1.0), (b - 6, 0.5), (b, 0.9)])
-    c0 = a + int(0.25 * (b - a))
+    c0 = F(33.62)  # "eyes"
     lid(o, a, 0.0); lid(o, c0, 0.0); lid(o, c0 + 9, 1.0)
     def pose(p, f): idle(p, f, 0.5)
     drive(o, pose)
@@ -312,7 +312,7 @@ def S15(sc, a, b, preview):
     cam = lib.camera(sc, lens=30, fstop=4.0, focus=1.4)
     lib.key_cam_path(cam, a, b + 2, (1.15, -1.3, 0.38), (1.0, -1.15, 0.36), (0.0, 0.0, 0.15), (-0.1, 0.1, 0.3))
     # small impact shake when the ink fires
-    i0 = a + int(0.25 * (b - a))
+    i0 = F(35.62)  # "scientists"
     for k in range(10):
         f = i0 + k
         sc.frame_set(f)
