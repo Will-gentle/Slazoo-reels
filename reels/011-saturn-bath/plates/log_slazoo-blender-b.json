@@ -1,5 +1,5 @@
 {
- "setup_s": 47,
+ "setup_s": 45,
  "jobs": [
   {
    "script": "r011/shots.py",
@@ -8,7 +8,7 @@
     "out/frames"
    ],
    "ok": true,
-   "seconds": 972,
+   "seconds": 720,
    "tail": ""
   },
   {
@@ -18,7 +18,7 @@
     "out/frames"
    ],
    "ok": true,
-   "seconds": 933,
+   "seconds": 681,
    "tail": ""
   },
   {
@@ -28,9 +28,9 @@
     "out/frames"
    ],
    "ok": true,
-   "seconds": 1021,
+   "seconds": 758,
    "tail": ""
   }
  ],
- "total_s": 3023
+ "total_s": 2245
 }
