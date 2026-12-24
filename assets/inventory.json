@@ -2,6 +2,7 @@
  "hdris": [
   "hdr_billiard",
   "hdr_desert_sun",
+  "hdr_dusk",
   "hdr_industrial",
   "hdr_interior_warm",
   "hdr_kitchen_warm",
@@ -151,7 +152,8 @@
    "textures"
   ],
   "nasa_starmap": [
-   "starmap_2020_4k_gal.exr"
+   "starmap_2020_4k_gal.exr",
+   "starmap_2020_4k_gal.jpg"
   ],
   "onion": [
    "onion.gltf",

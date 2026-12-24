@@ -10143,6 +10143,33 @@
 "sunrise-sunset"
 ]
 },
+"aarfontein_night": {
+"name": "Aarfontein Night",
+"tags": [
+"milky way",
+"stars",
+"starry sky",
+"galaxy",
+"dark sky",
+"moonless",
+"grass",
+"hilltop",
+"arid landscape",
+"mountain",
+"rocky plateau",
+"astrophotography",
+"magellanic clouds"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"night",
+"skies"
+]
+},
 "aarfontein_pan": {
 "name": "Aarfontein Pan",
 "tags": [
