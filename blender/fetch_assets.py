@@ -13,15 +13,21 @@ spec = json.load(open(sys.argv[1]))
 for h in spec.get("hdris", []):
     f = J(f"https://api.polyhaven.com/files/{h}")["hdri"]["2k"]["hdr"]["url"]
     get(f, f"{OUT}/hdri/{h}.hdr"); log.append(f"hdri/{h}.hdr: https://polyhaven.com/a/{h} (Poly Haven, CC0)")
+def files(slug):
+    try: return J(f"https://api.polyhaven.com/files/{slug}")
+    except Exception as e: print("skip", slug, e); return None
 for t in spec.get("textures", []):
-    f = J(f"https://api.polyhaven.com/files/{t}")
+    f = files(t)
+    if not f: continue
     for kind, key in (("diff", "Diffuse"), ("nor", "nor_gl"), ("rough", "Rough"), ("disp", "Displacement"), ("ao", "AO")):
         if key in f and "2k" in f[key]:
             e = f[key]["2k"].get("jpg") or f[key]["2k"].get("png")
             get(e["url"], f"{OUT}/tex/{t}_{kind}.{e['url'].rsplit('.', 1)[1]}")
     log.append(f"tex/{t}_*: https://polyhaven.com/a/{t} (Poly Haven, CC0)")
 for m in spec.get("models", []):
-    g = J(f"https://api.polyhaven.com/files/{m}")["gltf"]["2k"]["gltf"]
+    f = files(m)
+    if not f or "gltf" not in f: continue
+    g = f["gltf"]["2k"]["gltf"]
     get(g["url"], f"{OUT}/models/{m}/{m}.gltf")
     for rel, inc in g.get("include", {}).items(): get(inc["url"], f"{OUT}/models/{m}/{rel}")
     log.append(f"models/{m}: https://polyhaven.com/a/{m} (Poly Haven, CC0)")
