@@ -1,0 +1,105 @@
+{
+ "setup_s": 71,
+ "jobs": [
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S02",
+    "out",
+    "still=80"
+   ],
+   "ok": true,
+   "seconds": 32,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S03",
+    "out",
+    "still=170"
+   ],
+   "ok": true,
+   "seconds": 44,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S07",
+    "out",
+    "still=440"
+   ],
+   "ok": true,
+   "seconds": 29,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S08",
+    "out",
+    "still=560"
+   ],
+   "ok": true,
+   "seconds": 28,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S09",
+    "out",
+    "still=690"
+   ],
+   "ok": true,
+   "seconds": 22,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S10",
+    "out",
+    "still=770"
+   ],
+   "ok": true,
+   "seconds": 21,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S12",
+    "out",
+    "still=880"
+   ],
+   "ok": true,
+   "seconds": 51,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S14",
+    "out",
+    "still=1015"
+   ],
+   "ok": true,
+   "seconds": 23,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S15",
+    "out",
+    "still=1100"
+   ],
+   "ok": true,
+   "seconds": 129,
+   "tail": ""
+  }
+ ],
+ "total_s": 450
+}
