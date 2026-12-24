@@ -1,0 +1,71 @@
+{
+ "kernel": "slazoo-blender-a",
+ "blender": "5.3",
+ "jobs": [
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S01",
+    "out",
+    "still=22"
+   ]
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S03",
+    "out",
+    "still=170"
+   ]
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S06",
+    "out",
+    "still=360"
+   ]
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S08",
+    "out",
+    "still=530"
+   ]
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S10",
+    "out",
+    "still=720"
+   ]
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S13",
+    "out",
+    "still=930"
+   ]
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S15",
+    "out",
+    "still=1100"
+   ]
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S15",
+    "out/manta",
+    "still=1100",
+    "ink=manta"
+   ]
+  }
+ ]
+}
