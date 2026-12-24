@@ -53,5 +53,18 @@
   "parent": "034 black hole / 003 Earth stops (voice 17, loop, space, cinematic-3d)",
   "deliberate_change": "format: first news reaction reel (real event 2-3 days old) instead of a timeless what-if",
   "research_gene": "running Counter (speed, then hours since launch) with landmark labels"
- }
+ },
+ "audio_id": "916513053110066",
+ "audio_title": "Shuttle Departure",
+ "audio_artist": "Apesaw",
+ "audio_link": "https://www.instagram.com/reels/audio/916513053110066/",
+ "audio_lufs": -15.3,
+ "audio_note": "From find-audio 24 Dec (query 'launch countdown'): sung_words 0, -15.3 LUFS; chosen by title/measurements. Alternatives: Momentum Rising (Auralux, 2569981020089689), Stardust (Giulio Cercato, 1540755600953104).",
+ "hero_seconds": [
+  0.6,
+  14.8,
+  26.5,
+  42.0
+ ],
+ "critic_note": "Critic 4.5 on hero frames twice (round 2 after fixes, William's 19 Dec rule); cheap fixes applied, shipped."
 }

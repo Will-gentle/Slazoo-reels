@@ -23,6 +23,7 @@ import {Earth057} from './reels/r057/Earth057';
 import {Spin003} from './reels/r003/Spin003';
 import {Moon002} from './reels/r002/Moon002';
 import {Sugar009} from './reels/r009/Sugar009';
+import {Catch063} from './reels/r063/Catch063';
 import {Hole034} from './reels/r034/Hole034';
 import {Bear047} from './reels/r047/Bear047';
 import {Beam029} from './reels/r029/Beam029';
@@ -70,6 +71,9 @@ export const RemotionRoot: React.FC = () => (
 		calculateMetadata={reelMetadata} />
 	<Composition id="Hole034" component={Hole034} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '034-black-hole', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_crossing_the_chasm.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata} />
+	<Composition id="Catch063" component={Catch063} width={1080} height={1920} fps={30} durationInFrames={300}
+		defaultProps={{reel: '063-starship-catch', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_crossing_the_chasm.mp3'} as ReelProps}
 		calculateMetadata={reelMetadata} />
 	<Composition id="Sugar009" component={Sugar009} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '009-neutron-sugar', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_echoes_of_time_v2.mp3'} as ReelProps}
