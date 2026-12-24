@@ -498,7 +498,7 @@ def fill_earths(rig, f0, f1, count=763, R=1.0):
         rr = random.Random(i)
         o.rotation_euler = (rr.uniform(0, 6.283), rr.uniform(0, 6.283), rr.uniform(0, 6.283))
         world = rig.matrix_world @ Vector((p[0], p[1], p[2]))
-        for frame, s, dz in ((fi - 1, 0.0, 0.25 * R), (fi + 3, r * 1.08, -0.01 * R), (fi + 6, r, 0.0)):
+        for frame, s, dz in ((fi - 1, r * 0.02, 0.0), (fi + 2, r * 0.75, 0.0), (fi + 5, r, 0.0)):
             o.location = world + Vector((0, 0, dz))
             o.scale = (s, s, s)
             o.keyframe_insert("location", frame=int(round(frame)))
@@ -508,8 +508,8 @@ def fill_earths(rig, f0, f1, count=763, R=1.0):
 
 
 def water_planet(radius, loc, name="water_planet"):
-    """A self-gravitating ball of water: deep blue ocean all the way down, sun glint, ripples of waves,
-    and a faint vapour haze at the limb."""
+    """A self-gravitating ball of water: glossy deep-blue ocean with a wet sun glint, fine waves,
+    and a glowing cyan fresnel rim so it separates from black space. No clouds (they read as Earth)."""
     bpy.ops.mesh.primitive_uv_sphere_add(segments=192, ring_count=96, radius=radius, location=loc)
     w = bpy.context.object
     w.name = name
@@ -517,50 +517,33 @@ def water_planet(radius, loc, name="water_planet"):
     m = bpy.data.materials.new("ocean")
     nt = m.node_tree
     pr = nt.nodes.get("Principled BSDF")
-    pr.inputs["Base Color"].default_value = (0.002, 0.02, 0.07, 1)
-    pr.inputs["Roughness"].default_value = 0.22
+    pr.inputs["Base Color"].default_value = (0.008, 0.075, 0.24, 1)
+    pr.inputs["Roughness"].default_value = 0.14
     pr.inputs["Specular IOR Level"].default_value = 0.7
     pr.inputs["IOR"].default_value = 1.333
-    pr.inputs["Coat Weight"].default_value = 0.0
+    pr.inputs["Coat Weight"].default_value = 0.6
+    pr.inputs["Coat Roughness"].default_value = 0.03
     pr.inputs["Sheen Weight"].default_value = 0.8
-    pr.inputs["Sheen Tint"].default_value = (0.55, 0.75, 1.0, 1)
-    pr.inputs["Sheen Roughness"].default_value = 0.25
+    pr.inputs["Sheen Tint"].default_value = (0.55, 0.8, 1.0, 1)
+    pr.inputs["Sheen Roughness"].default_value = 0.3
     tc = nt.nodes.new("ShaderNodeTexCoord")
     nz = nt.nodes.new("ShaderNodeTexNoise")
     nz.inputs["Scale"].default_value = 9.0
-    nz.inputs["Detail"].default_value = 12.0
-    nz.inputs["Roughness"].default_value = 0.62
+    nz.inputs["Detail"].default_value = 10.0
+    nz.inputs["Roughness"].default_value = 0.6
     nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.35
+    bp.inputs["Strength"].default_value = 0.15
     nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], pr.inputs["Normal"])
-    nt.links.new(bp.outputs["Normal"], pr.inputs["Coat Normal"])
+    lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.35
+    mul = nt.nodes.new("ShaderNodeMath"); mul.operation = "POWER"; mul.inputs[1].default_value = 2.2
+    nt.links.new(lw.outputs["Fresnel"], mul.inputs[0])
+    mul2 = nt.nodes.new("ShaderNodeMath"); mul2.operation = "MULTIPLY"; mul2.inputs[1].default_value = 2.0
+    nt.links.new(mul.outputs["Value"], mul2.inputs[0])
+    pr.inputs["Emission Color"].default_value = (0.35, 0.72, 1.0, 1)
+    nt.links.new(mul2.outputs["Value"], pr.inputs["Emission Strength"])
     w.data.materials.append(m)
-    # thin vapour envelope: scattering shell gives the blue glowing limb real ocean worlds have
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=48, radius=radius * 1.035, location=loc)
-    at = bpy.context.object; at.name = name + "_air"; bpy.ops.object.shade_smooth()
-    am = bpy.data.materials.new("vapour")
-    ant = am.node_tree; ant.nodes.remove(ant.nodes["Principled BSDF"])
-    vs = ant.nodes.new("ShaderNodeVolumeScatter")
-    vs.inputs["Color"].default_value = (0.45, 0.7, 1.0, 1)
-    vs.inputs["Density"].default_value = 1.4 / radius
-    vs.inputs["Anisotropy"].default_value = 0.3
-    ant.links.new(vs.outputs["Volume"], ant.nodes["Material Output"].inputs["Volume"])
-    at.data.materials.append(am)
-    pr.inputs["Sheen Weight"].default_value = 0.0
-    # wisps of water-vapour cloud
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=128, ring_count=64, radius=radius * 1.008, location=loc)
-    cl = bpy.context.object; cl.name = name + "_clouds"; bpy.ops.object.shade_smooth()
-    cm = bpy.data.materials.new("clouds")
-    cn = cm.node_tree; cp = cn.nodes.get("Principled BSDF")
-    cp.inputs["Base Color"].default_value = (0.95, 0.96, 1.0, 1); cp.inputs["Roughness"].default_value = 0.9
-    ctc = cn.nodes.new("ShaderNodeTexCoord"); cnz = cn.nodes.new("ShaderNodeTexNoise")
-    cnz.inputs["Scale"].default_value = 3.2; cnz.inputs["Detail"].default_value = 12; cnz.inputs["Roughness"].default_value = 0.6
-    cn.links.new(ctc.outputs["Object"], cnz.inputs["Vector"])
-    cr = cn.nodes.new("ShaderNodeMapRange"); cr.inputs["From Min"].default_value = 0.56; cr.inputs["From Max"].default_value = 0.72
-    cn.links.new(cnz.outputs["Fac"], cr.inputs["Value"]); cn.links.new(cr.outputs["Result"], cp.inputs["Alpha"])
-    cl.data.materials.append(cm)
     return w
 
 

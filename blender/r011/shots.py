@@ -133,11 +133,7 @@ def shot_S08(sc, f0, f1, preview, close=False):
     va.inputs["Color"].default_value = (0.55, 0.86, 0.86, 1); va.inputs["Density"].default_value = 2.6
     sat = S.saturn(R_BATH, (0.0, 0.17, 0)); S.wet(sat)
     rings = [c for c in sat.children if c.name.endswith("_rings")][0]
-    rb = rings.modifiers.new("cut", "BOOLEAN"); rb.operation = "DIFFERENCE"; rb.object = cutter; rb.solver = "EXACT"
-    solid = rings.modifiers.new("thick", "SOLIDIFY"); solid.thickness = 0.0008
-    rings.modifiers.move(1, 0)
-    ram = [n for n in rings.data.materials[0].node_tree.nodes if n.type == "MATH" and n.operation == "MULTIPLY"][0]
-    ram.inputs[1].default_value = 0.45   # fainter rings: in the diagram the waterline is the subject
+    rings.hide_render = True   # cutaway is a waterline diagram; cut rings read as a flat slab
     cam_pos = (0.38, -1.25, 0.74)
     S.orient_for_view(sat, cam_pos, 22, SUN_BATH)
     for f in range(f0, f1 + 3):
@@ -183,7 +179,7 @@ def shot_S03(sc, f0, f1, preview):
     S.space(sc, sun_dir=SUN_SPACE)
     sat = S.saturn(1.0, (0, 0, 0))
     S.orient_for_view(sat, (-0.55, -7.8, 0.35), 16, SUN_SPACE)
-    S.earth(S.EARTH_R, (1.05, 0.0, -1.95))
+    S.earth(S.EARTH_R, (0.62, 0.0, -1.95))   # kept out of the right-hand UI strip
     cam = lib.camera(sc, lens=36)
     lib.key_cam_path(cam, f0, f1 + 2, (-0.75, -8.4, 0.55), (-0.5, -7.5, 0.3), (0.1, 0, -0.75), (0.05, 0, -0.9), roll0=math.radians(-5), roll1=math.radians(-3))
     spin(sat, f0, f1)
@@ -214,7 +210,7 @@ def shot_S06(sc, f0, f1, preview):
     sat = S.saturn(1.0, (0, 0, 0))
     sat.rotation_euler = (0, math.radians(8), 0)
     cam = lib.camera(sc, lens=30)
-    lib.key_cam_path(cam, f0, f1 + 2, (0.35, -1.55, 0.78), (0.05, -1.5, 0.85), (0.15, 0.4, 1.25), (-0.15, 0.5, 1.3), roll0=math.radians(-18), roll1=math.radians(-10))
+    lib.key_cam_path(cam, f0, f1 + 2, (0.35, -1.55, 0.78), (0.05, -1.5, 0.85), (0.15, 0.4, 0.92), (-0.15, 0.5, 0.98), roll0=math.radians(-18), roll1=math.radians(-10))
     spin(sat, f0, f1, 0.004)
 
 
@@ -302,7 +298,6 @@ def shot_S12(sc, f0, f1, preview):
     wtr.hide_render = True
     ob, ball = blob(S.water_planet(0.01, (0, 0, -999)).data.materials[0], k)   # ocean material on the blob
     bpy.data.objects["water_planet"].hide_render = True
-    bpy.data.objects["water_planet_air"].hide_render = True
     sat = S.saturn(1.0, (0.08 * k, 0.02 * k, 0))
     S.orient_for_view(sat, (14.0, -22.0, 12.5), 20, (-0.75, 0.6, -0.25))
     for f in range(f0, f1 + 3):
@@ -312,6 +307,7 @@ def shot_S12(sc, f0, f1, preview):
         base = Vector((0.08 * k, 0.02 * k, sat.location.z))
         sat.location = base + Vector((4.2 * u, -0.6 * u, 2.2 * u))   # pushed aside as the water rises
         sat.keyframe_insert("location", frame=f); sat.keyframe_insert("rotation_euler", frame=f)
+    lib.sun("fill", (math.radians(62), 0, math.radians(32)), 0.55, color=(0.75, 0.85, 1.0), angle_deg=8)   # lift the black shadow side
     cam = lib.camera(sc, lens=30)
     lib.key_cam_path(cam, f0, f1 + 2, (13.5, -23.0, 12.0), (14.0, -25.5, 10.0), (0.6, 0.5, 2.6), (2.6, 0.0, 6.6))
 
