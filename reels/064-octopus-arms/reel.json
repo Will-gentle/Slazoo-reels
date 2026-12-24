@@ -1,0 +1,34 @@
+{
+ "title": "Your arms can't think. An octopus's can.",
+ "idea": 49,
+ "topic": "biology",
+ "method": "blender",
+ "style_family": "cinematic-blender",
+ "voice": "orpheus_tara",
+ "loop": true,
+ "ig_audio": true,
+ "hooks": {
+  "A": "Your arms can't think. An octopus's 8 can."
+ },
+ "titles": [],
+ "caption": "Two thirds of an octopus's neurons live in its arms, not its head. Each arm can taste, reach and even pass signals to the other arms without asking the brain.\n\nIf your arms could think, what would yours do first? 👇\n\n#octopus #biology #ocean #science #nature",
+ "first_comment": "Which octopus fact did you not know? 👇",
+ "credits": "Made in Blender (Cycles). Materials and lighting: Poly Haven (CC0). Music (YouTube): Kevin MacLeod (incompetech.com), CC BY 4.0.",
+ "ai_label": true,
+ "evolution": "exploit",
+ "genes": {
+  "topic_type": "animal superpower / biology",
+  "format": "how-it-works",
+  "hook_style": "\"you\" vs the animal + number",
+  "loop": true,
+  "first_comment": true,
+  "voice": "orpheus_tara",
+  "length_target_s": 44,
+  "visual_style": "cinematic-blender, underwater (Method 3 toolkit: caustics, god rays, particles, scatter, displacement, smoke sim, compositor bloom+grade)"
+ },
+ "comp": "Octopus064",
+ "music": "assets/music_ether_vox.mp3",
+ "cover_s": 1.2,
+ "render_concurrency": 2,
+ "render_timeout_ms": 600000
+}
