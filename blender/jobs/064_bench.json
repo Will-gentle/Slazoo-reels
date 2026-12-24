@@ -1,0 +1,42 @@
+{
+ "kernel": "slazoo-blender-b",
+ "blender": "5.3",
+ "jobs": [
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S01",
+    "out/vol1",
+    "still=30",
+    "vol=1"
+   ]
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S01",
+    "out/vol0",
+    "still=30",
+    "vol=0"
+   ]
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S06",
+    "out/vol0",
+    "still=360",
+    "vol=0"
+   ]
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S06",
+    "out/vol1",
+    "still=360",
+    "vol=1"
+   ]
+  }
+ ]
+}
