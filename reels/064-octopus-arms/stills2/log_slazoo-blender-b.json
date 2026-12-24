@@ -1,0 +1,160 @@
+{
+ "setup_s": 75,
+ "jobs": [
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S02",
+    "out",
+    "still=80"
+   ],
+   "ok": true,
+   "seconds": 29,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S03",
+    "out",
+    "still=165"
+   ],
+   "ok": true,
+   "seconds": 43,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S05",
+    "out",
+    "still=260"
+   ],
+   "ok": true,
+   "seconds": 34,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S07",
+    "out",
+    "still=440"
+   ],
+   "ok": true,
+   "seconds": 30,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S08",
+    "out",
+    "still=555"
+   ],
+   "ok": true,
+   "seconds": 28,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S09",
+    "out",
+    "still=670"
+   ],
+   "ok": true,
+   "seconds": 28,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S10",
+    "out",
+    "still=760"
+   ],
+   "ok": true,
+   "seconds": 31,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S11",
+    "out",
+    "still=805"
+   ],
+   "ok": true,
+   "seconds": 36,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S12",
+    "out",
+    "still=880"
+   ],
+   "ok": true,
+   "seconds": 60,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S13",
+    "out",
+    "still=990"
+   ],
+   "ok": true,
+   "seconds": 21,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S14",
+    "out",
+    "still=1020"
+   ],
+   "ok": true,
+   "seconds": 23,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S15",
+    "out",
+    "still=1100"
+   ],
+   "ok": false,
+   "seconds": 8,
+   "tail": "   | ERROR Illegal address in cuModuleUnload(cuModule) (intern/cycles/device/cuda/device_impl.cpp:149)\n\nBlender quit\nEGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).\nEGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).\nEGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).\nTraceback (most recent call last):\n  File \"/tmp/src/blender/r064/shots.py\", line 465, in <module>\n    main()\n    ~~~~^^\n  File \"/tmp/src/blender/r064/shots.py\", line 456, in main\n    bpy.ops.render.render(write_still=True); print(\"SAVED\", sc.render.filepath); return\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nRuntimeError: Error: Illegal address in CUDA queue copy_from_device (integrator_shade_volume integrator_queued_paths_array integrator_compact_shadow_states)Illegal address in CUDA queue copy_from_device (integrator_shade_volume integrator_queued_paths_array integrator_compact_shadow_states)\nError: Illegal address in CUDA queue copy_from_device (integrator_shade_volume integrator_queued_paths_array integrator_compact_shadow_states)Illegal address in CUDA queue copy_from_device (integrator_shade_volume integrator_queued_paths_array integrator_compact_shadow_states)\n\n\nError: script failed, file: '/tmp/src/blender/r064/shots.py', exiting.\n"
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S16",
+    "out",
+    "still=1175"
+   ],
+   "ok": true,
+   "seconds": 18,
+   "tail": ""
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S01",
+    "out",
+    "still=30"
+   ],
+   "ok": true,
+   "seconds": 19,
+   "tail": ""
+  }
+ ],
+ "total_s": 482
+}
