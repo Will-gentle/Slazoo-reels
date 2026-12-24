@@ -266,7 +266,7 @@ def water_volume(density=0.14, color=(0.16, 0.62, 0.7), absorb=(0.22, 0.62, 0.72
     return v
 
 
-def caustic_spot(target=(0, 0, 0), height=26.0, energy=2.5e4, size_deg=34, scale=46.0, speed=0.35, color=(1.0, 0.97, 0.88)):
+def caustic_spot(target=(0, 0, 0), height=26.0, energy=2.5e4, size_deg=34, scale=88.0, speed=0.35, color=(1.0, 0.97, 0.88)):
     """Sun through the waves: a spot far above with an animated caustic web as its emission."""
     l = bpy.data.lights.new("caustic_sun", "SPOT")
     l.energy = energy; l.color = color; l.spot_size = math.radians(size_deg); l.spot_blend = 0.6
@@ -282,7 +282,7 @@ def caustic_spot(target=(0, 0, 0), height=26.0, energy=2.5e4, size_deg=34, scale
     # warp the lattice with noise so the web is irregular and wobbly like real refracted light
     wn_ = node(nt, "ShaderNodeTexNoise", noise_dimensions="3D", Scale=0.35, Detail=2.0); link(nt, mpn.outputs[0], wn_.inputs["Vector"])
     wc = node(nt, "ShaderNodeVectorMath", operation="SUBTRACT"); link(nt, wn_.outputs["Color"], wc.inputs[0]); wc.inputs[1].default_value = (0.5, 0.5, 0.5)
-    ws = node(nt, "ShaderNodeVectorMath", operation="SCALE"); link(nt, wc.outputs[0], ws.inputs[0]); ws.inputs["Scale"].default_value = 1.4
+    ws = node(nt, "ShaderNodeVectorMath", operation="SCALE"); link(nt, wc.outputs[0], ws.inputs[0]); ws.inputs["Scale"].default_value = 2.2
     wv = node(nt, "ShaderNodeVectorMath", operation="ADD"); link(nt, mpn.outputs[0], wv.inputs[0]); link(nt, ws.outputs[0], wv.inputs[1])
     vo = node(nt, "ShaderNodeTexVoronoi", voronoi_dimensions="4D", feature="DISTANCE_TO_EDGE"); link(nt, wv.outputs[0], vo.inputs["Vector"])
     vo2 = node(nt, "ShaderNodeTexVoronoi", voronoi_dimensions="4D", feature="DISTANCE_TO_EDGE"); vo2.inputs["Scale"].default_value = 0.62
@@ -299,7 +299,7 @@ def caustic_spot(target=(0, 0, 0), height=26.0, energy=2.5e4, size_deg=34, scale
         return p
     e1, e2 = edge(vo), edge(vo2)
     sm = node(nt, "ShaderNodeMath", operation="ADD"); link(nt, e1.outputs[0], sm.inputs[0]); link(nt, e2.outputs[0], sm.inputs[1])
-    k = node(nt, "ShaderNodeMath", operation="MULTIPLY_ADD"); k.inputs[1].default_value = 1.5; k.inputs[2].default_value = 0.42
+    k = node(nt, "ShaderNodeMath", operation="MULTIPLY_ADD"); k.inputs[1].default_value = 1.15; k.inputs[2].default_value = 0.5
     link(nt, sm.outputs[0], k.inputs[0])
     link(nt, k.outputs[0], em.inputs["Strength"])
     # animate W (seconds * speed) linearly
@@ -621,7 +621,7 @@ def god_rays(n=7, seed=4, top=WATER_TOP, center=(0.3, 1.2), spread=(5.0, 4.0), t
     w = value(nt, "W", 0.0); L.new(w.outputs[0], nz.inputs["W"])
     a1 = N.new("ShaderNodeMath"); a1.operation = "MULTIPLY"; L.new(g.outputs[0], a1.inputs[0]); L.new(edge.outputs[0], a1.inputs[1])
     a2 = N.new("ShaderNodeMath"); a2.operation = "MULTIPLY"; L.new(a1.outputs[0], a2.inputs[0]); L.new(nz.outputs["Fac"], a2.inputs[1])
-    st = value(nt, "strength", 0.9)
+    st = value(nt, "strength", 2.6)
     a3 = N.new("ShaderNodeMath"); a3.operation = "MULTIPLY"; L.new(a2.outputs[0], a3.inputs[0]); L.new(st.outputs[0], a3.inputs[1])
     em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.75, 0.95, 1.0, 1); L.new(a3.outputs[0], em.inputs["Strength"])
     tr = N.new("ShaderNodeBsdfTransparent")
