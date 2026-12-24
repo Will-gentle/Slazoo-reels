@@ -424,5 +424,29 @@
     "audio_lufs": -13.3,
     "yt_credits": "Music: Echoes of Time v2 by Kevin MacLeod (incompetech.com), CC BY 4.0. Facts: NASA.",
     "first_comment": "Did you know these existed? \ud83d\udc47"
+  },
+  {
+    "reel": "063-starship-catch",
+    "title": "Catching a skyscraper with chopsticks",
+    "caption": "On 21 Dec 2026, Starship Flight 16: the tower's \"chopstick\" arms caught the 72 m Super Heavy booster minutes after launch, then caught the 52 m ship 22\u00bd hours later, back from orbit after re-entry heat of up to 1,425 \u00b0C. The first time both halves were caught, on the same tower they launched from. Musk: \"Both ship and booster are in good shape and will be reflown.\"\n\nWould you have stood under the tower? \ud83d\udc47\n\nSources: Universe Today (22 Dec 2026), SpaceX webcast, NASA (orbital speed), USGS (lava).\n\n#spacex #starship #rocket #space #engineering",
+    "credits": "3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope, CC BY 4.0. Facts: Universe Today, NASA, USGS.",
+    "variants": [
+      "A"
+    ],
+    "cover_s": 0.6,
+    "voice": "indextts2_deep",
+    "method": "remotion-3d",
+    "topic": "Space",
+    "ai_label": true,
+    "style_family": "cinematic-3d",
+    "idea": 63,
+    "ig_audio": true,
+    "loop": true,
+    "audio_id": "916513053110066",
+    "audio_title": "Shuttle Departure",
+    "audio_artist": "Apesaw",
+    "audio_lufs": -15.3,
+    "yt_credits": "Music: Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0. Earth maps: Solar System Scope, CC BY 4.0. Facts: Universe Today, NASA, USGS.",
+    "first_comment": "Would you stand under the tower for the catch? \ud83d\udc47"
   }
 ]
