@@ -5,15 +5,14 @@
  "method": "blender",
  "style_family": "cinematic-blender",
  "voice": "indextts2_deep",
- "hold": true,
  "loop": true,
  "ig_audio": true,
  "hooks": {
   "A": "Don't drop Saturn in your bath. It actually floats."
  },
  "titles": [],
- "caption": "Saturn weighs 95 Earths but averages 0.687 g/cm\u00b3, about 30% less dense than water, so in a big enough bath it would float (NASA Saturn fact sheet). The catch: a floating object pushes aside its own weight in water, so the bath water would outweigh Saturn and collapse into a planet of its own.\n\n#space #saturn #physics #science #whatif",
- "first_comment": "What would you drop in the bath next? \ud83d\udc47",
+ "caption": "Saturn weighs 95 Earths but averages 0.687 g/cm³, about 30% less dense than water, so in a big enough bath it would float (NASA Saturn fact sheet). The catch: a floating object pushes aside its own weight in water, so the bath water would outweigh Saturn and collapse into a planet of its own.\n\n#space #saturn #physics #science #whatif",
+ "first_comment": "What would you drop in the bath next? 👇",
  "credits": "Made in Blender (Cycles). 3D models, materials and lighting: Poly Haven (CC0). Planet textures: Solar System Scope, CC BY 4.0. Music (YouTube): Kevin MacLeod (incompetech.com), CC BY 4.0.",
  "ai_label": true,
  "evolution": "wild card",
@@ -32,5 +31,9 @@
  "music": "assets/music_ice_flow.mp3",
  "cover_s": 3.3,
  "render_concurrency": 2,
- "render_timeout_ms": 600000
+ "render_timeout_ms": 600000,
+ "audio_id": "920231970522157",
+ "audio_title": "Open Air",
+ "audio_artist": "Tokay",
+ "audio_lufs": -15.4
 }
