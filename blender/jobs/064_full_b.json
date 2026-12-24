@@ -1,0 +1,92 @@
+{
+ "kernel": "slazoo-blender-b",
+ "blender": "5.3",
+ "jobs": [
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S09",
+    "out/frames"
+   ]
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S10",
+    "out/frames"
+   ]
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S11",
+    "out/frames"
+   ]
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S12",
+    "out/frames"
+   ]
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S13",
+    "out/frames"
+   ]
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S14",
+    "out/frames"
+   ]
+  },
+  {
+   "script": "r064/shots.py",
+   "args": [
+    "S15",
+    "out/frames"
+   ]
+  }
+ ],
+ "encode": [
+  {
+   "pattern": "out/frames/S09_%04d.jpg",
+   "start": 626,
+   "out": "out/S09.mp4"
+  },
+  {
+   "pattern": "out/frames/S10_%04d.jpg",
+   "start": 714,
+   "out": "out/S10.mp4"
+  },
+  {
+   "pattern": "out/frames/S11_%04d.jpg",
+   "start": 779,
+   "out": "out/S11.mp4"
+  },
+  {
+   "pattern": "out/frames/S12_%04d.jpg",
+   "start": 828,
+   "out": "out/S12.mp4"
+  },
+  {
+   "pattern": "out/frames/S13_%04d.jpg",
+   "start": 945,
+   "out": "out/S13.mp4"
+  },
+  {
+   "pattern": "out/frames/S14_%04d.jpg",
+   "start": 1005,
+   "out": "out/S14.mp4"
+  },
+  {
+   "pattern": "out/frames/S15_%04d.jpg",
+   "start": 1042,
+   "out": "out/S15.mp4"
+  }
+ ]
+}
