@@ -123,7 +123,7 @@ def skin_material():
 def sucker_material():
     m, nt = mat("octo_sucker")
     pr = nt.nodes["Principled BSDF"]
-    pr.inputs["Base Color"].default_value = (0.88, 0.66, 0.58, 1)
+    pr.inputs["Base Color"].default_value = (0.95, 0.8, 0.72, 1)
     pr.inputs["Subsurface Weight"].default_value = 0.5
     pr.inputs["Subsurface Radius"].default_value = (1.0, 0.4, 0.3)
     pr.inputs["Subsurface Scale"].default_value = 0.006
@@ -172,40 +172,71 @@ def neural_material(name="octo_nerve", color=(0.08, 0.95, 1.0)):
 
 
 def eye_material():
+    """Octopus eye (object space: +X looks out). Rounded horizontal slit pupil, radial amber iris fibres,
+    darker limbal ring, silvery-gold flecks, wet clear cornea (coat)."""
     m, nt = mat("octo_eye")
     pr = nt.nodes["Principled BSDF"]
     tc = node(nt, "ShaderNodeTexCoord")
     sep = node(nt, "ShaderNodeSeparateXYZ"); link(nt, tc.outputs["Object"], sep.inputs[0])
-    ax = node(nt, "ShaderNodeMath", operation="ABSOLUTE"); link(nt, sep.outputs["Z"], ax.inputs[0])
-    ay = node(nt, "ShaderNodeMath", operation="ABSOLUTE"); link(nt, sep.outputs["Y"], ay.inputs[0])
-    slit_h = node(nt, "ShaderNodeMath", operation="LESS_THAN"); slit_h.inputs[1].default_value = 0.0042; link(nt, ax.outputs[0], slit_h.inputs[0])
-    slit_w = node(nt, "ShaderNodeMath", operation="LESS_THAN"); slit_w.inputs[1].default_value = 0.019; link(nt, ay.outputs[0], slit_w.inputs[0])
-    front = node(nt, "ShaderNodeMath", operation="GREATER_THAN"); front.inputs[1].default_value = 0.02; link(nt, sep.outputs["X"], front.inputs[0])
-    p1 = node(nt, "ShaderNodeMath", operation="MULTIPLY"); link(nt, slit_h.outputs[0], p1.inputs[0]); link(nt, slit_w.outputs[0], p1.inputs[1])
-    pupil = node(nt, "ShaderNodeMath", operation="MULTIPLY"); link(nt, p1.outputs[0], pupil.inputs[0]); link(nt, front.outputs[0], pupil.inputs[1])
-    ns = node(nt, "ShaderNodeTexNoise", Scale=180.0, Detail=3.0); link(nt, tc.outputs["Object"], ns.inputs["Vector"])
-    iris = node(nt, "ShaderNodeMix", data_type="RGBA"); link(nt, ns.outputs["Fac"], iris.inputs["Factor"])
-    iris.inputs[6].default_value = (0.55, 0.36, 0.08, 1); iris.inputs[7].default_value = (0.85, 0.62, 0.22, 1)
-    c = node(nt, "ShaderNodeMix", data_type="RGBA"); link(nt, pupil.outputs[0], c.inputs["Factor"]); link(nt, iris.outputs[2], c.inputs[6]); c.inputs[7].default_value = (0.005, 0.004, 0.004, 1)
+    R = 0.022
+    def m_(op, a, b=None, vb=None):
+        n = node(nt, "ShaderNodeMath", operation=op); link(nt, a, n.inputs[0])
+        if b is not None: link(nt, b, n.inputs[1])
+        elif vb is not None: n.inputs[1].default_value = vb
+        return n.outputs[0]
+    # pupil: ellipse in (y, z) on the front (x > 0)
+    yy = m_("DIVIDE", sep.outputs["Y"], vb=0.0165); zz = m_("DIVIDE", sep.outputs["Z"], vb=0.0052)
+    e = m_("ADD", m_("MULTIPLY", yy, yy), m_("MULTIPLY", zz, zz))
+    pup = node(nt, "ShaderNodeMapRange"); pup.inputs["From Min"].default_value = 0.85; pup.inputs["From Max"].default_value = 1.15
+    pup.inputs["To Min"].default_value = 1.0; pup.inputs["To Max"].default_value = 0.0; link(nt, e, pup.inputs["Value"])
+    front = node(nt, "ShaderNodeMapRange"); front.inputs["From Min"].default_value = 0.4 * R; front.inputs["From Max"].default_value = 0.7 * R
+    link(nt, sep.outputs["X"], front.inputs["Value"])
+    pupil = m_("MULTIPLY", pup.outputs[0], front.outputs[0])
+    # radial fibres: noise on the polar angle around the view axis
+    ang = m_("ARCTAN2", sep.outputs["Z"], sep.outputs["Y"])
+    rad = m_("SQRT", m_("ADD", m_("MULTIPLY", sep.outputs["Y"], sep.outputs["Y"]), m_("MULTIPLY", sep.outputs["Z"], sep.outputs["Z"])))
+    cv = node(nt, "ShaderNodeCombineXYZ"); link(nt, m_("MULTIPLY", ang, vb=9.0), cv.inputs["X"]); link(nt, m_("MULTIPLY", rad, vb=160.0), cv.inputs["Y"])
+    fib = node(nt, "ShaderNodeTexNoise", Scale=4.0, Detail=6.0, Roughness=0.7); link(nt, cv.outputs[0], fib.inputs["Vector"])
+    ir = node(nt, "ShaderNodeValToRGB"); link(nt, fib.outputs["Fac"], ir.inputs["Fac"])
+    ir.color_ramp.elements[0].position = 0.3; ir.color_ramp.elements[0].color = (0.32, 0.17, 0.03, 1)
+    ir.color_ramp.elements[1].position = 0.75; ir.color_ramp.elements[1].color = (0.95, 0.7, 0.26, 1)
+    fl = ir.color_ramp.elements.new(0.6); fl.color = (0.72, 0.5, 0.16, 1)
+    # limbal ring: darker toward the edge of the visible disc
+    lim = node(nt, "ShaderNodeMapRange"); lim.inputs["From Min"].default_value = 0.62 * R; lim.inputs["From Max"].default_value = 0.95 * R
+    lim.inputs["To Min"].default_value = 0.0; lim.inputs["To Max"].default_value = 0.85; link(nt, rad, lim.inputs["Value"])
+    dk = node(nt, "ShaderNodeMix", data_type="RGBA"); link(nt, lim.outputs[0], dk.inputs["Factor"]); link(nt, ir.outputs["Color"], dk.inputs[6]); dk.inputs[7].default_value = (0.08, 0.05, 0.02, 1)
+    c = node(nt, "ShaderNodeMix", data_type="RGBA"); link(nt, pupil, c.inputs["Factor"]); link(nt, dk.outputs[2], c.inputs[6]); c.inputs[7].default_value = (0.004, 0.004, 0.006, 1)
     link(nt, c.outputs[2], pr.inputs["Base Color"])
-    pr.inputs["Roughness"].default_value = 0.3
-    pr.inputs["Coat Weight"].default_value = 1.0; pr.inputs["Coat Roughness"].default_value = 0.015
+    pr.inputs["Roughness"].default_value = 0.45; pr.inputs["Specular IOR Level"].default_value = 0.3
+    pr.inputs["Coat Weight"].default_value = 1.0; pr.inputs["Coat Roughness"].default_value = 0.01; pr.inputs["Coat IOR"].default_value = 1.38
     return m
 
 
 def brain_material():
+    """Brain: pink translucent tissue (SSS) that glows from within; the glow is stronger where the surface
+    faces the camera (layer weight) so the lobes read in 3D instead of a flat blob."""
     m, nt = mat("octo_brain")
-    em = node(nt, "ShaderNodeEmission"); em.inputs["Color"].default_value = (1.0, 0.62, 0.78, 1)
+    pr = nt.nodes["Principled BSDF"]
+    pr.inputs["Base Color"].default_value = (0.95, 0.62, 0.7, 1)
+    pr.inputs["Subsurface Weight"].default_value = 0.6; pr.inputs["Subsurface Radius"].default_value = (1.0, 0.45, 0.5)
+    pr.inputs["Subsurface Scale"].default_value = 0.004; pr.inputs["Roughness"].default_value = 0.35; pr.inputs["Coat Weight"].default_value = 0.5
     gv = value(nt, "glow", 0.0)
+    lw = node(nt, "ShaderNodeLayerWeight", Blend=0.4)
+    fc = node(nt, "ShaderNodeMath", operation="POWER"); fc.inputs[1].default_value = 1.6; link(nt, lw.outputs["Facing"], fc.inputs[0])
+    inv = node(nt, "ShaderNodeMath", operation="SUBTRACT"); inv.inputs[0].default_value = 1.0; link(nt, fc.outputs[0], inv.inputs[1])
     tcb = node(nt, "ShaderNodeTexCoord")
-    vb = node(nt, "ShaderNodeTexVoronoi", Scale=900.0, feature="DISTANCE_TO_EDGE"); link(nt, tcb.outputs["Object"], vb.inputs["Vector"])
-    vm = node(nt, "ShaderNodeMapRange"); vm.inputs["From Max"].default_value = 0.08; vm.inputs["To Min"].default_value = 3.0; vm.inputs["To Max"].default_value = 0.8
+    vb = node(nt, "ShaderNodeTexVoronoi", Scale=700.0, feature="DISTANCE_TO_EDGE"); link(nt, tcb.outputs["Object"], vb.inputs["Vector"])
+    vm = node(nt, "ShaderNodeMapRange"); vm.inputs["From Max"].default_value = 0.08; vm.inputs["To Min"].default_value = 1.8; vm.inputs["To Max"].default_value = 0.7
     link(nt, vb.outputs["Distance"], vm.inputs["Value"])
-    s = node(nt, "ShaderNodeMath", operation="MULTIPLY"); link(nt, gv.outputs[0], s.inputs[0]); link(nt, vm.outputs[0], s.inputs[1]); link(nt, s.outputs[0], em.inputs["Strength"])
+    e1 = node(nt, "ShaderNodeMath", operation="MULTIPLY"); link(nt, inv.outputs[0], e1.inputs[0]); link(nt, vm.outputs[0], e1.inputs[1])
+    e2 = node(nt, "ShaderNodeMath", operation="MULTIPLY"); link(nt, e1.outputs[0], e2.inputs[0]); link(nt, gv.outputs[0], e2.inputs[1])
+    e3 = node(nt, "ShaderNodeMath", operation="MULTIPLY"); e3.inputs[1].default_value = 2.2; link(nt, e2.outputs[0], e3.inputs[0])
+    pr.inputs["Emission Color"].default_value = (1.0, 0.6, 0.78, 1)
+    link(nt, e3.outputs[0], pr.inputs["Emission Strength"])
     tr = node(nt, "ShaderNodeBsdfTransparent")
     vis = node(nt, "ShaderNodeMath", operation="MINIMUM"); vis.inputs[1].default_value = 1.0
     g2 = node(nt, "ShaderNodeMath", operation="MULTIPLY"); g2.inputs[1].default_value = 6.0; link(nt, gv.outputs[0], g2.inputs[0]); link(nt, g2.outputs[0], vis.inputs[0])
-    mx = node(nt, "ShaderNodeMixShader"); link(nt, vis.outputs[0], mx.inputs[0]); link(nt, tr.outputs[0], mx.inputs[1]); link(nt, em.outputs[0], mx.inputs[2])
+    mx = node(nt, "ShaderNodeMixShader"); link(nt, vis.outputs[0], mx.inputs[0]); link(nt, tr.outputs[0], mx.inputs[1]); link(nt, pr.outputs[0], mx.inputs[2])
     link(nt, mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
     return m
 

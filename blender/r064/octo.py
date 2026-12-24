@@ -207,7 +207,9 @@ class Octopus:
         self.eyes = eyes(eye_mat, skin_mat, name)
         self.brain = brain(brain_mat, name)
         self.ring = nerve_ring(cord_mat, name)
-        self.static = [self.body, self.brain, self.ring] + self.eyes
+        self.static = [self.body, self.brain, self.ring]
+        for e in self.eyes:          # eyes keep their socket offsets: children of the head, not reset each frame
+            e.parent = self.body
         for o in [self.arms, self.cords, self.suck_pts, self.web] + self.static:
             o.location = tuple(self.loc)
         # root empty: whole-animal moves (e.g. jetting away) without touching the arm maths
@@ -272,7 +274,7 @@ class Octopus:
                 spts.append(pos)
                 # rotation: instance +Z along d (euler from vector)
                 srot.append(_euler_z_to(d))
-                sscl.append(rr * 0.5 * (1.0 - 0.25 * (ss > 0.9)))
+                sscl.append(rr * 0.64 * (1.0 - 0.2 * (ss > 0.9)))
         V = np.concatenate(verts)
         self.arms.data.vertices.foreach_set("co", V.ravel())
         self.arms.data.update()
@@ -361,10 +363,10 @@ def mantle(mat, name):
 def eyes(eye_mat, skin_mat, name):
     out = []
     for sgn in (1, -1):
-        e = _uvsphere(f"{name}_eye{sgn}", 0.022, 48, 32, (0.064, sgn * 0.086, BASE_Z + 0.116))
+        e = _uvsphere(f"{name}_eye{sgn}", 0.022, 48, 32, (0.062, sgn * 0.082, BASE_Z + 0.116))
         e.rotation_euler = (0, math.radians(-10), math.radians(sgn * 70))
         e.data.materials.append(eye_mat)
-        lid = _uvsphere(f"{name}_lid{sgn}", 0.0245, 48, 32, (0.064, sgn * 0.086, BASE_Z + 0.116))
+        lid = _uvsphere(f"{name}_lid{sgn}", 0.0245, 48, 32, (0.062, sgn * 0.082, BASE_Z + 0.116))
         lid.data.materials.append(skin_mat)
         a = lid.data.attributes.new("oral", "FLOAT", "POINT"); a.data.foreach_set("value", np.zeros(len(lid.data.vertices)))
         # keep only the upper cap (eyelid); rotated down to close

@@ -193,7 +193,7 @@ def S06(sc, a, b, preview):
 
 def S07(sc, a, b, preview):
     """Macro over a coiled arm tip: on the curl the two sucker rows face up at the camera; it tracks along them."""
-    o, m = build(sc, preview, snow_center=(0.7, -0.6, 0.4), snow_size=(1.5, 1.5, 0.8), grass=900)
+    o, m = build(sc, preview, snow_center=(0.9, 0.2, 0.5), snow_size=(1.2, 1.2, 0.8), grass=900)
     def pose(p, f):
         idle(p, f, 0.2); p.lift[:] = 0.0
         p.lift[7] = 0.35; p.curl = 1.55
@@ -201,7 +201,7 @@ def S07(sc, a, b, preview):
     s0, p0, _ = octo.centreline(o.pose, 7)
     t, n, bn = octo.frames(p0)
     k0, k1 = 92, 106    # on the coiled tip the oral side (n) faces out and up
-    cam = lib.camera(sc, lens=50, fstop=4.0, focus=0.16)
+    cam = lib.camera(sc, lens=50, fstop=9.0, focus=0.155)
     off = lambda k: p0[k] + n[k] * 0.15 + np.array([0, 0, 0.03]) - t[k] * 0.03
     lib.key_cam_path(cam, a, b + 2, tuple(off(k0)), tuple(off(k1)), tuple(p0[k0]), tuple(p0[min(k1, 108)]))
 
@@ -315,11 +315,11 @@ def S13(sc, a, b, preview):
 
 def S14(sc, a, b, preview):
     """Close on the eye: the lid closes; the skin keeps flushing in the light."""
-    o, m = build(sc, preview, snow_center=(0.4, -0.3, 0.3), snow_size=(1, 1, 0.6), grass=900)
-    cam = lib.camera(sc, lens=70, fstop=3.2, focus=0.4)
+    o, m = build(sc, preview, snow_center=(-0.4, 0.6, 0.4), snow_size=(1, 1, 0.6), grass=900)
+    cam = lib.camera(sc, lens=70, fstop=4.0, focus=0.4)
     lib.key_cam_path(cam, a, b + 2, (0.36, -0.36, 0.26), (0.32, -0.32, 0.24), (0.06, -0.08, 0.19), (0.06, -0.08, 0.19))
     key(m["skin"], "flush", [(a, 0.6), (a + 12, 1.0), (b - 6, 0.5), (b, 0.9)])
-    c0 = F(33.62)  # "eyes"
+    c0 = F(33.95)  # between "eyes" and "needed": the pupil reads first
     lid(o, a, 0.0); lid(o, c0, 0.0); lid(o, c0 + 9, 1.0)
     def pose(p, f): idle(p, f, 0.5)
     drive(o, pose)
