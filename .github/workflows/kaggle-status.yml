@@ -11,6 +11,6 @@ jobs:
     steps:
       - run: pip install --quiet kaggle six
       - run: |
-          kaggle kernels status "$KAGGLE_USERNAME/slazoo-voice" || true
-          kaggle kernels output "$KAGGLE_USERNAME/slazoo-voice" -p /tmp/o >/dev/null 2>&1 || true
+          kaggle kernels status "$KAGGLE_USERNAME/${{ inputs.kernel || 'slazoo-voice' }}" || true
+          kaggle kernels output "$KAGGLE_USERNAME/${{ inputs.kernel || 'slazoo-voice' }}" -p /tmp/o >/dev/null 2>&1 || true
           ls /tmp/o 2>/dev/null; tail -c 3000 /tmp/o/*.log 2>/dev/null || true
