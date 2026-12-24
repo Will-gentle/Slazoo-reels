@@ -45,7 +45,11 @@ def build(sc, preview, snow_center=(0.0, 0.0, 0.8), snow_size=(4.0, 4.0, 1.8), g
     sc.render.fps = FPS
     env.world(sc)
     env.sand()
-    env.water_volume()
+    FAST = os.environ.get("VOL", "1") == "0"
+    if FAST:
+        env.mist(sc); env.god_rays()
+    else:
+        env.water_volume()
     env.caustic_spot(target=(0.2, 0, 0))
     if surface: env.water_surface()
     env.rocks([(-0.95, 0.75, 0.55, 0.55), (0.9, 1.25, 0.42, 0.6), (-2.2, 2.6, 0.95, 0.5), (2.4, 3.2, 0.8, 0.55), (-0.3, 1.6, 0.3, 0.6)])
@@ -58,7 +62,7 @@ def build(sc, preview, snow_center=(0.0, 0.0, 0.8), snow_size=(4.0, 4.0, 1.8), g
                 ring=env.neural_material("ring", (0.45, 1.0, 0.8)), brain=env.brain_material(), eye=env.eye_material())
     o = octo.Octopus(mats["skin"], mats["sucker"], mats["cords"], mats["brain"], mats["eye"], loc=OCTO)
     o.ring.data.materials.clear(); o.ring.data.materials.append(mats["ring"])
-    env.compositor(sc)
+    env.compositor(sc, fog=(0.03, 0.22, 0.26) if FAST else None)
     return o, mats
 
 
@@ -437,6 +441,7 @@ def main():
     preview = "preview" in args
     kw = dict(x.split("=") for x in args[2:] if "=" in x)
     if "ink" in kw: os.environ["INK"] = kw["ink"]
+    if "vol" in kw: os.environ["VOL"] = kw["vol"]
     sc = lib.reset()
     a, b = rng(shot)
     SHOTS[shot](sc, a, b - 1, preview)

@@ -1,6 +1,11 @@
 name: kaggle-status
 # Read-only: prints the voice kernel's status and the tail of its log (for diagnosing slow or stuck voice runs).
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      kernel:
+        description: kernel slug
+        default: slazoo-voice
 jobs:
   status:
     runs-on: ubuntu-latest

@@ -601,7 +601,58 @@ def _set_typed(socks, name, typ, v):
 
 
 # ------------------------------------------------------------------------------------ post
-def compositor(sc, bloom=0.55, threshold=0.75, dispersion=0.012, distortion=-0.012, lift=(1.0, 1.0, 1.02), gamma=(1.0, 1.0, 1.0), gain=(1.04, 1.0, 0.95)):
+def god_rays(n=7, seed=4, top=WATER_TOP, center=(0.3, 1.2), spread=(5.0, 4.0), tilt=(0.18, -0.32)):
+    """Cheap volumetric look: soft additive light shafts (open cones) from the surface, swaying slowly.
+    Emission fades along the shaft and toward its edges (layer weight), so they read as light in haze."""
+    import bmesh
+    rnd = random.Random(seed)
+    m, nt = mat("shaft")
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    N = nt.nodes; L = nt.links
+    tc = N.new("ShaderNodeTexCoord"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Generated"], sep.inputs[0])
+    # along-shaft fade (Generated Z: 0 bottom .. 1 top) and soft edges
+    g = N.new("ShaderNodeMapRange"); g.inputs["From Min"].default_value = 0.0; g.inputs["From Max"].default_value = 0.85
+    g.inputs["To Min"].default_value = 0.0; g.inputs["To Max"].default_value = 1.0; L.new(sep.outputs["Z"], g.inputs["Value"])
+    lw = N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
+    inv = N.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0; L.new(lw.outputs["Facing"], inv.inputs[1])
+    edge = N.new("ShaderNodeMath"); edge.operation = "POWER"; edge.inputs[1].default_value = 3.0; L.new(inv.outputs[0], edge.inputs[0])
+    nz = N.new("ShaderNodeTexNoise"); nz.noise_dimensions = "4D"; nz.inputs["Scale"].default_value = 1.6; nz.inputs["Detail"].default_value = 2.0
+    L.new(tc.outputs["Object"], nz.inputs["Vector"])
+    w = value(nt, "W", 0.0); L.new(w.outputs[0], nz.inputs["W"])
+    a1 = N.new("ShaderNodeMath"); a1.operation = "MULTIPLY"; L.new(g.outputs[0], a1.inputs[0]); L.new(edge.outputs[0], a1.inputs[1])
+    a2 = N.new("ShaderNodeMath"); a2.operation = "MULTIPLY"; L.new(a1.outputs[0], a2.inputs[0]); L.new(nz.outputs["Fac"], a2.inputs[1])
+    st = value(nt, "strength", 0.9)
+    a3 = N.new("ShaderNodeMath"); a3.operation = "MULTIPLY"; L.new(a2.outputs[0], a3.inputs[0]); L.new(st.outputs[0], a3.inputs[1])
+    em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.75, 0.95, 1.0, 1); L.new(a3.outputs[0], em.inputs["Strength"])
+    tr = N.new("ShaderNodeBsdfTransparent")
+    ad = N.new("ShaderNodeAddShader"); L.new(tr.outputs[0], ad.inputs[0]); L.new(em.outputs[0], ad.inputs[1])
+    L.new(ad.outputs[0], N["Material Output"].inputs["Surface"])
+    try: m.blend_method = "BLEND"
+    except Exception: pass
+    for f, v in ((0, 0.0), (3000, 25.0)):
+        nt.nodes["W"].outputs[0].default_value = v; nt.nodes["W"].outputs[0].keyframe_insert("default_value", frame=f)
+    _linear_all(nt)
+    out = []
+    for k in range(n):
+        x = center[0] + (rnd.random() - 0.5) * spread[0]; y = center[1] + (rnd.random() - 0.5) * spread[1]
+        r0, r1 = rnd.uniform(0.25, 0.6), rnd.uniform(0.08, 0.22)
+        bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=r0, radius2=r1, depth=top, end_fill_type="NOTHING", location=(x, y, top / 2))
+        c = bpy.context.object; c.name = f"shaft{k}"
+        bpy.ops.object.shade_smooth()
+        c.rotation_euler = (tilt[0] + rnd.uniform(-0.05, 0.05), tilt[1] + rnd.uniform(-0.05, 0.05), 0)
+        c.data.materials.append(m)
+        c.visible_shadow = False; c.visible_diffuse = False; c.visible_glossy = False; c.visible_transmission = False
+        out.append(c)
+    return out, m
+
+
+def mist(sc, start=0.6, depth=7.0):
+    w = sc.world
+    w.mist_settings.start = start; w.mist_settings.depth = depth; w.mist_settings.falloff = "QUADRATIC"
+    sc.view_layers[0].use_pass_mist = True
+
+
+def compositor(sc, bloom=0.55, threshold=0.75, dispersion=0.012, distortion=-0.012, lift=(1.0, 1.0, 1.02), gamma=(1.0, 1.0, 1.0), gain=(1.04, 1.0, 0.95), fog=None):
     ng = bpy.data.node_groups.new("post", "CompositorNodeTree")
     sc.compositing_node_group = ng
     ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
@@ -616,7 +667,17 @@ def compositor(sc, bloom=0.55, threshold=0.75, dispersion=0.012, distortion=-0.0
     for k, v in (("Threshold", threshold), ("Strength", bloom), ("Size", 0.6), ("Quality", "High"), ("Saturation", 1.0)):
         try: gl.inputs[k].default_value = v
         except Exception: pass
-    L.new(rl.outputs["Image"], gl.inputs["Image"])
+    src = rl.outputs["Image"]
+    if fog is not None:   # depth fog from the mist pass (fast stand-in for a scattering volume)
+        mx = N.new("CompositorNodeMixRGB") if hasattr(bpy.types, "CompositorNodeMixRGB") else N.new("ShaderNodeMix")
+        try:
+            mx.data_type = "RGBA"
+            L.new(rl.outputs["Mist"], mx.inputs["Factor"]); L.new(src, mx.inputs[6]); mx.inputs[7].default_value = (*fog, 1)
+            src = mx.outputs[2]
+        except Exception:
+            L.new(rl.outputs["Mist"], mx.inputs[0]); L.new(src, mx.inputs[1]); mx.inputs[2].default_value = (*fog, 1)
+            src = mx.outputs[0]
+    L.new(src, gl.inputs["Image"])
     cb = N.new("CompositorNodeColorBalance")
     try:
         cb.inputs["Type"].default_value = "Lift/Gamma/Gain"
