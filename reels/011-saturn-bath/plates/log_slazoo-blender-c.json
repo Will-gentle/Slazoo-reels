@@ -1,0 +1,56 @@
+{
+ "setup_s": 45,
+ "jobs": [
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S03",
+    "out/frames"
+   ],
+   "ok": true,
+   "seconds": 105,
+   "tail": ""
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S04",
+    "out/frames"
+   ],
+   "ok": true,
+   "seconds": 403,
+   "tail": ""
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S06",
+    "out/frames"
+   ],
+   "ok": true,
+   "seconds": 106,
+   "tail": ""
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S12",
+    "out/frames"
+   ],
+   "ok": true,
+   "seconds": 235,
+   "tail": ""
+  },
+  {
+   "script": "r011/shots.py",
+   "args": [
+    "S13",
+    "out/frames"
+   ],
+   "ok": true,
+   "seconds": 91,
+   "tail": ""
+  }
+ ],
+ "total_s": 1030
+}
