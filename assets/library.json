@@ -75,6 +75,14 @@
     "billiard_hall",
     "anniversary_lounge"
    ]
+  },
+  {
+   "name": "hdr_dusk",
+   "polyhaven": [
+    "the_sky_is_on_fire",
+    "venice_sunset",
+    "industrial_sunset_puresky"
+   ]
   }
  ],
  "models": [
