@@ -47,10 +47,11 @@ def build(sc, preview, snow_center=(0.0, 0.0, 0.8), snow_size=(4.0, 4.0, 1.8), g
     env.sand()
     FAST = os.environ.get("VOL", "1") == "0"
     if FAST:
-        env.mist(sc); env.god_rays()
+        env.mist(sc, start=0.4, depth=6.0); env.god_rays(n=9)
     else:
         env.water_volume()
-    env.caustic_spot(target=(0.2, 0, 0))
+    cs = env.caustic_spot(target=(0.2, 0, 0))
+    if FAST: cs.data.energy *= 0.62; cs.data.color = (0.9, 1.0, 0.95)
     if surface: env.water_surface()
     env.rocks([(-0.95, 0.75, 0.55, 0.55), (0.9, 1.25, 0.42, 0.6), (-2.2, 2.6, 0.95, 0.5), (2.4, 3.2, 0.8, 0.55), (-0.3, 1.6, 0.3, 0.6)])
     env.shell(SHELL, 0.075, 0.7)
