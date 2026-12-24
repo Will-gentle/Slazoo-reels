@@ -1,6 +1,10 @@
 name: voice
 on:
   workflow_dispatch:
+    inputs:
+      fetch_only:
+        description: download the last Kaggle voice output instead of running a new job
+        default: 'false'
   push:
     paths:
       - reels/*/voice.json
@@ -26,9 +30,9 @@ jobs:
       - id: build
         run: python voice/build_kernel.py
       - name: Run on a Kaggle GPU
-        if: steps.build.outputs.jobs != '0'
+        if: steps.build.outputs.jobs != '0' || inputs.fetch_only == 'true'
         run: |
-          kaggle kernels push -p voice/kernel
+          if [ "${{ inputs.fetch_only }}" != "true" ]; then kaggle kernels push -p voice/kernel; fi
           for i in $(seq 1 170); do
             s=$(kaggle kernels status "$KAGGLE_USERNAME/slazoo-voice" 2>&1 | tr 'A-Z' 'a-z'); echo "$(date +%T) $s"
             case "$s" in *complete*|*error*|*cancel*) break;; esac; sleep 60
@@ -55,4 +59,5 @@ jobs:
           git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
           git add reels voice/last_report.json
           git commit -m "Voiceovers" || echo "nothing to commit"
-          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((i*7)); done
+          # last_report.json is shared by every voice run: on a clash keep this run's copy instead of failing the save
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; git rebase --abort 2>/dev/null; sleep $((i*7)); done
