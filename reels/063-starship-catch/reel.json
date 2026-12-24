@@ -66,5 +66,15 @@
   26.5,
   42.0
  ],
- "critic_note": "Critic 4.5 on hero frames twice (round 2 after fixes, William's 19 Dec rule); cheap fixes applied, shipped."
+ "critic_note": "Critic 4.5 on hero frames twice (round 2 after fixes, William's 19 Dec rule); cheap fixes applied, shipped.",
+ "ratings": {
+  "everyday": 2.0,
+  "personal": 1.5,
+  "tryable": 1.0,
+  "surprise": 4.5,
+  "hook_clarity": 4.5,
+  "early_payoff": 4.0,
+  "density": 4.0,
+  "story": 3.75
+ }
 }
