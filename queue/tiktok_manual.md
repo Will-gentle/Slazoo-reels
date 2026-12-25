@@ -1,5 +1,26 @@
 # Ready for TikTok (newest first)
 
+## 063-starship-catch · Catching a skyscraper with chopsticks
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/063-starship-catch/render_yt.mp4)
+
+Caption:
+
+```
+On 21 Dec 2026, Starship Flight 16: the tower's "chopstick" arms caught the 72 m Super Heavy booster minutes after launch, then caught the 52 m ship 22½ hours later, back from orbit after re-entry heat of up to 1,425 °C. The first time both halves were caught, on the same tower they launched from. Musk: "Both ship and booster are in good shape and will be reflown."
+
+Would you have stood under the tower? 👇
+
+Sources: Universe Today (22 Dec 2026), SpaceX webcast, NASA (orbital speed), USGS (lava).
+
+#spacex #starship #rocket #space #engineering
+3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Earth maps: Solar System Scope, CC BY 4.0. Facts: Universe Today, NASA, USGS.
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 002-moon-vanished · If the Moon vanished tonight
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/002-moon-vanished/render_yt.mp4)
