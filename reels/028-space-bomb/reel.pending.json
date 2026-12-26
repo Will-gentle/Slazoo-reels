@@ -1,0 +1,36 @@
+{
+ "title": "The night a nuke went off in space",
+ "idea": 28,
+ "topic": "Space history",
+ "method": "blender",
+ "style_family": "cinematic-blender",
+ "voice": "maya_deep_deadpan",
+ "loop": true,
+ "ig_audio": true,
+ "hooks": {
+  "A": "In 1962, you could watch a nuke in space kill 300 streetlights."
+ },
+ "titles": [],
+ "long_beats_split": true,
+ "music": "assets/music_dark_times.mp3",
+ "comp": "Space028",
+ "cover_s": 1.25,
+ "render_concurrency": 2,
+ "render_timeout_ms": 600000,
+ "ai_label": true,
+ "caption": "On 8 July 1962, Hawaii time, the US set off a 1.4 megaton bomb 400 km above the Pacific. The test was called Starfish Prime. Fuses blew on about 300 of Oahu's streetlights, roughly 1,400 km away, and the radiation it left behind damaged at least 6 satellites.\n\nWould you have gone up to the roof to watch?\n\n#space #history #science #physics #coldwar",
+ "first_comment": "Would you have gone up to the roof to watch? 👇",
+ "credits": "Made in Blender (Cycles). Sand: Poly Haven (CC0). Earth and star maps: Solar System Scope, CC BY 4.0. Music (YouTube): Dark Times by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+ "evolution": "wild card",
+ "genes": {
+  "topic_type": "strange true story / space",
+  "format": "timeline",
+  "hook_style": "'you could watch' + number",
+  "ending": "exact loop to frame 1",
+  "loop": true,
+  "first_comment": true,
+  "voice": "maya_deep_deadpan",
+  "length_target_s": 42,
+  "visual_style": "cinematic-blender, night seafront + orbit"
+ }
+}
