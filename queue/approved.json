@@ -448,5 +448,28 @@
     "audio_lufs": -13.3,
     "yt_credits": "Music: Echoes of Time v2 by Kevin MacLeod (incompetech.com), CC BY 4.0. Facts: NASA.",
     "first_comment": "Did you know these existed? \ud83d\udc47"
+  },
+  {
+    "reel": "011-saturn-bath",
+    "title": "Don't drop Saturn in your bath",
+    "caption": "Saturn weighs 95 Earths but averages 0.687 g/cm\u00b3, about 30% less dense than water, so in a big enough bath it would float (NASA Saturn fact sheet). The catch: a floating object pushes aside its own weight in water, so the bath water would outweigh Saturn and collapse into a planet of its own.\n\n#space #saturn #physics #science #whatif",
+    "credits": "Made in Blender (Cycles). 3D models, materials and lighting: Poly Haven (CC0). Planet textures: Solar System Scope, CC BY 4.0. Music (YouTube): Kevin MacLeod (incompetech.com), CC BY 4.0.",
+    "variants": [
+      "A"
+    ],
+    "cover_s": 3.3,
+    "voice": "indextts2_deep",
+    "method": "blender",
+    "topic": "space",
+    "ai_label": true,
+    "style_family": "cinematic-blender",
+    "idea": 11,
+    "ig_audio": true,
+    "loop": true,
+    "audio_id": "920231970522157",
+    "audio_title": "Open Air",
+    "audio_artist": "Tokay",
+    "audio_lufs": -15.4,
+    "first_comment": "What would you drop in the bath next? \ud83d\udc47"
   }
 ]
