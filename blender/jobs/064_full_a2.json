@@ -1,5 +1,5 @@
 {
- "kernel": "slazoo-blender-c",
+ "kernel": "slazoo-blender-b",
  "blender": "5.3",
  "jobs": [
   {
@@ -40,6 +40,5 @@
    "start": 499,
    "out": "out/S08.mp4"
   }
- ],
- "machine": "NvidiaTeslaP100"
+ ]
 }
