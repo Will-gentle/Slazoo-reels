@@ -13,7 +13,7 @@ open("blender/kernel/run.py", "w").write(
     f"SHA = {sha!r}\nFILES = {json.dumps(files)}\nSPEC = {json.dumps(spec)}\nREPO = 'Will-gentle/Slazoo-reels'\n" + src)
 slug = spec.get("kernel", "slazoo-blender")
 json.dump({"id": f"{os.environ['KAGGLE_USERNAME']}/{slug}", "title": slug, "code_file": "run.py", "language": "python",
-           "kernel_type": "script", "is_private": True, "enable_gpu": True, "machine_shape": "NvidiaTeslaT4",
+           "kernel_type": "script", "is_private": True, "enable_gpu": True, "machine_shape": spec.get("machine", "NvidiaTeslaT4"),
            "enable_internet": True, "dataset_sources": [], "competition_sources": [], "kernel_sources": []},
           open("blender/kernel/kernel-metadata.json", "w"))
 print(slug, len(files), "files at", sha[:8], "jobs:", len(spec["jobs"]))

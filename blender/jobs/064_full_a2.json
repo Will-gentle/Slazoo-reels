@@ -40,5 +40,6 @@
    "start": 499,
    "out": "out/S08.mp4"
   }
- ]
+ ],
+ "machine": "NvidiaTeslaP100"
 }
