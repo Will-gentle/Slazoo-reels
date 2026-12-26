@@ -1,5 +1,28 @@
 # Ready for TikTok (newest first)
 
+## 009-neutron-sugar · A sugar cube that weighs a mountain
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/009-neutron-sugar/render_yt.mp4)
+
+Caption:
+
+```
+NASA: one sugar cube of neutron star material would weigh about 1 billion tonnes on Earth, as much as a mountain. The whole star is only about 20 km across but holds up to two Suns of mass. The fastest known, PSR J1748-2446ad, spins about 43,000 times a minute.
+
+And there may be a billion neutron stars in the Milky Way.
+
+What would you do with a billion-tonne sugar cube?
+
+Sources: NASA Science; NASA Imagine the Universe; Space.com.
+
+#neutronstar #space #science #astronomy #physics
+3D lighting: Poly Haven (CC0). Materials: ambientCG (CC0). Facts: NASA.
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 063-starship-catch · Catching a skyscraper with chopsticks
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/063-starship-catch/render_yt.mp4)

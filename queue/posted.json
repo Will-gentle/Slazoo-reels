@@ -322,5 +322,22 @@
     "hook": "A",
     "style": "cinematic-3d",
     "idea": 63
+  },
+  {
+    "reel": "009-neutron-sugar",
+    "variant": "A",
+    "kind": "main",
+    "media_id": "18124732280045784",
+    "permalink": "https://www.instagram.com/reel/DhbalIFRvXP/",
+    "posted_at": "2026-12-26T22:23:15Z",
+    "voice": "indextts2_deep",
+    "audio_id": "1866485437031985",
+    "audio_title": "Understory",
+    "audio_artist": "Ross Lara",
+    "method": "remotion-3d",
+    "topic": "Space",
+    "hook": "A",
+    "style": "cinematic-3d",
+    "idea": 9
   }
 ]
