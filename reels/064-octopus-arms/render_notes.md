@@ -61,3 +61,9 @@ All frames present, no black or blank frames, no heavy noise. Rendered on the RT
 - **S06 rev 3: 101 of 105 frames, then nothing after 20:16** (frame 402), with no error in the log. The window was still checking in at 22:23, so Blender is stuck. Cause unknown. It had slowed from about 31 to 39 s a frame. Only frame 360 looked at: the lower-left nerve is now unbroken.
 - **Not started:** S12 r2, S11 r2, S08 r2, S07 r2, S02 r2. Not pushed: the PC's old S06, S07 and S08 zips.
 - **run.py now restarts Blender if it writes nothing for 15 minutes** (up to 5 times a shot), and carries on from the last frame. It takes effect once William reopens the render window.
+
+## PC chat, 27 Dec 2026, 22:35: the PC is off, everything left moves to the Mac (William's call)
+- **Mac overnight, in this order:** the last 4 frames of S06 (403-406), then S08 r2, S07 r2, S02 r2, S11 r2, S12 r2. Plain shots go first because the Mac crashed during S12 this evening, so a repeat costs the least. Rough guess 6 to 8.5 h, from the Mac's earlier 20-50 s (plain) and 85-100 s (X-ray) a frame.
+- **S06 is shared between the two computers, on purpose:** the PC's 101 frames (302-402) are in partial/S06_r3_0302-0402.zip. The Mac's four arrive as reels/064-octopus-arms/s06_tail/. Then run `bash reels/064-octopus-arms/partial/join_s06.sh` from the repo root to make plates/S06.mp4. **Compare frames 402 and 403 first:** two graphics cards can differ slightly in noise. If there's a visible step, redo S06 on one computer. Once S06 is pushed, delete partial/ and s06_tail/ and take the s06_tail entry out of queue.json.
+- If the PC is switched on again, it may finish S06 r3 by itself. That's fine: use its full zip and skip the join.
+
