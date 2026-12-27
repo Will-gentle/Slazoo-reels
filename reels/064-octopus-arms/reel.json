@@ -30,5 +30,9 @@
  "music": "assets/music_mining_by_moonlight.mp3",
  "cover_s": 1.2,
  "render_concurrency": 2,
- "render_timeout_ms": 600000
+ "render_timeout_ms": 600000,
+ "audio_id": "439225781195338",
+ "audio_title": "Astronomical Twilight",
+ "audio_artist": "Ross Lara",
+ "audio_lufs": -17.8
 }
