@@ -54,3 +54,10 @@ All frames present, no black or blank frames, no heavy noise. Rendered on the RT
 - **S06 rev 2 did finish on the Mac before the crash:** all 105 frames, zipped at 18:33 (`finished/064-octopus-arms__plates__S06__r2.zip`), not 83 of 105 as noted above. Not pushed, as HQ asked. The lower-left arm's nerve breaks in all four frames looked at (302, 360, 385, 406), so rev 3 is still needed.
 - **The Mac was drawing S12 rev 2 when it crashed**, not S06: 4 of its 117 frames are there (828 to 831), about 100 s a frame, and the log stops after 830 with no error.
 - Logs say METAL, not CPU. No failed shots listed. The automatic pack is running again (last check 19:42) and has nothing to draw. The old runner's S16, S01 and S02 are all finished; its S02 is the old version, so it wasn't pushed again.
+
+## PC, 27 Dec 2026, 22:25: S03 collected and pushed; S06 rev 3 stalled
+- **S03: good.** 67 frames, no flicker, no blank frames. Clean translucent flesh with no hard-edged patches, and the brain is shaded. Six frames looked at closely. One thing to judge in the composite: a thin, bright vertical streak below the brain (about x 640-690, y 1300-1490 at frame 146) stays through the X-ray part. It looks like a light reflection; cause not checked.
+- **Encoding:** as before, this session's ffmpeg used veryfast, crf 9 in place of slow, crf 12.
+- **S06 rev 3: 101 of 105 frames, then nothing after 20:16** (frame 402), with no error in the log. The window was still checking in at 22:23, so Blender is stuck. Cause unknown. It had slowed from about 31 to 39 s a frame. Only frame 360 looked at: the lower-left nerve is now unbroken.
+- **Not started:** S12 r2, S11 r2, S08 r2, S07 r2, S02 r2. Not pushed: the PC's old S06, S07 and S08 zips.
+- **run.py now restarts Blender if it writes nothing for 15 minutes** (up to 5 times a shot), and carries on from the last frame. It takes effect once William reopens the render window.
