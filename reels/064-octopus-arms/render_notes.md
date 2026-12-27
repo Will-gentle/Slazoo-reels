@@ -49,3 +49,8 @@ All frames present, no black or blank frames, no heavy noise. Rendered on the RT
 - **S08:** focus now follows the suckers on the shell, the whole shell is in frame, and the arm tip rests on it. Redo as rev 2.
 - **S05 kept as it is:** the start reads as the camera passing in through the skin. S04 is good.
 - **PC, in this order:** S03 (already drawing), S06 r3, S12 r2, S11 r2, S08 r2, S07 r2, S02 r2. About 3.6 h after S03. The Mac has nothing to draw.
+
+## Mac, 27 Dec 2026, 19:50: nothing to collect
+- **S06 rev 2 did finish on the Mac before the crash:** all 105 frames, zipped at 18:33 (`finished/064-octopus-arms__plates__S06__r2.zip`), not 83 of 105 as noted above. Not pushed, as HQ asked. The lower-left arm's nerve breaks in all four frames looked at (302, 360, 385, 406), so rev 3 is still needed.
+- **The Mac was drawing S12 rev 2 when it crashed**, not S06: 4 of its 117 frames are there (828 to 831), about 100 s a frame, and the log stops after 830 with no error.
+- Logs say METAL, not CPU. No failed shots listed. The automatic pack is running again (last check 19:42) and has nothing to draw. The old runner's S16, S01 and S02 are all finished; its S02 is the old version, so it wasn't pushed again.
