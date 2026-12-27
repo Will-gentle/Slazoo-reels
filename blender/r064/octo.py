@@ -189,6 +189,13 @@ class Octopus:
             uvc[o + NS * CORD_NR] = (1, a / N_ARM)
         mc = _make_mesh(name + "_cords", nvc, _tube_topology(NS, CORD_NR, N_ARM), uvc)
         mc.materials.append(cord_mat)
+        # position round the nerve (cos, sin), so fibre streaks run along it and stay put as the arm moves
+        fa = mc.attributes.new("fibre", "FLOAT_VECTOR", "POINT"); fv = np.zeros((nvc, 3))
+        for a in range(N_ARM):
+            o = a * (NS * CORD_NR + 1); th = np.arange(CORD_NR) / CORD_NR * 2 * math.pi
+            for k in range(NS): fv[o + k * CORD_NR: o + (k + 1) * CORD_NR] = np.c_[np.cos(th) + 7 * a, np.sin(th), 0 * th]
+            fv[o + NS * CORD_NR] = (7 * a, 0, 0)
+        fa.data.foreach_set("vector", fv.ravel())
         self.cords = bpy.data.objects.new(name + "_cords", mc)
         bpy.context.scene.collection.objects.link(self.cords)
         # suckers: point cloud + GN instancing

@@ -108,9 +108,14 @@ def skin_material():
     link(nt, bp.outputs["Normal"], pr.inputs["Normal"]); link(nt, bp.outputs["Normal"], pr.inputs["Coat Normal"])
     # X-ray: a dark ghost of the skin: mostly see-through, with a cyan fresnel rim and faint glass highlights
     tr = node(nt, "ShaderNodeBsdfTransparent"); tr.inputs["Color"].default_value = (0.96, 0.74, 0.7, 1)
-    lw = node(nt, "ShaderNodeLayerWeight", Blend=0.18)
-    pw = node(nt, "ShaderNodeMath", operation="POWER"); pw.inputs[1].default_value = 3.0; link(nt, lw.outputs["Fresnel"], pw.inputs[0])
-    rim = node(nt, "ShaderNodeEmission", Strength=0.16); rim.inputs["Color"].default_value = (1.0, 0.7, 0.65, 1)
+    # The rim uses the same fresnel on both sides of the skin. On a back face Blender inverts the IOR, which gives total
+    # internal reflection: beyond ~55 degrees the far wall jumped to a full-strength flat pink patch with a hard edge.
+    geo = node(nt, "ShaderNodeNewGeometry")
+    ior = node(nt, "ShaderNodeMapRange"); ior.inputs["To Min"].default_value = 1.22; ior.inputs["To Max"].default_value = 1 / 1.22
+    link(nt, geo.outputs["Backfacing"], ior.inputs["Value"])
+    fz = node(nt, "ShaderNodeFresnel"); link(nt, ior.outputs[0], fz.inputs["IOR"])
+    pw = node(nt, "ShaderNodeMath", operation="POWER"); pw.inputs[1].default_value = 1.3; link(nt, fz.outputs[0], pw.inputs[0])
+    rim = node(nt, "ShaderNodeEmission", Strength=0.28); rim.inputs["Color"].default_value = (1.0, 0.7, 0.65, 1)
     gls = node(nt, "ShaderNodeBsdfGlossy"); gls.inputs["Roughness"].default_value = 0.12
     gm = node(nt, "ShaderNodeMixShader"); gm.inputs[0].default_value = 0.12; link(nt, tr.outputs[0], gm.inputs[1]); link(nt, gls.outputs[0], gm.inputs[2])
     rmix = node(nt, "ShaderNodeMixShader"); link(nt, pw.outputs[0], rmix.inputs[0]); link(nt, gm.outputs[0], rmix.inputs[1]); link(nt, rim.outputs[0], rmix.inputs[2])
@@ -158,10 +163,24 @@ def neural_material(name="octo_nerve", color=(0.08, 0.95, 1.0)):
     b = node(nt, "ShaderNodeMath", operation="SUBTRACT"); link(nt, a.outputs[0], b.inputs[0]); link(nt, ph.outputs[0], b.inputs[1])
     fr = node(nt, "ShaderNodeMath", operation="FRACT"); link(nt, b.outputs[0], fr.inputs[0])
     pw = node(nt, "ShaderNodeMath", operation="POWER"); pw.inputs[1].default_value = 10.0; link(nt, fr.outputs[0], pw.inputs[0])
-    base = node(nt, "ShaderNodeMath", operation="MULTIPLY_ADD"); base.inputs[1].default_value = 30.0; base.inputs[2].default_value = 5.0
+    # a bundle of fibres, not a flat neon strip: long thin streaks along the nerve, a bright core and darker edges,
+    # and a resting level low enough to keep its colour, so the travelling pulses are what goes bright
+    base = node(nt, "ShaderNodeMath", operation="MULTIPLY_ADD"); base.inputs[1].default_value = 16.0; base.inputs[2].default_value = 1.5
     link(nt, pw.outputs[0], base.inputs[0])
+    lw = node(nt, "ShaderNodeLayerWeight", Blend=0.5)
+    core = node(nt, "ShaderNodeMapRange"); core.inputs["To Min"].default_value = 1.25; core.inputs["To Max"].default_value = 0.12
+    link(nt, lw.outputs["Facing"], core.inputs["Value"])
+    at = node(nt, "ShaderNodeAttribute"); at.attribute_name = "fibre"
+    sp = node(nt, "ShaderNodeSeparateXYZ"); link(nt, at.outputs["Vector"], sp.inputs[0])
+    cb = node(nt, "ShaderNodeCombineXYZ"); link(nt, sp.outputs["X"], cb.inputs["X"]); link(nt, sp.outputs["Y"], cb.inputs["Y"])
+    al = node(nt, "ShaderNodeMath", operation="MULTIPLY"); al.inputs[1].default_value = 3.0; link(nt, sep.outputs["X"], al.inputs[0]); link(nt, al.outputs[0], cb.inputs["Z"])
+    fb = node(nt, "ShaderNodeTexNoise", Scale=5.0, Detail=3.0, Roughness=0.6); link(nt, cb.outputs[0], fb.inputs["Vector"])
+    fm = node(nt, "ShaderNodeMapRange"); fm.inputs["From Min"].default_value = 0.38; fm.inputs["From Max"].default_value = 0.62
+    fm.inputs["To Min"].default_value = 0.35; fm.inputs["To Max"].default_value = 1.5; link(nt, fb.outputs["Fac"], fm.inputs["Value"])
+    shp = node(nt, "ShaderNodeMath", operation="MULTIPLY"); link(nt, core.outputs[0], shp.inputs[0]); link(nt, fm.outputs[0], shp.inputs[1])
+    bs = node(nt, "ShaderNodeMath", operation="MULTIPLY"); link(nt, base.outputs[0], bs.inputs[0]); link(nt, shp.outputs[0], bs.inputs[1])
     gv = value(nt, "glow", 0.0)
-    s = node(nt, "ShaderNodeMath", operation="MULTIPLY"); link(nt, base.outputs[0], s.inputs[0]); link(nt, gv.outputs[0], s.inputs[1])
+    s = node(nt, "ShaderNodeMath", operation="MULTIPLY"); link(nt, bs.outputs[0], s.inputs[0]); link(nt, gv.outputs[0], s.inputs[1])
     em = node(nt, "ShaderNodeEmission"); em.inputs["Color"].default_value = (*color, 1); link(nt, s.outputs[0], em.inputs["Strength"])
     tr = node(nt, "ShaderNodeBsdfTransparent")
     vis = node(nt, "ShaderNodeMath", operation="MINIMUM"); vis.inputs[1].default_value = 1.0
@@ -222,7 +241,7 @@ def brain_material():
     pr.inputs["Subsurface Scale"].default_value = 0.004; pr.inputs["Roughness"].default_value = 0.35; pr.inputs["Coat Weight"].default_value = 0.5
     gv = value(nt, "glow", 0.0)
     lw = node(nt, "ShaderNodeLayerWeight", Blend=0.4)
-    fc = node(nt, "ShaderNodeMath", operation="POWER"); fc.inputs[1].default_value = 1.6; link(nt, lw.outputs["Facing"], fc.inputs[0])
+    fc = node(nt, "ShaderNodeMath", operation="POWER"); fc.inputs[1].default_value = 0.8; link(nt, lw.outputs["Facing"], fc.inputs[0])
     inv = node(nt, "ShaderNodeMath", operation="SUBTRACT"); inv.inputs[0].default_value = 1.0; link(nt, fc.outputs[0], inv.inputs[1])
     tcb = node(nt, "ShaderNodeTexCoord")
     vb = node(nt, "ShaderNodeTexVoronoi", Scale=700.0, feature="DISTANCE_TO_EDGE"); link(nt, tcb.outputs["Object"], vb.inputs["Vector"])
@@ -230,7 +249,7 @@ def brain_material():
     link(nt, vb.outputs["Distance"], vm.inputs["Value"])
     e1 = node(nt, "ShaderNodeMath", operation="MULTIPLY"); link(nt, inv.outputs[0], e1.inputs[0]); link(nt, vm.outputs[0], e1.inputs[1])
     e2 = node(nt, "ShaderNodeMath", operation="MULTIPLY"); link(nt, e1.outputs[0], e2.inputs[0]); link(nt, gv.outputs[0], e2.inputs[1])
-    e3 = node(nt, "ShaderNodeMath", operation="MULTIPLY"); e3.inputs[1].default_value = 2.2; link(nt, e2.outputs[0], e3.inputs[0])
+    e3 = node(nt, "ShaderNodeMath", operation="MULTIPLY"); e3.inputs[1].default_value = 1.15; link(nt, e2.outputs[0], e3.inputs[0])
     pr.inputs["Emission Color"].default_value = (1.0, 0.6, 0.78, 1)
     link(nt, e3.outputs[0], pr.inputs["Emission Strength"])
     tr = node(nt, "ShaderNodeBsdfTransparent")
