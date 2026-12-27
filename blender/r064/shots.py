@@ -490,6 +490,7 @@ def main():
         bpy.ops.render.render(write_still=True); print("SAVED", sc.render.filepath); return
     sc.frame_step = int(kw.get("every", 1))
     sc.render.filepath = os.path.join(out, f"{shot}_")      # -> <shot>_####.jpg, numbered on the reel timeline
+    sc.render.use_overwrite = False                         # resume: skip frames already on disk
     sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 95
     bpy.ops.render.render(animation=True)
 

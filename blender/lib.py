@@ -49,7 +49,7 @@ def setup_render(sc, w=1080, h=1920, samples=48, preview=False, motion_blur=True
     sc.render.image_settings.quality = 95
     if not preview:
         prefs = bpy.context.preferences.addons["cycles"].preferences
-        for kind in ("OPTIX", "CUDA"):
+        for kind in ("OPTIX", "CUDA", "METAL"):
             try:
                 prefs.compute_device_type = kind
                 prefs.get_devices()
