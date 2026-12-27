@@ -142,7 +142,7 @@ def S02(sc, a, b, preview):
     def pose(p, f):
         idle(p, f, 0.8)
         for i in range(8):
-            p.lift[i] = 0.75 * ramp(f, a + i * 2, a + i * 2 + 28) * (0.55 + 0.45 * math.sin(i * 2.1 + 0.6))
+            p.lift[i] = 0.62 * ramp(f, a + i * 2, a + i * 2 + 28) * (0.55 + 0.45 * math.sin(i * 2.1 + 0.6))
         p.curl = 1.0 + 0.3 * ramp(f, a, b)
     drive(o, pose)
 
@@ -205,7 +205,7 @@ def S06(sc, a, b, preview):
     for mm in (m["skin"], m["sucker"]): key(mm, "xray", [(a, 0.95)])
     key(m["brain"], "glow", [(a, 0.3)]); key(m["cords"], "glow", [(a, 1.2)])
     key(m["cords"], "phase", [(a, 0.0), (b + 2, -4.0)]); key(m["ring"], "glow", [(a, 0.4)])
-    def pose(p, f): idle(p, f, 0.5); p.curl = 0.6
+    def pose(p, f): idle(p, f, 0.5); p.curl = 0.6; p.clear = 0.02
     drive(o, pose)
 
 
@@ -300,7 +300,7 @@ def S11(sc, a, b, preview):
     key(m["cords"], "glow", [(a, 0.9)]); key(m["cords"], "phase", [(a, 0.0), (b + 2, 3.0)])   # pulses run inward
     key(m["ring"], "glow", [(a, 0.6), (b, 1.4)]); key(m["ring"], "phase", [(a, 0.0), (b + 2, 4.0)])
     key(m["brain"], "glow", [(a, 0.05)])
-    def pose(p, f): idle(p, f, 0.9)
+    def pose(p, f): idle(p, f, 0.9); p.clear = 0.02
     drive(o, pose)
 
 
@@ -314,7 +314,7 @@ def S12(sc, a, b, preview):
     key(m["ring"], "glow", [(a, 0.3), (a + 12, 2.2)]); key(m["ring"], "phase", [(a, 0.0), (b + 2, 6.0)])
     key(m["cords"], "glow", [(a, 0.35)]); key(m["cords"], "phase", [(a, 0.0), (b + 2, 3.0)])
     key(m["brain"], "glow", [(a, 0.0)])
-    def pose(p, f): idle(p, f, 0.6)
+    def pose(p, f): idle(p, f, 0.6); p.clear = 0.02
     drive(o, pose)
 
 

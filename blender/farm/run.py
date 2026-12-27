@@ -102,7 +102,7 @@ class Farm:
             code, log = self.blender(script, args, tiles[i], tick)
             if code == 0: return True, log
             on_fail()
-            if re.search(r"out of (GPU |CUDA |OptiX )?memory|OUT_OF_MEMORY", log, re.I) and i + 1 < len(tiles):
+            if re.search(r"out of (GPU |CUDA |OptiX )?memory|OUT_OF_MEMORY|OutOfMemory|Insufficient Memory", log, re.I) and i + 1 < len(tiles):
                 i += 1; self.st["tile"] = tiles[i]; print(f"\n  Not enough graphics memory: same quality, smaller tiles ({tiles[i]}).", flush=True); continue
             if not retried: retried = True; print("\n  Blender stopped early, trying again.", flush=True); continue
             return False, log

@@ -38,3 +38,8 @@ All frames present, no black or blank frames, no heavy noise. Rendered on the RT
 - **S08: focus drifts off the subject.** It's sharp early on, but the lit suckers and arm tip go soft from about reel frame 583 to the end (626): the camera moves in and this shot has no focus tracking. The tip and most of the shell are also at or past the right edge. For the first 10 or so frames the tip is a tight, blurry curl of suckers.
 - **S04: good.** Translucent flesh, no hard-edged patches. Minor: the nerve cords start as blunt stubs near the brain.
 - **Encoding:** this session's ffmpeg replaced collect.py's x264 settings (slow, crf 12) with veryfast, crf 9. Quality looks fine and the files are larger, but they don't exactly match the other plates. The original frames are still in the zips on the PC.
+## HQ, 27 Dec 2026, 18:55
+- **S02 arm roots fixed:** the lift tilted each arm from its very first ring, which swung the tube's open end out of the body. The root now stays put and the lift eases in along the arm. Redo as rev 2 (old plate in git history).
+- **S06 vanishing nerve fixed:** the thin part of the arm sank under a ripple in the sand. `Pose.clear` holds the arms 2 cm above it in S06, S11 and S12. S06 is now rev 3.
+- **The Mac crashed (macOS kernel panic) at about 18:40 with S06 rev 2 at 83 of 105.** Everything left moved to the PC (`"mac": []`): S06, S12, S11, S02. Don't push a Mac S06 with __r2.
+- run.py now recognises Metal's out-of-memory wording, so the smaller-tiles step works on the Mac.

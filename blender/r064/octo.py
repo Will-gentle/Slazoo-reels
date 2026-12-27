@@ -49,13 +49,14 @@ class Pose:
         self.splay = np.zeros(N_ARM)  # per-arm heading offset (rad)
         self.touch = None        # (x, y, z) a point being tasted: suckers near it light up ('near' attribute)
         self.touch_r = 0.07
+        self.clear = 0.0         # hold the arms this far above the sand (m), so ripples don't bury a thin nerve seen from above
 
 
 def arm_angles(pose, i, s):
     th = (i + 0.5) * 2 * math.pi / N_ARM + pose.yaw + pose.splay[i]
     ph = i * 1.71
     # elevation: down to the sand at the base, flat along it, curling up and back at the tip
-    a = -0.55 + 0.55 * smooth(s / 0.2) + pose.lift[i] * (1 - smooth(s / 0.5))
+    a = -0.55 + 0.55 * smooth(s / 0.2) + pose.lift[i] * smooth(s / 0.2) * (1 - smooth(s / 0.6))   # the root stays put: tilting it swung the open end of the arm out of the body
     a = a + pose.curl * (3.4 * smooth((s - 0.6) / 0.4) ** 1.3) * (0.55 + 0.45 * math.sin(ph * 1.3 + 0.4))
     # sideways wave travelling to the tip; grows with s
     w = pose.wave * (0.18 + 0.5 * s) * np.sin(2 * math.pi * (1.1 * s - 0.17 * pose.t) + ph)
@@ -94,7 +95,7 @@ def centreline(pose, i):
         p[k] = p[k - 1] + t * ds
     # rest on the sand: never below z = radius (soft)
     r = radius(s)
-    floor = r * 0.92
+    floor = r * 0.92 + pose.clear * smooth(s / 0.25)
     under = p[:, 2] < floor
     p[under, 2] = floor[under] + (p[under, 2] - floor[under]) * 0.15
     return s, p, r
