@@ -30,6 +30,9 @@ if autonomy.auto():
     for rid, d in [(r, d) for r, d, _ in todo] + pending:
         qa = json.load(open(f"{d}/qa.json")); spec = json.load(open(f"{d}/reel.json"))
         if not qa.get("ok") or any(a["reel"] == rid for a in approved): continue
+        # William, 27 Dec 2026: he watches every Blender reel before it's queued. Switch off with "blender_needs_ok": false in autonomy.json
+        if spec.get("method") == "blender" and autonomy.settings().get("blender_needs_ok", True) and not spec.get("william_approved"):
+            print("Blender reel, waiting for William to watch it:", rid); continue
         if spec.get("hold"): print("held for William:", rid); continue  # e.g. the Method 3 test (William, 23 Dec 2026: let me watch it first)
         approved.append({"reel": rid, "title": spec.get("title", ""), "caption": spec.get("caption", ""), "credits": spec.get("credits", ""),
                          "variants": list(qa["variants"].keys()), "cover_s": spec.get("cover_s"), "voice": spec.get("voice", ""),
