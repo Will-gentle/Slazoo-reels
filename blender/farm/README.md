@@ -15,3 +15,5 @@ William has a Windows PC (RTX 3060 Ti, main renderer, not always available) and 
 **Delivering:** finished shots appear as zips in the folder's `finished`. In a chat linked to that computer: stage the zips, `python blender/farm/collect.py <zips>`, look at the plates, commit `reels/<reel>/plates`, push. `status.json` shows progress and speed, `log.txt` the last Blender log.
 
 **Look:** quality is never lowered. If a card runs out of memory, the same frame is drawn in smaller tiles.
+
+**Octopus reel (27 Dec 2026):** the Mac is still on its own runner (blender/local/runner.sh), run by the MACBOOK BLENDER chat. Leave it as it is until this reel is done, then move the Mac to this pack so both computers share one queue.
