@@ -4,6 +4,12 @@ William has a Windows PC (RTX 3060 Ti, main renderer, not always available) and 
 
 **On the computer:** Blender 5.3, plus a folder (`C:\Slazoo` on the PC, `~/Slazoo` on the Mac) holding `start.py` and the launcher for that system. Double-click it: 1 = test frames, 2 = render everything waiting, 3 = what's left. It downloads scenes, jobs and its own updates from this repo each time, so new reels need nothing copied by hand.
 
+**Automatic rendering (27 Dec 2026):** `Auto render (Windows).bat` / `Auto render (Mac).command` sits next to `start.py` in the folder. William double-clicks it once; from then on it opens at every login and checks GitHub every 15 minutes, drawing whatever is waiting (`start.py -- auto`). Double-click again to turn it off; closing the window stops it until the next login. The Mac only starts a shot on mains power. A shot that fails twice is left alone until its scene code changes: see `failed_shots`, `problem` and `last_check` in `status.json`, and `log_failed_<shot>.txt`. It waits if the ordinary launcher is already rendering.
+- **Split:** `"mac": ["S16", "S01"]` on a reel gives the Mac exactly those shots and the PC the rest. Always set it, so nothing is drawn twice. The PC is about 4-6x faster. If a computer hasn't checked in for a day, move its shots to the other one.
+- **Redo a shot after fixing its scene:** set `"rev": 2` (then 3...) on the shot and delete its plate from the repo. Old frames are never reused.
+- **Another stills round:** use a new `dest` (`stills2`, `stills3`).
+- **Stages of a reel:** see "Fully automatic Blender reels" in claude/blender-handover.md.
+
 **Adding a reel:** put an entry in `queue.json` and push to main.
 - `order`: heaviest shot first. The PC works from the front, the Mac from the back, so they meet in the middle.
 - `frames`: first and last frame, inclusive. `cost`: rough time per frame relative to a plain shot. `tests`: `[shot, frame]` pairs, heaviest first, ideally one for every shot.

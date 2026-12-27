@@ -31,6 +31,7 @@ class Farm:
         out = []
         for r in self.queue:
             order = r["order"][::-1] if MAC else r["order"]
+            if "mac" in r: order = [s for s in r["order"] if (s in r["mac"]) == MAC]   # Claude has split this reel between the computers
             for s in order:
                 q = r["shots"][s]
                 if r.get("kind") == "stills":
@@ -42,9 +43,11 @@ class Farm:
         return out
 
     # ---- frames on disk ------------------------------------------------------------------------
-    def outdir(self, r, s): return os.path.join(self.root, "renders", r["reel"] + ("-stills" if r.get("kind") == "stills" else ""), s)
+    def outdir(self, r, s): return os.path.join(self.root, "renders", r["reel"] + (f"-{r['dest']}" if r.get("kind") == "stills" else ""), s + self.rev(r, s, "-r"))
+    @staticmethod
+    def rev(r, s, sep): v = r["shots"][s].get("rev"); return f"{sep}{v}" if v else ""   # a redo after a scene fix never reuses old frames
     def frame(self, r, s, f): return os.path.join(self.outdir(r, s), f"{s}_{f:04d}.jpg")
-    def zip_path(self, r, s): return os.path.join(self.root, "finished", f"{r['reel']}__{r['dest'] if r.get('kind') == 'stills' else 'plates'}__{s}.zip")
+    def zip_path(self, r, s): return os.path.join(self.root, "finished", f"{r['reel']}__{r['dest'] if r.get('kind') == 'stills' else 'plates'}__{s}{self.rev(r, s, '__r')}.zip")
 
     @staticmethod
     def good(p):
@@ -133,8 +136,29 @@ class Farm:
         print("Something failed: tell Claude, who can read the log." if len(good) < len(tests) else f"Everything waiting would take this computer about {left / 3600:.1f} hours.")
         print("The pictures are in the 'test' folder. Tell Claude the test is done.")
 
-    def go(self):
-        failed = set()
+    def scene_version(self, r):
+        """Changes whenever this reel's scene code (or the shared code) changes."""
+        import hashlib, start
+        try: files = json.load(open(start.INDEX))["files"]
+        except Exception: return ""
+        top = "blender/" + r["script"].split("/")[0] + "/"
+        return hashlib.sha1("".join(v for k, v in sorted(files.items()) if k.startswith(top) or k == "blender/lib.py").encode()).hexdigest()[:12]
+
+    def auto(self):
+        """One pass of the automatic loop: draw what's waiting. A shot that failed is left alone until Claude changes its scene."""
+        path = os.path.join(self.root, "auto_failed.json")
+        try: old = json.load(open(path))
+        except Exception: old = {}
+        self.st["last_check"] = time.time()
+        if MAC and not on_mains():
+            self.st["waiting_for"] = "charger"; print("The Mac is on battery. Rendering starts when it's plugged in."); return
+        ver = {r["reel"]: self.scene_version(r) for r in self.queue}
+        failed = self.go({(r["reel"], s) for r in self.queue for s in r["order"] if old.get(f"{r['reel']}/{s}") == ver[r["reel"]]})
+        json.dump({f"{a}/{b}": ver[a] for a, b in failed}, open(path, "w"))
+        self.st["failed_shots"] = sorted(f"{a}/{b}" for a, b in failed)
+
+    def go(self, failed=()):
+        failed = set(failed)
         while True:
             todo = [x for x in self.pieces() if (x[0]["reel"], x[1]) not in failed and not os.path.exists(self.zip_path(x[0], x[1]))]
             if not todo: break
@@ -178,6 +202,7 @@ class Farm:
         print("\nNothing left for this computer to draw." if not failed else f"\nStopped with problems in: {', '.join(s for _, s in sorted(failed))}.")
         zs = os.listdir(os.path.join(self.root, "finished")) if os.path.isdir(os.path.join(self.root, "finished")) else []
         if zs: print("Finished shots are in the 'finished' folder. Tell Claude, in a chat on this computer, to collect them.")
+        return failed
 
     def status(self):
         for r, s, need in self.pieces():
@@ -203,6 +228,11 @@ def gpu_mb():
     except Exception: return 0
 
 
+def on_mains():
+    try: return "AC Power" in subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True, timeout=10).stdout
+    except Exception: return True
+
+
 def keep_awake():
     if sys.platform == "win32":
         import ctypes
@@ -219,6 +249,7 @@ def main(root, args):
     keep_awake()
     try: getattr(fm, mode)()
     except KeyboardInterrupt: print("\nStopped. Start it again any time and it carries on from here.")
+    except SystemExit as e: fm.st["problem"] = str(e).strip(); raise
     finally:
         fm.st["heartbeat"] = 0
         try: json.dump(fm.st, open(fm.st_path, "w"), indent=1)

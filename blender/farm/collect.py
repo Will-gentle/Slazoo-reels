@@ -4,8 +4,10 @@ import json, os, re, subprocess, sys, tempfile, zipfile
 Q = {(r["reel"], r["dest"] if r.get("kind") == "stills" else "plates"): r for r in json.load(open("blender/farm/queue.json"))["reels"]}
 bad = 0
 for z in sys.argv[1:]:
-    reel, dest, shot = os.path.basename(z)[:-4].split("__")
+    reel, dest, shot = os.path.basename(z)[:-4].split("__")[:3]   # a redo adds __r<rev>
     q = Q[reel, dest]["shots"][shot]; out = f"reels/{reel}/{dest}"; os.makedirs(out, exist_ok=True)
+    rev = q.get("rev"); got = os.path.basename(z)[:-4].split("__")[3:]
+    if got != ([f"r{rev}"] if rev else []): print("OLD VERSION, skipped", z); continue
     want = [f"{shot}_{f:04d}.jpg" for f in (q["stills"] if "stills" in q else range(q["frames"][0], q["frames"][1] + 1))]
     zf = zipfile.ZipFile(z); have = set(zf.namelist())
     if zf.testzip() or not set(want) <= have: print("INCOMPLETE", z, sorted(set(want) - have)[:5]); bad = 1; continue
