@@ -5,6 +5,7 @@
 import json, os, platform, re, subprocess, sys, time, zipfile
 MAC = sys.platform == "darwin"
 HEARTBEAT = 60
+STALL = int(os.environ.get("SLAZOO_STALL", 900))   # seconds of Blender writing nothing before it counts as frozen
 
 
 class Farm:
@@ -73,7 +74,7 @@ class Farm:
         env = {**os.environ, "SLAZOO_FARM": "1", "SLAZOO_ASSETS": os.path.join(self.code, "assets")}
         if tile: env["SLAZOO_TILE"] = str(tile)
         logp = os.path.join(self.root, "log.txt")
-        peak = 0; cpu_ok = bool(os.environ.get("SLAZOO_ALLOW_CPU"))
+        peak = 0; quiet = 0; size = -1; stalled = False; cpu_ok = bool(os.environ.get("SLAZOO_ALLOW_CPU"))
         with open(logp, "w", encoding="utf-8", errors="replace") as lg:
             p = subprocess.Popen([exe, "-b", "--factory-startup", "--python-exit-code", "1", "-P", os.path.join(self.code, *script.split("/")), "--", *args],
                                  stdout=lg, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=env)
@@ -86,21 +87,34 @@ class Farm:
                     for _ in range(10):
                         if p.poll() is not None: break
                         time.sleep(0.5)
+                    # counted in our own 5 s steps, so hours asleep don't look like a freeze
+                    with open(logp, "rb") as f: now = f.seek(0, 2)      # Windows can report a stale size for a file that's still open
+                    quiet = 0 if now != size else quiet + 5; size = now
+                    if quiet >= STALL and p.poll() is None:
+                        stalled = True; p.kill()
+                        try: p.wait(60)
+                        except subprocess.TimeoutExpired: raise SystemExit("\nBlender has frozen and won't close. Restart the computer; rendering carries on from the last frame.")
             except BaseException:
-                p.kill(); p.wait(); raise
+                p.kill()
+                try: p.wait(20)
+                except subprocess.TimeoutExpired: pass
+                raise
         log = open(logp, encoding="utf-8", errors="replace").read()
         dev = re.search(r"SLAZOO_DEVICE (.*)", log)
         self.st["device"] = dev.group(1).strip() if dev else "?"
         self.st["gpu_mb_peak"] = max(peak, self.st.get("gpu_mb_peak", 0))
-        return p.returncode, log
+        return (p.returncode or 1) if stalled else p.returncode, log + ("\nSLAZOO_STALLED" if stalled else "")
 
     def run_tiles(self, r, script, args, on_fail=lambda: None, tick=None):
         """Full quality always. If the card runs out of memory, draw the same picture in smaller tiles."""
         tiles = [None, 1024, 512]; i = tiles.index(self.st.get("tile")) if self.st.get("tile") in tiles else 0
-        retried = False
+        retried = False; stalls = 0
         while True:
             code, log = self.blender(script, args, tiles[i], tick)
             if code == 0: return True, log
+            if log.endswith("SLAZOO_STALLED") and stalls < 5:
+                on_fail(); stalls += 1; self.st["restarts_after_freeze"] = self.st.get("restarts_after_freeze", 0) + 1
+                print("\n  Blender froze, so it's being restarted from the last frame.", flush=True); continue
             on_fail()
             if re.search(r"out of (GPU |CUDA |OptiX )?memory|OUT_OF_MEMORY|OutOfMemory|Insufficient Memory", log, re.I) and i + 1 < len(tiles):
                 i += 1; self.st["tile"] = tiles[i]; print(f"\n  Not enough graphics memory: same quality, smaller tiles ({tiles[i]}).", flush=True); continue
