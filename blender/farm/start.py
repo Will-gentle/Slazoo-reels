@@ -33,6 +33,20 @@ def tree():
     return {"commit": c["sha"], "files": {e["path"]: e["sha"] for e in t["tree"] if e["type"] == "blob"}}
 
 
+def no_click_freeze():
+    """Windows pauses a console program when someone clicks in its window (QuickEdit). Turn that off for this window."""
+    if sys.platform != "win32": return
+    try:
+        import ctypes
+        from ctypes import wintypes
+        k = ctypes.WinDLL("kernel32"); k.GetStdHandle.restype = wintypes.HANDLE
+        k.GetConsoleMode.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]; k.SetConsoleMode.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+        h = k.GetStdHandle(wintypes.DWORD(-10)); m = wintypes.DWORD()
+        if k.GetConsoleMode(h, ctypes.byref(m)): k.SetConsoleMode(h, (m.value & ~0x0040) | 0x0080)
+    except Exception as e:
+        print("(couldn't change the window setting:", e, ")")
+
+
 def blob_sha(path):
     d = open(path, "rb").read()
     return hashlib.sha1(b"blob %d\0" % len(d) + d).hexdigest()
@@ -60,10 +74,14 @@ def sync():
             for i, _ in enumerate(ex.map(fetch, todo), 1):
                 if i % 20 == 0 or i == len(todo): print(f"  {i}/{len(todo)}", flush=True)
     json.dump(t, open(INDEX, "w"))
+    new = os.path.join(CODE, "blender", "farm", "start.py"); me = os.path.join(ROOT, "start.py")
+    if os.path.exists(new) and blob_sha(new) != blob_sha(me):      # this file updates itself too (used from the next start)
+        import shutil; shutil.copyfile(new, me)
     print("Scene files are up to date.", flush=True)
 
 
 if __name__ == "__main__":
+    no_click_freeze()
     try:
         sync()
     except Exception as e:

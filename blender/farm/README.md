@@ -23,3 +23,5 @@ William has a Windows PC (RTX 3060 Ti, main renderer, not always available) and 
 **Look:** quality is never lowered. If a card runs out of memory, the same frame is drawn in smaller tiles.
 
 **Octopus reel (27 Dec 2026):** the Mac is still on its own runner (blender/local/runner.sh), run by the MACBOOK BLENDER chat. Leave it as it is until this reel is done, then move the Mac to this pack so both computers share one queue. The Mac's S16, S01 and S02 are left out of `order`; add them back if the PC should take them over.
+
+Option 2 and automatic mode draw any missing check frames into `test` first, then carry straight on. `start.py` turns off Windows' click-to-pause (QuickEdit), the likely cause of the first PC run freezing, and updates itself.

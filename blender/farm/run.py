@@ -113,12 +113,15 @@ class Farm:
         except OSError: pass   # being read by another program
 
     # ---- modes ---------------------------------------------------------------------------------
-    def test(self):
+    def test(self, redo=True, skip=()):
         """One full-quality frame of each waiting shot in the first reel's "tests": checks look, speed and memory."""
         todo = self.pieces()
         if not todo: print("\nNothing is waiting to be rendered."); return
         r = todo[0][0]; out = os.path.join(self.root, "test"); waiting = {y for x, y, _ in todo if x is r}
-        tests = [t for t in r["tests"] if t[0] in waiting] or r["tests"][:1]
+        tests = [t for t in r.get("tests", []) if t[0] in waiting and (r["reel"], t[0]) not in skip and (redo or not self.good(os.path.join(out, f"{t[0]}_{t[1]:04d}.jpg")))]
+        if not tests:
+            if redo: print("\nNo test frames are set for this reel.")
+            return
         print(f"\n{r['reel']}: {len(tests)} test frames at full quality. This takes a few minutes...", flush=True)
         res = {}; self.st["test"] = {"reel": r["reel"], "running": True, "frames": res}
         for s, f in tests:
@@ -134,7 +137,7 @@ class Farm:
         self.st["test"].update(running=False, ok=len(good) == len(tests), hours_left_estimate=round(left / 3600, 1)); self.save()
         print(f"\nDone on {self.st['device']}." + (f" Graphics memory used: {self.st['gpu_mb_peak'] / 1024:.1f} GB." if self.st["gpu_mb_peak"] else ""))
         print("Something failed: tell Claude, who can read the log." if len(good) < len(tests) else f"Everything waiting would take this computer about {left / 3600:.1f} hours.")
-        print("The pictures are in the 'test' folder. Tell Claude the test is done.")
+        print("The pictures are in the 'test' folder. " + ("Tell Claude the test is done." if redo else "Claude can look at them while the full render carries on."), flush=True)
 
     def scene_version(self, r):
         """Changes whenever this reel's scene code (or the shared code) changes."""
@@ -159,6 +162,7 @@ class Farm:
 
     def go(self, failed=()):
         failed = set(failed)
+        self.test(redo=False, skip=failed)      # check frames first, so a bad shot is spotted before its hours are spent
         while True:
             todo = [x for x in self.pieces() if (x[0]["reel"], x[1]) not in failed and not os.path.exists(self.zip_path(x[0], x[1]))]
             if not todo: break
