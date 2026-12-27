@@ -54,5 +54,15 @@
   19.3,
   33.3
  ],
- "critic_note": "Critic 4.5 then 4.8 on hero frames (2 rounds: under 5 allowed one re-review, William's 19 Dec rule); cheap fixes applied, moving on."
+ "critic_note": "Critic 4.5 then 4.8 on hero frames (2 rounds: under 5 allowed one re-review, William's 19 Dec rule); cheap fixes applied, moving on.",
+ "ratings": {
+  "everyday": 5.0,
+  "personal": 5.0,
+  "tryable": 3.0,
+  "surprise": 4.0,
+  "hook_clarity": 5.0,
+  "early_payoff": 3.0,
+  "density": 4.0,
+  "story": 3.0
+ }
 }
