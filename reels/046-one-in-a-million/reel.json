@@ -1,0 +1,46 @@
+{
+ "title": "A miracle is due this month",
+ "idea": 46,
+ "topic": "Maths",
+ "method": "remotion-3d",
+ "style_family": "macro-material",
+ "voice": "maya_female_energetic",
+ "voice_gender": "female",
+ "comp": "Million046",
+ "music": "assets/music_investigations.mp3",
+ "ig_audio": true,
+ "loop": true,
+ "hooks": {
+  "A": "A 1-in-a-million thing will happen to you this month."
+ },
+ "spoken_hooks": {
+  "A": "A one-in-a-million thing will happen to you this month."
+ },
+ "cover_s": 0.6,
+ "caption": "Littlewood's law of miracles. Count everything you notice as one event, about one a second, for the roughly 8 hours a day you're awake and alert. That's about 30,000 events a day and a million in about 35 days. So a one-in-a-million coincidence should turn up roughly once a month. The mathematician J. E. Littlewood sketched it in A Mathematician's Miscellany (1953); Freeman Dyson named it in 2004.\n\nWhat's the most one-in-a-million thing that's ever happened to you?\n\nSources: Littlewood, A Mathematician's Miscellany (1953); Freeman Dyson, New York Review of Books (2004).\n\n#maths #probability #science #coincidence #math",
+ "first_comment": "What's the most one-in-a-million thing that's ever happened to you? 👇",
+ "credits": "3D models, materials and lighting: Poly Haven and ambientCG (CC0). Facts: J. E. Littlewood (1953); Freeman Dyson (2004).",
+ "yt_credits": "Music: Investigations by Kevin MacLeod (incompetech.com), CC BY 4.0. Facts: J. E. Littlewood, A Mathematician's Miscellany (1953); Freeman Dyson (2004).",
+ "ai_label": true,
+ "long_beats_split": true,
+ "render_concurrency": 2,
+ "render_timeout_ms": 600000,
+ "evolution": "exploit",
+ "genes": {
+  "topic_type": "everyday maths / probability about you",
+  "format": "escalation (one counter pushed further: second, day, week, 35 days) explainer",
+  "hook_style": "bold 'you' claim with a number, on screen at frame 1",
+  "ending": "premise-flip twist ('not lucky, overdue') + loop into the hook ('this month')",
+  "loop": true,
+  "first_comment": true,
+  "voice": "maya_female_energetic (same as 047, our top reel)",
+  "length_target_s": 42,
+  "visual_style": "macro-material 3D: one fixed subject (a mantel clock on a wooden desk) while time, light and objects change around it",
+  "posting_time": "18:37 UTC slot",
+  "music": "Instagram instrumental via find-audio",
+  "exploit_of": "047 (top total views: macro-material, female energetic voice, fixed subject, running counter, loop, twist ending)",
+  "deliberate_change": "topic: everyday maths about the viewer (maths reels 017/044/015 did well on Instagram) instead of an animal",
+  "research_gene": "running Counter with landmark labels (kept from 047/034, not new)"
+ },
+ "preferred_hook": "A"
+}
