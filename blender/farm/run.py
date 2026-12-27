@@ -111,21 +111,27 @@ class Farm:
 
     # ---- modes ---------------------------------------------------------------------------------
     def test(self):
+        """One full-quality frame of each waiting shot in the first reel's "tests": checks look, speed and memory."""
         todo = self.pieces()
         if not todo: print("\nNothing is waiting to be rendered."); return
-        r = todo[0][0]; s, f = r["test"]; out = os.path.join(self.root, "test")
-        print(f"\nTest frame: {r['reel']} {s}, frame {f}, full quality. Give it a few minutes...", flush=True)
-        p = os.path.join(out, f"{s}_{f:04d}.jpg")
-        if os.path.exists(p): os.remove(p)
-        ok, log = self.run_tiles(r, r["script"], [s, out, f"still={f}", *extra()])
-        if not ok or not self.good(p): self.st["test"] = {"ok": False}; self.save(); print("\nThe test failed. Ask Claude to read log.txt."); return
-        sec = render_seconds(log)
-        unit = sec / r["shots"][s].get("cost", 1)
-        left = sum(len(self.missing(x, y, n)) * x["shots"][y].get("cost", 1) * unit for x, y, n in todo)
-        self.st["test"] = {"ok": True, "reel": r["reel"], "frame": f"{s}_{f:04d}", "seconds": round(sec, 1), "hours_left_estimate": round(left / 3600, 1)}
-        self.save()
-        print(f"\nDone. {sec:.0f} s for this frame on {self.st['device']}." + (f" Graphics memory used: {self.st['gpu_mb_peak'] / 1024:.1f} GB." if self.st["gpu_mb_peak"] else ""))
-        print(f"Everything waiting would take this computer about {left / 3600:.1f} hours.\nThe picture is in the 'test' folder.")
+        r = todo[0][0]; out = os.path.join(self.root, "test"); waiting = {y for x, y, _ in todo if x is r}
+        tests = [t for t in r["tests"] if t[0] in waiting] or r["tests"][:1]
+        print(f"\n{r['reel']}: {len(tests)} test frames at full quality. This takes a few minutes...", flush=True)
+        res = {}; self.st["test"] = {"reel": r["reel"], "running": True, "frames": res}
+        for s, f in tests:
+            p = os.path.join(out, f"{s}_{f:04d}.jpg")
+            if os.path.exists(p): os.remove(p)
+            ok, log = self.run_tiles(r, r["script"], [s, out, f"still={f}", *extra()])
+            ok = ok and self.good(p); res[s] = {"frame": f, "ok": ok, "seconds": round(render_seconds(log), 1)}; self.save()
+            print(f"  {s} frame {f}: " + (f"{res[s]['seconds']:.0f} s" if ok else "FAILED"), flush=True)
+            if not ok: os.replace(os.path.join(self.root, "log.txt"), os.path.join(self.root, f"log_failed_{s}.txt"))
+        good = {s: v["seconds"] for s, v in res.items() if v["ok"]}
+        unit = sum(v / r["shots"][s].get("cost", 1) for s, v in good.items()) / len(good) if good else 0
+        left = sum(len(self.missing(x, y, n)) * (good[y] if x is r and y in good else x["shots"][y].get("cost", 1) * unit) for x, y, n in todo)
+        self.st["test"].update(running=False, ok=len(good) == len(tests), hours_left_estimate=round(left / 3600, 1)); self.save()
+        print(f"\nDone on {self.st['device']}." + (f" Graphics memory used: {self.st['gpu_mb_peak'] / 1024:.1f} GB." if self.st["gpu_mb_peak"] else ""))
+        print("Something failed: tell Claude, who can read the log." if len(good) < len(tests) else f"Everything waiting would take this computer about {left / 3600:.1f} hours.")
+        print("The pictures are in the 'test' folder. Tell Claude the test is done.")
 
     def go(self):
         failed = set()

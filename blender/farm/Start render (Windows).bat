@@ -11,7 +11,7 @@ if not defined B (
   exit /b 1
 )
 echo.
-echo   1  Test one frame (do this first on a new computer)
+echo   1  Test frames (do this first for each new reel)
 echo   2  Render everything that's waiting
 echo   3  Show what's left
 echo.
