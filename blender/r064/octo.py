@@ -339,8 +339,10 @@ class Octopus:
 def _euler_z_to(d):
     """XYZ euler that rotates +Z onto each row of d."""
     d = d / (np.linalg.norm(d, axis=1)[:, None] + 1e-9)
-    rx = np.arctan2(-d[:, 1], d[:, 2])
-    ry = np.arcsin(np.clip(d[:, 0], -1, 1))
+    # XYZ order turns about X first, then Y: +Z -> (sin ry cos rx, -sin rx, cos ry cos rx). (It was solved for the other
+    # order, which tilted suckers into the skin wherever an arm curled sideways.)
+    rx = np.arcsin(np.clip(-d[:, 1], -1, 1))
+    ry = np.arctan2(d[:, 0], d[:, 2])
     return np.stack([rx, ry, np.zeros_like(rx)], 1)
 
 

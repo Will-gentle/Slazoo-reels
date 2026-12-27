@@ -233,15 +233,20 @@ def S08(sc, a, b, preview):
     o, m = build(sc, preview, snow_center=(0.75, -0.6, 0.25), snow_size=(1.2, 1.2, 0.6), grass=900)
     sx, sy, _ = SHELL
     cam = lib.camera(sc, lens=55, fstop=3.2, focus=0.42)
-    lib.key_cam_path(cam, a, b + 2, (sx + 0.22, sy - 0.33, 0.14), (sx + 0.17, sy - 0.27, 0.12), (sx - 0.05, sy + 0.02, 0.03), (sx - 0.04, sy + 0.02, 0.03))
+    lib.key_cam_path(cam, a, b + 2, (sx + 0.22, sy - 0.33, 0.14), (sx + 0.17, sy - 0.27, 0.12), (sx - 0.005, sy + 0.055, 0.012), (sx + 0.0, sy + 0.05, 0.01))
     t0 = F(18.3)   # "touches"
     key(m["sucker"], "taste", [(a, 0.0), (t0 - 2, 0.0), (t0 + 4, 1.0), (t0 + 30, 0.55), (b, 0.45)])
     def pose(p, f):
         idle(p, f, 0.3)
         p.reach_arm = 0; p.reach_target = (sx, sy, 0.03)
         p.reach_bend = 0.85 + 0.25 * ramp(f, a, t0); p.reach_grab = 0.35 * ramp(f, t0, b)
-        p.touch = (sx, sy, 0.02); p.touch_r = 0.09
+        p.touch = (sx, sy, 0.02); p.touch_r = 0.09; p.clear = 0.03
     drive(o, pose)
+    cam.data.dof.aperture_fstop = 5.0
+    def pick(d, x, y):      # hold the suckers on the shell sharp as the camera moves in
+        near = np.argsort(np.linalg.norm(octo.centreline(o.pose, 0)[1] - np.array([sx, sy, 0.03]), axis=1))[:6]
+        return float(d[near].mean()) - 0.005
+    track_focus(sc, cam, o, a, b, 0, pick)
 
 
 def _reach_cam(o):

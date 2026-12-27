@@ -43,3 +43,9 @@ All frames present, no black or blank frames, no heavy noise. Rendered on the RT
 - **S06 vanishing nerve fixed:** the thin part of the arm sank under a ripple in the sand. `Pose.clear` holds the arms 2 cm above it in S06, S11 and S12. S06 is now rev 3.
 - **The Mac crashed (macOS kernel panic) at about 18:40 with S06 rev 2 at 83 of 105.** Everything left moved to the PC (`"mac": []`): S06, S12, S11, S02. Don't push a Mac S06 with __r2.
 - run.py now recognises Metal's out-of-memory wording, so the smaller-tiles step works on the Mac.
+
+## HQ, 27 Dec 2026, 19:08
+- **S07 suckers fixed:** `_euler_z_to` in octo.py solved the angles for the wrong rotation order, so suckers tilted into the skin wherever an arm curled sideways. Checked on 500 random directions. Redo as rev 2.
+- **S08:** focus now follows the suckers on the shell, the whole shell is in frame, and the arm tip rests on it. Redo as rev 2.
+- **S05 kept as it is:** the start reads as the camera passing in through the skin. S04 is good.
+- **PC, in this order:** S03 (already drawing), S06 r3, S12 r2, S11 r2, S08 r2, S07 r2, S02 r2. About 3.6 h after S03. The Mac has nothing to draw.
