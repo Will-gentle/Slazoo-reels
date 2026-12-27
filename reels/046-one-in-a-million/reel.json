@@ -42,5 +42,17 @@
   "deliberate_change": "topic: everyday maths about the viewer (maths reels 017/044/015 did well on Instagram) instead of an animal",
   "research_gene": "running Counter with landmark labels (kept from 047/034, not new)"
  },
- "preferred_hook": "A"
+ "preferred_hook": "A",
+ "audio_id": "382322542654421",
+ "audio_title": "Click",
+ "audio_artist": "Giulio Cercato",
+ "audio_link": "https://www.instagram.com/reels/audio/382322542654421/",
+ "audio_lufs": -13.6,
+ "audio_note": "From find-audio 27 Dec (query 'playful clock ticking'): sung_words 0, -13.6 LUFS; chosen by title/measurements (ticking fits the clock and counter), not listened to. Alternatives: Affection (Instrumental) (Giulio Cercato, 1510426590204744), Dancing Lights (Vestevent, 1497819412099399).",
+ "hero_seconds": [
+  0.6,
+  19.3,
+  33.3
+ ],
+ "critic_note": "Critic 4.5 then 4.8 on hero frames (2 rounds: under 5 allowed one re-review, William's 19 Dec rule); cheap fixes applied, moving on."
 }
