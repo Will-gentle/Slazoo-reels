@@ -1,5 +1,22 @@
 # Ready for TikTok (newest first)
 
+## 011-saturn-bath · Don't drop Saturn in your bath
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/011-saturn-bath/render_yt.mp4)
+
+Caption:
+
+```
+Saturn weighs 95 Earths but averages 0.687 g/cm³, about 30% less dense than water, so in a big enough bath it would float (NASA Saturn fact sheet). The catch: a floating object pushes aside its own weight in water, so the bath water would outweigh Saturn and collapse into a planet of its own.
+
+#space #saturn #physics #science #whatif
+Made in Blender (Cycles). 3D models, materials and lighting: Poly Haven (CC0). Planet textures: Solar System Scope, CC BY 4.0. Music (YouTube): Kevin MacLeod (incompetech.com), CC BY 4.0.
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 009-neutron-sugar · A sugar cube that weighs a mountain
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/009-neutron-sugar/render_yt.mp4)
