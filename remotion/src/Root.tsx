@@ -26,6 +26,7 @@ import {Sugar009} from './reels/r009/Sugar009';
 import {Catch063} from './reels/r063/Catch063';
 import {Hole034} from './reels/r034/Hole034';
 import {Bear047} from './reels/r047/Bear047';
+import {Million046} from './reels/r046/Million046';
 import {Beam029} from './reels/r029/Beam029';
 import {Flask056} from './reels/r056/Flask056';
 import {Saturn011} from './reels/r011/Saturn011';
@@ -72,6 +73,9 @@ export const RemotionRoot: React.FC = () => (
 		calculateMetadata={reelMetadata} />
 	<Composition id="Bear047" component={Bear047} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '047-tardigrade-space', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_investigations.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata} />
+	<Composition id="Million046" component={Million046} width={1080} height={1920} fps={30} durationInFrames={300}
+		defaultProps={{reel: '046-one-in-a-million', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_investigations.mp3'} as ReelProps}
 		calculateMetadata={reelMetadata} />
 	<Composition id="Hole034" component={Hole034} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '034-black-hole', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_crossing_the_chasm.mp3'} as ReelProps}
