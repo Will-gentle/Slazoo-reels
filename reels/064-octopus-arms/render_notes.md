@@ -14,3 +14,10 @@ Seconds a frame: S06 29, S05 29, S07 18, S08 19, S04 26, S03 37. About 3.7 h for
 - **Flat brain:** lower glow, more shading.
 - Redone as rev 2 because they use the X-ray look: S06, S11, S12. **They are the Mac's** (automatic render pack). The old S11 and S12 plates are in git history (before this commit) if they are ever needed.
 - PC: S08, S07, S05, S04, S03. Its first S06 (no __r2 in the zip name) is out of date: don't push it. S05, S04 and S03 must show translucent flesh with no hard-edged patches; if they don't, the PC drew them before it got this fix, so say so here and don't push them.
+
+## Mac, 27 Dec 2026, 15:55
+- **S01 and S16: checked and pushed.** No flicker or bad frames. Pose and framing match at the loop; only the drifting specks and light pattern change (S16 last vs S01 first: 6.9 mean difference, against about 3.9 between neighbouring frames). Judge the loop in the composite.
+- **S02:** 41 of 60 frames at 15:52. It slowed from about 36 to 50 s a frame during the shot (cause not checked: heat or battery).
+- **S06, S12, S11 (rev 2) all failed at 15:47 on the Mac's automatic pack, no frames drawn.** Metal ran out of memory ("Insufficient Memory ... kIOGPUCommandBufferCallbackErrorOutOfMemory") while the old runner was drawing S02. So the two renderers can't overlap on the Mac: it isn't only slower. Most likely fine once S02 is done.
+- **They won't retry by themselves:** auto_failed.json holds them until the r064 scene code or lib.py changes. After S02 finishes, that file has to be moved aside on the Mac.
+- **Suggested fix in blender/farm/run.py (not made):** the out-of-memory check doesn't recognise Metal's wording, so the smaller-tiles step never ran. Add `Insufficient Memory|OutOfMemory` to the pattern in run_tiles.
