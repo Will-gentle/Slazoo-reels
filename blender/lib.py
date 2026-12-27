@@ -60,10 +60,19 @@ def setup_render(sc, w=1080, h=1920, samples=48, preview=False, motion_blur=True
         for d in prefs.devices:
             d.use = d.type != "CPU"
         cy.device = "GPU" if any(d.use for d in prefs.devices) else "CPU"
+        print("SLAZOO_DEVICE", ", ".join(f"{d.name} ({d.type})" for d in prefs.devices if d.use) if cy.device == "GPU" else "CPU", flush=True)
     else:
         cy.device = "CPU"
         cy.samples = min(samples, 16)
         cy.max_bounces = 8
+        print("SLAZOO_DEVICE CPU", flush=True)
+    if os.environ.get("SLAZOO_FARM"):  # blender/farm on William's own computers: resume, and tile only if memory is short
+        sc.render.use_overwrite = False
+        import time
+        bpy.app.handlers.render_init.append(lambda *a: print("SLAZOO_RENDER_START", time.time(), flush=True))
+        bpy.app.handlers.render_complete.append(lambda *a: print("SLAZOO_RENDER_END", time.time(), flush=True))
+        if os.environ.get("SLAZOO_TILE"):
+            cy.use_auto_tile, cy.tile_size = True, int(os.environ["SLAZOO_TILE"])
 
 
 def world_hdri(sc, path, strength=1.0, rot_z=0.0, bg_strength=None):

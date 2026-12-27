@@ -1,0 +1,219 @@
+"""Renders whatever blender/farm/queue.json lists and the repo doesn't have yet. See README.md.
+ - One shot = one Blender process and always one computer, so a shot never mixes two graphics cards.
+ - A PC works from the start of each reel's "order" (heaviest first), a Mac from the end (lightest first).
+ - Finished frames are never redone. Closing the window costs only the frame being drawn."""
+import json, os, platform, re, subprocess, sys, time, zipfile
+MAC = sys.platform == "darwin"
+HEARTBEAT = 60
+
+
+class Farm:
+    def __init__(self, root):
+        self.root = root
+        self.code = os.path.join(root, "code", "blender")
+        self.queue = json.load(open(os.path.join(self.code, "farm", "queue.json")))["reels"]
+        self.st_path = os.path.join(root, "status.json")
+        self.st = {"computer": platform.node(), "system": "Mac" if MAC else platform.system()}
+        self.repo = set()
+        self.refresh(first=True)
+
+    # ---- what the repo already has -------------------------------------------------------------
+    def refresh(self, first=False):
+        import start
+        try:
+            t = json.load(open(start.INDEX)) if first else start.tree()
+            self.repo = set(t["files"])
+        except Exception as e:
+            print("  (couldn't check GitHub, using the last list:", e, ")", flush=True)
+
+    def pieces(self):
+        """Everything still to do on this computer, in this computer's order."""
+        out = []
+        for r in self.queue:
+            order = r["order"][::-1] if MAC else r["order"]
+            for s in order:
+                q = r["shots"][s]
+                if r.get("kind") == "stills":
+                    need = [f for f in q["stills"] if f"reels/{r['reel']}/{r['dest']}/{s}_{f:04d}.jpg" not in self.repo]
+                else:
+                    a, b = q["frames"]
+                    need = [] if f"reels/{r['reel']}/plates/{s}.mp4" in self.repo else list(range(a, b + 1))
+                if need: out.append((r, s, need))
+        return out
+
+    # ---- frames on disk ------------------------------------------------------------------------
+    def outdir(self, r, s): return os.path.join(self.root, "renders", r["reel"] + ("-stills" if r.get("kind") == "stills" else ""), s)
+    def frame(self, r, s, f): return os.path.join(self.outdir(r, s), f"{s}_{f:04d}.jpg")
+    def zip_path(self, r, s): return os.path.join(self.root, "finished", f"{r['reel']}__{r['dest'] if r.get('kind') == 'stills' else 'plates'}__{s}.zip")
+
+    @staticmethod
+    def good(p):
+        try:
+            with open(p, "rb") as f:
+                if f.read(2) != b"\xff\xd8": return False
+                f.seek(-2, 2); return f.read(2) == b"\xff\xd9"
+        except OSError: return False
+
+    def missing(self, r, s, need, clean=False):
+        m = []
+        for f in need:
+            p = self.frame(r, s, f)
+            if not self.good(p):
+                m.append(f)
+                if clean and os.path.exists(p): os.remove(p)   # half-written when the window was closed
+        return m
+
+    # ---- one Blender run -----------------------------------------------------------------------
+    def blender(self, script, args, tile, tick=None):
+        import bpy
+        exe = os.environ.get("SLAZOO_BLENDER") or bpy.app.binary_path
+        env = {**os.environ, "SLAZOO_FARM": "1", "SLAZOO_ASSETS": os.path.join(self.code, "assets")}
+        if tile: env["SLAZOO_TILE"] = str(tile)
+        logp = os.path.join(self.root, "log.txt")
+        peak = 0; cpu_ok = bool(os.environ.get("SLAZOO_ALLOW_CPU"))
+        with open(logp, "w", encoding="utf-8", errors="replace") as lg:
+            p = subprocess.Popen([exe, "-b", "--factory-startup", "--python-exit-code", "1", "-P", os.path.join(self.code, *script.split("/")), "--", *args],
+                                 stdout=lg, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=env)
+            try:
+                while p.poll() is None:
+                    if not cpu_ok and "SLAZOO_DEVICE CPU" in open(logp, encoding="utf-8", errors="replace").read(200000):
+                        raise SystemExit("\nBlender could not find the graphics card, so this would take days. Update the graphics driver, then start again.\n(Details are in log.txt.)")
+                    peak = max(peak, gpu_mb()); self.save()
+                    if tick: tick()
+                    for _ in range(10):
+                        if p.poll() is not None: break
+                        time.sleep(0.5)
+            except BaseException:
+                p.kill(); p.wait(); raise
+        log = open(logp, encoding="utf-8", errors="replace").read()
+        dev = re.search(r"SLAZOO_DEVICE (.*)", log)
+        self.st["device"] = dev.group(1).strip() if dev else "?"
+        self.st["gpu_mb_peak"] = max(peak, self.st.get("gpu_mb_peak", 0))
+        return p.returncode, log
+
+    def run_tiles(self, r, script, args, on_fail=lambda: None, tick=None):
+        """Full quality always. If the card runs out of memory, draw the same picture in smaller tiles."""
+        tiles = [None, 1024, 512]; i = tiles.index(self.st.get("tile")) if self.st.get("tile") in tiles else 0
+        retried = False
+        while True:
+            code, log = self.blender(script, args, tiles[i], tick)
+            if code == 0: return True, log
+            on_fail()
+            if re.search(r"out of (GPU |CUDA |OptiX )?memory|OUT_OF_MEMORY", log, re.I) and i + 1 < len(tiles):
+                i += 1; self.st["tile"] = tiles[i]; print(f"\n  Not enough graphics memory: same quality, smaller tiles ({tiles[i]}).", flush=True); continue
+            if not retried: retried = True; print("\n  Blender stopped early, trying again.", flush=True); continue
+            return False, log
+
+    def save(self):
+        self.st["heartbeat"] = time.time(); tmp = self.st_path + ".tmp"
+        try: json.dump(self.st, open(tmp, "w"), indent=1); os.replace(tmp, self.st_path)
+        except OSError: pass   # being read by another program
+
+    # ---- modes ---------------------------------------------------------------------------------
+    def test(self):
+        todo = self.pieces()
+        if not todo: print("\nNothing is waiting to be rendered."); return
+        r = todo[0][0]; s, f = r["test"]; out = os.path.join(self.root, "test")
+        print(f"\nTest frame: {r['reel']} {s}, frame {f}, full quality. Give it a few minutes...", flush=True)
+        p = os.path.join(out, f"{s}_{f:04d}.jpg")
+        if os.path.exists(p): os.remove(p)
+        ok, log = self.run_tiles(r, r["script"], [s, out, f"still={f}", *extra()])
+        if not ok or not self.good(p): self.st["test"] = {"ok": False}; self.save(); print("\nThe test failed. Ask Claude to read log.txt."); return
+        sec = render_seconds(log)
+        unit = sec / r["shots"][s].get("cost", 1)
+        left = sum(len(self.missing(x, y, n)) * x["shots"][y].get("cost", 1) * unit for x, y, n in todo)
+        self.st["test"] = {"ok": True, "reel": r["reel"], "frame": f"{s}_{f:04d}", "seconds": round(sec, 1), "hours_left_estimate": round(left / 3600, 1)}
+        self.save()
+        print(f"\nDone. {sec:.0f} s for this frame on {self.st['device']}." + (f" Graphics memory used: {self.st['gpu_mb_peak'] / 1024:.1f} GB." if self.st["gpu_mb_peak"] else ""))
+        print(f"Everything waiting would take this computer about {left / 3600:.1f} hours.\nThe picture is in the 'test' folder.")
+
+    def go(self):
+        failed = set()
+        while True:
+            todo = [x for x in self.pieces() if (x[0]["reel"], x[1]) not in failed and not os.path.exists(self.zip_path(x[0], x[1]))]
+            if not todo: break
+            r, s, need = todo[0]; out = self.outdir(r, s); os.makedirs(out, exist_ok=True)
+            miss = self.missing(r, s, need, clean=True)
+            print(f"\n{r['reel']}  {s}: {len(miss)} of {len(need)} frames to draw ({len(todo)} shots left)", flush=True)
+            if miss:
+                t0 = time.time(); n0 = len(miss); first = {}
+                self.st["now"] = {"reel": r["reel"], "shot": s, "total": len(need)}
+
+                def tick():
+                    left = len(self.missing(r, s, need)); done = n0 - left
+                    if done and "t" not in first: first.update(t=time.time(), n=done)
+                    msg = f"  {len(need) - left}/{len(need)} frames"
+                    if first and done > first["n"]:
+                        per = (time.time() - first["t"]) / (done - first["n"]); msg += f", {per:.0f} s each, about {left * per / 60:.0f} min left in this shot"
+                        self.st["now"]["seconds_per_frame"] = round(per, 1)
+                    self.st["now"]["done"] = len(need) - left
+                    print("\r" + msg.ljust(76), end="", flush=True)
+
+                def drop_last():
+                    fs = [p for p in (self.frame(r, s, f) for f in miss) if os.path.exists(p)]
+                    if fs: os.remove(max(fs, key=os.path.getmtime))
+                ok = True
+                if r.get("kind") == "stills":
+                    for f in miss: ok = self.run_tiles(r, r["script"], [s, out, f"still={f}", *extra()], drop_last, tick)[0] and ok
+                else:
+                    ok = self.run_tiles(r, r["script"], [s, out, *extra()], drop_last, tick)[0]
+                tick(); print(f"\n  {(time.time() - t0) / 60:.0f} min", flush=True)
+                if not ok or self.missing(r, s, need):
+                    failed.add((r["reel"], s)); self.st.setdefault("failed", []).append(s); self.save()
+                    os.replace(os.path.join(self.root, "log.txt"), os.path.join(self.root, f"log_failed_{s}.txt"))
+                    print("  This shot had a problem. Moving on; Claude can read the log."); continue
+            z = self.zip_path(r, s); os.makedirs(os.path.dirname(z), exist_ok=True)
+            with zipfile.ZipFile(z + ".part", "w", zipfile.ZIP_STORED) as zf:
+                for f in need: zf.write(self.frame(r, s, f), f"{s}_{f:04d}.jpg")
+            os.replace(z + ".part", z); self.st.setdefault("finished", []).append(os.path.basename(z)); self.save()
+            print("  Finished:", os.path.basename(z), flush=True)
+            self.refresh()   # the other computer may have delivered shots meanwhile
+        self.st.pop("now", None); self.save()
+        print("\nNothing left for this computer to draw." if not failed else f"\nStopped with problems in: {', '.join(s for _, s in sorted(failed))}.")
+        zs = os.listdir(os.path.join(self.root, "finished")) if os.path.isdir(os.path.join(self.root, "finished")) else []
+        if zs: print("Finished shots are in the 'finished' folder. Tell Claude, in a chat on this computer, to collect them.")
+
+    def status(self):
+        for r, s, need in self.pieces():
+            d = len(need) - len(self.missing(r, s, need))
+            print(f"  {r['reel']}  {s}: {d}/{len(need)} frames here" + ("  (finished, waiting to be collected)" if os.path.exists(self.zip_path(r, s)) else ""))
+        if not self.pieces(): print("  Nothing is waiting to be rendered.")
+
+
+def extra(): return os.environ.get("SLAZOO_EXTRA", "").split()
+
+
+def render_seconds(log):
+    """Seconds spent drawing (scene building left out), from the stamps lib.py prints."""
+    t = {k: float(v) for k, v in re.findall(r"SLAZOO_RENDER_(START|END) ([\d.]+)", log)}
+    return max(0.1, t["END"] - t["START"]) if len(t) == 2 else 0.1
+
+
+def gpu_mb():
+    if MAC: return 0
+    try:
+        o = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=5)
+        return max(int(x) for x in o.stdout.split())
+    except Exception: return 0
+
+
+def keep_awake():
+    if sys.platform == "win32":
+        import ctypes
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)   # until this window closes
+
+
+def main(root, args):
+    mode = args[0] if args else "go"
+    fm = Farm(root)
+    if mode == "status": fm.status(); return
+    try: other = time.time() - json.load(open(fm.st_path))["heartbeat"] < HEARTBEAT
+    except Exception: other = False
+    if other: print("\nA render is already running on this computer (or was closed under a minute ago). Wait a minute and try again."); return
+    keep_awake()
+    try: getattr(fm, mode)()
+    except KeyboardInterrupt: print("\nStopped. Start it again any time and it carries on from here.")
+    finally:
+        fm.st["heartbeat"] = 0
+        try: json.dump(fm.st, open(fm.st_path, "w"), indent=1)
+        except OSError: pass
