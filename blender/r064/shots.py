@@ -111,6 +111,19 @@ def idle(p, f, wave=1.0):
 
 
 # ------------------------------------------------------------------------------------- shots
+def track_focus(sc, cam, o, a, b, arm, pick):
+    """Key focus_distance each frame on the real arm: pick(depths, xs, ys) -> depth to hold sharp (xs, ys = -1..1 in frame)."""
+    last = cam.data.dof.focus_distance
+    for f in range(a, b + 3):
+        sc.frame_set(f)
+        mw = cam.matrix_world; R = np.array(mw.to_3x3()); loc = np.array(mw.translation)
+        c = (octo.centreline(o.pose, arm)[1] - loc) @ R
+        d = np.maximum(-c[:, 2], 1e-6); k = cam.data.lens / 18.0
+        last = pick(d, c[:, 0] / d * k * 16 / 9, c[:, 1] / d * k) or last
+        cam.data.dof.focus_distance = last; cam.data.dof.keyframe_insert("focus_distance", frame=f)
+    sc.frame_set(a)
+
+
 def S01(sc, a, b, preview):
     o, m = build(sc, preview, snow_center=(0.4, -1.4, 0.7), snow_size=(3.5, 3.5, 1.6))
     cam = lib.camera(sc, lens=30, fstop=3.2, focus=2.4)
@@ -173,9 +186,14 @@ def S05(sc, a, b, preview):
     # camera rides just above arm 7, looking along it toward the tip
     s0, p0, _ = octo.centreline(o.pose, 7)
     path = [p0[int(k)] for k in np.linspace(8, 70, 8)]
-    cam = lib.camera(sc, lens=24, fstop=2.0, focus=0.12)
+    cam = lib.camera(sc, lens=24, fstop=5.6, focus=0.3)
     up = np.array([0, 0, 0.055])
     lib.key_cam_path(cam, a, b + 2, tuple(path[0] + up - (path[1] - path[0]) * 0.8), tuple(path[4] + up), tuple(path[3]), tuple(path[7]))
+    # hold the nerve sharp a third of the way up its visible run (it was focused 12 cm away: ~100 px of blur)
+    def pick(d, x, y):
+        on = np.flatnonzero((d > 0.05) & (abs(x) < 1) & (abs(y) < 1))
+        return float(np.percentile(d[on], 35)) if len(on) else None
+    track_focus(sc, cam, o, a, b, 7, pick)
 
 
 def S06(sc, a, b, preview):
@@ -201,9 +219,13 @@ def S07(sc, a, b, preview):
     s0, p0, _ = octo.centreline(o.pose, 7)
     t, n, bn = octo.frames(p0)
     k0, k1 = 92, 106    # on the coiled tip the oral side (n) faces out and up
-    cam = lib.camera(sc, lens=50, fstop=9.0, focus=0.155)
+    cam = lib.camera(sc, lens=50, fstop=14.0, focus=0.155)
     off = lambda k: p0[k] + n[k] * 0.15 + np.array([0, 0, 0.03]) - t[k] * 0.03
     lib.key_cam_path(cam, a, b + 2, tuple(off(k0)), tuple(off(k1)), tuple(p0[k0]), tuple(p0[min(k1, 108)]))
+    def pick(d, x, y):      # the nearest on-screen part of the coiled tip, minus the sucker height
+        on = np.flatnonzero((np.arange(len(d)) > 84) & (d > 0.05) & (abs(x) < 1) & (abs(y) < 0.7))
+        return float(d[on].min()) - 0.005 if len(on) else None
+    track_focus(sc, cam, o, a, b, 7, pick)
 
 
 def S08(sc, a, b, preview):
