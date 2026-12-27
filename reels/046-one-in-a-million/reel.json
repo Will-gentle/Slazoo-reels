@@ -4,7 +4,7 @@
  "topic": "Maths",
  "method": "remotion-3d",
  "style_family": "macro-material",
- "voice": "maya_female_energetic",
+ "voice": "chatterbox_default",
  "voice_gender": "female",
  "comp": "Million046",
  "music": "assets/music_investigations.mp3",
@@ -64,5 +64,6 @@
   "early_payoff": 3.0,
   "density": 4.0,
   "story": 3.0
- }
+ },
+ "voice_planned": "maya_female_energetic"
 }
