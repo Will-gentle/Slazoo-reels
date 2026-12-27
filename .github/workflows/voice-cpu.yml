@@ -1,0 +1,36 @@
+name: voice-cpu
+# Voiceover without Kaggle: Chatterbox (approved voices 11 and 12) on the GitHub runner's CPU.
+on:
+  workflow_dispatch:
+    inputs:
+      reel:
+        description: reel folder, e.g. 046-one-in-a-million
+        required: true
+      voice:
+        description: chatterbox_default (11) or chatterbox_deep (12)
+        default: chatterbox_default
+concurrency: voice-cpu
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      REEL: ${{ inputs.reel }}
+      VOICE: ${{ inputs.voice }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install --quiet torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet chatterbox-tts 'setuptools<81' faster-whisper scipy soundfile
+      - run: python voice/cpu.py "$REEL" "$VOICE"
+      - run: python voice/transcribe.py
+      - run: |
+          git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
+          git add "reels/$REEL" voice/last_report.json
+          git commit -m "Voiceover (CPU): $REEL"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; git rebase --abort 2>/dev/null; sleep $((i*7)); done
