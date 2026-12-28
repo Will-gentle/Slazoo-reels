@@ -317,6 +317,12 @@ def lamps(ys=LAMP_Y, xs=(-LAMP_X, LAMP_X)):
     metal = lib.principled("lamp_metal", (0.055, 0.075, 0.065, 1), 0.42, 0.6)
     enamel = lib.principled("lamp_enamel", (0.80, 0.78, 0.70, 1), 0.22); enamel.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 0.6
     green = lib.principled("lamp_green", (0.015, 0.075, 0.045, 1), 0.25); green.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 0.8
+    def smooth(P, k=7):                                      # Catmull-Rom, so close-ups show curves, not facets
+        Q = [P[0]] + list(P) + [P[-1]]; o = []
+        cr = lambda a, b, c, d, t: 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)
+        for i in range(1, len(Q) - 2):
+            for j in range(k): o.append((max(0.0, cr(*(q[0] for q in Q[i - 1:i + 3]), j / k)), cr(*(q[1] for q in Q[i - 1:i + 3]), j / k)))
+        return o + [P[-1]]
     def lathe(name, prof, mat, seg=40, flute=0.0, nf=12, wave=0.0):
         V, F = [], []
         for r, z in prof:
@@ -329,8 +335,8 @@ def lamps(ys=LAMP_Y, xs=(-LAMP_X, LAMP_X)):
     H = 5.4
     post = lathe("post", [(0.20, 0), (0.20, 0.10), (0.15, 0.14), (0.14, 0.75), (0.165, 0.80), (0.10, 0.88), (0.085, 1.2), (0.058, H - 0.1), (0.075, H - 0.06), (0.075, H), (0.03, H + 0.06), (0.0, H + 0.13)], metal, 48, 0.035)
     shade = lathe("shade", [(0.05, 0.14), (0.085, 0.10), (0.10, 0.02), (0.16, -0.005), (0.33, -0.05), (0.335, -0.058), (0.33, -0.062), (0.16, -0.02), (0.07, -0.015)], enamel, 112, wave=0.16)
-    neck = lathe("neck", [(0.0, 0.26), (0.05, 0.25), (0.062, 0.12), (0.09, 0.09), (0.085, 0.0), (0.05, -0.05), (0.0, -0.05)], green, 40)
-    bulb = lathe("bulb", [(0.026, 0.0), (0.028, -0.03), (0.045, -0.065), (0.064, -0.11), (0.066, -0.14), (0.052, -0.18), (0.026, -0.203), (0.0, -0.208)], metal, 32)
+    neck = lathe("neck", [(0.0, 0.26), (0.05, 0.25), (0.062, 0.12), (0.09, 0.09), (0.085, 0.0), (0.05, -0.05), (0.0, -0.05)], green, 128)
+    bulb = lathe("bulb", smooth([(0.026, 0.0), (0.028, -0.03), (0.045, -0.065), (0.064, -0.11), (0.066, -0.14), (0.052, -0.18), (0.026, -0.203), (0.0, -0.208)]), metal, 96)
     out = []; col = bpy.context.scene.collection
     for sx in xs:
         for i, y in enumerate(ys):

@@ -59,7 +59,11 @@ def burst(loc=BURST):
         nz = n("ShaderNodeTexNoise", {"noise_dimensions": "4D"}, Vector=n("ShaderNodeTexCoord").outputs["Object"], W=val(nt, "W", 0.0), Scale=2.2, Detail=6.0, Roughness=0.6).outputs[0]
         # core is bright in the middle; the shells are bright near the rim and torn up by noise
         prof = m("POWER", m("SUBTRACT", 1.0, f), 2.0) if nm == "core" else m("MULTIPLY", m("MULTIPLY", m("POWER", f, pw), m("SUBTRACT", 1.0, m("POWER", f, 14.0))), m("POWER", m("MULTIPLY", nz, 1.9), 3.0))
-        g = nt.nodes["glow"].outputs[0]; L.new(m("MULTIPLY", m("MULTIPLY", g, st), prof), e.inputs["Strength"])
+        g = nt.nodes["glow"].outputs[0]
+        if nm != "core":                                      # melt away above the air: a sphere cut by the ground looks like glass
+            h = m("SUBTRACT", n("ShaderNodeVectorMath", {"operation": "LENGTH"}, _0=n("ShaderNodeNewGeometry").outputs["Position"]).outputs["Value"], R)
+            prof = m("MULTIPLY", prof, n("ShaderNodeMapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=h, _1=0.10, _2=0.62).outputs[0])
+        L.new(m("MULTIPLY", m("MULTIPLY", g, st), prof), e.inputs["Strength"])
         ad = n("ShaderNodeAddShader"); L.new(e.outputs[0], ad.inputs[0]); L.new(n("ShaderNodeBsdfTransparent").outputs[0], ad.inputs[1])
         L.new(ad.outputs[0], n("ShaderNodeOutputMaterial").inputs[0]); o.data.materials.append(m_); o.visible_shadow = False; o.visible_diffuse = False; o.visible_glossy = False   # its mirror image in the sea read as a second bomb
         out[nm] = (o, m_)
@@ -124,7 +128,7 @@ def studio(at, scale, key=(-0.6, -0.7, 0.5), k=1.0, rim=(0.8, 0.5, 0.25)):
 
 def warhead(size=1.0):
     """A plain blunt re-entry cone (generic, no markings or internals)."""
-    prof = [(0, 1.0), (0.09, 0.985), (0.13, 0.93), (0.52, -0.35), (0.60, -0.52), (0.60, -0.58), (0.52, -0.64), (0.0, -0.64)]; V, F, S = [], [], 96
+    prof = [(0.0, 1.0), (0.0157, 0.9992), (0.0312, 0.9967), (0.0464, 0.9927), (0.061, 0.987), (0.075, 0.9799), (0.0882, 0.9714), (0.1004, 0.9615), (0.1115, 0.9504), (0.1214, 0.9382), (0.1299, 0.925), (0.137, 0.911), (0.1427, 0.8964), (0.1467, 0.8812)] + [(0.52, -0.35), (0.555, -0.44), (0.585, -0.50), (0.60, -0.55), (0.592, -0.60), (0.565, -0.63), (0.52, -0.64), (0.0, -0.64)]; V, F, S = [], [], 256
     for r, z in prof:
         for k in range(S): a = 2 * math.pi * k / S; V.append((r * math.cos(a) * size, r * math.sin(a) * size, z * size))
     for i in range(len(prof) - 1):

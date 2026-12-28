@@ -94,6 +94,40 @@ def alarm(sc):
     hm = bpy.data.objects.new("hammer", None); sc.collection.objects.link(hm); hm.location = (0.045, -0.052, -0.215)
     a = tube("harm", [(0, 0, 0), (0.015, -0.008, 0.035), (0.028, -0.010, 0.062)], 0.004, steel); a.parent = hm
     bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=0.014, location=(0.028, -0.010, 0.066)); bpy.context.object.data.materials.append(steel); bpy.ops.object.shade_smooth(); bpy.context.object.parent = hm
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.013, depth=0.022, location=(0.045, -0.055, -0.215), rotation=(math.pi / 2, 0, 0)); bpy.context.object.data.materials.append(steel); bpy.ops.object.shade_auto_smooth()   # the hammer's pivot
     k = lib.area_light("key", (-0.9, -1.1, 0.9), (0, 0, 0), 0.35, 26, (0.66, 0.80, 1.0)); lib.look_at(k, (0, 0, 0)); k.visible_glossy = True
     r = lib.area_light("red", (0.75, -0.55, -0.35), (0, 0, 0), 0.25, 5, (1.0, 0.10, 0.05)); lib.look_at(r, (0, -0.05, 0)); r.visible_glossy = True
     return hm, g, r
+
+
+def lake(sc):
+    """New Zealand's South Island: a still lake under snowy mountains, no people, no lights (the red sky was measured near Christchurch)."""
+    w = env.sky(sc); g, F = env.grid, env.fbm; import numpy as np
+    wm, nt, p = newmat("lake"); N, L, n, m = nodes(nt); p.inputs["Base Color"].default_value = (0.004, 0.008, 0.012, 1); p.inputs["Roughness"].default_value = 0.035; p.inputs["IOR"].default_value = 1.33
+    c = n("ShaderNodeMapping", Vector=n("ShaderNodeTexCoord").outputs["Object"], Scale=(1.0, 0.45, 1.0)).outputs[0]
+    L.new(n("ShaderNodeBump", Strength=0.10, Distance=0.05, Height=n("ShaderNodeTexNoise", {"noise_dimensions": "4D"}, Vector=c, W=val(nt, "t", 0.0), Scale=1.1, Detail=5.0).outputs[0]).outputs[0], p.inputs["Normal"])
+    env.key(wm, "t", [(0, 0.0), (1800, 14.0)]); env.linear(wm.node_tree); lib.plane("lake", 6000, 6000, (0, 2900, 0), (0, 0, 0), wm)
+    mt, nt, p = newmat("alps"); N, L, n, m = nodes(nt); geo = n("ShaderNodeNewGeometry"); z = n("ShaderNodeSeparateXYZ", _0=geo.outputs["Position"]).outputs[2]; nz = n("ShaderNodeSeparateXYZ", _0=geo.outputs["Normal"]).outputs[2]
+    rough = n("ShaderNodeTexNoise", Vector=geo.outputs["Position"], Scale=0.03, Detail=10.0, Roughness=0.65).outputs[0]
+    snow = m("MULTIPLY", n("ShaderNodeMapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=m("ADD", z, m("MULTIPLY", m("SUBTRACT", rough, 0.5), 120.0)), _1=40.0, _2=120.0).outputs[0], n("ShaderNodeMapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=m("ADD", nz, m("MULTIPLY", m("SUBTRACT", rough, 0.5), 0.5)), _1=0.38, _2=0.60).outputs[0])
+    L.new(n("ShaderNodeMix", {"data_type": "RGBA"}, _0=snow, _6=(0.035, 0.034, 0.036, 1), _7=(0.82, 0.84, 0.88, 1)).outputs[2], p.inputs["Base Color"]); p.inputs["Roughness"].default_value = 0.85
+    L.new(n("ShaderNodeBump", Strength=0.7, Distance=5.0, Height=rough).outputs[0], p.inputs["Normal"])
+    def ridged(X, Y, s, seed): return sum((1 - np.abs(np.clip(F(X, Y, s * 2 ** k, seed + k, 2), -1, 1))) ** 2 * 0.38 ** k for k in range(5)) / 1.6
+    def alps(X, Y): e = np.clip((Y - 950) / 420, 0, 1); return ridged(X, Y, 0.0040, 23) ** 1.5 * 430 * e * (0.62 + 0.38 * np.clip(np.abs(X + 60) / 520, 0, 1)) - 14
+    g("alps", -1500, 1500, 950, 2100, 620, 300, alps, mt)
+    hl = lib.principled("hills", (0.012, 0.014, 0.012, 1), 0.95)
+    g("hill_l", -760, -60, 420, 800, 240, 100, lambda X, Y: (46 * np.exp(-((X + 520) / 210) ** 2) * (1 + 0.22 * F(X, Y, 0.02, 5, 5))) * np.exp(-((Y - 620) / 110) ** 2) - 5, hl)
+    g("hill_r", 60, 800, 520, 900, 240, 100, lambda X, Y: (38 * np.exp(-((X - 560) / 230) ** 2) * (1 + 0.22 * F(X, Y, 0.02, 9, 5))) * np.exp(-((Y - 700) / 110) ** 2) - 5, hl)
+    import random; r = random.Random(28); protos = []            # Poly Haven boulders (CC0) along the near shore
+    for nm in ("boulder_01", "namaqualand_boulder_02", "namaqualand_boulder_05", "rock_09"):
+        import glob; fs = glob.glob(os.path.join(lib.A("models", nm), "**", "*.gl*f"), recursive=True) + glob.glob(os.path.join(lib.A("models", nm), "**", "*.glb"), recursive=True)
+        if not fs: continue
+        bpy.ops.object.select_all(action="DESELECT"); bpy.ops.import_scene.gltf(filepath=fs[0]); ms = [o for o in bpy.context.selected_objects if o.type == "MESH"]; o = max(ms, key=lambda q: len(q.data.vertices)); me = o.data
+        for x in list(bpy.context.selected_objects): x.hide_render = True
+        cs = [Vector(v) for v in o.bound_box]; lo, hi = (Vector([f_(c[k] for c in cs) for k in range(3)]) for f_ in (min, max)); protos.append((me, (lo + hi) / 2, max((hi - lo).x, (hi - lo).y), o.rotation_euler.copy()))
+    for i in range(46):
+        me, mid, size, rot = r.choice(protos); y = 0.9 + 10 * r.random() ** 1.5; x = r.choice((-1, 1)) * (0.62 + 0.17 * y + abs(r.gauss(0, 1.0))); s_ = r.uniform(0.25, 0.95) * (0.7 + 0.06 * y)
+        o = bpy.data.objects.new("stone", me); sc.collection.objects.link(o); k = s_ / size; o.scale = (k, k, k * 0.8); o.rotation_euler = (0, 0, r.random() * 6.3); o.location = (x, y, 0.02 * s_)
+    bpy.data.objects["burst_sun"].hide_render = True              # its glint in the lake read as a second fireball
+    mo = lib.sun("moon", Vector((-0.75, -0.55, 0.42)).to_track_quat("Z", "Y").to_euler(), 1.25, (0.92, 0.58, 0.68), 0.5); mo.visible_glossy = False   # moonlight and red skyglow on the snow
+    return w

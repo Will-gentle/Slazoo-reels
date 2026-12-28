@@ -36,9 +36,9 @@ save("party", verb(x, 0.35, 5))
 t = T(2.6); save("noon", verb(sum(np.sin(2 * np.pi * f * (1 + 0.02 * t) * t) for f in (220, 330, 440, 554, 880)) * np.minimum(1, t / 0.08) * np.exp(-t / 0.9) + 0.8 * f_(N(2.6), 3000, "high") * np.exp(-t / 0.35)))
 # pulse: a low sweep that arrives
 t = T(2.4); k = np.clip(t / 2.0, 0, 1); a = k ** 2.5 * np.where(t < 2.0, 1, np.exp(-(t - 2.0) / 0.08)); save("pulse", (np.sin(2 * np.pi * np.cumsum(45 + 160 * k ** 3) / SR) + 0.5 * f_(N(2.4), [300, 1800], "band")) * a)
-# alarm: clapper bell, 15 strikes a second
+# alarm: clapper bell, 10 strikes a second
 x = np.zeros(int(2.4 * SR)); tt = T(0.5); hit = sum(g * np.sin(2 * np.pi * f * tt) * np.exp(-tt / d) for f, g, d in ((1180, 1, 0.3), (2360, 0.6, 0.2), (3290, 0.55, 0.14), (4870, 0.4, 0.08), (6400, 0.25, 0.05)))
-for i in range(int(2.0 * 15)): s = int(i / 15 * SR); e = min(len(x), s + len(hit)); x[s:e] += hit[:e - s] * rng.uniform(0.8, 1)
+for i in range(int(2.0 * 10)): s = int(i / 10 * SR); e = min(len(x), s + len(hit)); x[s:e] += hit[:e - s] * rng.uniform(0.8, 1)
 save("alarm", verb(x, 0.3, 5))
 # aurora: slow glassy drone
 t = T(3.4); save("aurora", verb(sum(np.sin(2 * np.pi * f * t + 3 * np.sin(2 * np.pi * r * t)) for f, r in ((146.8, 0.3), (220, 0.23), (293.7, 0.41), (440.5, 0.17))) * np.sin(np.pi * t / t[-1]) ** 0.6))
