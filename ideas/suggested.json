@@ -93,9 +93,10 @@
       "topic": "Biology / nature",
       "angle": "Nest -> sprint across the beach (crabs, birds) -> the surf -> the 'lost years' in the open ocean -> adulthood; counter 1,000 -> 1; twist: decades later she comes back to the same beach to lay eggs, looping to the nest.",
       "to_verify": "survival rate estimate (~1 in 1,000 is widely cited; check NOAA/SWOT source), natal homing, 'lost years' term",
-      "status": "suggested",
+      "status": "approved",
       "source": "viral research",
-      "date": "2026-12-28"
+      "date": "2026-12-28",
+      "note": "William, 28 Dec 2026; now idea 66 in ideas.json"
     },
     {
       "id": "vr-1228-2",
@@ -105,9 +106,10 @@
       "topic": "Physics / tech",
       "angle": "Start with a speaker, focus sound to make a pressure trap, add a phased array of tiny speakers to steer it, lift a bead; the real one exists (Bristol 2015 acoustic tractor beam) but only lifts polystyrene beads.",
       "to_verify": "Marzo et al. 2015 Nature Communications acoustic tractor beam; bead sizes; later larger-object results",
-      "status": "suggested",
+      "status": "approved",
       "source": "viral research",
-      "date": "2026-12-28"
+      "date": "2026-12-28",
+      "note": "William, 28 Dec 2026; now idea 67 in ideas.json"
     },
     {
       "id": "vr-1228-3",
@@ -117,9 +119,10 @@
       "topic": "Biology",
       "angle": "Pressure on the nerve and its blood supply -> signals stop -> you take the pressure off -> nerves restart in a scramble = pins and needles; twist: the foot isn't asleep, your nerve is.",
       "to_verify": "paresthesia mechanism (nerve compression and blood flow), why tingling comes on release",
-      "status": "suggested",
+      "status": "approved",
       "source": "viral research",
-      "date": "2026-12-28"
+      "date": "2026-12-28",
+      "note": "William, 28 Dec 2026; now idea 68 in ideas.json"
     },
     {
       "id": "vr-1228-4",
@@ -129,9 +132,10 @@
       "topic": "Space / human body",
       "angle": "The 1966 NASA vacuum-chamber accident (Jim LeBlanc): he stayed conscious about 14 s and remembered the saliva on his tongue bubbling; you don't explode; he survived after repressurisation.",
       "to_verify": "NASA account of the 1966 Houston chamber accident; consciousness time; LeBlanc's own quotes",
-      "status": "suggested",
+      "status": "approved",
       "source": "viral research",
-      "date": "2026-12-28"
+      "date": "2026-12-28",
+      "note": "William, 28 Dec 2026; now idea 69 in ideas.json"
     },
     {
       "id": "vr-1228-5",
