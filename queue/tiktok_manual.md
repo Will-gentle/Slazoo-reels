@@ -1,5 +1,26 @@
 # Ready for TikTok (newest first)
 
+## 046-one-in-a-million · A miracle is due this month
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/046-one-in-a-million/render_yt.mp4)
+
+Caption:
+
+```
+Littlewood's law of miracles. Count everything you notice as one event, about one a second, for the roughly 8 hours a day you're awake and alert. That's about 30,000 events a day and a million in about 35 days. So a one-in-a-million coincidence should turn up roughly once a month. The mathematician J. E. Littlewood sketched it in A Mathematician's Miscellany (1953); Freeman Dyson named it in 2004.
+
+What's the most one-in-a-million thing that's ever happened to you?
+
+Sources: Littlewood, A Mathematician's Miscellany (1953); Freeman Dyson, New York Review of Books (2004).
+
+#maths #probability #science #coincidence #math
+3D models, materials and lighting: Poly Haven and ambientCG (CC0). Facts: J. E. Littlewood (1953); Freeman Dyson (2004).
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 011-saturn-bath · Don't drop Saturn in your bath
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/011-saturn-bath/render_yt.mp4)
