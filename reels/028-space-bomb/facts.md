@@ -16,3 +16,5 @@
 | Belt of radiation; damaged at least 6 satellites | DTIC ADA191291, https://apps.dtic.mil/sti/pdfs/ADA191291.pdf (TRAAC, Transit 4B, Ariel, OSO 1, Relay 1, Telstar and others linked) ; https://en.wikipedia.org/wiki/List_of_artificial_radiation_belts |
 | One only launched the next day (Telstar 1, 10 July 1962) | Smithsonian (above); DTIC says radiation is the only plausible cause suggested, though not conclusively established, so the script says "damaged", not "destroyed" |
 | Over 16,000 satellites up there today | 16,183 active in low Earth orbit, CelesTrak count, 23 Dec 2026, https://azmth.space/stats |
+
+Spoken lines checked again against Wikipedia and National Geographic on 28 Dec 2026, before the voice was made.
