@@ -731,3 +731,26 @@ taken_at,reel,media_id,hours_live,views,reach,likes,comments,shares,saved,total_
 2026-12-28T06:49Z,063-starship-catch,18357044995269931,55.6,136,117,1,0,0,0,1,7604,remotion-3d,indextts2_deep,Space,main,A,cinematic-3d
 2026-12-28T06:49Z,009-neutron-sugar,18124732280045784,32.4,1454,1124,20,0,0,1,22,23501,remotion-3d,indextts2_deep,Space,main,A,cinematic-3d
 2026-12-28T06:49Z,011-saturn-bath,18110076938018582,8.2,1407,1074,23,0,5,1,29,28455,blender,indextts2_deep,space,main,A,cinematic-blender
+2026-12-28T22:37Z,001-sun-vanished,18122876432107218,410.7,203,158,5,0,2,0,7,20448,remotion-3d,maya_deep_deadpan_polished,space,main,A,cinematic-3d
+2026-12-28T22:37Z,048-immortal-jellyfish,18114603755351900,398.9,161,137,6,0,0,0,6,13129,remotion,chatterbox_deep,Biology,main,A,illustrated
+2026-12-28T22:37Z,023-shorter-tonight,18149479474510400,396.7,1668,1318,22,0,3,2,27,15535,remotion,indextts2_british,Brain and body,main,A,blueprint
+2026-12-28T22:37Z,033-hot-water-freezes,18069751829755733,395.6,1456,1220,27,2,3,2,34,21190,remotion,maya_deep_deadpan,Everyday physics,main,A,macro-material
+2026-12-28T22:37Z,053-mammoths-pyramids,18010144667793339,345.0,750,635,17,0,1,1,19,16001,remotion-3d,chatterbox_default,History,main,A,cinematic-3d
+2026-12-28T22:37Z,029-head-in-beam,18042550007854096,343.2,137,116,6,0,0,0,6,11602,remotion-3d,orpheus_tara,Strange science stories,main,A,cinematic-3d
+2026-12-28T22:37Z,036-brain-decides-first,17924550495459878,341.6,122,107,3,0,0,0,3,7394,remotion-3d,chatterbox_turbo_deep,Psychology,main,A,archival-doc
+2026-12-28T22:37Z,015-paper-12-folds,18060243755816346,339.9,1634,1242,47,5,0,0,52,31316,remotion-3d,indextts2_deep,Maths,main,A,macro-material
+2026-12-28T22:37Z,056-space-flask,18111574225966083,323.5,315,256,5,0,0,0,5,16678,remotion-3d,orpheus_dan,"Physics, tech",main,A,illustrated
+2026-12-28T22:37Z,012-leidenfrost,18120085220112837,320.2,165,143,4,0,0,0,4,12529,remotion-3d,orpheus_zac,Everyday physics,main,B,macro-material
+2026-12-28T22:37Z,044-rope-round-earth,18024349478739559,315.5,1288,1092,19,0,0,2,21,17869,remotion-3d,maya_female_energetic,Maths,main,B,studio-3d
+2026-12-28T22:37Z,019-three-doors,17947946019091917,290.4,174,157,5,0,0,0,5,11095,remotion-3d,indextts2_british,Maths,main,B,diorama-3d
+2026-12-28T22:37Z,043-first-digit,18045299651909713,270.2,172,143,3,0,0,0,3,13686,remotion-3d,orpheus_tara,Maths,main,A,macro-material
+2026-12-28T22:37Z,017-shuffled-deck,17945417730394905,249.8,1281,1119,17,0,0,1,19,19211,remotion-3d,indextts2_deep,Maths,main,A,macro-material
+2026-12-28T22:37Z,022-nose-deleted,18168575821451363,221.7,129,108,2,0,0,0,2,8879,remotion-3d,maya_deep_deadpan,Brain and body,main,A,cinematic-3d
+2026-12-28T22:37Z,057-fall-through-earth,17949604290438982,195.4,369,273,3,0,0,0,3,15584,remotion-3d,indextts2_deep,Everyday physics,main,A,cinematic-3d
+2026-12-28T22:37Z,003-earth-stops,18164532214456723,176.3,1054,754,10,0,0,0,10,34533,remotion-3d,indextts2_deep,Everyday physics,main,A,cinematic-3d
+2026-12-28T22:37Z,034-black-hole,18514423375102706,147.2,1345,1035,18,0,0,0,18,30313,remotion-3d,indextts2_deep,Space,main,A,cinematic-3d
+2026-12-28T22:37Z,047-tardigrade-space,18122985482329113,123.1,1619,1136,18,0,1,1,20,29392,remotion-3d,maya_female_energetic,Biology,main,A,macro-material
+2026-12-28T22:37Z,002-moon-vanished,17968819497256362,108.1,57,42,0,0,0,0,0,17665,remotion-3d,indextts2_deep,Space,main,A,cinematic-3d
+2026-12-28T22:37Z,063-starship-catch,18357044995269931,71.4,140,118,1,0,0,0,1,7567,remotion-3d,indextts2_deep,Space,main,A,cinematic-3d
+2026-12-28T22:37Z,009-neutron-sugar,18124732280045784,48.2,1455,1124,20,0,0,1,22,23483,remotion-3d,indextts2_deep,Space,main,A,cinematic-3d
+2026-12-28T22:37Z,011-saturn-bath,18110076938018582,24.0,1415,1083,24,0,5,1,30,28382,blender,indextts2_deep,space,main,A,cinematic-blender
