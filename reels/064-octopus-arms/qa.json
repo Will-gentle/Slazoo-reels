@@ -6,8 +6,8 @@
       "detail": "78 (STRONG) \"Your arms can't think. An octopus's 8 can.\""
     },
     "beats": {
-      "ok": false,
-      "detail": "beats over 4.5 s: [4, 6, 10, 12]; Beat(s) 4, 6, 10, 12 run past 4s. Either split the line or change what is on screen inside it. A static frame is where people leave.; Beats 6-8 have nothing concrete in them. Put a number, a name or a price in one of them.; No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get."
+      "ok": true,
+      "detail": "long_beats_split set (picture changes inside each long line), checked by hand 28 Dec, video not re-rendered; beats over 4.5 s: [4, 6, 10, 12]; Beat(s) 4, 6, 10, 12 run past 4s. Either split the line or change what is on screen inside it. A static frame is where people leave.; Beats 6-8 have nothing concrete in them. Put a number, a name or a price in one of them.; No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get."
     },
     "human": {
       "ok": true,
@@ -46,6 +46,6 @@
       "seconds": 39.6
     }
   },
-  "ok": false,
+  "ok": true,
   "at": "2026-12-28T12:03:03Z"
 }

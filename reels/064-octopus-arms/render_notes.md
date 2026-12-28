@@ -72,3 +72,6 @@ All frames present, no black or blank frames, no heavy noise. Rendered on the RT
 - S02, S07, S08, S11, S12 (rev 2, Mac) collected and checked: no jumps, no bad frames.
 - **S06:** the Mac's four frames were a step brighter and had lost the faint caustic lines on the sand, so they weren't used. The PC's 101 frames were retimed to 105 with optical flow (4% slower). **Lesson: never split one shot across the PC and the Mac.**
 - The 10:45 "slazoo Mac render" run finished without pushing anything, though all the zips were there. Cause not known. HQ now has access to the Mac's folder and collected them itself.
+
+## Approved, 28 Dec 2026
+William watched version 3 and said to queue it. Nothing on 064 needs drawing again. What to do better next time is in the project doc claude/blender-handover.md, "Lessons from the octopus".
