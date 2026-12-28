@@ -101,7 +101,8 @@ export const Card: React.FC<{text: string; at: number; until: number; color?: st
 };
 
 /** Burned-in captions: up to 3 words at a time, current word highlighted. */
-export const Captions: React.FC<{words: Word[]; until: number}> = ({words, until}) => {
+/** cuts: a finished caption disappears at the next cut instead of hanging over it. maxChars: break long groups early. */
+export const Captions: React.FC<{words: Word[]; until: number; cuts?: number[]; maxChars?: number}> = ({words, until, cuts, maxChars}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const t = frame / fps;
@@ -109,6 +110,10 @@ export const Captions: React.FC<{words: Word[]; until: number}> = ({words, until
 		const out: Word[][] = [];
 		let cur: Word[] = [];
 		words.forEach((w) => {
+			if (maxChars && cur.length && [...cur, w].map((q) => q.w).join(' ').length > maxChars) {
+				out.push(cur);
+				cur = [];
+			}
 			cur.push(w);
 			if (cur.length === 3 || /[.,?!:]$/.test(w.w)) {
 				out.push(cur);
@@ -117,11 +122,13 @@ export const Captions: React.FC<{words: Word[]; until: number}> = ({words, until
 		});
 		if (cur.length) out.push(cur);
 		return out;
-	}, [words]);
+	}, [words, maxChars]);
 	if (t > until) return null;
 	const idx = chunks.findIndex((c, i) => t >= c[0].s - 0.05 && (i === chunks.length - 1 || t < chunks[i + 1][0].s - 0.05));
 	if (idx < 0) return null;
 	const c = chunks[idx];
+	const said = c[c.length - 1].e;
+	if (cuts?.some((k) => t >= k - 0.001 && k > c[0].s && (k >= said - 0.12 || t > said + 0.12))) return null;
 	const pop = interpolate(t, [c[0].s - 0.05, c[0].s + 0.1], [0.85, 1], {...clamp, easing: ease});
 	return (
 		<div
