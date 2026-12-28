@@ -11,3 +11,12 @@
 | "Closest thing on Earth to an alien" | Peter Godfrey-Smith (Other Minds, 2016): octopuses are probably the closest we will come to meeting an intelligent alien |
 
 "Your arms can't think. An octopus's 8 can.": hook shorthand for the arms' own nerve cords processing touch and controlling movement (sources above).
+
+## Links (checked 28 Dec 2026)
+- Neuron numbers and nervous system: https://pmc.ncbi.nlm.nih.gov/articles/PMC3073264 ; "over 500 million neurons", "over two thirds ... within their arms and body": https://www.eurekalert.org/news-releases/687644
+- Over 200 suckers an arm that feel, taste and smell: https://oist.jp/node/35601
+- Taste by touch: https://news.harvard.edu/gazette/story/2020/10/octopus-suction-cups-hold-its-taste-and-touch-sensors/
+- Severed arms still make the reach: https://cris.huji.ac.il/en/publications/control-of-octopus-arm-extension-by-a-peripheral-motor-program/
+- Arm-to-arm signals through the nerve ring, recorded with only the ring and arms present: https://pmc.ncbi.nlm.nih.gov/articles/PMC10192654
+- Skin senses light without eyes: https://pmc.ncbi.nlm.nih.gov/articles/PMC4448664
+- Caveat: the brain and arms do talk to each other (Gutnick 2020). The script says the arm works out the reach on its own, not that the brain never gets involved.
