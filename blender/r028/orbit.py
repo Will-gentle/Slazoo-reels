@@ -108,7 +108,8 @@ def belt():
     Ls = m("DIVIDE", m("DIVIDE", r, R), m("MAXIMUM", cos2, 0.02))
     prof = m("EXPONENT", m("MULTIPLY", m("POWER", m("DIVIDE", m("SUBTRACT", Ls, 1.42), 0.20), 2.0), -1.0))
     lon = m("ABSOLUTE", m("ARCTAN2", x, z)); vis = n("ShaderNodeMapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=m("SUBTRACT", val(nt, "spread", 3.6), lon), _1=0.0, _2=0.5).outputs[0]
-    nz = n("ShaderNodeTexNoise", {"noise_dimensions": "4D"}, Vector=n("ShaderNodeCombineXYZ", _0=m("MULTIPLY", Ls, 11.0), _1=m("MULTIPLY", m("ARCTAN2", x, z), 1.2), _2=m("MULTIPLY", y, 0.06)).outputs[0], W=val(nt, "W", 0.0), Scale=1.8, Detail=5.0).outputs[0]
+    hr = m("SQRT", m("ADD", m("MULTIPLY", x, x), m("MULTIPLY", z, z)))      # sine and cosine of longitude, not the angle: the angle left a seam where it wraps
+    nz = n("ShaderNodeTexNoise", {"noise_dimensions": "4D"}, Vector=n("ShaderNodeCombineXYZ", _0=m("MULTIPLY", Ls, 11.0), _1=m("MULTIPLY", m("DIVIDE", x, hr), 1.2), _2=m("MULTIPLY", m("DIVIDE", z, hr), 1.2)).outputs[0], W=val(nt, "W", 0.0), Scale=1.8, Detail=5.0).outputs[0]
     d = m("MULTIPLY", m("MULTIPLY", prof, vis), m("MULTIPLY", m("POWER", m("MULTIPLY", nz, 1.75), 7.0), m("GREATER_THAN", r, R * 1.015)))
     ramp = n("ShaderNodeValToRGB", Fac=m("MULTIPLY", m("SUBTRACT", Ls, 1.1), 1.5)); c = ramp.color_ramp; c.elements[0].color = (1.0, 0.32, 0.05, 1); c.elements[1].color = (0.45, 0.05, 0.9, 1); k = c.elements.new(0.5); k.color = (1.0, 0.07, 0.22, 1)
     em = n("ShaderNodeEmission", Color=ramp.outputs[0], Strength=m("MULTIPLY", d, m("MULTIPLY", val(nt, "glow", 0.0), 0.075)))

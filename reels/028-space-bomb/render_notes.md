@@ -29,3 +29,4 @@
 
 ## HQ, 28 Dec 2026, 23:30
 - S01 and S14 collected: all 14 plates are in. Loop S14 -> S01 matches (mean difference 0.9 of 255). First full render started.
+- S11 had a seam in the belt pattern (angle wrapping round). Fixed; rev 2 queued for the Mac, about 35 min. If the Mac is off, the first version is usable: `git checkout 47f0feb -- reels/028-space-bomb/plates/S11.mp4`.
