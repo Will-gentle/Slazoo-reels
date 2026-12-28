@@ -19,3 +19,4 @@
 
 ## HQ, 28 Dec 2026, 21:43
 - Still nothing from the PC, so the Mac now has S11, S01 and S14 too (all 14 shots are its job). The Mac finished S04 r2, S12 r2, S08, S06, S10 and S07; HQ is collecting them.
+- 21:50: S04 r2, S06, S07, S08, S10 and S12 r2 collected, checked and good (no jumps, all frames there). Only S11, S01 and S14 are left, on the Mac.
