@@ -4,7 +4,7 @@
  "topic": "Space history",
  "method": "blender",
  "style_family": "cinematic-blender",
- "voice": "maya_deep_deadpan",
+ "voice": "chatterbox_deep",
  "loop": true,
  "ig_audio": true,
  "hooks": {
@@ -32,5 +32,6 @@
   "voice": "maya_deep_deadpan",
   "length_target_s": 42,
   "visual_style": "cinematic-blender, night seafront + orbit"
- }
+ },
+ "voice_planned": "maya_deep_deadpan"
 }
