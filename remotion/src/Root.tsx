@@ -31,6 +31,7 @@ import {Beam029} from './reels/r029/Beam029';
 import {Flask056} from './reels/r056/Flask056';
 import {Saturn011} from './reels/r011/Saturn011';
 import {Octopus064} from './reels/r064/Octopus064';
+import {Space028} from './reels/r028/Space028';
 
 export const RemotionRoot: React.FC = () => (
 	<>
@@ -41,6 +42,9 @@ export const RemotionRoot: React.FC = () => (
 		calculateMetadata={reelMetadata} />
 	<Composition id="Saturn011" component={Saturn011} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '011-saturn-bath', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_ice_flow.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata} />
+	<Composition id="Space028" component={Space028} width={1080} height={1920} fps={30} durationInFrames={300}
+		defaultProps={{reel: '028-space-bomb', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_dark_times.mp3'} as ReelProps}
 		calculateMetadata={reelMetadata} />
 	<Composition id="Octopus064" component={Octopus064} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '064-octopus-arms', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_mining_by_moonlight.mp3'} as ReelProps}
