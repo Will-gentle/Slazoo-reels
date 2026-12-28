@@ -36,7 +36,7 @@ export const Title: React.FC<{kicker?: string; text: string; at: number; until: 
 };
 
 /** Big HUD readout with corner brackets, used for timers, speeds and temperatures. */
-export const Readout: React.FC<{value: string; label: string; at: number; until: number; color?: string; top?: number}> = ({value, label, at, until, color = '#fff', top = 980}) => {
+export const Readout: React.FC<{value: string; label: string; at: number; until: number; color?: string; top?: number; labelSize?: number}> = ({value, label, at, until, color = '#fff', top = 980, labelSize = 24}) => {
 	const t = useT();
 	if (t < at - 0.02 || t > until + 0.02) return null;
 	const p = interpolate(t, [at, at + 0.35], [0, 1], {...clamp, easing: ease});
@@ -49,7 +49,7 @@ export const Readout: React.FC<{value: string; label: string; at: number; until:
 				{b({right: 0, top: 0, borderRightWidth: 3, borderTopWidth: 3})}
 				{b({left: 0, bottom: 0, borderLeftWidth: 3, borderBottomWidth: 3})}
 				{b({right: 0, bottom: 0, borderRightWidth: 3, borderBottomWidth: 3})}
-				<div style={{fontFamily: MONO, fontWeight: 800, fontSize: 24, letterSpacing: 4, color: 'rgba(255,255,255,0.6)'}}>{label}</div>
+				<div style={{fontFamily: MONO, fontWeight: 800, fontSize: labelSize, letterSpacing: labelSize > 24 ? 2 : 4, color: labelSize > 24 ? '#fff' : 'rgba(255,255,255,0.6)'}}>{label}</div>
 				<div style={{fontFamily: MONO, fontWeight: 800, fontSize: 104, lineHeight: 1.05, color, letterSpacing: -2, textShadow: `0 0 36px ${color}55`}}>{value}</div>
 			</div>
 		</div>

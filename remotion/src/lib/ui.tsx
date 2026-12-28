@@ -144,7 +144,7 @@ export const Captions: React.FC<{words: Word[]; until: number}> = ({words, until
 				const active = t >= w.s - 0.03 && t < w.e + 0.08;
 				return (
 					<span key={i} style={{color: active ? YELLOW : '#fff', marginRight: 18}}>
-						{w.w.replace(/[.,:]$/, '')}
+						{(/\.{3}$/.test(w.w) ? w.w : w.w.replace(/[.,:]$/, ''))}
 					</span>
 				);
 			})}
