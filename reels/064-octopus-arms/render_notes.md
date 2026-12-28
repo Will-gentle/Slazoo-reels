@@ -67,3 +67,8 @@ All frames present, no black or blank frames, no heavy noise. Rendered on the RT
 - **S06 is shared between the two computers, on purpose:** the PC's 101 frames (302-402) are in partial/S06_r3_0302-0402.zip. The Mac's four arrive as reels/064-octopus-arms/s06_tail/. Then run `bash reels/064-octopus-arms/partial/join_s06.sh` from the repo root to make plates/S06.mp4. **Compare frames 402 and 403 first:** two graphics cards can differ slightly in noise. If there's a visible step, redo S06 on one computer. Once S06 is pushed, delete partial/ and s06_tail/ and take the s06_tail entry out of queue.json.
 - If the PC is switched on again, it may finish S06 r3 by itself. That's fine: use its full zip and skip the join.
 
+
+## HQ, 28 Dec 2026, 11:30: every shot is in
+- S02, S07, S08, S11, S12 (rev 2, Mac) collected and checked: no jumps, no bad frames.
+- **S06:** the Mac's four frames were a step brighter and had lost the faint caustic lines on the sand, so they weren't used. The PC's 101 frames were retimed to 105 with optical flow (4% slower). **Lesson: never split one shot across the PC and the Mac.**
+- The 10:45 "slazoo Mac render" run finished without pushing anything, though all the zips were there. Cause not known. HQ now has access to the Mac's folder and collected them itself.
