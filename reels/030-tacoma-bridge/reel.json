@@ -44,21 +44,5 @@
   "why_wild_card": "new topic type (engineering story), new format (simulation HUD), new style family on a story reel; no 'you' hook (YouTube hint: hook_you rho -0.62, n=19)"
  },
  "preferred_hook": "A",
- "status": "script + voice; comp not built yet",
- "audio_id": "275476500527361",
- "audio_title": "Evidence",
- "audio_artist": "Dhruv Goel",
- "audio_link": "https://www.instagram.com/reels/audio/275476500527361/",
- "audio_lufs": -13.4,
- "audio_note": "find-audio 28 Dec (query 'dark ambient tension'): sung_words 0, -13.4 LUFS; chosen by title/measurements, not listened to. Alternatives: Laconia (Adam Griffith, 540038253374475), Element (Instrumental) (d.higgs, 622925966589454).",
- "ratings": {
-  "everyday": 2.0,
-  "personal": 2.5,
-  "tryable": 1.5,
-  "surprise": 4.5,
-  "hook_clarity": 4.5,
-  "early_payoff": 4.0,
-  "density": 5.0,
-  "story": 5.0
- }
+ "status": "script + voice; comp not built yet"
 }
