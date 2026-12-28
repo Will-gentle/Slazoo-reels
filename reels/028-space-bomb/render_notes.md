@@ -20,3 +20,9 @@
 ## HQ, 28 Dec 2026, 21:43
 - Still nothing from the PC, so the Mac now has S11, S01 and S14 too (all 14 shots are its job). The Mac finished S04 r2, S12 r2, S08, S06, S10 and S07; HQ is collecting them.
 - 21:50: S04 r2, S06, S07, S08, S10 and S12 r2 collected, checked and good (no jumps, all frames there). Only S11, S01 and S14 are left, on the Mac.
+
+## 28 Dec 2026, 22:27: S11 collected (Mac collect task)
+- **In plates/:** S11 (117 frames, none missing). Its log says METAL and nothing has failed. 12 of the 14 plates are now in.
+- **Still to come, both on the Mac:** S01 was drawing at 22:24 (6 of 145 frames, about 11 s each), then S14 (76 frames). Rough finish 23:05 if the Mac stays on and plugged in. Their check frames (S01 120, S14 1340) look right.
+- **Looked at in S11:** eight frames across the shot, one at full size, and the brightness of every frame: no jumps, black frames or wrong frames. One small thing for HQ to judge (scene not changed): from about frame 1024 to the end, the belt stops at a fairly straight, near-vertical edge in front of the planet, low and just right of centre (around x 550, y 1220-1340 at frame 1060). It looks more like a cut than a fade. Possibly where the belt's "spread" ends.
+- **Encoding:** as before, this cloud session's ffmpeg used veryfast, CRF 9 instead of slow, CRF 12.
