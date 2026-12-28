@@ -471,5 +471,29 @@
     "audio_artist": "Tokay",
     "audio_lufs": -15.4,
     "first_comment": "What would you drop in the bath next? \ud83d\udc47"
+  },
+  {
+    "reel": "046-one-in-a-million",
+    "title": "A miracle is due this month",
+    "caption": "Littlewood's law of miracles. Count everything you notice as one event, about one a second, for the roughly 8 hours a day you're awake and alert. That's about 30,000 events a day and a million in about 35 days. So a one-in-a-million coincidence should turn up roughly once a month. The mathematician J. E. Littlewood sketched it in A Mathematician's Miscellany (1953); Freeman Dyson named it in 2004.\n\nWhat's the most one-in-a-million thing that's ever happened to you?\n\nSources: Littlewood, A Mathematician's Miscellany (1953); Freeman Dyson, New York Review of Books (2004).\n\n#maths #probability #science #coincidence #math",
+    "credits": "3D models, materials and lighting: Poly Haven and ambientCG (CC0). Facts: J. E. Littlewood (1953); Freeman Dyson (2004).",
+    "variants": [
+      "A"
+    ],
+    "cover_s": 0.6,
+    "voice": "chatterbox_default",
+    "method": "remotion-3d",
+    "topic": "Maths",
+    "ai_label": true,
+    "style_family": "macro-material",
+    "idea": 46,
+    "ig_audio": true,
+    "loop": true,
+    "audio_id": "382322542654421",
+    "audio_title": "Click",
+    "audio_artist": "Giulio Cercato",
+    "audio_lufs": -13.6,
+    "yt_credits": "Music: Investigations by Kevin MacLeod (incompetech.com), CC BY 4.0. Facts: J. E. Littlewood, A Mathematician's Miscellany (1953); Freeman Dyson (2004).",
+    "first_comment": "What's the most one-in-a-million thing that's ever happened to you? \ud83d\udc47"
   }
 ]
