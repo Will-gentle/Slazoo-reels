@@ -141,9 +141,10 @@
       "topic": "History / calendars",
       "angle": "Switch from the Julian to the Gregorian calendar dropped 11 days; the 'give us our eleven days' riots are mostly a myth; the UK tax year still starts on 6 April because of it.",
       "to_verify": "Calendar (New Style) Act 1750; riot myth (historians); 6 April tax year origin",
-      "status": "suggested",
+      "status": "approved",
       "source": "viral research",
-      "date": "2026-12-28"
+      "date": "2026-12-28",
+      "note": "William, 28 Dec 2026; now idea 65 in ideas.json"
     }
   ]
 }
