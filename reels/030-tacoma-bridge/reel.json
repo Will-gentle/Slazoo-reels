@@ -10,8 +10,12 @@
  "music": "assets/music_investigations.mp3",
  "ig_audio": true,
  "loop": true,
- "hooks": {"A": "This bridge ripped itself apart. The wind was only about 40 miles an hour."},
- "spoken_hooks": {"A": "This bridge ripped itself apart. The wind was only about forty miles an hour."},
+ "hooks": {
+  "A": "This bridge ripped itself apart. The wind was only about 40 miles an hour."
+ },
+ "spoken_hooks": {
+  "A": "This bridge ripped itself apart. The wind was only about forty miles an hour."
+ },
  "caption": "On 7 November 1940 the Tacoma Narrows Bridge, open for just four months, twisted itself apart in a wind of about 40 mph. Physics textbooks used it for decades as the classic example of resonance, but that explanation is wrong: the twisting fed itself (torsional flutter), each twist catching more wind than the last.\n\nWere you taught the resonance version too?\n\nSources: WSDOT Tacoma Narrows Bridge history; APS News (Nov 2016); Billah & Scanlan, American Journal of Physics (1991).\n\n#engineering #physics #history #science #bridge",
  "first_comment": "Were you taught the resonance version in school? 👇",
  "credits": "3D models, materials and lighting: Poly Haven and ambientCG (CC0). Facts: WSDOT; APS; Billah & Scanlan (1991).",
@@ -33,9 +37,18 @@
   "visual_style": "diorama-3d: tilt-shift miniature of the strait and bridge, stormy grey sky",
   "posting_time": "18:37 UTC slot",
   "music": "Instagram instrumental via find-audio",
-  "research_genes": ["simulation HUD readout", "premise-flip myth-bust ending"],
+  "research_genes": [
+   "simulation HUD readout",
+   "premise-flip myth-bust ending"
+  ],
   "why_wild_card": "new topic type (engineering story), new format (simulation HUD), new style family on a story reel; no 'you' hook (YouTube hint: hook_you rho -0.62, n=19)"
  },
  "preferred_hook": "A",
- "status": "script + voice; comp not built yet"
+ "status": "script + voice; comp not built yet",
+ "audio_id": "275476500527361",
+ "audio_title": "Evidence",
+ "audio_artist": "Dhruv Goel",
+ "audio_link": "https://www.instagram.com/reels/audio/275476500527361/",
+ "audio_lufs": -13.4,
+ "audio_note": "find-audio 28 Dec (query 'dark ambient tension'): sung_words 0, -13.4 LUFS; chosen by title/measurements, not listened to. Alternatives: Laconia (Adam Griffith, 540038253374475), Element (Instrumental) (d.higgs, 622925966589454)."
 }
