@@ -29,9 +29,13 @@
   "ending": "exact loop to frame 1",
   "loop": true,
   "first_comment": true,
-  "voice": "maya_deep_deadpan",
+  "voice": "chatterbox_deep",
   "length_target_s": 42,
   "visual_style": "cinematic-blender, night seafront + orbit"
  },
- "voice_planned": "maya_deep_deadpan"
+ "voice_planned": "maya_deep_deadpan",
+ "audio_id": "933329764668111",
+ "audio_title": "Deep Dark Secrets",
+ "audio_artist": "Daria Novo",
+ "audio_lufs": -15.6
 }

@@ -1,7 +1,7 @@
 """Reel 028 shots: "In 1962, you could watch a nuke in space kill 300 streetlights." (Starfish Prime)
 
 Usage: shots.py -- <shot> <out_dir> [preview] [pct=N] [every=N] [still=FRAME] [samples=N]
-T holds shot start/end seconds on the reel timeline. PROVISIONAL until the voice is recorded: beats.py estimates.
+T holds shot start/end seconds on the reel timeline. Set from words.json (Chatterbox Deep, 28 Dec 2026).
 CUE holds the words that events land on; retime both from words.json, nothing else needs to change.
 """
 import math, os, sys
@@ -12,9 +12,9 @@ import lib, env, orbit, sets
 from env import key
 
 FPS = 30
-T = {"S01": (0.0, 3.9), "S02": (3.9, 6.3), "S03": (6.3, 8.6), "S04": (8.6, 11.3), "S05": (11.3, 14.6), "S06": (14.6, 17.4), "S07": (17.4, 21.4),
-     "S08": (21.4, 23.0), "S09": (23.0, 25.1), "S10": (25.1, 28.4), "S11": (28.4, 32.0), "S12": (32.0, 35.0), "S13": (35.0, 37.6), "S14": (37.6, 40.2)}
-CUE = dict(nuke=1.0, kill=2.45, rooftop=9.9, lit=12.9, hit=19.3, died=22.0, rang=23.7, damaged=33.0, today=35.2)
+T = {"S01": (0.0, 4.5), "S02": (4.5, 7.05), "S03": (7.05, 9.5), "S04": (9.5, 12.75), "S05": (12.75, 16.0), "S06": (16.0, 19.2), "S07": (19.2, 23.6),
+     "S08": (23.6, 25.9), "S09": (25.9, 28.7), "S10": (28.7, 31.85), "S11": (31.85, 35.7), "S12": (35.7, 40.0), "S13": (40.0, 43.2), "S14": (43.2, 45.7)}
+CUE = dict(nuke=1.0, kill=2.95, rooftop=11.0, lit=14.7, hit=21.2, died=25.05, rang=26.75, wrapped=33.4, damaged=36.4, today=40.2)
 F = lambda s: int(round(s * FPS))
 V3 = Vector
 
@@ -170,7 +170,7 @@ def S07(sc, a, b, pv):
 
 def S11(sc, a, b, pv):
     """The belt wraps the planet: it spreads round in longitude as the camera arcs."""
-    orbit.earth(stars=0.5); o, m = orbit.belt(); key(m, "glow", [(a, 0.3), (a + 20, 0.52)]); key(m, "spread", [(a, 0.35), (b - 14, 3.7)]); key(m, "W", [(a, 0), (b, 0.7)])
+    orbit.earth(stars=0.5); o, m = orbit.belt(); key(m, "glow", [(a, 0.3), (a + 20, 0.52)]); key(m, "spread", [(a, 0.35), (F(CUE["wrapped"]), 0.8), (b - 14, 3.7)]); key(m, "W", [(a, 0), (b, 0.7)])
     cam = lib.camera(sc, lens=36); lib.key_cam_path(cam, a, b + 2, (13, -22, 51), (30, -25, 59), (0, 0, 1.0), (0, 0, 0), roll0=math.radians(-10), roll1=math.radians(6))
 
 
