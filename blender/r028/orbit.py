@@ -115,8 +115,11 @@ def belt():
 def studio(at, scale, key=(-0.6, -0.7, 0.5), k=1.0, rim=(0.8, 0.5, 0.25)):
     """Sunlit key, cool rim and blue earthshine for a close-up object (the scene sun is behind the Earth). Energy scales with size^2."""
     at = Vector(at); e = 260.0 * scale * scale * k
+    near = bpy.data.collections.new("near")                 # light only the close-up object: these lamps showed up mirrored in the sea
+    for x in list(bpy.context.scene.objects):
+        if x.type == "MESH" and x.name not in ("earth", "air"): near.objects.link(x)
     for nm, d, en, c, sz in (("key", key, 1.0, (1.0, 0.94, 0.86), 0.8), ("rim", rim, 0.9, (0.62, 0.78, 1.0), 1.2), ("shine", (0.1, -0.2, -1.0), 0.35, (0.25, 0.5, 1.0), 4.0)):
-        o = lib.area_light(nm, at + Vector(d).normalized() * 4 * scale, (0, 0, 0), sz * scale, e * en, c); lib.look_at(o, at); o.visible_glossy = True
+        o = lib.area_light(nm, at + Vector(d).normalized() * 4 * scale, (0, 0, 0), sz * scale, e * en, c); lib.look_at(o, at); o.visible_glossy = True; o.light_linking.receiver_collection = near
 
 
 def warhead(size=1.0):

@@ -59,7 +59,7 @@ def S04(sc, a, b, pv):
     """Rooftop party: drinks and radio sharp, string lights soft; rack to the horizon."""
     w, ms, top = sets.rooftop(sc)
     cam = lib.camera(sc, lens=30, fstop=2.4, focus=1.3)
-    lib.key_cam_path(cam, a, b + 2, (0.22, -0.62, top + 0.33), (0.08, -0.46, top + 0.29), (0.02, 0.9, top + 0.17), (0.0, 1.0, top + 0.20), roll0=math.radians(-2.5), roll1=math.radians(1))
+    lib.key_cam_path(cam, a, b + 2, (0.40, -0.66, top + 0.40), (0.02, -0.42, top + 0.27), (0.02, 0.9, top + 0.17), (0.0, 1.0, top + 0.20), roll0=math.radians(-2.5), roll1=math.radians(1))
     d = cam.data.dof
     for f, v in ((a, 1.18), (b - 30, 1.02), (b - 6, 3.2)): d.focus_distance = v; d.keyframe_insert("focus_distance", frame=f)
 
@@ -68,7 +68,7 @@ def S05(sc, a, b, pv):
     """11 at night -> noon: the dome turns to daylight in three frames, then falls back."""
     w, L = env.seafront(sc); n = F(CUE["lit"])
     sky_keys(w, dict(core=[(a, 0), (n - 1, 0), (n + 2, 150), (b, 120)], burst_r=[(n - 1, 0.008), (n + 4, 0.036), (b, 0.044)], halo=[(a, 0), (n - 1, 0), (n + 2, 1.3), (b, 0.7)], flash=[(a, 0), (n - 1, 0), (n + 3, 1.15), (b - 10, 0.95), (b, 0.6)], stars=[(a, 0.6), (n - 1, 0.6), (n + 2, 0.0)]))
-    env.burst_light([(a, 0), (n - 1, 0), (n + 3, 3.4), (b, 2.4)])
+    env.burst_light([(a, 0.05), (n - 1, 0.05), (n + 3, 3.4), (b, 2.4)])     # 0.05: moonlight, so the beach isn't lost before the flash
     cam = lib.camera(sc, lens=24, fstop=8, focus=12); lib.key_cam_path(cam, a, b + 2, (-6.6, -2.6, 1.7), (-6.4, 0.6, 1.9), (-7.2, 14, 3.6), (-5.6, 16, 3.9), roll0=math.radians(2), roll1=math.radians(-1))
 
 
@@ -88,7 +88,7 @@ def S09(sc, a, b, pv):
         on = f >= n; hm.rotation_euler = (0, math.radians((-9 if f % 2 else 3) if on else -9), 0); hm.keyframe_insert("rotation_euler", frame=f)
         g.location = (0.0012 * math.sin(f * 2.4) * on, -0.055, 0.0010 * math.cos(f * 3.1) * on); g.keyframe_insert("location", frame=f)
         r.data.energy = 5 * (0.25 + (0.75 + 0.75 * math.sin((f - n) * 0.62)) * on); r.data.keyframe_insert("energy", frame=f)
-    cam = lib.camera(sc, lens=48, fstop=4.0, focus=1.05); lib.key_cam_path(cam, a, b + 2, (0.42, -1.12, -0.34), (0.30, -0.98, -0.26), (0.0, -0.04, -0.075), (0.0, -0.04, -0.07), roll0=math.radians(5), roll1=math.radians(1))
+    cam = lib.camera(sc, lens=48, fstop=4.0, focus=1.05); lib.key_cam_path(cam, a, b + 2, (0.42, -1.12, -0.34), (0.34, -1.06, -0.29), (0.0, -0.04, -0.075), (0.0, -0.04, -0.07), roll0=math.radians(5), roll1=math.radians(1))
 
 
 def S10(sc, a, b, pv):
@@ -130,15 +130,16 @@ def S02(sc, a, b, pv):
     cam = lib.camera(sc, lens=32); lib.key_cam_path(cam, a, b + 2, tuple(B + V3((0.13, -0.27, 0.075))), tuple(B + V3((0.08, -0.20, 0.045))), tuple(B + V3((0, 0, 0.0))), tuple(B + V3((0.004, 0, -0.008))), roll0=math.radians(-9), roll1=math.radians(-4))
 
 
-def _burst(sc, a, b, f0, scale=1.0, lines=True):
+def _burst(sc, a, b, f0, scale=1.0, lines=True, lk=1.0):
+    a0 = min(a, f0 - 2)      # a burst already going at the cut must not start from black
     orbit.earth(stars=0.45); bt = orbit.burst(); fl, fm = orbit.field_lines(nl=900 if lines else 1); fl.hide_render = not lines
     for nm, r1, tau, g in (("core", 0.10, 5, 1.0), ("green", 0.62, 26, 1.0), ("red", 1.15, 48, 1.0)):
         o, m = bt[nm]
         for f in range(max(a, f0 - 1), b + 3, 2):
             t = max(0, f - f0); s = max(1e-3, r1 * scale * (1 - math.exp(-t / tau)) + 0.0006 * t); o.scale = (s,) * 3; o.keyframe_insert("scale", frame=f)
-        key(m, "glow", [(a, 0), (f0 - 1, 0), (f0 + 2, g), (b, g * (0.5 if nm == "core" else 0.95))]); key(m, "W", [(a, 0), (b, 0.8)])
-    for f, v in ((a, 0), (f0 - 1, 0), (f0 + 2, 5200), (f0 + 14, 1100), (b, 420)): bt["light"].energy = v; bt["light"].keyframe_insert("energy", frame=f)
-    key(fm, "glow", [(a, 0), (f0 + 2, 0), (f0 + 10, 1.0), (b, 0.8)]); key(fm, "head", [(a, 0.0), (f0 + 4, 0.0), (f0 + 40, 3.4), (b, 4.0)])
+        key(m, "glow", [(a0, 0), (f0 - 1, 0), (f0 + 2, g), (b, g * (0.5 if nm == "core" else 0.95))]); key(m, "W", [(a, 0), (b, 0.8)])
+    for f, v in ((a0, 0), (f0 - 1, 0), (f0 + 2, 5200), (f0 + 14, 1100), (b, 420)): bt["light"].energy = v * lk; bt["light"].keyframe_insert("energy", frame=f)
+    key(fm, "glow", [(a0, 0), (f0 + 2, 0), (f0 + 10, 1.0), (b, 0.8)]); key(fm, "head", [(a0, 0.0), (f0 + 4, 0.0), (f0 + 40, 3.4), (b, 4.0)])
 
 
 def S03(sc, a, b, pv):
@@ -154,7 +155,7 @@ def S06(sc, a, b, pv):
 
 def S07(sc, a, b, pv):
     """The pulse: a pale ring sweeps over the sea from the burst and crosses Hawaii."""
-    _burst(sc, a, b, a - 60, lines=False); hit = F(CUE["hit"]); m_, nt, N, L, n, m, e = orbit._emis("ring", (0.55, 0.82, 1.0))
+    _burst(sc, a, b, a - 60, lines=False, lk=0.4); hit = F(CUE["hit"]); m_, nt, N, L, n, m, e = orbit._emis("ring", (0.55, 0.82, 1.0))
     bpy.ops.mesh.primitive_uv_sphere_add(segments=256, ring_count=128, radius=orbit.R * 1.004); o = bpy.context.object; o.visible_shadow = False; o.visible_diffuse = False
     P = n("ShaderNodeVectorMath", {"operation": "NORMALIZE"}, _0=n("ShaderNodeNewGeometry").outputs["Position"]).outputs[0]; an = m("ARCCOSINE", n("ShaderNodeSeparateXYZ", _0=P).outputs[2]); d = m("SUBTRACT", env.val(nt, "r", 0.0), an)
     pr = m("ADD", m("EXPONENT", m("MULTIPLY", m("POWER", m("DIVIDE", d, 0.0035), 2.0), -1.0)), m("MULTIPLY", m("MULTIPLY", m("GREATER_THAN", d, 0.0), m("EXPONENT", m("MULTIPLY", d, -26.0))), 0.22))
@@ -164,8 +165,9 @@ def S07(sc, a, b, pv):
     br = math.radians(66); q = V3((math.sin(HI) * math.sin(br), math.sin(HI) * math.cos(br), math.cos(HI))) * orbit.R * 1.0015
     ci, nt2, _, L2, n2, m2, e2 = orbit._emis("city", (1.0, 0.62, 0.28), 26.0); L2.new(e2.outputs[0], n2("ShaderNodeOutputMaterial").inputs[0]); import random; r = random.Random(4)
     for i in range(46): bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=r.uniform(0.0016, 0.0042), location=q + V3((r.gauss(0, 0.026), r.gauss(0, 0.012), 0))); bpy.context.object.data.materials.append(ci)
-    key(ci, "glow", [(a, 1.0), (hit, 1.0), (hit + 2, 1.7), (hit + 4, 0.25), (hit + 7, 0.6), (hit + 10, 0.45)])
-    cam = lib.camera(sc, lens=34); lib.key_cam_path(cam, a, b + 2, tuple(q + V3((1.55, 0.62, 1.05))), tuple(q + V3((1.0, 0.36, 0.72))), tuple(q + V3((-0.75, -0.34, 0.10))), tuple(q + V3((-0.40, -0.18, 0.05))), roll0=math.radians(5), roll1=math.radians(0))
+    key(ci, "glow", [(a, 1.0), (hit, 1.0), (hit + 2, 1.7), (hit + 4, 0.2), (hit + 7, 0.6), (hit + 10, 0.1), (hit + 16, 0.02)])
+    # Hawaii stays above the captions and clear of the app buttons
+    cam = lib.camera(sc, lens=24); lib.key_cam_path(cam, a, b + 2, tuple(q + V3((1.75, 0.72, 0.80))), tuple(q + V3((1.15, 0.42, 0.60))), tuple(q + V3((-0.52, -0.23, 0.05))), tuple(q + V3((-0.13, -0.06, 0.0))), roll0=math.radians(5), roll1=math.radians(0))
 
 
 def S11(sc, a, b, pv):
@@ -179,13 +181,13 @@ def S12(sc, a, b, pv):
     orbit.earth(stars=0.45); r, c = orbit.telstar(0.06); p = V3((0, -2.0, 11.6)); orbit.studio(p, 0.06, key=(-0.8, -0.8, 0.5), k=1.25)
     for f in (a, b + 2): r.location = p; r.rotation_euler = (0.38, 0.22, 0.3 + 0.55 * (f - a) / (b - a)); r.keyframe_insert("rotation_euler", frame=f)
     n = F(CUE["damaged"]); key(c, "dead", [(a, 0.0), (n, 0.0), (b, 0.62)])
-    cam = lib.camera(sc, lens=36); lib.key_cam_path(cam, a, b + 2, tuple(p + V3((0.19, -0.42, 0.112))), tuple(p + V3((0.08, -0.345, 0.075))), tuple(p + V3((0, 0, 0.008))), tuple(p + V3((0, 0, 0.010))), roll0=math.radians(8), roll1=math.radians(1))
+    cam = lib.camera(sc, lens=36); lib.key_cam_path(cam, a, b + 2, tuple(p + V3((0.19, -0.42, 0.112))), tuple(p + V3((0.09, -0.385, 0.083))), tuple(p + V3((0, 0, 0.008))), tuple(p + V3((0, 0, 0.010))), roll0=math.radians(8), roll1=math.radians(1))
 
 
 def S13(sc, a, b, pv):
     """Today: 16,183 motes, one per active satellite in low orbit (enlarged so they can be seen)."""
     orbit.earth(sun=3.2, stars=0.4); orbit.swarm(size=0.013)
-    cam = lib.camera(sc, lens=36); lib.key_cam_path(cam, a, b + 2, (3, -8, 14.5), (10, -21, 33), (0, 1, 9.5), (0, 0, 0), roll0=math.radians(-6), roll1=math.radians(3))
+    cam = lib.camera(sc, lens=36); lib.key_cam_path(cam, a, b + 2, (3, -8, 14.5), (13, -28, 43), (0, 1, 9.5), (0, 0, 0), roll0=math.radians(-6), roll1=math.radians(3))
 
 
 SAMPLES = {"S04": 128, "S11": 96}

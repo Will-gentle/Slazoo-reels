@@ -20,7 +20,7 @@ const Track: React.FC<{text: string; pts: [number, number, number][]; at: number
 	const ts = pts.map((q) => q[0]);
 	return <Callout {...p} x={interpolate(t, ts, pts.map((q) => q[1]), c)} y={interpolate(t, ts, pts.map((q) => q[2]), c)} />;
 };
-const HAWAII: [number, number, number][] = [[21.6, 560, 1200], [23.9, 560, 1200]];
+const HAWAII: [number, number, number][] = [[20.3, 535, 1158], [21.1, 541, 1144], [21.9, 549, 1113], [22.7, 554, 1070], [23.9, 555, 1041]];
 
 const fx = (at: number, name: string, volume = 0.4, dur?: number) => ({at, src: `sfx/s028_${name}.wav`, volume, dur});
 
@@ -65,7 +65,7 @@ export const Space028: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, m
 					</div>
 					<Readout value="11 PM" label="HAWAII, 8 JULY 1962" at={13.25} until={14.95} top={300} labelSize={36} />
 					<Readout value="TELSTAR 1" label="LAUNCHED THE NEXT DAY" at={38.0} until={40.2} top={300} labelSize={36} />
-					<Track text="HAWAII" pts={HAWAII} at={20.4} until={22.0} dx={-90} dy={-150} />
+					<Track text="HAWAII" pts={HAWAII} at={20.4} until={23.8} dx={-90} dy={-170} />
 				</>
 			}
 		/>
