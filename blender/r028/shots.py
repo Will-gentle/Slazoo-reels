@@ -48,10 +48,10 @@ def all_off(L):
 def S01(sc, a, b, pv, loop=False):
     """Hook. Night street; the burst flares over the road's end on 'nuke'; the lamps die towards us on 'kill'."""
     w, L = env.seafront(sc); n, k = F(CUE["nuke"]), F(CUE["kill"])
-    sky_keys(w, dict(core=[(0, 0), (n, 0), (n + 2, 160), (n + 8, 130), (n + 30, 50), (b, 34)], burst_r=[(n, 0.006), (n + 3, 0.030), (n + 12, 0.042), (b, 0.055)], halo=[(0, 0), (n, 0), (n + 2, 2.4), (n + 14, 0.9), (b, 0.55)],
-                     flash=[(0, 0), (n, 0), (n + 2, 0.55), (n + 14, 0.08), (b, 0.03)], shell=[(n + 8, 0), (n + 30, 0.7), (b, 0.9)], aurora=[(0, 0), (n + 20, 0), (b, 0.30)], aur_t=[(0, 0), (b, 1.0)]))
-    env.burst_light([(0, 0), (n, 0), (n + 2, 3.2), (n + 14, 0.8), (b, 0.45)])
-    go_dark(L, k, 1.7)
+    sky_keys(w, dict(core=[(0, 0), (n, 0), (n + 2, 160), (n + 8, 130), (k, 46), (k + 22, 9), (b, 7)], burst_r=[(n, 0.006), (n + 3, 0.030), (n + 12, 0.042), (b, 0.055)], halo=[(0, 0), (n, 0), (n + 2, 2.4), (n + 14, 0.9), (k, 0.6), (k + 22, 0.16), (b, 0.14)],
+                     flash=[(0, 0), (n, 0), (n + 2, 0.55), (n + 14, 0.08), (k + 10, 0.015), (b, 0.01)], shell=[(n + 8, 0), (n + 30, 0.7), (b, 0.9)], aurora=[(0, 0), (n + 20, 0), (b, 0.30)], aur_t=[(0, 0), (b, 1.0)]))
+    env.burst_light([(0, 0), (n, 0), (n + 2, 3.2), (n + 14, 0.8), (k, 0.5), (k + 22, 0.13), (b, 0.12)])
+    go_dark(L, k, 1.05)
     cam = lib.camera(sc, lens=27, fstop=8, focus=14); lib.key_cam_path(cam, a, b + 2, SEA_CAM[0], (-0.75, -1.0, 1.45), SEA_CAM[1], (-0.7, 14, 3.4), ease=lambda t: 0.35 * t + 0.65 * lib.smoother(t))
 
 
@@ -75,7 +75,7 @@ def S05(sc, a, b, pv):
 def S08(sc, a, b, pv):
     """Close under one lamp head: surge, stutter, dead filament. The burst's light stays on the enamel."""
     w, L = env.seafront(sc); n = F(CUE["died"])
-    sky_keys(w, dict(core=[(a, 30)], burst_r=[(a, 0.055)], halo=[(a, 0.6)], flash=[(a, 0.04)], shell=[(a, 0.9)], aurora=[(a, 0.45)], aur_t=[(a, 1.2), (b, 1.7)])); env.burst_light([(a, 0.5)])
+    sky_keys(w, dict(core=[(a, 30)], burst_r=[(a, 0.055)], halo=[(a, 0.6)], flash=[(a, 0.09)], shell=[(a, 0.9)], aurora=[(a, 0.8)], aur_t=[(a, 1.2), (b, 1.7)])); env.burst_light([(a, 1.5)])
     h = [l for l in L if l["x"] < 0][1]; go_dark(L, n, 1.0, order=lambda q: (V3(q["head"]) - h["head"]).length)
     p = h["head"]; cam = lib.camera(sc, lens=62, fstop=2.8, focus=1.75); lib.key_cam_path(cam, a, b + 2, tuple(p + V3((0.75, -2.35, -0.85))), tuple(p + V3((0.55, -1.95, -0.70))), tuple(p + V3((0, 0, 0.02))), tuple(p + V3((0, 0, -0.03))), roll0=math.radians(-4), roll1=math.radians(-1))
     for f, v in ((a, 2.6), (b, 2.12)): cam.data.dof.focus_distance = v; cam.data.dof.keyframe_insert("focus_distance", frame=f)
@@ -95,6 +95,8 @@ def S10(sc, a, b, pv):
     """Lights out; the red aurora owns the sky and the wet road."""
     w, L = env.seafront(sc); all_off(L)
     sky_keys(w, dict(core=[(a, 0.10)], burst_r=[(a, 0.16)], halo=[(a, 0.07)], aurora=[(a, 1.5), (b, 2.0)], aur_t=[(a, 3.0), (b, 4.6)], stars=[(a, 0.8)]))
+    r = next(x for x in w.node_tree.nodes if x.type == "VALTORGB" and len(x.color_ramp.elements) == 4).color_ramp.elements   # the line says red: keep only a thin green foot
+    for i, (p, c) in enumerate(((0.0, (0.20, 0.62, 0.34)), (0.09, (0.75, 0.34, 0.20)), (0.20, (1.0, 0.09, 0.10)), (0.85, (0.60, 0.015, 0.12)))): r[i].position = p; r[i].color = (*c, 1)
     for m in bpy.data.materials:
         if m.name.startswith("win") and m.name[3:].isdigit(): m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value *= 0.35
     cam = lib.camera(sc, lens=22, fstop=8, focus=12); lib.key_cam_path(cam, a, b + 2, (0.6, -2.0, 0.42), (0.3, 0.8, 0.55), (-0.6, 12, 4.6), (-0.4, 14, 6.2), roll0=math.radians(-3), roll1=math.radians(2))
@@ -169,7 +171,7 @@ def S07(sc, a, b, pv):
 def S11(sc, a, b, pv):
     """The belt wraps the planet: it spreads round in longitude as the camera arcs."""
     orbit.earth(stars=0.5); o, m = orbit.belt(); key(m, "glow", [(a, 0.3), (a + 20, 0.52)]); key(m, "spread", [(a, 0.35), (b - 14, 3.7)]); key(m, "W", [(a, 0), (b, 0.7)])
-    cam = lib.camera(sc, lens=36); lib.key_cam_path(cam, a, b + 2, (10, -17, 40), (24, -20, 47), (0, 0, 1.0), (0, 0, 0), roll0=math.radians(-10), roll1=math.radians(6))
+    cam = lib.camera(sc, lens=36); lib.key_cam_path(cam, a, b + 2, (13, -22, 51), (30, -25, 59), (0, 0, 1.0), (0, 0, 0), roll0=math.radians(-10), roll1=math.radians(6))
 
 
 def S12(sc, a, b, pv):
@@ -177,12 +179,12 @@ def S12(sc, a, b, pv):
     orbit.earth(stars=0.45); r, c = orbit.telstar(0.06); p = V3((0, -2.0, 11.6)); orbit.studio(p, 0.06, key=(-0.8, -0.8, 0.5), k=1.25)
     for f in (a, b + 2): r.location = p; r.rotation_euler = (0.38, 0.22, 0.3 + 0.55 * (f - a) / (b - a)); r.keyframe_insert("rotation_euler", frame=f)
     n = F(CUE["damaged"]); key(c, "dead", [(a, 0.0), (n, 0.0), (b, 0.62)])
-    cam = lib.camera(sc, lens=36); lib.key_cam_path(cam, a, b + 2, tuple(p + V3((0.17, -0.37, 0.10))), tuple(p + V3((0.07, -0.30, 0.065))), tuple(p + V3((0, 0, 0.008))), tuple(p + V3((0, 0, 0.010))), roll0=math.radians(8), roll1=math.radians(1))
+    cam = lib.camera(sc, lens=36); lib.key_cam_path(cam, a, b + 2, tuple(p + V3((0.19, -0.42, 0.112))), tuple(p + V3((0.08, -0.345, 0.075))), tuple(p + V3((0, 0, 0.008))), tuple(p + V3((0, 0, 0.010))), roll0=math.radians(8), roll1=math.radians(1))
 
 
 def S13(sc, a, b, pv):
     """Today: 16,183 motes, one per active satellite in low orbit (enlarged so they can be seen)."""
-    orbit.earth(sun=3.2, stars=0.4); orbit.swarm(size=0.022)
+    orbit.earth(sun=3.2, stars=0.4); orbit.swarm(size=0.013)
     cam = lib.camera(sc, lens=36); lib.key_cam_path(cam, a, b + 2, (3, -8, 14.5), (10, -21, 33), (0, 1, 9.5), (0, 0, 0), roll0=math.radians(-6), roll1=math.radians(3))
 
 

@@ -61,10 +61,10 @@ def burst(loc=BURST):
         prof = m("POWER", m("SUBTRACT", 1.0, f), 2.0) if nm == "core" else m("MULTIPLY", m("MULTIPLY", m("POWER", f, pw), m("SUBTRACT", 1.0, m("POWER", f, 14.0))), m("POWER", m("MULTIPLY", nz, 1.9), 3.0))
         g = nt.nodes["glow"].outputs[0]; L.new(m("MULTIPLY", m("MULTIPLY", g, st), prof), e.inputs["Strength"])
         ad = n("ShaderNodeAddShader"); L.new(e.outputs[0], ad.inputs[0]); L.new(n("ShaderNodeBsdfTransparent").outputs[0], ad.inputs[1])
-        L.new(ad.outputs[0], n("ShaderNodeOutputMaterial").inputs[0]); o.data.materials.append(m_); o.visible_shadow = False; o.visible_diffuse = False
+        L.new(ad.outputs[0], n("ShaderNodeOutputMaterial").inputs[0]); o.data.materials.append(m_); o.visible_shadow = False; o.visible_diffuse = False; o.visible_glossy = False   # its mirror image in the sea read as a second bomb
         out[nm] = (o, m_)
     l = bpy.data.lights.new("burst_pt", "POINT"); l.energy = 0; l.shadow_soft_size = 0.05; l.color = (0.92, 0.96, 1.0)
-    lo = bpy.data.objects.new("burst_pt", l); bpy.context.scene.collection.objects.link(lo); lo.location = loc; out["light"] = l
+    lo = bpy.data.objects.new("burst_pt", l); bpy.context.scene.collection.objects.link(lo); lo.location = loc; lo.visible_glossy = False; out["light"] = l
     return out
 
 
