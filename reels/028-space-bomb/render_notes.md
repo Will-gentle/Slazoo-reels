@@ -11,3 +11,8 @@
   - **S04, about frame 353 to the end:** part of the radio aerial disappears against the dark sky, so its tip looks like a separate floating piece by the green bulb (clear at 385). Probably the chrome reflecting dark sky there.
   - **S12, seen at 1200:** the grid lines on many of Telstar's solar panels have a kink down the middle instead of running straight.
 - **Encoding differs from the pack:** collect.py asked for x264 slow, CRF 12, but this cloud session's ffmpeg switched it to veryfast, CRF 9. The plates match the original frames closely (SSIM 0.994 to 0.999, lowest S13). The original zips are still in the Mac's `finished` folder if HQ wants to encode them again.
+
+## HQ, 28 Dec 2026, 19:45
+- S04 (aerial tip vanished) and S12 (bent panel lines) fixed in the scene; both redrawn on the Mac as rev 2.
+- No sign of the PC drawing, so the Mac also takes S08, S06, S10 and S07. The PC keeps S11, S01 and S14 (loop: S01 and S14 stay together). If the PC started earlier it still has the old list; a shot drawn twice does no harm, use whichever arrives complete first.
+- S02, S03, S05, S09 and S13 are good.

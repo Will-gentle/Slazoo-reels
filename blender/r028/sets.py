@@ -56,7 +56,7 @@ def rooftop(sc):
     for i in range(14):
         for j in range(12): bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.0026, depth=0.002, location=(-0.085 + i * 0.0078, -0.0312, 0.018 + j * 0.0081), rotation=(math.pi / 2, 0, 0)); q = bpy.context.object; q.data.materials.append(lib.principled("hole", (0.005, 0.005, 0.005, 1), 0.8) if not bpy.data.materials.get("hole") else bpy.data.materials["hole"]); parts.append(q)
     bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.021, depth=0.014, location=(0.062, -0.034, 0.038), rotation=(math.pi / 2, 0, 0)); bpy.context.object.data.materials.append(chrome); parts.append(bpy.context.object)
-    parts.append(tube("aerial", [(0.085, 0.01, 0.12), (0.13, 0.03, 0.30), (0.18, 0.05, 0.50)], 0.0018, chrome))
+    parts.append(tube("aerial", [(0.085, 0.01, 0.12), (0.13, 0.03, 0.30), (0.18, 0.05, 0.50)], 0.0018, lib.principled("aerial", (0.80, 0.79, 0.76, 1), 0.55, 0.35)))   # satin, not mirror: chrome vanished against the dark sky
     for q in parts: q.parent = R
     R.location = (-0.17, 0.74, top); R.rotation_euler = (0, 0, 0.42)
     # string lights sag between poles

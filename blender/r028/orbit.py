@@ -164,8 +164,9 @@ def telstar(size=1.0):
             tw, bw = (0.72, 1.0) if la > 0 else (1.0, 0.72); c = nrm * size * 0.985
             for gr, mt, off in ((1.06, white, 0.0), (0.90, cell, 0.006)):
                 V = [c + nrm * off * size + east * sx * hw * w * gr + north * sy * hh * gr for sx, sy, w in ((-1, -1, bw), (1, -1, bw), (1, 1, tw), (-1, 1, tw))]
-                me = bpy.data.meshes.new("facet"); me.from_pydata([tuple(v) for v in V], [], [(0, 1, 2, 3)]); u = me.uv_layers.new()
-                for q, t in zip(u.data, ((0, 0), (1, 0), (1, 1), (0, 1))): q.uv = t
+                me = bpy.data.meshes.new("facet"); nx, ny = (10, 18) if mt is cell else (1, 1)     # finely divided: a lone tapered quad bends the grid along its diagonal
+                me.from_pydata([tuple((V[0] * (1 - i / nx) + V[1] * (i / nx)) * (1 - j / ny) + (V[3] * (1 - i / nx) + V[2] * (i / nx)) * (j / ny)) for j in range(ny + 1) for i in range(nx + 1)], [], [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(ny) for i in range(nx)]); u = me.uv_layers.new()
+                for lp in me.loops: j, i = divmod(lp.vertex_index, nx + 1); u.data[lp.index].uv = (i / nx, j / ny)
                 o = add(me, mt)
                 if mt is white: s = o.modifiers.new("s", "SOLIDIFY"); s.thickness = 0.03 * size; s.offset = -1; b = o.modifiers.new("b", "BEVEL"); b.width = 0.006 * size; b.segments = 2
     bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=0.968 * size); b = bpy.context.object; b.data.materials.append(white); b.parent = root; bpy.ops.object.shade_smooth()
