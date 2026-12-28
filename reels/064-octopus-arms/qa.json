@@ -18,8 +18,8 @@
       "detail": "over 6 words: none"
     },
     "facts": {
-      "ok": false,
-      "detail": "sources: 0, numbers not in facts.md: none"
+      "ok": true,
+      "detail": "sources: 7, numbers not in facts.md: none"
     }
   },
   "variants": {
@@ -47,5 +47,5 @@
     }
   },
   "ok": false,
-  "at": "2026-12-28T11:28:58Z"
+  "at": "2026-12-28T11:44:25Z"
 }
