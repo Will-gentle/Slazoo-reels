@@ -3,3 +3,11 @@
 - Before this: stills, a moving preview of every shot and a fresh critic (about 7.1 as it stood, about 7.7 expected with its must-fixes, all of which are done).
 - S10 is New Zealand (lake and mountains), not Hawaii. City lights in S07 vanish after the pulse on purpose. S06 has no explosion sound on purpose.
 - Edit is ready: remotion/src/reels/r028/Space028.tsx, sounds in public/sfx/s028_*. Next: collect plates, render-reel.yml (variants=A), QA, critic, send William the video. Queue only after he approves.
+
+## 28 Dec 2026, 19:25: Mac's seven shots collected (Mac collect task)
+- **In plates/:** S02 (77 frames), S03 (75), S04 (99), S05 (98), S09 (85), S12 (130), S13 (97). All frame counts are right and `failed_shots` is empty. The Mac has nothing left to draw. Its last log (S03) says METAL; the logs of the other six are overwritten, so their device wasn't checked.
+- **Not in the repo yet, all the PC's:** S01, S06, S07, S08, S10, S11, S14. This task can't see the PC, so it doesn't know whether it has started.
+- **Looked at:** six frames across each shot, plus the frames around the S05 flash and some at full size. No black frames, wrong frames or brightness steps apart from the planned flash. Two small things for HQ to judge (nothing changed in the scenes):
+  - **S04, about frame 353 to the end:** part of the radio aerial disappears against the dark sky, so its tip looks like a separate floating piece by the green bulb (clear at 385). Probably the chrome reflecting dark sky there.
+  - **S12, seen at 1200:** the grid lines on many of Telstar's solar panels have a kink down the middle instead of running straight.
+- **Encoding differs from the pack:** collect.py asked for x264 slow, CRF 12, but this cloud session's ffmpeg switched it to veryfast, CRF 9. The plates match the original frames closely (SSIM 0.994 to 0.999, lowest S13). The original zips are still in the Mac's `finished` folder if HQ wants to encode them again.
