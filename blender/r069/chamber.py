@@ -163,20 +163,20 @@ def lunch(at=(0, 0, 0)):
                 if (q - cc).length < rr: q = cc + (q - cc).normalized() * rr if (q - cc).length > 1e-4 else cc + Vector((-rr, 0, 0))
             out.append(q)
         bm = bmesh.new(); vs = [bm.verts.new((q.x + r.uniform(-1, 1) * wav, q.y + r.uniform(-1, 1) * wav, 0)) for q in out]; f = bm.faces.new(vs); e = bmesh.ops.extrude_face_region(bm, geom=[f]); [setattr(v.co, "z", h + r.uniform(-1, 1) * wav) for v in e["geom"] if isinstance(v, bmesh.types.BMVert)]
-        o = lib.obj_from_bm("slab", bm, mat, smooth=True); o.location = at + Vector((.095, -.02, z)); o.rotation_euler = (0, 0, .5); b = o.modifiers.new("b", "BEVEL"); b.width = .0035; b.segments = 3; b.limit_method = "ANGLE"; return o
+        o = lib.obj_from_bm("slab", bm, mat, smooth=True); o.location = at + Vector((.095, -.01, z * 1.12)); o.rotation_euler = (0, 0, -.86); o.scale = (1.22, 1.22, 1.12); b = o.modifiers.new("b", "BEVEL"); b.width = .0035; b.segments = 3; b.limit_method = "ANGLE"; return o
     slab(.004, .014, crust); ham = lib.principled("ham", (.72, .27, .24, 1), .35, **{"Subsurface Weight": .5, "Subsurface Scale": .004}); ch = lib.principled("cheese", (.85, .48, .07, 1), .4, **{"Subsurface Weight": .4, "Subsurface Scale": .004}); le = lib.principled("lettuce", (.18, .36, .05, 1), .4, **{"Subsurface Weight": .3, "Subsurface Scale": .003})
-    slab(.0185, .0035, ham, .003, .0012, 2); slab(.0225, .003, ch, .002, .0003, 3); slab(.0258, .003, le, .006, .0035, 4); slab(.0290, .014, crust, 0, 0, 5)
+    slab(.0185, .0035, ham, .003, .0012, 2); slab(.0225, .003, ch, .002, .0003, 3); slab(.0258, .003, le, .004, .0022, 4); slab(.0290, .014, crust, 0, 0, 5)
     wx = lib.principled("wax", (.84, .82, .74, 1), .35, **{"Transmission Weight": .25}); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=60, y_segments=60, size=.12); r = np.random.default_rng(3)
     for v in bm.verts: x, y = v.co.x, v.co.y; v.co.z = .0015 + .010 * max(0, max(abs(x), abs(y)) / .12 - .72) * 3.2 * (1 + math.sin(31 * x + 17 * y)) * .5 + .0012 * math.sin(90 * x + 40 * y) * math.sin(55 * y - 20 * x)
-    w = lib.obj_from_bm("paper", bm, wx); w.location = at + Vector((.095, -.02, .0005)); w.rotation_euler = (0, 0, .35)
+    w = lib.obj_from_bm("paper", bm, wx); w.location = at + Vector((.095, -.02, .0005)); w.rotation_euler = (0, 0, .22)
 
 
 def panel(mat):
     """A patch of the suit's chest behind the fitting: quilted cloth with pulled stitches."""
-    n = 520; h = .62; X, Y = np.meshgrid(np.linspace(-h, h, n), np.linspace(-h, h, n)); r = np.hypot(X, Y); th = np.arctan2(Y, X); Z = .010 + .50 * r * r - .010 * np.exp(-((r - .085) / .010) ** 2) + .0035 * np.sin(th * 9 + 2.0 * np.sin(th * 3)) * np.exp(-((r - .09) / .045) ** 2) + .004 * np.sin(X * 31 + 2.5 * np.sin(Y * 17)) * np.clip((r - .10) / .1, 0, 1)
+    n = 620; h = .90; X, Y = np.meshgrid(np.linspace(-h, h, n), np.linspace(-h, h, n)); r = np.hypot(X, Y); th = np.arctan2(Y, X); Z = .010 + .13 * r * r - .010 * np.exp(-((r - .085) / .010) ** 2) + .0035 * np.sin(th * 9 + 2.0 * np.sin(th * 3)) * np.exp(-((r - .09) / .045) ** 2) + .004 * np.sin(X * 31 + 2.5 * np.sin(Y * 17)) * np.clip((r - .10) / .1, 0, 1)
     i = np.arange(n * n).reshape(n, n); f = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4); me = bpy.data.meshes.new("panel"); me.from_pydata(np.stack([X, Z, Y], -1).reshape(-1, 3).tolist(), [], f.tolist()); me.shade_smooth(); ul = me.uv_layers.new(name="UVMap"); li = np.empty(len(me.loops), int); me.loops.foreach_get("vertex_index", li)
     uv = np.stack([.14 + X * .16, .16 + Y * .10], -1).reshape(-1, 2)[li]; ul.data.foreach_set("uv", uv.astype(np.float32).ravel()); me.materials.append(mat); o = bpy.data.objects.new("panel", me); bpy.context.scene.collection.objects.link(o)
     th_ = lib.principled("thread", (.55, .08, .05, 1), .7)
     for k in range(64):
-        a = 2 * math.pi * k / 64; c = Vector((math.cos(a), 0, math.sin(a))); t = Vector((-math.sin(a), 0, math.cos(a))); y = .010 + .50 * .085 ** 2 - .0105; tube("st", [c * .085 - t * .0028 + Vector((0, y, 0)), c * .085 + Vector((0, y - .0016, 0)), c * .085 + t * .0028 + Vector((0, y, 0))], .0006, th_, seg=6)
+        a = 2 * math.pi * k / 64; c = Vector((math.cos(a), 0, math.sin(a))); t = Vector((-math.sin(a), 0, math.cos(a))); y = .010 + .13 * .085 ** 2 - .0105; tube("st", [c * .085 - t * .0028 + Vector((0, y, 0)), c * .085 + Vector((0, y - .0016, 0)), c * .085 + t * .0028 + Vector((0, y, 0))], .0006, th_, seg=6)
     return o

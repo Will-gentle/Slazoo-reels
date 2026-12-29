@@ -47,7 +47,7 @@ def bone_mat():
     m, nt, p = newmat("bone"); N, L, n, mm = nodes(nt); ob = n("ShaderNodeTexCoord").outputs["Object"]; z = n("ShaderNodeTexNoise", Vector=ob, Scale=45.0, Detail=8.0, Roughness=.65).outputs[0]
     L.new(n("ShaderNodeMix", {"data_type": "RGBA"}, _0=z, _6=(.42, .50, .58, 1), _7=(.88, .92, .95, 1)).outputs[2], p.inputs["Base Color"]); p.inputs["Roughness"].default_value = .42; p.inputs["Subsurface Weight"].default_value = .3; p.inputs["Subsurface Scale"].default_value = .01
     f = mm("POWER", n("ShaderNodeLayerWeight", Blend=.35).outputs["Facing"], 2.0); p.inputs["Emission Color"].default_value = (.35, .72, 1, 1); L.new(mm("MULTIPLY", f, .5), p.inputs["Emission Strength"])
-    L.new(n("ShaderNodeBump", Strength=.5, Distance=.002, Height=z).outputs[0], p.inputs["Normal"]); mx = n("ShaderNodeMixShader", _0=mm("ADD", .30, mm("MULTIPLY", f, .75), clamp=True)); L.new(n("ShaderNodeBsdfTransparent").outputs[0], mx.inputs[1]); L.new(p.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], N["Material Output"].inputs["Surface"]); return m
+    L.new(n("ShaderNodeBump", Strength=.5, Distance=.002, Height=z).outputs[0], p.inputs["Normal"]); mx = n("ShaderNodeMixShader", _0=mm("ADD", .17, mm("MULTIPLY", f, .80), clamp=True)); L.new(n("ShaderNodeBsdfTransparent").outputs[0], mx.inputs[1]); L.new(p.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], N["Material Output"].inputs["Surface"]); return m
 
 
 def lung_in(p, s):
