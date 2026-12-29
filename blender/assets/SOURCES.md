@@ -41,3 +41,5 @@
 - tex/metal_grate_rusty_*: https://polyhaven.com/a/metal_grate_rusty (Poly Haven, CC0)
 - tex/brushed_concrete_*: https://polyhaven.com/a/brushed_concrete (Poly Haven, CC0)
 - hbm/human_base_meshes.zip: https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip (Blender Studio Human Base Meshes, CC0)
+- planets/sam_wide.jpg: https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2021-09-30T00:00:00Z&BBOX=1,-82,45,-38&CRS=EPSG:4326&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image/jpeg&WIDTH=8192&HEIGHT=8192 (NASA Worldview Snapshots, public domain)
+- planets/sam_near.jpg: https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2021-09-30T00:00:00Z&BBOX=14,-70,32,-52&CRS=EPSG:4326&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image/jpeg&WIDTH=8192&HEIGHT=8192 (NASA Worldview Snapshots, public domain)
