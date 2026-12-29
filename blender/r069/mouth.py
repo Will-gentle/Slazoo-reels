@@ -138,12 +138,16 @@ def teeth(open_=1.5):
     L.new(n("ShaderNodeMix", {"data_type": "RGBA"}, _0=z, _6=(.80, .70, .52, 1), _7=(.90, .86, .76, 1)).outputs[2], p.inputs["Base Color"]); p.inputs["Subsurface Weight"].default_value = .5; p.inputs["Subsurface Radius"].default_value = (.5, .4, .3); p.inputs["Subsurface Scale"].default_value = .15; p.inputs["Roughness"].default_value = .22; p.inputs["Coat Weight"].default_value = 1; p.inputs["Coat Roughness"].default_value = .03
     gm, nt, p = newmat("gum"); N, L, n, m = nodes(nt); ob = n("ShaderNodeTexCoord").outputs["Object"]; z = n("ShaderNodeTexNoise", Vector=ob, Scale=3.0, Detail=6.0).outputs[0]
     L.new(n("ShaderNodeMix", {"data_type": "RGBA"}, _0=z, _6=(.42, .07, .075, 1), _7=(.70, .24, .23, 1)).outputs[2], p.inputs["Base Color"]); p.inputs["Subsurface Weight"].default_value = .5; p.inputs["Subsurface Radius"].default_value = (1, .3, .2); p.inputs["Subsurface Scale"].default_value = .25; p.inputs["Roughness"].default_value = .28; p.inputs["Coat Weight"].default_value = 1; p.inputs["Coat Roughness"].default_value = .05
-    L.new(n("ShaderNodeBump", Strength=.3, Distance=.02, Height=n("ShaderNodeTexNoise", Vector=ob, Scale=16.0, Detail=3.0).outputs[0]).outputs[0], p.inputs["Normal"])
+    sy = n("ShaderNodeSeparateXYZ", _0=vm(nt, "ADD", ob, vm(nt, "SCALE", n("ShaderNodeTexNoise", Vector=ob, Scale=1.3, Detail=2.0).outputs[1], scale=.9))); rug = m("MULTIPLY", m("ADD", m("SINE", m("MULTIPLY", sy.outputs[1], 13.0)), 1.0), .6)      # the ridges you can feel with your tongue
+    L.new(n("ShaderNodeBump", Strength=.55, Distance=.05, Height=m("ADD", rug, m("MULTIPLY", n("ShaderNodeTexNoise", Vector=ob, Scale=16.0, Detail=5.0).outputs[0], .7))).outputs[0], p.inputs["Normal"])
     zc = {q: np.mean([v.co.z for v in q.data.vertices]) for q in P}; big = max(P, key=lambda q: len(q.data.vertices)); T_ = [q for q in P if q is not big]; mid = np.median([zc[q] for q in T_]); lowt = max(v.co.z for q in T_ if zc[q] < mid for v in q.data.vertices)
     for q in P: q.data.materials.clear(); q.data.materials.append(gm if q is big else en); q.data.shade_smooth(); s = q.modifiers.new("s", "SUBSURF"); s.render_levels = 2; s.levels = 0
     up = big.copy(); up.data = big.data.copy(); bpy.context.scene.collection.objects.link(up); cut = mid
     for q, hi in ((big, False), (up, True)):
         bm = bmesh.new(); bm.from_mesh(q.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if (v.co.z < cut) == hi], context="VERTS"); bm.to_mesh(q.data); bm.free()
+    for v in up.data.vertices:                                      # the palate arches up behind the front teeth instead of hanging over them
+        x, y = v.co.x, v.co.y; t = max(0, min(1, (y + 2.45) / 1.0)); t = t * t * (3 - 2 * t); side = max(0, min(1, (1.75 - abs(x)) / .5))
+        if y > -2.75: v.co.z = max(v.co.z, v.co.z + ((.88 + .95 * t) - v.co.z) * side)
     for q in T_ + [up]:
         if q is up or zc[q] > mid: q.location.z += open_
         else: q.location.z += .20

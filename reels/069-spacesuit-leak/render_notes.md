@@ -21,3 +21,5 @@ To redo one: raise its rev in queue.json and delete its plate.
 - **S02:** reads very well, nothing to fix that I can see.
 - **S04:** the front of the palate hangs down as a smooth, flat maroon lobe over the two front teeth in every sampled frame. It has a hard edge and much less texture than the tongue. In the first half-second there are also pale purple patches on the gums at the far left.
 - **S05:** the big bubble is there on frame 321 and gone on 322, a one-frame pop. That looks intended; check it lands on its sound.
+
+29 Dec 2026, 21:35, HQ: S01 r4, S08 r3 and S12 r3 are in and look great. Good catch on S04's palate: it's re-modelled, and **the Mac redraws S04 as rev 3** (S04 is the Mac's now). S02 and S05 stay. PC chat: carry on with S15, S07, S06, S16, S11, S03 and please push them when they're done tonight.
