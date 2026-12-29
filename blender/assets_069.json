@@ -27,14 +27,44 @@
    "url": "https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip"
   },
   {
-   "name": "planets/sam_wide.jpg",
-   "license": "NASA Worldview Snapshots, public domain",
-   "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2021-09-30T00:00:00Z&BBOX=1,-82,45,-38&CRS=EPSG:4326&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image/jpeg&WIDTH=8192&HEIGHT=8192"
-  },
-  {
    "name": "planets/sam_near.jpg",
    "license": "NASA Worldview Snapshots, public domain",
    "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2021-09-30T00:00:00Z&BBOX=14,-70,32,-52&CRS=EPSG:4326&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image/jpeg&WIDTH=8192&HEIGHT=8192"
+  },
+  {
+   "name": "planets/sam_near20.jpg",
+   "license": "NASA Worldview Snapshots, public domain",
+   "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2021-09-30T00:00:00Z&BBOX=14,-70,32,-52&CRS=EPSG:4326&LAYERS=VIIRS_NOAA20_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image/jpeg&WIDTH=8192&HEIGHT=8192"
+  },
+  {
+   "name": "planets/sam_ir.jpg",
+   "license": "NASA Worldview Snapshots, public domain",
+   "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2021-09-30T00:00:00Z&BBOX=14,-70,32,-52&CRS=EPSG:4326&LAYERS=VIIRS_SNPP_CorrectedReflectance_BandsM11-I2-I1&WRAP=day&FORMAT=image/jpeg&WIDTH=4096&HEIGHT=4096"
+  },
+  {
+   "name": "planets/sam_ir20.jpg",
+   "license": "NASA Worldview Snapshots, public domain",
+   "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2021-09-30T00:00:00Z&BBOX=14,-70,32,-52&CRS=EPSG:4326&LAYERS=VIIRS_NOAA20_CorrectedReflectance_BandsM11-I2-I1&WRAP=day&FORMAT=image/jpeg&WIDTH=4096&HEIGHT=4096"
+  },
+  {
+   "name": "planets/sam_w00.jpg",
+   "license": "NASA Worldview Snapshots, public domain",
+   "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2021-09-30T00:00:00Z&BBOX=1,-82,23,-60&CRS=EPSG:4326&LAYERS=VIIRS_NOAA20_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image/jpeg&WIDTH=4096&HEIGHT=4096"
+  },
+  {
+   "name": "planets/sam_w01.jpg",
+   "license": "NASA Worldview Snapshots, public domain",
+   "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2021-09-30T00:00:00Z&BBOX=1,-60,23,-38&CRS=EPSG:4326&LAYERS=VIIRS_NOAA20_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image/jpeg&WIDTH=4096&HEIGHT=4096"
+  },
+  {
+   "name": "planets/sam_w10.jpg",
+   "license": "NASA Worldview Snapshots, public domain",
+   "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2021-09-30T00:00:00Z&BBOX=23,-82,45,-60&CRS=EPSG:4326&LAYERS=VIIRS_NOAA20_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image/jpeg&WIDTH=4096&HEIGHT=4096"
+  },
+  {
+   "name": "planets/sam_w11.jpg",
+   "license": "NASA Worldview Snapshots, public domain",
+   "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2021-09-30T00:00:00Z&BBOX=23,-60,45,-38&CRS=EPSG:4326&LAYERS=VIIRS_NOAA20_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image/jpeg&WIDTH=4096&HEIGHT=4096"
   }
  ]
 }
