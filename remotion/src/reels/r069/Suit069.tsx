@@ -39,8 +39,15 @@ const Clock: React.FC = () => {
 const Tunnel: React.FC = () => {
 	const t = useCurrentFrame() / 30;
 	if (t < 13.2 || t >= 15) return null;
-	const o = interpolate(t, [13.5, 14.96], [112, 0], {...c, easing: (x) => x * x});
+	const o = interpolate(t, [13.85, 14.97], [118, 0], {...c, easing: (x) => x * x});
 	return <div style={{position: 'absolute', inset: 0, background: `radial-gradient(ellipse ${o * 0.62}% ${o * 0.62}% at 50% 47%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.92) 82%, #000 100%)`}} />;
+};
+
+/** Small, honest label: the 1966 pictures are computer-made. */
+const Tag: React.FC<{text: string; at: number; until: number}> = ({text, at, until}) => {
+	const t = useCurrentFrame() / 30;
+	if (t < at || t > until) return null;
+	return <div style={{position: 'absolute', left: 70, top: 245, opacity: interpolate(t, [at, at + 0.25, until - 0.15, until], [0, 1, 1, 0], c), padding: '10px 18px', background: 'rgba(6,10,20,0.62)', fontFamily: INTER, fontWeight: 800, fontSize: 32, letterSpacing: 1, color: '#fff'}}>{text}</div>;
 };
 
 const Dither: React.FC = () => {
@@ -61,7 +68,7 @@ const Plates: React.FC = () => {
 	const f = useCurrentFrame(), t = f / 30;
 	const sh = (at: number, d: number, a: number) => (t >= at && t < at + d ? a * Math.pow(1 - (t - at) / d, 2) : 0);
 	const a = 9 * Math.exp(-t / 0.5) + sh(5.3, 0.4, 7) + sh(24.58, 0.6, 16) + sh(27.0, 0.45, 14);
-	const drain = interpolate(t, [13.4, 14.9], [1, 0.1], c);
+	const drain = interpolate(t, [13.8, 14.9], [1, 0.1], c);
 	const old = t >= 16.1 && t < 30.8;
 	return (
 		<div style={{position: 'absolute', inset: 0, transform: `translate(${a * Math.sin(f * 2.3)}px, ${a * Math.cos(f * 3.1)}px) scale(${1 + a * 0.0022})`, filter: t >= 13.2 && t < 15 ? `saturate(${drain}) blur(${(1 - drain) * 7}px)` : old ? 'saturate(0.9) sepia(0.14) contrast(1.04)' : undefined}}>
@@ -103,7 +110,7 @@ export const Suit069: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, mu
 				<Dither />
 				<Clock />
 				<Readout value="37 °C" label="BODY TEMPERATURE" at={8.25} until={10.9} top={560} labelSize={34} />
-				<Readout value="1966" label="HOUSTON, RECREATED" at={16.75} until={18.45} top={250} labelSize={34} />
+				<Tag text="HOUSTON, 1966 (RECREATED)" at={16.35} until={20.5} />
 				<Readout value="14 SEC" label="AWAKE FOR ABOUT" at={25.65} until={27.35} top={250} labelSize={34} />
 			</>
 		}
