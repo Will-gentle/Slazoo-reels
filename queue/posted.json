@@ -373,5 +373,22 @@
     "hook": "A",
     "style": "macro-material",
     "idea": 46
+  },
+  {
+    "reel": "064-octopus-arms",
+    "variant": "A",
+    "kind": "main",
+    "media_id": "18483039274185338",
+    "permalink": "https://www.instagram.com/reel/DhjTpmUhBST/",
+    "posted_at": "2026-12-29T23:56:35Z",
+    "voice": "orpheus_tara",
+    "audio_id": "439225781195338",
+    "audio_title": "Astronomical Twilight",
+    "audio_artist": "Ross Lara",
+    "method": "blender",
+    "topic": "biology",
+    "hook": "A",
+    "style": "cinematic-blender",
+    "idea": 49
   }
 ]

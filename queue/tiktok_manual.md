@@ -1,5 +1,24 @@
 # Ready for TikTok (newest first)
 
+## 064-octopus-arms · Your arms can't think. An octopus's can.
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/064-octopus-arms/render_yt.mp4)
+
+Caption:
+
+```
+Two thirds of an octopus's neurons live in its arms, not its head. Each arm can taste, reach and even pass signals to the other arms without asking the brain.
+
+If your arms could think, what would yours do first? 👇
+
+#octopus #biology #ocean #science #nature
+Made in Blender (Cycles). Materials and rock models: Poly Haven (CC0). Music (YouTube): Mining by Moonlight by Kevin MacLeod (incompetech.com), CC BY 4.0.
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 046-one-in-a-million · A miracle is due this month
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/046-one-in-a-million/render_yt.mp4)
