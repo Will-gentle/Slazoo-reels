@@ -130,8 +130,8 @@ def S06(sc, a, b, pv):
 def S07(sc, a, b, pv):
     """Your eyes: through the inside of the visor as it ices over; hands out, Earth wheeling past, the station leaving."""
     sun = (-.62, .42, .52); space.sky(sc, sun, stars=.3); space.earth((21.8, -61.2), sun, spin=205); space.station((14, -92, 22), (70, 30, 40)); w = flyer_suit(sc); r = w["root"]; hub = bpy.data.objects.new("hub", None); sc.collection.objects.link(hub); r.parent = hub; r.location = (0, 0, -1.72)
-    for k in ("P21", "P15", "P16", "P23", "P25", "P24", "P33", "P13", "P14", "P01", "P26", "P27", "P28", "P29", "P30", "P32", "P35", "P36", "P37", "P38", "P39", "P40", "P41", "P42", "P31", "P34"):
-        if k in w["ob"]: w["ob"][k].visible_camera = False
+    for k, o in w["ob"].items():                                  # from in here you only see your own arms
+        if o.type == "MESH" and k not in ("P02", "P03", "P17", "P18", "bellowL", "bellowR"): o.visible_camera = o.visible_glossy = False
     space.helmet_inside(hub, [(a, .02), (a + 25, .26), (b, .66)])
     for f, rx, ry, rz in ((a - 5, 6, -10, -4), (b + 5, -26, 16, 14)): hub.rotation_euler = [math.radians(x) for x in (rx, ry, rz)]; hub.keyframe_insert("rotation_euler", frame=f)
     space.linear(hub); c = cam(sc, 17, [(a, (0, .085, .0), (0, -1, -.10)), (b, (0, .080, -.004), (.05, -1, -.16))]); c.parent = hub; c.data.clip_start = .004
@@ -228,7 +228,7 @@ def flyer_suit(sc):
 
 def name_tape(w):
     """The flash on his chest says YOU."""
-    p, n = surf(w["ob"], "P01", (0, 0, 1.262), (0, -1, 0)); nv = lib.principled("tape", (.012, .020, .055, 1), .85); wh = lib.principled("stitch", (.82, .80, .74, 1), .7); side_ = V((1, 0, 0)); up = n.cross(side_).normalized(); M = Matrix((side_, up, n)).transposed().to_4x4(); M.translation = p + n * .0035
+    p, n = surf(w["ob"], "P01", (0, 0, 1.150), (0, -1, 0)); nv = lib.principled("tape", (.012, .020, .055, 1), .85); wh = lib.principled("stitch", (.82, .80, .74, 1), .7); side_ = V((1, 0, 0)); up = n.cross(side_).normalized(); M = Matrix((side_, up, n)).transposed().to_4x4(); M.translation = p + n * .011
     o = chamber.box("tape", (0, 0, 0), (.128, .046, .003), nv, .0012); t = space.text_tag("YOU", .040, wh, .0009); t.data.space_character = 1.12
     for q, dz in ((o, 0), (t, .0020)): q.parent = w["root"]; q.matrix_parent_inverse = Matrix.Identity(4); q.matrix_basis = M @ Matrix.Translation((0, 0 if q is o else -.0005, dz))
 
