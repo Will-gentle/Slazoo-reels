@@ -31,3 +31,4 @@
 - S01 and S14 collected: all 14 plates are in. Loop S14 -> S01 matches (mean difference 0.9 of 255). First full render started.
 - S11 had a seam in the belt pattern (angle wrapping round). Fixed; rev 2 queued for the Mac, about 35 min. If the Mac is off, the first version is usable: `git checkout 47f0feb -- reels/028-space-bomb/plates/S11.mp4`.
 - 29 Dec, 00:07: S11 rev 2 in (seam gone). Critic gave the first full version 7.3; the edit fixes are in and version 2 is rendering.
+- 29 Dec, 00:22: version 2 rendered, QA PASS, sent to William. Waiting for his OK (not queued). Critic 7.3 was before the edit fixes; not scored again.
