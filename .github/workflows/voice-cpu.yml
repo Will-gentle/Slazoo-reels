@@ -33,4 +33,4 @@ jobs:
           git config user.name "slazoo-bot"; git config user.email "actions@users.noreply.github.com"
           git add "reels/$REEL" voice/last_report.json
           git commit -m "Voiceover (CPU): $REEL"
-          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; git rebase --abort 2>/dev/null; sleep $((i*7)); done
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*7)); done
