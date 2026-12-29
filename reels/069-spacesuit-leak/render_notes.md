@@ -30,3 +30,10 @@ To redo one: raise its rev in queue.json and delete its plate.
 - **S06:** looks good. The skin brightens sharply over frames 385-388, then fades; that matches the flash in the scene code, so check it lands on its sound.
 - **S15:** looks good. By the last frame the lower half is very soft, with focus on the bubbles further back; that looks intended.
 - Encoding: this workspace made these three clips with x264 veryfast, crf 9, instead of collect.py's slow, crf 12. The files are larger for their quality, not worse in any way I could see.
+
+29 Dec 2026, 22:25, Mac collecting task: nothing new to collect. Every current Mac zip is already in plates. **S04 rev 3 is still drawing on the Mac** (43 of 66 frames at 22:22, about 75 s a frame by then, METAL, no errors), so its plate isn't here yet. I looked at four of its finished frames early (178, 192, 206, 219). Nothing changed in the scene. For HQ to judge:
+- **Fixed:** the palate no longer hangs over the front teeth, and all of them are clear.
+- **New, S04 palate (large, at the top of the picture, from the first frame):** the raised part reads as a separate rounded rectangle with a pale raised outline, like a panel set into the roof of the mouth (frame 178, about x 200 to 960, y 40 to 410). The outline shows in all four frames, softer by 219. The new ridges can hardly be seen.
+- **New, S04 dark patch:** a hard-edged, dark, half-moon patch sits at the top of that panel, with what looks like a pale scalloped edge or a row of teeth in it (frame 178, about x 420 to 790, y 60 to 185). It looks like a hole, or another surface cutting through the palate. It moves up as the camera goes in: still clear on 192, only a sliver at the top edge on 206, gone by 219.
+- Possible cause, not tested: the lift added in mouth.py (eb6320c) starts abruptly at the sides and front, and may push the palate through whatever is above it.
+To redo it: fix the scene and raise S04 to rev 4. The Mac finishes the shot it's on first.
