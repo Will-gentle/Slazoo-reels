@@ -2,7 +2,6 @@ import React from 'react';
 import {interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {ReelShell2D} from '../../lib/ReelShell2D';
 import type {ReelProps} from '../../lib/reel';
-import {Readout} from '../../lib/type';
 
 /** 069 "Your spacesuit just sprang a leak. You have about 15 seconds.": Blender Cycles plates.
  * Times match T in blender/r069/shots.py. The clock is true real time: 15.0 on frame one, 0.0 on "Then, nothing".
@@ -69,12 +68,13 @@ const Plates: React.FC = () => {
 	const sh = (at: number, d: number, a: number) => (t >= at && t < at + d ? a * Math.pow(1 - (t - at) / d, 2) : 0);
 	const a = 9 * Math.exp(-t / 0.5) + sh(5.3, 0.4, 7) + sh(24.58, 0.6, 16) + sh(26.88, 0.45, 14);
 	const drain = interpolate(t, [13.8, 14.9], [1, 0.1], c);
-	const old = t >= 16.1 && t < 30.8;
+	const old = t >= 16.1 && t < 30.8, dial = t >= 27.4 && t < 29.65;
+	const lunch = f >= F(29.65) && f < F(30.8);
 	return (
-		<div style={{position: 'absolute', inset: 0, transform: `translate(${a * Math.sin(f * 2.3)}px, ${a * Math.cos(f * 3.1)}px) scale(${1 + a * 0.0022})`, filter: t >= 13.2 && t < 15 ? `saturate(${drain}) blur(${(1 - drain) * 7}px)` : old ? 'brightness(1.16) saturate(0.95) sepia(0.12) contrast(1.05)' : undefined}}>
+		<div style={{position: 'absolute', inset: 0, transform: `translate(${a * Math.sin(f * 2.3)}px, ${a * Math.cos(f * 3.1)}px) scale(${1 + a * 0.0022})`, filter: t >= 13.2 && t < 15 ? `saturate(${drain}) blur(${(1 - drain) * 7}px)` : dial ? 'brightness(0.92) saturate(0.95) sepia(0.12) contrast(1.05)' : old ? 'brightness(1.16) saturate(0.95) sepia(0.12) contrast(1.05)' : undefined}}>
 			{SHOTS.map(([id, x, y]) => (
 				<Sequence key={id} from={F(x)} durationInFrames={F(y) - F(x)}>
-					<OffthreadVideo src={staticFile(`reels/069-spacesuit-leak/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+					<OffthreadVideo src={staticFile(`reels/069-spacesuit-leak/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover', transform: lunch ? 'translateY(96px) scale(1.12)' : undefined}} />
 				</Sequence>
 			))}
 		</div>
@@ -112,7 +112,6 @@ export const Suit069: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, mu
 				<Tag text="STILL ONLY 37 °C" at={8.3} until={10.65} />
 				<Tag text="AIR BACK ON" at={28.3} until={29.6} />
 				<Tag text="HOUSTON, 1966 (RECREATED)" at={16.35} until={20.5} />
-				<Readout value="14 SEC" label="AWAKE FOR ABOUT" at={25.65} until={27.35} top={250} labelSize={34} />
 			</>
 		}
 	/>
