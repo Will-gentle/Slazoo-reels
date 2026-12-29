@@ -71,7 +71,7 @@ const Plates: React.FC = () => {
 	const drain = interpolate(t, [13.8, 14.9], [1, 0.1], c);
 	const old = t >= 16.1 && t < 30.8;
 	return (
-		<div style={{position: 'absolute', inset: 0, transform: `translate(${a * Math.sin(f * 2.3)}px, ${a * Math.cos(f * 3.1)}px) scale(${1 + a * 0.0022})`, filter: t >= 13.2 && t < 15 ? `saturate(${drain}) blur(${(1 - drain) * 7}px)` : old ? 'saturate(0.9) sepia(0.14) contrast(1.04)' : undefined}}>
+		<div style={{position: 'absolute', inset: 0, transform: `translate(${a * Math.sin(f * 2.3)}px, ${a * Math.cos(f * 3.1)}px) scale(${1 + a * 0.0022})`, filter: t >= 13.2 && t < 15 ? `saturate(${drain}) blur(${(1 - drain) * 7}px)` : old ? 'brightness(1.16) saturate(0.95) sepia(0.12) contrast(1.05)' : undefined}}>
 			{SHOTS.map(([id, x, y]) => (
 				<Sequence key={id} from={F(x)} durationInFrames={F(y) - F(x)}>
 					<OffthreadVideo src={staticFile(`reels/069-spacesuit-leak/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />

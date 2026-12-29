@@ -32,5 +32,9 @@
   "voice": "chatterbox_deep",
   "length_target_s": 42,
   "visual_style": "cinematic-blender, orbit + macro + 1966 chamber"
- }
+ },
+ "audio_id": "1135705503282477",
+ "audio_title": "Dystopia",
+ "audio_artist": "Brent Bourgeois",
+ "audio_lufs": -17.0
 }
