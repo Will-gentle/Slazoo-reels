@@ -8,12 +8,12 @@ import space
 from space import lib, nodes, val, key, newmat, vm, ramp, linear
 
 
-def ghost(name, col, power=2.6, strength=1.6, base=.02, bump=0.0, scale=60.0):
+def ghost(name, col, power=2.6, strength=1.6, base=.02, bump=0.0, scale=60.0, room=False):
     """Only the edges of a surface glow, like an X-ray of thin cloth or skin."""
     m = bpy.data.materials.new(name); nt = m.node_tree; nt.nodes.clear(); N, L, n, mm = nodes(nt); ob = n("ShaderNodeTexCoord").outputs["Object"]
     nr = n("ShaderNodeBump", Strength=bump, Distance=.004, Height=n("ShaderNodeTexNoise", Vector=ob, Scale=scale, Detail=5.0).outputs[0]).outputs[0]
     f = mm("ABSOLUTE", vm(nt, "DOT_PRODUCT", nr, n("ShaderNodeNewGeometry").outputs["Incoming"])); e = mm("ADD", base, mm("POWER", mm("SUBTRACT", 1.0, mm("MINIMUM", f, 1.0)), power))
-    em = n("ShaderNodeEmission", Color=(*col, 1), Strength=mm("MULTIPLY", mm("MULTIPLY", e, strength), val(nt, "on", 1.0))); a = n("ShaderNodeAddShader"); L.new(em.outputs[0], a.inputs[0]); L.new(n("ShaderNodeBsdfTransparent").outputs[0], a.inputs[1])
+    em = n("ShaderNodeEmission", Color=(*col, 1), Strength=mm("MULTIPLY", mm("MULTIPLY", mm("MULTIPLY", e, n("ShaderNodeAttribute", {"attribute_name": "room"}).outputs["Fac"]) if room else e, strength), val(nt, "on", 1.0))); a = n("ShaderNodeAddShader"); L.new(em.outputs[0], a.inputs[0]); L.new(n("ShaderNodeBsdfTransparent").outputs[0], a.inputs[1])
     L.new(a.outputs[0], n("ShaderNodeOutputMaterial").inputs["Surface"]); m.cycles.emission_sampling = "NONE"; return m
 
 
@@ -38,9 +38,13 @@ def body(mat):
         if v in keep: continue
         keep.add(v); st += [e.other_vert(v) for e in v.link_edges if e.other_vert(v) not in keep]
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if v not in keep], context="VERTS"); bm.to_mesh(o.data); bm.free()
-    g = o.vertex_groups.new(name="swell")
-    for v in o.data.vertices: g.add([v.index], max(.08, min(1.0, 1 - (v.co.z - 1.38) / .09)), "REPLACE")
-    s = o.modifiers.new("s", "SUBSURF"); s.render_levels = 2; s.levels = 0; return o
+    bm = bmesh.new(); bm.from_mesh(o.data); bm.normal_update(); T_ = BVHTree.FromBMesh(bm); bm.verts.ensure_lookup_table(); room = []      # skin facing skin (armpits, between the legs) has no room to swell
+    for v in bm.verts: h = T_.ray_cast(v.co + v.normal * .002, v.normal, .30); room.append(1.0 if h[0] is None else max(0.0, min(1.0, (h[3] - .05) / .25)) ** 1.5)
+    for _ in range(14): room = [.5 * room[v.index] + .5 * sum(room[e.other_vert(v).index] for e in v.link_edges) / max(1, len(v.link_edges)) for v in bm.verts]
+    bm.free(); at = o.data.attributes.new("room", "FLOAT", "POINT"); at.data.foreach_set("value", np.array([.12 + .88 * r if o.data.vertices[i].co.z < 1.42 else 1.0 for i, r in enumerate(room)], np.float32)); g = o.vertex_groups.new(name="swell"); g2 = o.vertex_groups.new(name="trunk")
+    for v in o.data.vertices: g2.add([v.index], max(0, min(1, (1.36 - v.co.z) / .06)) * max(0, min(1, (v.co.z - .55) / .1)), "REPLACE")
+    for v in o.data.vertices: g.add([v.index], max(.08, min(1.0, 1 - (v.co.z - 1.38) / .09)) * room[v.index], "REPLACE")
+    k = o.modifiers.new("soft", "SMOOTH"); k.factor = .5; k.iterations = 16; k.vertex_group = "trunk"; s = o.modifiers.new("s", "SUBSURF"); s.render_levels = 2; s.levels = 0; return o
 
 
 def bone_mat():

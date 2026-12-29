@@ -9,7 +9,7 @@ import space, mouth, xray, chamber
 from space import lib, key, val
 import env                                                            # r028 helpers (compositor)
 FPS = 30; V = Vector
-T = {"S01": (0.0, 1.85), "S02": (1.85, 3.6), "S03": (3.6, 5.9), "S04": (5.9, 8.1), "S05": (8.1, 11.05), "S06": (11.05, 13.2), "S07": (13.2, 15.0),
+T = {"S01": (0.0, 1.85), "S02": (1.85, 3.6), "S03": (3.6, 5.95), "S04": (5.95, 8.1), "S05": (8.1, 11.05), "S06": (11.05, 13.2), "S07": (13.2, 15.0),
      "S08": (16.1, 18.5), "S09": (18.5, 20.6), "S10": (20.6, 24.3), "S11": (24.3, 25.4), "S12": (25.4, 27.4), "S13": (27.4, 29.65), "S14": (29.65, 30.8), "S15": (30.8, 34.3), "S16": (34.3, 36.4)}
 CUE = dict(tear=5.42, boil=7.61, popped=24.58, out=25.75, on=28.26)
 F = lambda s: int(round(s * FPS))
@@ -17,7 +17,7 @@ def rng(k): a, b = T[k]; return F(a), F(b) + 1
 
 
 def base(sc, preview, samples=96, bloom=.55, threshold=1.6, **kw):
-    lib.setup_render(sc, samples=samples, preview=preview); cy = sc.cycles; cy.max_bounces = 24; cy.transmission_bounces = 24; cy.glossy_bounces = 6; cy.transparent_max_bounces = 32; cy.volume_step_rate = 1.0 if not preview else 3.0
+    lib.setup_render(sc, samples=samples, preview=preview); cy = sc.cycles; cy.max_bounces = 32; cy.transmission_bounces = 32; cy.glossy_bounces = 6; cy.transparent_max_bounces = 32; cy.volume_step_rate = 1.0 if not preview else 3.0
     cy.use_light_tree = True; env.post(sc, bloom=bloom, threshold=threshold, **{"gain": (1.02, 1.0, .985), "lift": (.995, 1.0, 1.008), **kw})
 
 
@@ -46,6 +46,9 @@ def cam(sc, lens, keys, dof=None, fstop=2.8, roll=()):
     return o
 
 
+LEAK, JET = (-.42, -.52, .74), (-.30, -.10, .62)                    # where the sleeve burst, and which way it blows (up and to his right)
+
+
 def surf(ob, name, origin, direction):
     """First hit on a suit part from outside: point and normal in root space (posed rest)."""
     o = ob[name]; d = V(direction).normalized(); hit, p, n, i = o.ray_cast(V(origin) + d * 1.0, -d); assert hit, name; return p, n
@@ -53,30 +56,30 @@ def surf(ob, name, origin, direction):
 
 def flyer(sc, sun_dir, sub, gain=1.0, leak=True, iss=None, spin=0.0, jet_start=-60, n=9000, disc=60.0):
     """The hero set: astronaut (root at its waist), Earth, sky, and the leak on the right forearm."""
-    space.sky(sc, sun_dir, disc=disc); space.earth(sub, sun_dir, gain, spin); root, rig, ob, mats = space.suit("float"); out = dict(root=root, rig=rig, ob=ob, mats=mats)
+    space.sky(sc, sun_dir, disc=disc); space.earth(sub, sun_dir, gain, spin); root, rig, ob, mats = space.suit("grab"); out = dict(root=root, rig=rig, ob=ob, mats=mats)
     if leak:
-        B = rig.data.bones; e, w = B["foreR"].head_local, B["foreR"].tail_local; mid = e.lerp(w, .42); p, nr = surf(ob, "P03", mid, (-.35, -.75, .28))
-        out["tear"] = space.tear(p, nr, w - e, parent=root); jd = (nr + V((-.1, -.25, .35))).normalized(); out["leak"], out["jd"] = p, jd
-        out["jet"] = space.jet(p + nr * .004, jd, n=n, start=jet_start, parent=root, spread=.19, size=(.0008, .0058)); out["plume"] = space.plume(p + nr * .002, jd, parent=root)
+        B = rig.data.bones; e, w = B["foreR"].head_local, B["foreR"].tail_local; mid = e.lerp(w, .42); p, nr = surf(ob, "P03", mid, LEAK)
+        name_tape(out); space.gear(out); out["tear"] = space.tear(p, nr, w - e, parent=root); jd = (nr + V(JET)).normalized(); out["leak"], out["jd"] = p, jd
+        out["jet"] = space.jet(p + nr * .004, jd, n=n, start=jet_start, parent=root, spread=.19, size=(.0008, .0058)); out["plume"] = space.plume(p + nr * .002, jd, parent=root, length=1.0, r1=.26, dens=7.0)
     return out
 
 
 def S01(sc, a, b, pv):
     """Already happening: the forearm has burst, the jet screams past the lens, Earth and his own hand in the visor."""
-    w = flyer(sc, (-.74, -.30, .46), (25.2, -60.9), spin=188); r = w["root"]; r.location = (0, .55, -1.32); name_tape(w)
-    for f, q in ((a - 4, (-34, 13, -12)), (b + 4, (-29, 4, -3))): r.rotation_euler = [math.radians(x) for x in q]; r.keyframe_insert("rotation_euler", frame=f)
+    w = flyer(sc, (-.74, -.30, .46), (25.2, -60.9), spin=188); r = w["root"]; r.location = (0, .12, -1.52)
+    for f, q in ((a - 4, (-4, 15, -15)), (b + 4, (2, 5, -5))): r.rotation_euler = [math.radians(x) for x in q]; r.keyframe_insert("rotation_euler", frame=f)
     space.linear(r)
-    for i, f in enumerate(range(a - 6, b + 14, 7)): pose(w["rig"], f, foreR=(3.5 * math.sin(i * 1.3), 2 * math.cos(i * 1.7), 0), handR=(9 * math.sin(i * 1.9 + .5), 0, 7 * math.cos(i * 1.5)), armL=(5 * math.sin(i * .9), 0, 6 * math.cos(i * .8)), foreL=(8 * math.sin(i * 1.1), 0, 0))
-    cam(sc, 27, [(a, (-.22, -1.30, .62), (.0, 0, .05)), (b, (-.08, -.70, .46), (.0, 0, .13))], dof=[(a, 1.62), (b, 1.0)], fstop=8.0, roll=[(a, -13), (b, -6)])
+    for i, f in enumerate(range(a - 6, b + 12, 5)): q = 1.6 * math.sin(i * 2.1), 1.3 * math.cos(i * 1.7); pose(w["rig"], f, armR=(q[0], 0, q[1]), armL=(q[0], 0, q[1]), thighL=(3 * math.sin(i * .5), 0, 0), shinL=(5 * math.sin(i * .6 + 1), 0, 0), thighR=(3 * math.cos(i * .45), 0, 0), shinR=(5 * math.cos(i * .55), 0, 0))
+    cam(sc, 27, [(a, (-.26, -1.72, .74), (.02, 0, -.10)), (b, (-.14, -1.18, .60), (.02, 0, .04))], dof=[(a, 1.60), (b, 1.08)], fstop=8.0, roll=[(a, -13), (b, -6)])
 
 
 def S02(sc, a, b, pv):
     """How alone you are: one small figure cartwheeling away from the station, winding a spiral of ice."""
     sun = (-.74, -.30, .46); space.sky(sc, sun, stars=.35); space.earth((21.2, -61.0), sun, spin=25); space.station((-30, 122, 40), (62, 18, -28))
-    root, rig, ob, mats = space.suit("float"); hub = bpy.data.objects.new("hub", None); sc.collection.objects.link(hub); root.parent = hub; root.location = (0, 0, -1.15); hub.rotation_mode = "QUATERNION"; ax = V((.25, 1, .12)).normalized(); w = 150.0; ph = 185; st = a - 130
+    root, rig, ob, mats = space.suit("grab"); hub = bpy.data.objects.new("hub", None); sc.collection.objects.link(hub); root.parent = hub; root.location = (0, 0, -1.15); hub.rotation_mode = "QUATERNION"; ax = V((.25, 1, .12)).normalized(); w = 150.0; ph = 185; st = a - 130
     from mathutils import Quaternion
     for f in range(a - 2, b + 4): hub.rotation_quaternion = Quaternion(ax, math.radians(ph + w * (f - st) / FPS)); hub.keyframe_insert("rotation_quaternion", frame=f)
-    name_tape(dict(ob=ob, root=root)); B = rig.data.bones; e, wr = B["foreR"].head_local, B["foreR"].tail_local; p, nr = surf(ob, "P03", e.lerp(wr, .42), (-.35, -.75, .28)); jd = (nr + V((-.1, -.25, .35))).normalized()
+    w0 = dict(ob=ob, root=root, rig=rig, mats=mats); name_tape(w0); space.gear(w0); B = rig.data.bones; e, wr = B["foreR"].head_local, B["foreR"].tail_local; p, nr = surf(ob, "P03", e.lerp(wr, .42), LEAK); jd = (nr + V(JET)).normalized()
     space.jet(p + V((0, 0, -1.15)), jd, n=42000, spread=.10, speed=(1.2, 2.8), life=3.6, size=(.0025, .012), start=st, spin=(tuple(ax), w, ph), seed=5)
     cam(sc, 26, [(a, (1.4, -7.2, 1.5), (.1, 0, .35)), (b, (2.0, -9.4, 2.1), (.1, 0, .55))], roll=[(a, 12), (b, 17)])
 
@@ -84,11 +87,11 @@ def S02(sc, a, b, pv):
 def S03(sc, a, b, pv):
     """X-ray: a chest holding its breath. The lungs strain, then bright cracks open on 'tear'."""
     w = bpy.data.worlds.new("k"); sc.world = w; w.node_tree.nodes["Background"].inputs[0].default_value = (.004, .007, .014, 1)
-    xray.skeleton(xray.bone_mat(), lambda n: any(k in n for k in ("skull", "rip", "spine", "clav", "scap", "humerus"))); xray.body(xray.ghost("skin", (.25, .62, 1.0), 3.2, .9, .006, .15))
+    xray.skeleton(xray.bone_mat(), lambda n: any(k in n for k in ("skull", "rip", "spine", "clav", "scap", "humerus"))); xray.body(xray.ghost("skin", (.25, .62, 1.0), 3.2, .9, .006, .15, room=True))
     lm = xray.lung_mat(); L = xray.lungs(lm); tr = lib.principled("trachea", (.80, .72, .66, 1), .4, **{"Subsurface Weight": .4, "Subsurface Scale": .005}); space.tube("trachea", [(0, -.105, 1.592), (0, -.070, 1.600), (0, -.044, 1.578), (0, -.034, 1.52), (0, -.022, 1.44), (0, -.012, 1.375)], .0088, tr, ribs=210, rib=.07)
     for s in (1, -1): space.tube("bronchus", [(0, -.012, 1.378), (s * .022, -.010, 1.350), (s * .048, -.008, 1.332)], .0066, tr, ribs=210, rib=.07)
-    n = F(CUE["tear"]) - 3
-    key(lm, "strain", [(a, 0.0), (n, 1.0)]); key(lm, "rip", [(a, 0.0), (n - 1, 0.0), (n + 6, .7), (b, 1.0)])
+    n = F(CUE["tear"]) - 11
+    key(lm, "strain", [(a, 0.0), (n, 1.0)]); key(lm, "rip", [(a, 0.0), (n - 1, 0.0), (n + 5, .42), (n + 14, .80), (b, 1.0)])
     for o in L:
         for f, k in ((a, .82), (n - 2, .955), (n + 3, .985), (b, .975)): o.scale = (k, k, k); o.keyframe_insert("scale", frame=f)
     for nm, loc, size, e, c in (("k", (-.5, -.8, 1.75), .3, 5.0, (.75, .9, 1)), ("r", (.7, .5, 1.5), .4, 9, (.35, .6, 1)), ("w", (.45, -.7, 1.0), .25, 3.0, (1, .6, .45))):
@@ -115,13 +118,13 @@ def S05(sc, a, b, pv):
 def S06(sc, a, b, pv):
     """X-ray again: vapour bubbles fill you and you swell, until your skin stops it."""
     w = bpy.data.worlds.new("k"); sc.world = w; w.node_tree.nodes["Background"].inputs[0].default_value = (.004, .007, .014, 1); f1 = F(12.05); f2 = F(12.85)
-    xray.skeleton(xray.bone_mat()); g = xray.ghost("skin", (.25, .62, 1.0), 2.8, 1.0, .010, .15); bd = xray.body(g); bpy.context.view_layer.update(); xray.vapour(bd, a - 4, f1 + 6)
+    xray.skeleton(xray.bone_mat()); g = xray.ghost("skin", (.25, .62, 1.0), 2.8, 1.0, .010, .15, room=True); bd = xray.body(g); bpy.context.view_layer.update(); xray.vapour(bd, a - 4, f1 + 6)
     d = bd.modifiers.new("d", "DISPLACE"); d.mid_level = 0.0; d.direction = "NORMAL"; d.vertex_group = "swell"; sm = bd.modifiers.new("cs", "SMOOTH"); sm.factor = .5; sm.iterations = 6
     for f, v in ((a, .004), (f1, .046), (f2, .060), (f2 + 3, .056), (b + 2, .058)): d.strength = v; d.keyframe_insert("strength", frame=f)
     key(g, "on", [(a, .9), (f2 - 3, 1.15), (f2, 2.6), (b, 1.6)])
     for nm, loc, size, e, c in (("k", (-.8, -1.2, 1.9), .4, 8, (.75, .9, 1)), ("r", (1.0, .8, 1.5), .5, 14, (.35, .6, 1))):
         o = lib.area_light(nm, loc, (0, 0, 0), size, e, c); o.rotation_euler = (V((0, 0, 1.25)) - V(loc)).to_track_quat("-Z", "Y").to_euler()
-    cam(sc, 40, [(a, (.50, -1.02, 1.46), (0, 0, 1.36)), (b, (-.12, -1.36, 1.40), (0, 0, 1.37))], roll=[(a, -4), (b, 2)])
+    cam(sc, 40, [(a, (.46, -.92, 1.50), (0, 0, 1.44)), (b, (-.10, -1.08, 1.46), (0, 0, 1.445))], roll=[(a, -4), (b, 2)])
 
 
 def S07(sc, a, b, pv):
@@ -159,16 +162,17 @@ def S10(sc, a, b, pv):
 
 def S11(sc, a, b, pv):
     """'Popped off': the red collar kicks loose and the air goes with it."""
-    f = F(CUE["popped"]); chamber.coupling(None, pop=f); fb = space.fabric("suitfab"); chamber.panel(fb); hdri(sc, .15, "machine_shop_02")
+    f = F(CUE["popped"]); chamber.coupling(None, pop=f); fb = space.fabric("suitfab", (.80, .74, .63)); chamber.panel(fb); hdri(sc, .15, "machine_shop_02")
     j = space.jet((0, -.050, 0), (.05, -1, .10), n=9000, spread=.34, speed=(.5, 2.6), life=.55, size=(.00015, .0011), start=f, seed=8); pl, pm = space.plume((0, -.048, 0), (.05, -1, .10), length=.42, r1=.15, dens=9); key(pm, "on", [(a, 0.0), (f - 1, 0.0), (f + 1, 1.3), (b, .7)])
     ar((-.30, -.35, .32), (0, -.05, 0), .10, 3.0, (1, .82, .60)); ar((.40, -.12, .10), (0, -.05, 0), .16, 2.2, (.55, .76, 1)); ar((.05, .10, .45), (0, -.06, 0), .08, 3.0, (1, .95, .9))
     cam(sc, 60, [(a, (-.36, -.36, .12), (.01, -.085, -.018)), (f - 1, (-.34, -.35, .115), (.01, -.085, -.018)), (f + 5, (-.33, -.40, .125), (.035, -.125, -.010)), (b, (-.32, -.44, .13), (.050, -.140, -.012))], dof=[(a, .44), (b, .48)], fstop=8.0, roll=[(a, -6), (f, -6), (f + 2, -3), (b, -5)])
 
 
 def S12(sc, a, b, pv):
-    """He goes over backwards, slowly, hose thrashing, as the lamps smear past the visor."""
-    m = chamber.inside(e=.30); s = space.suit("stand"); retro(s); r = s[0]; hdri(sc, .015); ar((-.9, -1.9, 2.3), (0, .1, 1.3), .4, 24, (1, .80, .55)); ar((1.0, 1.9, 2.0), (0, .4, 1.2), .4, 48, (.55, .78, 1)); fall(s, a - 6, b - 8); hoses(s, m, loose=(a, b))
-    cam(sc, 22, [(a, (-.80, -1.55, .42), (0, .15, 1.30)), ((a + b) // 2, (-.80, -1.35, .36), (0, .55, .95)), (b, (-.78, -1.0, .30), (0, .95, .50))], dof=[(a, 1.9), (b, 1.7)], fstop=4.0, roll=[(a, 6), (b, -9)])
+    """His knees go, he topples back like dropped laundry, and the lens rises over him where he lies with the lamps in his visor."""
+    m = chamber.inside(); s = space.suit("stand"); retro(s); r = s[0]; hdri(sc, .02); fall(s, a - 4, b - 14); hoses(s, m, loose=(a, b)); H = a - 4 + int(.80 * (b - 10 - a))
+    ar((-.9, -1.9, 2.3), (0, .3, 1.0), .4, 40, (1, .82, .58)); ar((1.0, 1.9, 2.2), (0, 1.0, .5), .4, 60, (.60, .80, 1)); ar((-.5, 1.2, 2.45), (0, 1.3, .3), .5, 34, (1, .86, .66))
+    cam(sc, 21, [(a, (-.72, -1.75, .55), (.02, .15, 1.22)), ((a + H) // 2, (-.70, -1.55, .80), (.04, .40, 1.02)), (H, (-.62, -1.00, 1.32), (.06, .98, .42)), (b, (-.50, -.62, 1.60), (.06, 1.18, .30))], dof=[(a, 2.0), (H, 2.1), (b, 2.1)], fstop=4.0, roll=[(a, 5), (H - 1, 2), (H + 2, -5), (H + 6, -1), (b, -3)])
 
 
 def S13(sc, a, b, pv):
@@ -203,10 +207,10 @@ def S15(sc, a, b, pv):
 def S16(sc, a, b, pv):
     """'If you ever hear a hiss': a pinprick in the sleeve, one thread of ice. Then the reel starts again."""
     w = flyer(sc, (-.74, -.30, .46), (20.4, -61.5), spin=25, leak=False); r = w["root"]; r.location = (0, 0, -1.55); r.rotation_euler = [math.radians(x) for x in (-14, 12, -6)]; bpy.context.view_layer.update()
-    B = w["rig"].data.bones; e, wr = B["foreR"].head_local, B["foreR"].tail_local; p, nr = surf(w["ob"], "P03", e.lerp(wr, .42), (-.35, -.75, .28)); jd = (nr + V((-.1, -.25, .35))).normalized(); f = F(35.45)
-    space.tear(p, nr, wr - e, parent=r, size=.013); space.jet(p + nr * .002, jd, n=5200, spread=.050, speed=(.35, 1.2), life=.6, size=(.00018, .0009), start=f - 22, ramp_up=30, parent=r, seed=3); pl, pm = space.plume(p + nr * .001, jd, length=.5, r1=.05, dens=9, parent=r); key(pm, "on", [(a, 0.0), (f - 20, 0.0), (b, 1.0)])
+    B = w["rig"].data.bones; e, wr = B["foreR"].head_local, B["foreR"].tail_local; p, nr = surf(w["ob"], "P03", e.lerp(wr, .42), LEAK); jd = (nr + V(JET)).normalized(); f = F(35.45)
+    space.tear(p, nr, wr - e, parent=r, size=.020, wide=.42); space.jet(p + nr * .002, jd, n=5200, spread=.050, speed=(.35, 1.2), life=.6, size=(.00018, .0009), start=f - 22, ramp_up=30, parent=r, seed=3); pl, pm = space.plume(p + nr * .001, jd, length=.5, r1=.045, dens=4, parent=r); key(pm, "on", [(a, 0.0), (f - 20, 0.0), (b, 1.0)])
     M3 = r.matrix_world.to_3x3(); q = r.matrix_world @ p; n_ = (M3 @ nr).normalized(); u = (M3 @ (wr - e)).normalized(); sd = n_.cross(u).normalized()
-    cam(sc, 50, [(a, q - sd * .30 - u * .16 + n_ * .20, q + n_ * .07 + u * .03), (b, q - sd * .21 - u * .06 + n_ * .10, q + n_ * .06)], dof=[(a, .37), (b, .245)], fstop=8.0, roll=[(a, 30), (b, 38)])
+    cam(sc, 50, [(a, q + sd * .30 + u * .10 + n_ * .17, q + n_ * .07), (b, q + sd * .21 + u * .04 + n_ * .085, q + n_ * .06)], dof=[(a, .36), (b, .235)], fstop=8.0, roll=[(a, 0), (b, 0)])
 
 
 # ---- small helpers for the shots above
@@ -218,7 +222,7 @@ def hdri(sc, k, name="machine_shop_02", rot=.6): return lib.world_hdri(sc, lib.A
 
 
 def flyer_suit(sc):
-    root, rig, ob, mats = space.suit("float"); B = rig.data.bones; e, w = B["foreR"].head_local, B["foreR"].tail_local; p, nr = surf(ob, "P03", e.lerp(w, .42), (-.35, -.75, .28)); jd = (nr + V((-.1, -.25, .35))).normalized()
+    root, rig, ob, mats = space.suit("grab"); B = rig.data.bones; e, w = B["foreR"].head_local, B["foreR"].tail_local; p, nr = surf(ob, "P03", e.lerp(w, .42), LEAK); jd = (nr + V(JET)).normalized()
     space.tear(p, nr, w - e, parent=root); space.jet(p + nr * .004, jd, n=9000, start=-60, parent=root); space.plume(p + nr * .002, jd, parent=root); return dict(root=root, rig=rig, ob=ob, mats=mats)
 
 
@@ -242,6 +246,13 @@ def hoses(s, m, loose=None):
     root, rig, ob, mats = s; root_z = root.location; red = lib.principled("hred", (.42, .025, .018, 1), .45); grey = lib.principled("hgrey", (.10, .10, .11, 1), .5); st = m["st"]; bpy.context.view_layer.update()
     p1, n1 = surf(ob, "P01", (.10, 0, 1.33), (.10, -1, 0)); p2, n2 = surf(ob, "P01", (-.10, 0, 1.33), (-.10, -1, 0)); o = V((0, .2, 0))
     for p, n in ((p1, n1), (p2, n2)): q = space.ring("fit", p + n * .012, n, .036, .040, mats["red"] if p is p1 else mats["blue"]); space.attach(q, "torso", rig, root); q.location = p + n * .012
+    if loose:
+        a, b = loose; sc = bpy.context.scene; cur = sc.frame_current
+        for f in range(a, b + 1):
+            sc.frame_set(f); bpy.context.view_layer.update(); M = root.matrix_world.copy(); c0 = M @ (p2 + n2 * .03); c1 = M @ (p2 + n2 * .15 + V((-.02, 0, -.02))); mid = c1.lerp(V((-1.30, 0, .80)), .5); mid.z = max(.12, mid.z - .22)
+            g = space.tube("hy", [c0, c1, mid, (-1.30, 0, .80), (-1.50, .15, .95)], .022, grey, ribs=60, rib=.08, seg=16)
+            for q, h in ((a - 1, True), (f, False), (f + 1, True)): g.hide_render = h; g.keyframe_insert("hide_render", frame=q)
+        sc.frame_set(cur)
     if not loose: space.tube("hose1", [o + p1 + n1 * .03, o + p1 + n1 * .16 + V((.02, 0, -.03)), o + V((.42, -.55, .92)), (.86, -.45, .62), (1.30, -.10, .90), (1.50, .10, 1.05)], .024, red, ribs=60, rib=.08)
     else:
         a, b = loose; prev = None
@@ -261,13 +272,19 @@ def sway(s, a, b):
 
 
 def fall(s, a, b):
-    """Topples like a felled tree about his heels, arms trailing upwards."""
-    r, rig = s[0], s[1]; r.rotation_mode = "XYZ"; n = b - a
-    for i in range(0, n + 1):
-        t = i / n; th = 84 * (t ** 2.4) if t < 1 else 84; r.rotation_euler = (math.radians(-th), 0, math.radians(3 * t)); r.location = (0, .2 + .02 * t, .10 * math.sin(math.radians(th)) * .9); r.keyframe_insert("rotation_euler", frame=a + i); r.keyframe_insert("location", frame=a + i)
-    for f, v in ((b + 2, 81.5), (b + 5, 84)): r.rotation_euler = (math.radians(-v), 0, math.radians(3)); r.keyframe_insert("rotation_euler", frame=f)
-    pose(rig, a, armL=(0, 0, 0), armR=(0, 0, 0), foreL=(0, 0, 0), foreR=(0, 0, 0), thighL=(0, 0, 0), thighR=(0, 0, 0), shinL=(0, 0, 0), shinR=(0, 0, 0)); pose(rig, a + n // 2, armL=(-14, 0, 14), armR=(-18, 0, -12), foreL=(-10, 0, 0), foreR=(-14, 0, 0), thighL=(-4, 0, 0), thighR=(3, 0, 0), shinL=(6, 0, 0), shinR=(3, 0, 0))
-    pose(rig, b, armL=(-30, 0, 26), armR=(-36, 0, -22), foreL=(-16, 0, 0), foreR=(-22, 0, 0), thighL=(-10, 0, 0), thighR=(-2, 0, 0), shinL=(16, 0, 0), shinR=(8, 0, 0)); pose(rig, b + 6, armL=(-22, 0, 30), armR=(-28, 0, -26), foreL=(-6, 0, 0), foreR=(-10, 0, 0), thighL=(-6, 0, 0), thighR=(0, 0, 0), shinL=(12, 0, 0), shinR=(6, 0, 0))
+    """Knees go first, then he topples back like dropped laundry: heels skid, pack hits the grating, everything bounces once."""
+    r, rig = s[0], s[1]; r.rotation_mode = "XYZ"; n = b - a; hit = .80
+    def sm(x, p, q): x = max(0, min(1, (x - p) / (q - p))); return x * x * (3 - 2 * x)
+    for i in range(0, n + 14):
+        t = i / n; k = sm(t, .02, .42); th = 83 * min(1, max(0, (t - .16) / (hit - .16))) ** 2.1; bounce = 0
+        if t > hit: q = (t - hit) / .26; bounce = 5.0 * math.exp(-3.2 * q) * abs(math.sin(math.pi * q)); th = 83 - bounce
+        lie = math.sin(math.radians(th)); r.rotation_euler = (math.radians(-th), 0, math.radians(7 * sm(t, .2, 1))); r.location = (0, .2 + .16 * lie, -.07 * k * (1 - lie) + .243 * lie); r.keyframe_insert("rotation_euler", frame=a + i); r.keyframe_insert("location", frame=a + i)
+        lg = LEG * lie; up = 1 - lie; lag = sm(t, .30, .75); fl = max(0, math.sin(math.pi * min(1, max(0, (t - hit) / .30)))) if t > hit else 0; land = sm(t, hit - .16, hit + .05)
+        pose(rig, a + i, thighL=(-26 * k * up + lg - 5 * lie, 0, 0), shinL=(46 * k * up + 12 * lie + 8 * fl, 0, 0), thighR=(-20 * k * up + lg, 0, 0), shinR=(38 * k * up + 3 * lie + 6 * fl, 0, 0), footL=(-14 * k * up, 0, 0), footR=(-12 * k * up, 0, 0),
+             armL=(-30 * lag * (1 - land) + 44 * land - 9 * fl, 0, 10 * lag - 38 * land), armR=(-36 * lag * (1 - land) + 42 * land - 11 * fl, 0, -8 * lag + 34 * land), foreL=(-16 * lag * (1 - land) + 6 * land, 0, 0), foreR=(-22 * lag * (1 - land) + 4 * land, 0, 0))
+
+
+LEG = 12.0
 
 
 SAMPLES = {}

@@ -8,7 +8,7 @@ import {Readout} from '../../lib/type';
  * Times match T in blender/r069/shots.py. The clock is true real time: 15.0 on frame one, 0.0 on "Then, nothing".
  * Sound follows the air: the hiss dies away over the countdown and the black second is silent. */
 const SHOTS: [string, number, number][] = [
-	['S01', 0, 1.85], ['S02', 1.85, 3.6], ['S03', 3.6, 5.9], ['S04', 5.9, 8.1], ['S05', 8.1, 11.05], ['S06', 11.05, 13.2], ['S07', 13.2, 15.0],
+	['S01', 0, 1.85], ['S02', 1.85, 3.6], ["S03", 3.6, 5.95], ["S04", 5.95, 8.1], ['S05', 8.1, 11.05], ['S06', 11.05, 13.2], ['S07', 13.2, 15.0],
 	['S08', 16.1, 18.5], ['S09', 18.5, 20.6], ['S10', 20.6, 24.3], ['S11', 24.3, 25.4], ['S12', 25.4, 27.4], ['S13', 27.4, 29.65], ['S14', 29.65, 30.8], ['S15', 30.8, 34.3], ['S16', 34.3, 60],
 ];
 const F = (s: number) => Math.round(s * 30);
@@ -25,7 +25,7 @@ const Clock: React.FC = () => {
 	const r = 118, L = 2 * Math.PI * r;
 	const op = left === 0 ? (Math.floor((t - 15) * 6) % 2 ? 0.25 : 1) * interpolate(t, [15.55, 15.75], [1, 0], c) : 1;
 	return (
-		<div style={{position: 'absolute', left: 70, top: 250, width: 270, height: 270, opacity: op, transform: `scale(${beat})`}}>
+		<div style={{position: 'absolute', left: 545, top: 232, width: 270, height: 270, opacity: op, transform: `scale(${beat})`}}>
 			<svg width="270" height="270" style={{position: 'absolute', filter: 'drop-shadow(0 4px 14px rgba(0,0,0,0.55))'}}>
 				<circle cx="135" cy="135" r={r} fill="rgba(4,8,16,0.42)" stroke="rgba(255,255,255,0.22)" strokeWidth="9" />
 				<circle cx="135" cy="135" r={r} fill="none" stroke={col} strokeWidth="9" strokeLinecap="round" strokeDasharray={`${L * k} ${L}`} transform="rotate(-90 135 135)" />
@@ -67,7 +67,7 @@ const Dither: React.FC = () => {
 const Plates: React.FC = () => {
 	const f = useCurrentFrame(), t = f / 30;
 	const sh = (at: number, d: number, a: number) => (t >= at && t < at + d ? a * Math.pow(1 - (t - at) / d, 2) : 0);
-	const a = 9 * Math.exp(-t / 0.5) + sh(5.3, 0.4, 7) + sh(24.58, 0.6, 16) + sh(27.0, 0.45, 14);
+	const a = 9 * Math.exp(-t / 0.5) + sh(5.3, 0.4, 7) + sh(24.58, 0.6, 16) + sh(26.88, 0.45, 14);
 	const drain = interpolate(t, [13.8, 14.9], [1, 0.1], c);
 	const old = t >= 16.1 && t < 30.8;
 	return (
@@ -100,7 +100,7 @@ export const Suit069: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, mu
 			fx(5.95, 'boil', 0.32, 5.1), fx(10.70, 'pop', 0.5),
 			fx(11.15, 'swell', 0.24), fx(13.2, 'ring', 0.34),
 			fx(16.1, 'room', 0.30, 8.4), fx(16.1, 'clunk', 0.45), fx(18.45, 'whoosh', 0.18), fx(20.55, 'whoosh', 0.18),
-			fx(24.56, 'hose', 0.58), fx(26.98, 'fall', 0.55),
+			fx(24.56, 'hose', 0.58), fx(26.86, 'fall', 0.55),
 			fx(27.4, 'room', 0.22, 2.25), fx(28.08, 'airon', 0.36, 1.6), fx(29.66, 'crunch', 0.42),
 			fx(30.75, 'boilslow', 0.42, 3.5), fx(34.3, 'hiss', 0.42),
 		]}
@@ -109,7 +109,8 @@ export const Suit069: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, mu
 				<Tunnel />
 				<Dither />
 				<Clock />
-				<Readout value="37 °C" label="BODY TEMPERATURE" at={8.25} until={10.9} top={560} labelSize={34} />
+				<Tag text="STILL ONLY 37 °C" at={8.3} until={10.65} />
+				<Tag text="AIR BACK ON" at={28.3} until={29.6} />
 				<Tag text="HOUSTON, 1966 (RECREATED)" at={16.35} until={20.5} />
 				<Readout value="14 SEC" label="AWAKE FOR ABOUT" at={25.65} until={27.35} top={250} labelSize={34} />
 			</>

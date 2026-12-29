@@ -32,12 +32,12 @@ def shape(X, Y):
 
 def tongue(res=.0062):
     nx, ny = int((X1 - X0) / res), int((Y1 - Y0) / res); X, Y = np.meshgrid(np.linspace(X0, X1, nx), np.linspace(Y0, Y1, ny)); base, q = shape(X, Y)
-    rg = np.random.default_rng(5); sp = .058; I, K = np.floor(X / sp).astype(int), np.floor(Y / sp).astype(int); jx, jy, jh = rg.uniform(.12, .88, (3, 512, 512)); H = 0 * X; TIP = 0 * X
+    rg = np.random.default_rng(5); sp = .058; I, K = np.floor(X / sp).astype(int), np.floor(Y / sp).astype(int); jx, jy, jh = rg.uniform(.0, 1.0, (3, 512, 512)); H = 0 * X; TIP = 0 * X
     ln = .5 + .5 * _noise(X, Y, 2.2, 8, 3)
     for di in (-1, 0, 1):
         for dk in (-1, 0, 1):
             a, b = (I + di) % 512, (K + dk) % 512; cx, cy = (I + di + jx[a, b]) * sp, (K + dk + jy[a, b]) * sp
-            dx, dy = (X - cx), (Y - cy); h = (.030 + .040 * jh[a, b]) * (.55 + .7 * ln); t = np.clip(1 - np.sqrt(dx * dx + (dy * .85) ** 2) / (sp * .62), 0, 1); t = t ** 1.15; g = h * t
+            dx, dy = (X - cx), (Y - cy); h = (.012 + .044 * jh[a, b] ** 1.6) * (.40 + .85 * ln); t = np.clip(1 - np.sqrt(dx * dx + (dy * .85) ** 2) / (sp * (.48 + .30 * jh[(a * 7 + 3) % 512, b])), 0, 1); t = t ** 1.15; g = h * t
             up = g > H; H = np.where(up, g, H); TIP = np.where(up, t, TIP)
     F = 0 * X; pts = []                                                                              # fungiform: smooth red domes
     while len(pts) < 95:
@@ -48,7 +48,7 @@ def tongue(res=.0062):
         F[j0:j1, i0:i1] = np.maximum(F[j0:j1, i0:i1], np.sqrt(np.clip(1 - d ** 2.6, 0, 1)) * r * .95)
         H[j0:j1, i0:i1] *= np.clip((d - .95) / .5, 0, 1)
     Z = base + np.maximum(H, F); fun = np.clip(F / .03, 0, 1)
-    wet = _blur(base + H * .6, 6) + .024 + .055 * np.clip(_noise(X, Y, 2.6, 21, 3) + .35, 0, 1) + .075 * np.exp(-(X / .24) ** 2) * np.clip((Y + 1.9) / 1.0, 0, 1)
+    wet = _blur(base + H * .6, 6) + .030 + .070 * np.clip(_noise(X, Y, 2.6, 21, 3) + .35, 0, 1) + .075 * np.exp(-(X / .24) ** 2) * np.clip((Y + 1.9) / 1.0, 0, 1)
     wet = np.where(q > 1.02, base - .2, wet)
     def mesh(nm, z):
         co = np.stack([X, Y, z], -1).reshape(-1, 3).astype(np.float32); i = np.arange(nx * ny).reshape(ny, nx); f = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4)
@@ -59,14 +59,19 @@ def tongue(res=.0062):
     m, nt, p = newmat("tongue"); N, L, n, mm = nodes(nt); A = lambda k: n("ShaderNodeAttribute", {"attribute_name": k}).outputs["Fac"]; ob = n("ShaderNodeTexCoord").outputs["Object"]
     mix = lambda f, a, b: n("ShaderNodeMix", {"data_type": "RGBA"}, _0=f, _6=a, _7=b).outputs[2]; nz = n("ShaderNodeTexNoise", Vector=ob, Scale=2.4, Detail=5.0).outputs[0]
     c = mix(mm("POWER", A("tip"), 1.4), (.24, .050, .055, 1), (.66, .36, .34, 1)); c = mix(mm("MULTIPLY", nz, .5), c, (.46, .16, .165, 1)); c = mix(A("fun"), c, (.56, .12, .12, 1)); L.new(c, p.inputs["Base Color"])
-    p.inputs["Subsurface Weight"].default_value = .55; p.inputs["Subsurface Radius"].default_value = (1.0, .28, .18); p.inputs["Subsurface Scale"].default_value = .16; p.inputs["Roughness"].default_value = .38; p.inputs["Coat Weight"].default_value = .9; p.inputs["Coat Roughness"].default_value = .06; p.inputs["Coat IOR"].default_value = 1.35
+    p.inputs["Subsurface Weight"].default_value = .55; p.inputs["Subsurface Radius"].default_value = (1.0, .28, .18); p.inputs["Subsurface Scale"].default_value = .16; p.inputs["Roughness"].default_value = .30; p.inputs["Coat Weight"].default_value = 1.0; p.inputs["Coat Roughness"].default_value = .06; p.inputs["Coat IOR"].default_value = 1.35
     L.new(n("ShaderNodeBump", Strength=.25, Distance=.01, Height=n("ShaderNodeTexNoise", Vector=ob, Scale=60.0, Detail=4.0).outputs[0]).outputs[0], p.inputs["Normal"]); t.data.materials.append(m)
     w, nt, p = newmat("saliva"); N, L, n, mm = nodes(nt); p.inputs["Transmission Weight"].default_value = 1; p.inputs["IOR"].default_value = 1.33; p.inputs["Roughness"].default_value = .015; p.inputs["Base Color"].default_value = (1, .985, .98, 1)
     T = val(nt, "t", 0.0); amp = val(nt, "boil", 0.0); ob = n("ShaderNodeTexCoord").outputs["Object"]
     rp = n("ShaderNodeTexNoise", {"noise_dimensions": "4D"}, Vector=ob, W=T, Scale=7.0, Detail=3.0).outputs[0]
-    L.new(n("ShaderNodeBump", Strength=mm("ADD", .10, mm("MULTIPLY", amp, .75)), Distance=.05, Height=rp).outputs[0], p.inputs["Normal"]); s.data.materials.append(w); key(w, "t", [(0, 0.0), (1500, 150.0)]); linear(nt)
+    L.new(n("ShaderNodeBump", Strength=mm("ADD", .10, mm("MULTIPLY", amp, .75)), Distance=.05, Height=rp).outputs[0], p.inputs["Normal"]); no_black(w); s.data.materials.append(w); key(w, "t", [(0, 0.0), (1500, 150.0)]); linear(nt)
     s.visible_shadow = False
     return t, s, w, (X[0], Y[:, 0], wet, q)
+
+
+def no_black(m, col=(.40, .15, .14)):
+    """Light trapped in many bubbles at once would die as black specks: past a few bounces it takes the tongue's own colour."""
+    nt = m.node_tree; N, L, n, mm = nodes(nt); out = N["Material Output"]; old = out.inputs["Surface"].links[0].from_socket; mx = n("ShaderNodeMixShader", _0=mm("GREATER_THAN", n("ShaderNodeLightPath").outputs["Ray Depth"], 25.5)); L.new(old, mx.inputs[1]); L.new(n("ShaderNodeEmission", Color=(*col, 1), Strength=.40).outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs["Surface"]); m.cycles.emission_sampling = "NONE"
 
 
 def film_mat():
@@ -96,7 +101,7 @@ def bubbles(field, f0, f1, n=1500, rmax=.16, focus=None, seed=2, start=.0, fps=3
     o = bpy.data.objects.new("bubbles", me); bpy.context.scene.collection.objects.link(o)
     bm = bmesh.new()                                                                                # a real liquid shell: outer skin and inner air wall
     bmesh.ops.create_uvsphere(bm, u_segments=64, v_segments=40, radius=1); k = len(bm.faces); bmesh.ops.create_uvsphere(bm, u_segments=64, v_segments=40, radius=.925); bm.faces.ensure_lookup_table(); bmesh.ops.reverse_faces(bm, faces=bm.faces[k:])
-    gl, nt_, p_ = newmat("spit"); p_.inputs["Transmission Weight"].default_value = 1; p_.inputs["IOR"].default_value = 1.33; p_.inputs["Roughness"].default_value = 0.0; p_.inputs["Base Color"].default_value = (1, 1, 1, 1); p_.inputs["Thin Film Thickness"].default_value = 380; p_.inputs["Thin Film IOR"].default_value = 1.33
+    gl, nt_, p_ = newmat("spit"); p_.inputs["Transmission Weight"].default_value = 1; p_.inputs["IOR"].default_value = 1.33; p_.inputs["Roughness"].default_value = 0.0; p_.inputs["Base Color"].default_value = (1, 1, 1, 1); p_.inputs["Thin Film Thickness"].default_value = 380; p_.inputs["Thin Film IOR"].default_value = 1.33; no_black(gl)
     f = lib.obj_from_bm("bub1", bm, gl); f.location = (0, 0, 9000); f.hide_render = True; f.visible_shadow = False
     g = bpy.data.node_groups.new("bub", "GeometryNodeTree"); g.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry"); g.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry"); N, L = g.nodes, g.links; I, O = N.new("NodeGroupInput"), N.new("NodeGroupOutput")
     def attr(nm): a = N.new("GeometryNodeInputNamedAttribute"); a.data_type = "FLOAT"; a.inputs[0].default_value = nm; return a.outputs[0]
@@ -181,7 +186,7 @@ def beyond_lamps(scale=26.0):
 def hero_bubble(field, at, a, pop, r):
     """One big bubble that swells for the whole shot, trembles and bursts at `pop`."""
     xs, ys, wet, q = field; z = wet[np.searchsorted(ys, at[1]), np.searchsorted(xs, at[0])]; bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=160, v_segments=96, radius=1); k = len(bm.faces); bmesh.ops.create_uvsphere(bm, u_segments=160, v_segments=96, radius=.972); bm.faces.ensure_lookup_table(); bmesh.ops.reverse_faces(bm, faces=bm.faces[k:])
-    g, nt, p = newmat("herospit"); p.inputs["Transmission Weight"].default_value = 1; p.inputs["IOR"].default_value = 1.33; p.inputs["Roughness"].default_value = 0; p.inputs["Base Color"].default_value = (1, 1, 1, 1); p.inputs["Thin Film Thickness"].default_value = 420; p.inputs["Thin Film IOR"].default_value = 1.4
+    g, nt, p = newmat("herospit"); p.inputs["Transmission Weight"].default_value = 1; p.inputs["IOR"].default_value = 1.33; p.inputs["Roughness"].default_value = 0; p.inputs["Base Color"].default_value = (1, 1, 1, 1); p.inputs["Thin Film Thickness"].default_value = 420; p.inputs["Thin Film IOR"].default_value = 1.4; no_black(g)
     o = lib.obj_from_bm("hero", bm, g); o.visible_shadow = False; n = pop - a
     for i in range(-2, n + 1):
         u = max(0, i + 14) / (n + 14); s = r * u ** .55; w = .018 * math.sin(i * .9) + .012 * math.sin(i * 1.7); o.scale = (s * (1 + w), s * (1 + w * .4), s * (1 - w)); o.location = (at[0], at[1], z + s * .50); o.keyframe_insert("scale", frame=a + i); o.keyframe_insert("location", frame=a + i)

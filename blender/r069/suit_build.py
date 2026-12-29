@@ -13,6 +13,8 @@ for s, x in (("L", 1), ("R", -1)):
                 hip=Vector((x * .13, -.02, .95)), kne=Vector((x * .165, -.03, .50)), ank=Vector((x * .205, -.01, .225)))
 # joint rotations in degrees: axis is world X/Y/Z, applied Z*Y*X; arm: sho, elb, wri; leg: hip, kne, ank
 POSES = {
+    "grab": dict(L=dict(sho=(-29.5, 3.7, -36.7), elb=(-7.9, 0, -4.1), wri=(-14, 0, -16), hip=(-40, -12, 0), kne=(66, 0, 0), ank=(20, 0, 0)),       # left hand clamps the right forearm
+                 R=dict(sho=(-24.5, 0, -6.0), elb=(-36.7, 0, 40.2), wri=(6, 0, 6), hip=(-10, 13, 0), kne=(38, 0, 0), ank=(26, 0, 0))),
     "float": dict(L=dict(sho=(18, -62, 10), elb=(-10, 0, -28), wri=(-10, 0, 0), hip=(-30, -14, 0), kne=(48, 0, 0), ank=(22, 0, 0)),
                   R=dict(sho=(-52, 6, -14), elb=(-42, 0, 36), wri=(8, 0, 10), hip=(-6, 14, 0), kne=(30, 0, 0), ank=(28, 0, 0))),
     "stand": dict(L=dict(sho=(26, -10, 0), elb=(12, 0, 0), wri=(6, 0, 0), hip=(0, -3, 0), kne=(3, 0, 0), ank=(0, 0, 0)),
@@ -63,12 +65,16 @@ def geod(o, src):
             if d + w < D[j]: D[j] = d + w; heapq.heappush(h, (D[j], j))
     return D
 
+def n_(o): return o.name
+
 def bverts(o):
     bm = bmesh.new(); bm.from_mesh(o.data); r = [v.index for v in bm.verts if v.is_boundary]; bm.free(); return r
 
+for o in [x for x in parts if x.name in ("P11", "P12")]:                # a proper lugged sole under each boot
+    weld(o); q = o.copy(); q.data = o.data.copy(); q.name = "S" + o.name[1:]; sc.collection.objects.link(q); bm = bmesh.new(); bm.from_mesh(q.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > .034], context="VERTS"); bm.to_mesh(q.data); bm.free(); parts.append(q)
 W = {}                                                               # part -> {bone: weights}
 for o in parts:
-    if len(o.data.vertices) > 100: weld(o)
+    if len(o.data.vertices) > 100 and n_(o) not in ('S11', 'S12'): weld(o)
     n = o.name; P = np.array([v.co[:] for v in o.data.vertices]); s = side(o); one = np.ones(len(P)); w = {}
     if n == "P01":
         bv = bverts(o); rest = one.copy()
@@ -83,7 +89,7 @@ for o in parts:
     elif n in ("P09", "P10"): w["thigh" + s] = one
     elif n in ("P04", "P05"): g = sst(P[:, 2], .42, .58); w["thigh" + s] = g; w["shin" + s] = 1 - g
     elif n in ("P07", "P08"): w["shin" + s] = one
-    elif n in ("P11", "P12"): g = sst(P[:, 2], .13, .22); w["shin" + s] = g; w["foot" + s] = 1 - g
+    elif n in ("P11", "P12", "S11", "S12"): g = sst(P[:, 2], .13, .22); w["shin" + s] = g; w["foot" + s] = 1 - g
     elif len(P) in (171, 97) or (abs(P[:, 0]).min() > .2 and P[:, 2].min() > 1.48 and P[:, 2].max() < 1.62): w["drop"] = one   # agency patches: not used
     else: w["torso"] = one
     W[n] = w
@@ -112,6 +118,8 @@ for o in parts:
     keep.append(o)
 
 for o in keep:
+    if o.name[0] == 'S':
+        only(o); m = o.modifiers.new('s', 'SOLIDIFY'); m.thickness = .017; m.offset = 1.0; bpy.ops.object.modifier_apply(modifier='s'); m = o.modifiers.new('b', 'BEVEL'); m.width = .004; m.segments = 2; bpy.ops.object.modifier_apply(modifier='b'); o.data.shade_smooth(); continue
     if o.name not in FAB:
         if len(o.data.vertices) > 60 and o.name != "P24":
             only(o); m = o.modifiers.new("s", "SUBSURF"); m.levels = 2

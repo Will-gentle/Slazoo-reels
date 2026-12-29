@@ -185,6 +185,9 @@ def suit(pose="float", visor=True):
         if o.type != "MESH": continue
         o.data.materials.clear(); o.data.materials.append(fab if k not in HARD else mats[HARD[k]])
         if len(o.data.vertices) > 3000 and k not in HARD: s = o.modifiers.new("sm", "SUBSURF"); s.levels = 0; s.render_levels = 1
+    boot = lib.principled("boot", (.50, .50, .49, 1), .62); sole = lib.principled("sole", (.060, .062, .068, 1), .75)
+    for k, m_ in (("P11", boot), ("P12", boot), ("S11", sole), ("S12", sole)):
+        if k in ob and "S11" in ob: ob[k].data.materials[0] = m_
     if "P21" in ob and visor: ob["P21"].data.materials[0] = visor_mat(); ob["P21"].modifiers.new("s", "SUBSURF").render_levels = 2
     B = rig.data.bones; jt = lambda b, end=False: (B[b].tail_local if end else B[b].head_local).copy()
     def stick(o, bone):                                                # rigid parts ride on a bone
@@ -196,6 +199,20 @@ def suit(pose="float", visor=True):
         t = tube("bellow" + s, [e - d1 * .10, e - d1 * .03, e + d2 * .03, e + d2 * .11], .072, bel, ribs=46, rib=.07); stick(t, "arm" + s); ob["bellow" + s] = t
         r_ = tube("wristring" + s, [w - d2 * .012, w + d2 * .012], .001, mats["blue"]); bpy.data.objects.remove(r_)
     return root, rig, ob, mats
+
+
+def gear(w):
+    """What a working suit carries: waist bearing, chest hose, straps, a tether with its hook, pocket flaps."""
+    ob, rig, root, mats = w["ob"], w["rig"], w["root"], w["mats"]; strap = lib.principled("strap", (.55, .53, .48, 1), .85); alu = mats["alu"]; hs = lib.principled("lifehose", (.30, .31, .33, 1), .5); L_ = []
+    def hit(x, z, d=(0, -1, 0), part="P01"):
+        o = ob[part]; dv = Vector(d).normalized(); ok, p, n, i = o.ray_cast(Vector((x, 0, z)) + dv * 1.0, -dv); return (p, n) if ok else (Vector((x, -.26, z)), Vector((0, -1, 0)))
+    pts = [hit(.30 * math.sin(t) * 0, 1.0)[0] for t in (0,)]
+    ringp = []
+    for k in range(49): a = 2 * math.pi * k / 48; d = Vector((math.sin(a), -math.cos(a), 0)); ok, p, n, i = ob["P01"].ray_cast(Vector((0, .0, 1.030)) + d * 1.0, -d); ringp.append(p + d * .001 if ok else Vector((0, 0, 1.03)) + d * .25)
+    L_.append(tube("waist", ringp, .0095, alu, seg=16)); L_.append(tube("waist2", [q + Vector((0, 0, -.019)) for q in ringp], .006, mats["blue"], seg=12))
+    side = [hit(0, z, (1, -.35, 0)) for z in (1.10, 1.18, 1.27)]; f = hit(.085, 1.335); L_.append(tube("life", [Vector((.20, .16, 1.16)), side[0][0] + side[0][1] * .03, side[1][0] + side[1][1] * .055, hit(.16, 1.27)[0] + Vector((0, -.055, 0)), f[0] + Vector((.02, -.045, 0)), f[0] + Vector((0, .005, 0))], .015, hs, ribs=85, rib=.09))
+    c = hit(-.19, 1.04, (-1, -.7, 0)); L_.append(tube("tether", [c[0], c[0] + c[1] * .05 + Vector((0, 0, -.05)), c[0] + c[1] * .10 + Vector((-.02, -.02, -.16)), c[0] + c[1] * .16 + Vector((.03, -.02, -.24)), c[0] + c[1] * .17 + Vector((.09, 0, -.21))], .0045, strap, seg=10)); e = c[0] + c[1] * .17 + Vector((.09, 0, -.21)); L_.append(tube("hook", [e, e + Vector((.02, 0, .02)), e + Vector((.045, 0, .0)), e + Vector((.045, 0, -.045)), e + Vector((.015, 0, -.055)), e + Vector((0, 0, -.03))], .0042, alu, seg=10))
+    for o in L_: attach(o, "torso", rig, root)
 
 
 def attach(o, bone, rig, root):
@@ -257,7 +274,7 @@ def jet(origin, direction, n=9000, spread=.16, speed=(1.6, 5.5), life=1.6, size=
     ip = N.new("GeometryNodeInstanceOnPoints"); L.new(sp_.outputs[0], ip.inputs["Points"]); oi = N.new("GeometryNodeObjectInfo"); oi.inputs["Object"].default_value = f; oi.inputs["As Instance"].default_value = True; L.new(oi.outputs["Geometry"], ip.inputs["Instance"])
     ro = N.new("ShaderNodeVectorMath"); L.new(attr("rot", "FLOAT_VECTOR"), ro.inputs[0]); L.new(vs(attr("spin", "FLOAT_VECTOR"), t), ro.inputs[1])
     e2r = N.new("FunctionNodeEulerToRotation"); L.new(ro.outputs[0], e2r.inputs[0]); L.new(e2r.outputs[0], ip.inputs["Rotation"])
-    grow = mt_("MINIMUM", mt_("MULTIPLY", age, 22.0), 1.0); fade = mt_("MINIMUM", mt_("MULTIPLY", mt_("SUBTRACT", lf, age), 6.0), 1.0)
+    grow = mt_("MINIMUM", mt_("ADD", mt_("MULTIPLY", age, 70.0), .35), 1.0); fade = mt_("MINIMUM", mt_("MULTIPLY", mt_("SUBTRACT", lf, age), 6.0), 1.0)
     L.new(mt_("MULTIPLY", mt_("MULTIPLY", attr("sz"), alive), mt_("MULTIPLY", grow, fade)), ip.inputs["Scale"]); L.new(ip.outputs[0], O.inputs[0])
     o.modifiers.new("jet", "NODES").node_group = g; return o
 
@@ -278,7 +295,7 @@ def plume(origin, direction, length=1.1, r1=.33, dens=2.2, parent=None, name="pl
     key(mt, "t", [(-60, 0.0), (1500, 1560 / 30 * 3.2)]); linear(nt); o.data.materials.clear(); o.data.materials.append(mt); return o, mt
 
 
-def tear(origin, normal, along, parent=None, size=.055):
+def tear(origin, normal, along, parent=None, size=.055, wide=1.0):
     """A ragged slit: torn outer cloth curling out, silver insulation layers and a black hole."""
     nrm, al = Vector(normal).normalized(), Vector(along).normalized(); sd = nrm.cross(al).normalized(); r = random.Random(4); obs = []
     M = Matrix((al, sd, nrm)).transposed().to_4x4(); M.translation = Vector(origin)
@@ -293,8 +310,8 @@ def tear(origin, normal, along, parent=None, size=.055):
             for j in range(2): F.append((i * 3 + j, (i + 1) * 3 + j, (i + 1) * 3 + j + 1, i * 3 + j + 1))
         me = bpy.data.meshes.new(nm); me.from_pydata([v[:] for v in V], [], F); me.materials.append(mat); me.shade_smooth(); o = bpy.data.objects.new(nm, me); bpy.context.scene.collection.objects.link(o); o.matrix_world = M
         so = o.modifiers.new("so", "SOLIDIFY"); so.thickness = .0011 * min(1.0, size / .04); ss = o.modifiers.new("s", "SUBSURF"); ss.render_levels = 2; tx = bpy.data.textures.new(nm, "CLOUDS"); tx.noise_scale = .012; dm = o.modifiers.new("d", "DISPLACE"); dm.texture = tx; dm.strength = .006 * min(1.0, size / .055); obs.append(o)
-    frill(0, size, size * .34, .010, cloth, "torn1"); frill(1, size * .86, size * .24, .012, foil, "torn2"); frill(2, size * .74, size * .17, .006, cloth, "torn3")
-    bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=40, radius=1); h = lib.obj_from_bm("hole", bm, hole); h.matrix_world = M @ Matrix.Diagonal((size * .95, size * .34, 1, 1)); h.location = h.location + nrm * .0015; obs.append(h)
+    frill(0, size, size * .34 * wide, .010, cloth, "torn1"); frill(1, size * .86, size * .24 * wide, .012 if wide == 1 else .004, foil, "torn2"); frill(2, size * .74, size * .17 * wide, .006, cloth, "torn3")
+    bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=40, radius=1); h = lib.obj_from_bm("hole", bm, hole); h.matrix_world = M @ Matrix.Diagonal((size * .95, size * .34 * wide, 1, 1)); h.location = h.location + nrm * .0015; obs.append(h)
     if parent:
         for o in obs: mw = o.matrix_world.copy(); o.parent = parent; o.matrix_parent_inverse = Matrix.Identity(4); o.matrix_basis = mw
     return obs
@@ -304,7 +321,7 @@ def helmet_inside(parent, frost):
     """What the wearer sees: the visor's rim and soft liner, drink tube, and ice growing over the glass from the edge."""
     rub = lib.principled("rim", (.02, .02, .022, 1), .5); pad = lib.principled("liner", (.42, .42, .40, 1), .8); alu = metal("rimalu", (.6, .6, .62), .3); obs = []
     def loop(rx, rz, y, rad, mat, z0=-.02, bulge=.0): return tube("loop", [(rx * math.copysign(abs(math.cos(t)) ** .85, math.cos(t)), y + bulge * math.cos(t) ** 2, z0 + rz * math.sin(t)) for t in [2 * math.pi * i / 64 for i in range(65)]], rad, mat, seg=20)
-    obs += [loop(.128, .150, -.100, .012, rub, bulge=.030), loop(.142, .165, -.088, .010, alu, bulge=.034), loop(.158, .182, -.060, .026, pad, bulge=.045)]; obs.append(tube("straw", [(.075, -.02, -.20), (.062, -.055, -.150), (.046, -.075, -.112)], .0050, lib.principled("straw", (.75, .77, .8, 1), .3)))
+    obs += [loop(.128, .150, -.100, .012, rub, bulge=.030), loop(.142, .165, -.088, .010, alu, bulge=.034), loop(.158, .182, -.060, .026, pad, bulge=.045)]
     V, F_ = [], []; nu, nv = 120, 80
     for j in range(nv + 1):
         for i in range(nu + 1): a, b = math.radians(-68 + 136 * i / nu), math.radians(-66 + 132 * j / nv); V.append((.150 * math.sin(a) * math.cos(b), -.118 - .030 * math.cos(a) * math.cos(b), .176 * math.sin(b) - .02))

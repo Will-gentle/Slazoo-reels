@@ -89,7 +89,7 @@ def port(p, d, r, st, glow=(.8, .9, 1), e=2.0, seg=16):
     """Thick porthole: flange, bolts, rubber, glass; something bright on the other side if e > 0."""
     d = Vector(d).normalized(); p = Vector(p); ring("flange", p, d, r * 1.55, .07, st, lip=.36); q = d.to_track_quat("Z", "Y").to_matrix()
     bolts("portb", [p + d * .042 + q @ Vector((math.cos(a) * r * 1.29, math.sin(a) * r * 1.29, 0)) for a in [2 * math.pi * k / seg for k in range(seg)]], [d] * seg, r * .075, st); ring("gasket", p + d * .02, d, r * 1.05, .03, lib.principled("gasket", (.012, .012, .012, 1), .6), lip=.08)
-    g = bpy.data.materials.new("portglass"); nt = g.node_tree; nt.nodes.clear(); N, L, n, mm = nodes(nt); sm = n("ShaderNodeTexNoise", Vector=n("ShaderNodeTexCoord").outputs["Object"], Scale=9.0, Detail=6.0).outputs[0]; mx = n("ShaderNodeMixShader", _0=mm("ADD", .05, mm("MULTIPLY", n("ShaderNodeFresnel", IOR=1.5).outputs[0], .8))); L.new(n("ShaderNodeBsdfTransparent", Color=(.80, .92, .86, 1)).outputs[0], mx.inputs[1]); L.new(n("ShaderNodeBsdfGlossy", Roughness=mm("MULTIPLY", sm, .06)).outputs[0], mx.inputs[2]); L.new(mx.outputs[0], n("ShaderNodeOutputMaterial").inputs["Surface"])
+    g = bpy.data.materials.new("portglass"); nt = g.node_tree; nt.nodes.clear(); N, L, n, mm = nodes(nt); sm = n("ShaderNodeTexNoise", Vector=n("ShaderNodeTexCoord").outputs["Object"], Scale=9.0, Detail=6.0).outputs[0]; mx = n("ShaderNodeMixShader", _0=mm("ADD", .05, mm("MULTIPLY", n("ShaderNodeFresnel", IOR=1.5).outputs[0], .8))); L.new(n("ShaderNodeBsdfTransparent", Color=(.90, .95, .93, 1)).outputs[0], mx.inputs[1]); L.new(n("ShaderNodeBsdfGlossy", Roughness=mm("MULTIPLY", sm, .06)).outputs[0], mx.inputs[2]); L.new(mx.outputs[0], n("ShaderNodeOutputMaterial").inputs["Surface"])
     bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=64, radius1=r, radius2=r, depth=.03); o = lib.obj_from_bm("glass", bm, g); o.location = p; o.rotation_euler = d.to_track_quat("Z", "Y").to_euler(); o.visible_shadow = False
     if e:
         m = bpy.data.materials.new("beyondport"); nt = m.node_tree; nt.nodes.clear(); N, L, n, mm = nodes(nt); z = n("ShaderNodeSeparateXYZ", _0=n("ShaderNodeTexCoord").outputs["Object"]).outputs; nz = n("ShaderNodeTexNoise", Vector=n("ShaderNodeTexCoord").outputs["Object"], Scale=9.0, Detail=2.0).outputs[0]
@@ -131,12 +131,12 @@ def gauge(at=(0, 0, 0), r=.115, keys=None):
 
 def coupling(mats, at=(0, 0, 0), pop=None, fps=30):
     """The oxygen hose fitting. Half stays on the suit, half flies off at frame `pop`. Axis is -Y (towards the lens)."""
-    at = Vector(at); alu = metal("cualu", (.78, .79, .80), .22); redm = metal("cured", (.62, .035, .03), .28); blk = lib.principled("oring", (.012, .012, .012, 1), .45); hose = lib.principled("hoser", (.055, .055, .06, 1), .5)
+    at = Vector(at); alu = metal("cualu", (.78, .79, .80), .22); redm = metal("cured", (.62, .035, .03), .28); blk = lib.principled("oring", (.012, .012, .012, 1), .45); hose = lib.principled("hoser", (.42, .025, .018, 1), .42)
     base = [lathe("cbase", [(.052, .012), (.052, -.006), (.046, -.009), (.046, -.012), (.034, -.012), (.034, -.034), (.0315, -.036), (.0315, -.040), (.034, -.042), (.034, -.052), (.026, -.054), (.026, .01)], alu, 128, at=at), lathe("corr", [(.0315, -.036), (.0338, -.037), (.0338, -.039), (.0315, -.040)], blk, 96, at=at)]; bolts("cb", [at + Vector((math.cos(a) * .0405, -.012, math.sin(a) * .0405)) for a in [2 * math.pi * k / 8 for k in range(8)]], [(0, -1, 0)] * 8, .0036, alu)
     e = bpy.data.objects.new("plug", None); bpy.context.scene.collection.objects.link(e); e.location = at
     P = [lathe("ccollar", [(.0345, -.030), (.043, -.030), (.045, -.033), (.045, -.036)] + [(.045 + (.0014 if i % 2 else 0), -.038 - i * .0022) for i in range(13)] + [(.045, -.070), (.041, -.073), (.030, -.074), (.030, -.110), (.027, -.112), (.027, -.045), (.0345, -.045)], redm, 128)]
     for k in range(3): a = 2 * math.pi * k / 3 + .5; b = box("lug", (math.cos(a) * .046, -.050, math.sin(a) * .046), (.012, .022, .010), alu, .002); b.rotation_euler = (0, -a, 0); P.append(b)
-    P.append(tube("chose", [(0, -.075, 0), (0, -.16, -.004), (.015, -.27, -.05), (.05, -.38, -.16), (.09, -.46, -.34)], .0265, hose, ribs=95, rib=.09, seg=40)); P.append(ring("jub", (0, -.094, 0), (0, 1, 0), .0315, .012, alu))
+    P.append(tube("chose", [(0, -.075, 0), (0, -.16, -.004), (.015, -.27, -.05), (.05, -.38, -.16), (.09, -.46, -.34)], .0265, hose, ribs=120, rib=.10, seg=48)); P.append(ring("jub", (0, -.094, 0), (0, 1, 0), .0315, .012, alu))
     for o in P: o.parent = e
     if pop is not None:
         for f, p, r in ((pop - 40, (0, 0, 0), (0, 0, 0)), (pop - 1, (0, -.0008, 0), (0, .02, 0)), (pop, (0, -.004, .0005), (.03, .10, .01)), (pop + 2, (.004, -.030, .004), (.10, .30, .06)), (pop + 5, (.014, -.070, .014), (.26, .60, .18)), (pop + 10, (.032, -.110, .020), (.48, .85, .36)), (pop + 24, (.060, -.150, -.004), (.66, 1.1, .55)), (pop + 60, (.10, -.19, -.05), (.8, 1.3, .8))):
@@ -156,14 +156,14 @@ def lunch(at=(0, 0, 0)):
     def slab(z, h, mat, grow=0.0, wav=0.0, seed=1):                                            # a triangle of bread with a bite out of the corner
         r = random.Random(seed); tri = [Vector((-.062 - grow, -.045 - grow, 0)), Vector((.066 + grow, -.045 - grow, 0)), Vector((-.062 - grow, .075 + grow, 0))]; P_ = []
         for i in range(3):
-            for k in range(26): P_.append(tri[i].lerp(tri[(i + 1) % 3], k / 26))
+            for k in range(110): P_.append(tri[i].lerp(tri[(i + 1) % 3], k / 110))
         out = []
         for q in P_:
-            for cc, rr in ((Vector((.066, -.045, 0)), .026), (Vector((.044, -.020, 0)), .017)):
+            for cc, rr in ((Vector((.070, -.050, 0)), .036), (Vector((.030, -.050, 0)), .0165), (Vector((.049, -.013, 0)), .0165)):
                 if (q - cc).length < rr: q = cc + (q - cc).normalized() * rr if (q - cc).length > 1e-4 else cc + Vector((-rr, 0, 0))
             out.append(q)
         bm = bmesh.new(); vs = [bm.verts.new((q.x + r.uniform(-1, 1) * wav, q.y + r.uniform(-1, 1) * wav, 0)) for q in out]; f = bm.faces.new(vs); e = bmesh.ops.extrude_face_region(bm, geom=[f]); [setattr(v.co, "z", h + r.uniform(-1, 1) * wav) for v in e["geom"] if isinstance(v, bmesh.types.BMVert)]
-        o = lib.obj_from_bm("slab", bm, mat, smooth=True); o.location = at + Vector((.095, -.01, z * 1.12)); o.rotation_euler = (0, 0, -.86); o.scale = (1.22, 1.22, 1.12); b = o.modifiers.new("b", "BEVEL"); b.width = .0035; b.segments = 3; b.limit_method = "ANGLE"; return o
+        o = lib.obj_from_bm("slab", bm, mat, smooth=True); o.location = at + Vector((.095, -.01, z * 1.12)); o.rotation_euler = (0, 0, -.86); o.scale = (1.22, 1.22, 1.12); b = o.modifiers.new("b", "BEVEL"); b.width = .0028; b.segments = 3; b.limit_method = "ANGLE"; o.data.set_sharp_from_angle(angle=math.radians(50)); return o
     slab(.004, .014, crust); ham = lib.principled("ham", (.72, .27, .24, 1), .35, **{"Subsurface Weight": .5, "Subsurface Scale": .004}); ch = lib.principled("cheese", (.85, .48, .07, 1), .4, **{"Subsurface Weight": .4, "Subsurface Scale": .004}); le = lib.principled("lettuce", (.18, .36, .05, 1), .4, **{"Subsurface Weight": .3, "Subsurface Scale": .003})
     slab(.0185, .0035, ham, .003, .0012, 2); slab(.0225, .003, ch, .002, .0003, 3); slab(.0258, .003, le, .004, .0022, 4); slab(.0290, .014, crust, 0, 0, 5)
     wx = lib.principled("wax", (.84, .82, .74, 1), .35, **{"Transmission Weight": .25}); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=60, y_segments=60, size=.12); r = np.random.default_rng(3)
