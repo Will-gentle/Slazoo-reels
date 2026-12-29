@@ -187,7 +187,9 @@ def suit(pose="float", visor=True):
         if len(o.data.vertices) > 3000 and k not in HARD: s = o.modifiers.new("sm", "SUBSURF"); s.levels = 0; s.render_levels = 1
     boot = lib.principled("boot", (.50, .50, .49, 1), .62); sole = lib.principled("sole", (.060, .062, .068, 1), .75)
     for k, m_ in (("P11", boot), ("P12", boot), ("S11", sole), ("S12", sole)):
-        if k in ob and "S11" in ob: ob[k].data.materials[0] = m_
+        if k in ob and "S11" in ob:
+            ob[k].data.materials[0] = m_
+            if k[0] == "S": q = ob[k].modifiers.new("round", "SUBSURF"); q.render_levels = 2; q.levels = 0
     if "P21" in ob and visor: ob["P21"].data.materials[0] = visor_mat(); ob["P21"].modifiers.new("s", "SUBSURF").render_levels = 2
     B = rig.data.bones; jt = lambda b, end=False: (B[b].tail_local if end else B[b].head_local).copy()
     def stick(o, bone):                                                # rigid parts ride on a bone
@@ -196,7 +198,7 @@ def suit(pose="float", visor=True):
     bel = lib.principled("bellows", (.42, .42, .43, 1), .62)
     for s in "LR":
         e, a, w = jt("fore" + s), jt("arm" + s), jt("hand" + s); d1, d2 = (e - a).normalized(), (w - e).normalized()
-        t = tube("bellow" + s, [e - d1 * .10, e - d1 * .03, e + d2 * .03, e + d2 * .11], .072, bel, ribs=46, rib=.07); stick(t, "arm" + s); ob["bellow" + s] = t
+        t = tube("bellow" + s, [e - d1 * .10, e - d1 * .03, e + d2 * .03, e + d2 * .15], .084, bel, ribs=46, rib=.07); stick(t, "arm" + s); ob["bellow" + s] = t
         r_ = tube("wristring" + s, [w - d2 * .012, w + d2 * .012], .001, mats["blue"]); bpy.data.objects.remove(r_)
     return root, rig, ob, mats
 

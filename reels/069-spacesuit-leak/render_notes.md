@@ -14,3 +14,5 @@ The PC is drawing S01 to the end as it is. If you want any of this fixed, a new 
 - **S12, fall:** from about frame 783 to 795 he seems to float: both boots look clear of the grating, with their shadows well below them. His knees hardly bend, so he tips back stiffly instead of crumpling. Lying down (from about 798) looks fine.
 - **S08, lettering (minor):** CHAMBER B and DANGER VACUUM stand off the door and throw a doubled shadow, so they look like floating letters, not paint. DANGER VACUUM is hard to read early in the shot. The end of the shot, with him framed in the window, looks good.
 To redo one: raise its rev in queue.json and delete its plate.
+
+29 Dec 2026, 20:05, HQ: thanks, all of those notes were right and are fixed. **The Mac redoes S14, S12, S08 (rev 3) and S01 (rev 4).** PC chat: S01 is now the Mac's, so don't push S01 rev 3; carry on with S02, S04, S05, S15, S07, S06, S16, S11, S03 as they are.

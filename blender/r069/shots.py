@@ -4,6 +4,7 @@ T holds shot start/end seconds on the reel timeline (from words.json); CUE holds
 import math, os, sys, random
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import bpy
+import numpy as np
 from mathutils import Vector, Matrix, Euler
 import space, mouth, xray, chamber
 from space import lib, key, val
@@ -140,7 +141,7 @@ def S07(sc, a, b, pv):
 def S08(sc, a, b, pv):
     """Houston, 1966: a bank-vault of a door, one lit window, and a man in a moon suit behind the glass."""
     m = chamber.door(); lit = space.suit("stand"); retro(lit); r = lit[0]; r.location = (.03, .95, -.52); r.rotation_euler = (0, 0, math.radians(-8))
-    chamber.stencil("CHAMBER B", .15, (0, -.392, chamber.CZ + 1.02), wear=.04, rot=(math.radians(70), 0, 0)); chamber.stencil("DANGER  VACUUM", .066, (0, -.510, chamber.CZ + .62), (.62, .06, .03), wear=.04, rot=(math.radians(80), 0, 0)); chamber.box("wallback", (0, 4.0, 2.0), (9, .1, 6), chamber.paint("bay", (.20, .23, .22), .3, .6), 0)
+    chamber.painted("CHAMBER B", .165, chamber.CZ + 1.00, (.80, .78, .68)); chamber.painted("DANGER  VACUUM", .088, chamber.CZ + .64, (.70, .05, .03)); chamber.box("wallback", (0, 4.0, 4.0), (16, .1, 14), chamber.paint("bay", (.20, .23, .22), .3, .6), 0)
     chamber.box("floor", (0, -3, -.52), (12, 12, .1), chamber.paint("floorp", (.17, .17, .16), .5, .30, 1.2), 0); hdri(sc, .10)
     for x, z in ((-1.95, 2.2), (2.02, 1.2)): space.tube("cond", [(x, .5, -.4), (x, .5, z), (x * 1.15, .5, 4)], .045, m["trim"])
     for p, e, c, sz in (((-.7, .2, 1.9), 22, (1, .78, .50), .25), ((.8, 1.9, 1.5), 40, (.60, .84, 1), .5), ((-.5, 2.6, 2.4), 60, (1, .78, .5), .5)): ar(p, r.location + V((0, 0, 1.6)), sz, e, c)
@@ -228,7 +229,7 @@ def flyer_suit(sc):
 
 def name_tape(w):
     """The flash on his chest says YOU."""
-    p, n = surf(w["ob"], "P01", (0, 0, 1.150), (0, -1, 0)); nv = lib.principled("tape", (.012, .020, .055, 1), .85); wh = lib.principled("stitch", (.82, .80, .74, 1), .7); side_ = V((1, 0, 0)); up = n.cross(side_).normalized(); M = Matrix((side_, up, n)).transposed().to_4x4(); M.translation = p + n * .011
+    q0, q1 = (surf(w["ob"], "P01", (x, 0, 1.150), (0, -1, 0))[0] for x in (-.062, .062)); p, n = surf(w["ob"], "P01", (0, 0, 1.150), (0, -1, 0)); TS = (q1 - q0).normalized(); n = (n - TS * n.dot(TS)).normalized(); p = min(((q0 + q1) / 2, p), key=lambda v: v.y); nv = lib.principled("tape", (.012, .020, .055, 1), .85); wh = lib.principled("stitch", (.82, .80, .74, 1), .7); side_ = TS; up = n.cross(side_).normalized(); M = Matrix((side_, up, n)).transposed().to_4x4(); M.translation = p + n * .009
     o = chamber.box("tape", (0, 0, 0), (.128, .046, .003), nv, .0012); t = space.text_tag("YOU", .040, wh, .0009); t.data.space_character = 1.12
     for q, dz in ((o, 0), (t, .0020)): q.parent = w["root"]; q.matrix_parent_inverse = Matrix.Identity(4); q.matrix_basis = M @ Matrix.Translation((0, 0 if q is o else -.0005, dz))
 
@@ -280,8 +281,17 @@ def fall(s, a, b):
         if t > hit: q = (t - hit) / .26; bounce = 5.0 * math.exp(-3.2 * q) * abs(math.sin(math.pi * q)); th = 83 - bounce
         lie = math.sin(math.radians(th)); r.rotation_euler = (math.radians(-th), 0, math.radians(7 * sm(t, .2, 1))); r.location = (0, .2 + .16 * lie, -.07 * k * (1 - lie) + .243 * lie); r.keyframe_insert("rotation_euler", frame=a + i); r.keyframe_insert("location", frame=a + i)
         lg = LEG * lie; up = 1 - lie; lag = sm(t, .30, .75); fl = max(0, math.sin(math.pi * min(1, max(0, (t - hit) / .30)))) if t > hit else 0; land = sm(t, hit - .16, hit + .05)
-        pose(rig, a + i, thighL=(-26 * k * up + lg - 5 * lie, 0, 0), shinL=(46 * k * up + 12 * lie + 8 * fl, 0, 0), thighR=(-20 * k * up + lg, 0, 0), shinR=(38 * k * up + 3 * lie + 6 * fl, 0, 0), footL=(-14 * k * up, 0, 0), footR=(-12 * k * up, 0, 0),
+        pose(rig, a + i, thighL=(-40 * k * up + lg - 5 * lie, 0, 0), shinL=(72 * k * up + 12 * lie + 8 * fl, 0, 0), thighR=(-34 * k * up + lg, 0, 0), shinR=(62 * k * up + 3 * lie + 6 * fl, 0, 0), footL=(-30 * k * up, 0, 0), footR=(-26 * k * up, 0, 0),
              armL=(-30 * lag * (1 - land) + 44 * land - 9 * fl, 0, 10 * lag - 38 * land), armR=(-36 * lag * (1 - land) + 42 * land - 11 * fl, 0, -8 * lag + 34 * land), foreL=(-16 * lag * (1 - land) + 6 * land, 0, 0), foreR=(-22 * lag * (1 - land) + 4 * land, 0, 0))
+
+    sc = bpy.context.scene; ob = s[2]; low = []
+    for i in range(0, n + 14):
+        sc.frame_set(a + i); dg = bpy.context.evaluated_depsgraph_get(); z = 9.0
+        for k in ("P11", "P12", "P00", "P06"):
+            e = ob[k].evaluated_get(dg); m = e.to_mesh(); M = np.array(e.matrix_world); co = np.empty(len(m.vertices) * 3); m.vertices.foreach_get("co", co); z = min(z, float((co.reshape(-1, 3) @ M[2, :3] + M[2, 3]).min())); e.to_mesh_clear()
+        low.append(z)
+    for i, z in enumerate(low):
+        sc.frame_set(a + i); t = i / n; r.location.z -= z - (.018 * math.exp(-((t - hit - .10) / .05) ** 2)); r.keyframe_insert("location", frame=a + i)
 
 
 LEG = 12.0

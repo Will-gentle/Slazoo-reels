@@ -115,6 +115,16 @@ def stencil(txt, size, loc, col=(.80, .78, .68), rot=(math.radians(90), 0, 0), a
     m = paint("sten", col, wear, .5, 8.0); o = space.text_tag(txt, size, m, .0008); o.location = loc; o.rotation_euler = rot; o.data.align_x = align; return o
 
 
+DISH = [(.335, -.535), (.50, -.525), (.80, -.47), (1.10, -.36)]
+def painted(txt, size, z, col, wear=.05):
+    """Letters painted on the dished door: every corner sits on the steel."""
+    o = stencil(txt, size, (0, 0, 0), col, wear=wear); o.data.extrude = 0; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); bm = bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.triangulate(bm, faces=bm.faces); bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if e.calc_length() > size * .12], cuts=3, use_grid_fill=True)
+    for v in bm.verts:
+        x, h = v.co.x, z - CZ + v.co.y; r = math.hypot(x, h); y = float(np.interp(r, [q[0] for q in DISH], [q[1] for q in DISH])); v.co = (x, y - .0022, CZ + h)
+    bm.to_mesh(me); bm.free(); n = bpy.data.objects.new("painted", me); bpy.context.scene.collection.objects.link(n); me.materials.clear(); me.materials.append(o.data.materials[0]); bpy.data.objects.remove(o); n.visible_shadow = False; return n
+
+
 def gauge(at=(0, 0, 0), r=.115, keys=None):
     """A brass-rimmed altitude gauge, thousands of feet. keys: [(frame, value 0..150)]"""
     st = metal("brass", (.72, .50, .22), .22); face = lib.principled("face", (.80, .76, .63, 1), .55); ink = lib.principled("ink", (.02, .018, .016, 1), .5); redk = lib.principled("redink", (.55, .03, .02, 1), .5); at = Vector(at)
@@ -153,17 +163,19 @@ def lunch(at=(0, 0, 0)):
     fl = lathe("flask", [(0, .0), (.041, .0), (.043, .004), (.043, .185), (.038, .200), (.033, .206)], paint("fl", (.45, .07, .05), .32, .25), 96); fl.rotation_euler = (math.radians(-90), 0, 0); fl.rotation_euler.x = math.radians(90); fl.scale = (1, -1, 1); fl.location = at + Vector((.255, .20, 0)); cp = lathe("cup", [(.034, .200), (.036, .204), (.034, .262), (.030, .268), (0, .268)], st, 96); cp.rotation_euler = fl.rotation_euler; cp.scale = fl.scale; cp.location = fl.location
     crust, nt, p = newmat("crust"); N, L, n, m = nodes(nt); ob = n("ShaderNodeTexCoord").outputs["Object"]; g = n("ShaderNodeNewGeometry").outputs["Normal"]; up = m("GREATER_THAN", m("ABSOLUTE", n("ShaderNodeSeparateXYZ", _0=n("ShaderNodeTexCoord").outputs["Normal"]).outputs[2]), .72); f1 = n("ShaderNodeTexNoise", Vector=ob, Scale=130.0, Detail=5.0).outputs[0]; f2 = n("ShaderNodeTexVoronoi", Vector=ob, Scale=330.0).outputs[0]
     L.new(n("ShaderNodeMix", {"data_type": "RGBA"}, _0=up, _6=(.36, .16, .055, 1), _7=(.80, .68, .47, 1)).outputs[2], p.inputs["Base Color"]); p.inputs["Roughness"].default_value = .9; p.inputs["Subsurface Weight"].default_value = .3; p.inputs["Subsurface Scale"].default_value = .004; L.new(n("ShaderNodeBump", Strength=.8, Distance=.0015, Height=m("ADD", f1, m("MULTIPLY", f2, .8))).outputs[0], p.inputs["Normal"])
-    def slab(z, h, mat, grow=0.0, wav=0.0, seed=1):                                            # a triangle of bread with a bite out of the corner
-        r = random.Random(seed); tri = [Vector((-.062 - grow, -.045 - grow, 0)), Vector((.066 + grow, -.045 - grow, 0)), Vector((-.062 - grow, .075 + grow, 0))]; P_ = []
-        for i in range(3):
-            for k in range(110): P_.append(tri[i].lerp(tri[(i + 1) % 3], k / 110))
-        out = []
-        for q in P_:
-            for cc, rr in ((Vector((.070, -.050, 0)), .036), (Vector((.030, -.050, 0)), .0165), (Vector((.049, -.013, 0)), .0165)):
-                if (q - cc).length < rr: q = cc + (q - cc).normalized() * rr if (q - cc).length > 1e-4 else cc + Vector((-rr, 0, 0))
-            out.append(q)
-        bm = bmesh.new(); vs = [bm.verts.new((q.x + r.uniform(-1, 1) * wav, q.y + r.uniform(-1, 1) * wav, 0)) for q in out]; f = bm.faces.new(vs); e = bmesh.ops.extrude_face_region(bm, geom=[f]); [setattr(v.co, "z", h + r.uniform(-1, 1) * wav) for v in e["geom"] if isinstance(v, bmesh.types.BMVert)]
-        o = lib.obj_from_bm("slab", bm, mat, smooth=True); o.location = at + Vector((.095, -.01, z * 1.12)); o.rotation_euler = (0, 0, -.86); o.scale = (1.22, 1.22, 1.12); b = o.modifiers.new("b", "BEVEL"); b.width = .0028; b.segments = 3; b.limit_method = "ANGLE"; o.data.set_sharp_from_angle(angle=math.radians(50)); return o
+    def slab(z, h, mat, grow=0.0, wav=0.0, seed=1):                                            # a triangle of bread, its near tip bitten off in three scallops
+        A, C, T_ = Vector((-.062, -.045)), Vector((.066, -.045)), Vector((-.062, .075)); th1 = math.atan2(T_.y - C.y, T_.x - C.x); out = []
+        L1, L2 = (C - A).length, (T_ - C).length; r0 = .046 - grow * .6
+        out += [A.lerp(C, k / 60 * (L1 - r0) / L1) for k in range(60)]
+        for k in range(61): u = k / 60; th = math.pi + (th1 - math.pi) * u; rr = r0 + .0075 * abs(math.sin(3 * math.pi * u)); out.append(C + Vector((math.cos(th), math.sin(th))) * rr)
+        out += [C.lerp(T_, r0 / L2 + (1 - r0 / L2) * k / 70) for k in range(1, 71)]; out += [T_.lerp(A, k / 60) for k in range(1, 60)]
+        cen = sum(out, Vector((0, 0))) / len(out); n_ = len(out); pts = []
+        for k, q in enumerate(out):
+            tn = (out[(k + 1) % n_] - out[k - 1]).normalized(); nr = Vector((tn.y, -tn.x)); w_ = wav * (math.sin(k * .55 + seed) + .7 * math.sin(k * 1.31 + 2 * seed)); bite = 60 <= k <= 120; pts.append(q + nr * ((grow if not bite else grow * .3) + (w_ if not bite else w_ * .3)))
+        bm = bmesh.new(); vs = [bm.verts.new((q.x, q.y, 0)) for q in pts]; f = bm.faces.new(vs); e = bmesh.ops.extrude_face_region(bm, geom=[f]); zz = {v: h + wav * .5 * math.sin(v.co.x * 260 + v.co.y * 190 + seed) for v in e["geom"] if isinstance(v, bmesh.types.BMVert)}
+        for v, q in zz.items(): v.co.z = q
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4], ngon_method="EAR_CLIP")
+        o = lib.obj_from_bm("slab", bm, mat, smooth=True); o.location = at + Vector((.095, -.01, z * 1.12)); o.rotation_euler = (0, 0, -.86); o.scale = (1.22, 1.22, 1.12); o.data.set_sharp_from_angle(angle=math.radians(50)); b = o.modifiers.new("b", "BEVEL"); b.width = .0022; b.segments = 3; b.limit_method = "ANGLE"; b.angle_limit = math.radians(50); return o
     slab(.004, .014, crust); ham = lib.principled("ham", (.72, .27, .24, 1), .35, **{"Subsurface Weight": .5, "Subsurface Scale": .004}); ch = lib.principled("cheese", (.85, .48, .07, 1), .4, **{"Subsurface Weight": .4, "Subsurface Scale": .004}); le = lib.principled("lettuce", (.18, .36, .05, 1), .4, **{"Subsurface Weight": .3, "Subsurface Scale": .003})
     slab(.0185, .0035, ham, .003, .0012, 2); slab(.0225, .003, ch, .002, .0003, 3); slab(.0258, .003, le, .004, .0022, 4); slab(.0290, .014, crust, 0, 0, 5)
     wx = lib.principled("wax", (.84, .82, .74, 1), .35, **{"Transmission Weight": .25}); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=60, y_segments=60, size=.12); r = np.random.default_rng(3)
