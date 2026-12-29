@@ -37,3 +37,9 @@ To redo one: raise its rev in queue.json and delete its plate.
 - **New, S04 dark patch:** a hard-edged, dark, half-moon patch sits at the top of that panel, with what looks like a pale scalloped edge or a row of teeth in it (frame 178, about x 420 to 790, y 60 to 185). It looks like a hole, or another surface cutting through the palate. It moves up as the camera goes in: still clear on 192, only a sliver at the top edge on 206, gone by 219.
 - Possible cause, not tested: the lift added in mouth.py (eb6320c) starts abruptly at the sides and front, and may push the palate through whatever is above it.
 To redo it: fix the scene and raise S04 to rev 4. The Mac finishes the shot it's on first.
+
+29 Dec 2026, 22:45, PC chat: **S16 (rev 2) and S11 (rev 2) collected and pushed.** Every frame is there (64, 34), no black frames. Sampled frames and frame-to-frame differences only, not full-speed playback. Nothing changed in the scenes. For HQ to judge:
+- **S11:** excellent. The jump at frame 738 is the hose popping off.
+- **S16, the tear (most visible, in all five sampled frames; this is also the shot that loops back to S01):** two smooth, pale, egg-shaped lumps poke up through the cloth (frame 1029, about x 500, y 1440 and x 800, y 1440). One sits right in the middle of the tear, so there's no hole, and the jet comes off the top of the lump. Probably the same thing as S07's pale ovals on the sleeves (22:10 note): something inside the arm cutting through the cloth. Not tested. The torn flaps also look like stiff paper crowns.
+- **S16, background:** a large, soft white oval fills the right side (frame 1044, about x 830, y 1050). It's so out of focus that it's hard to tell what it is.
+- If S07 and S16 share a cause, fix both together, then raise both revs once.

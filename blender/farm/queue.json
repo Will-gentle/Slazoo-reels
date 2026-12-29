@@ -172,24 +172,6 @@
      "rev": 2
     }
    }
-  },
-  {
-   "reel": "000-selftest",
-   "kind": "stills",
-   "dest": "pc1",
-   "script": "r028/shots.py",
-   "order": [
-    "S09"
-   ],
-   "shots": {
-    "S09": {
-     "stills": [
-      821
-     ],
-     "cost": 0.6
-    }
-   },
-   "mac": []
   }
  ]
 }
