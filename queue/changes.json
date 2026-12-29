@@ -11,6 +11,7 @@
     "note": "New idea approved by William (ideas.json id 65, the lost 11 days of 1752). Make it in the 29 Dec daily run, before finishing 030, so it posts on 30 Dec. Queue it after 064.",
     "at": "2026-12-28T22:35:00Z",
     "issue": null,
-    "done": false
+    "done": true,
+    "done_note": "Made 29 Dec; QA PASS; queued after 064 (posts 30 Dec slot)."
   }
 ]
