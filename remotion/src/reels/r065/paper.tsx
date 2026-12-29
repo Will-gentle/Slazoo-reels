@@ -177,6 +177,6 @@ export const usePlacardTexture = (ready: boolean) =>
 export const Sheet: React.FC<{map: THREE.Texture; w: number; h: number; position?: number[]; rotation?: number[]; opacity?: number; side?: THREE.Side}> = ({map, w, h, position = [0, 0, 0], rotation = [0, 0, 0], opacity = 1, side = THREE.DoubleSide}) => (
 	<mesh position={position as [number, number, number]} rotation={rotation as [number, number, number]} castShadow receiveShadow>
 		<planeGeometry args={[w, h]} />
-		<meshStandardMaterial map={map} roughness={0.92} side={side} transparent={opacity < 1} opacity={opacity} />
+		<meshStandardMaterial map={map} color="#ddd4c4" roughness={0.92} side={side} transparent={opacity < 1} opacity={opacity} />
 	</mesh>
 );

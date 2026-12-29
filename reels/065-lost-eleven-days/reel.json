@@ -44,7 +44,25 @@
  "preferred_hook": "A",
  "hero_seconds": [
   0.4,
-  6.0,
-  30.0
- ]
+  14,
+  38.5
+ ],
+ "ratings": {
+  "everyday": 2.5,
+  "personal": 2.5,
+  "tryable": 2.0,
+  "surprise": 4.5,
+  "hook_clarity": 5.0,
+  "early_payoff": 3.0,
+  "density": 4.0,
+  "story": 4.0
+ },
+ "audio_id": "971225316977687",
+ "audio_title": "Helping Hands",
+ "audio_artist": "Lyle Workman",
+ "audio_link": "https://www.instagram.com/reels/audio/971225316977687/",
+ "audio_lufs": -13.0,
+ "audio_note": "From find-audio 29 Dec (query 'period drama instrumental'): sung_words 0, -13.0 LUFS; the only non-Christmas instrumental returned; chosen by measurements, not listened to.",
+ "critic_note": "Critic 5.0 on hero frames (one pass); cheap fixes applied, moving on (William's 19 Dec rule).",
+ "voice_note": "voice-cpu chatterbox_deep; Whisper hallucinated 'the end of the story' in a silent gap (51.3-52.0 s, audio at -80 dB): removed from words.json; words re-cased from script.txt; pauses tightened 60.4 -> 52.9 s with voice/tighten.py."
 }

@@ -102,17 +102,17 @@ const Almanac: React.FC<{top: string; under?: string; tears?: {key: string; at: 
 			{/* stand: a sloped back board on a foot */}
 			<mesh position={[0, 0.08, 0.1]} castShadow receiveShadow>
 				<boxGeometry args={[PW + 0.5, 0.16, 1.2]} />
-				<meshStandardMaterial {...wood} color="#7a5232" roughness={0.6} />
+				<meshStandardMaterial {...wood} color="#c08a58" roughness={0.6} />
 			</mesh>
 			<group position={[0, 0.16, 0]} rotation={[TILT, 0, 0]}>
 				<mesh position={[0, PH / 2 + 0.2, -0.08]} castShadow receiveShadow>
 					<boxGeometry args={[PW + 0.32, PH + 0.42, 0.12]} />
-					<meshStandardMaterial {...wood} color="#6a4428" roughness={0.55} />
+					<meshStandardMaterial {...wood} color="#b07a4a" roughness={0.55} />
 				</mesh>
 				{/* brass top clip */}
 				<mesh position={[0, PH + 0.28, 0.06]} castShadow>
 					<boxGeometry args={[PW * 0.8, 0.12, 0.1]} />
-					<meshStandardMaterial color="#b58a3a" metalness={1} roughness={0.32} />
+					<meshStandardMaterial color="#c9a25a" metalness={0.85} roughness={0.45} />
 				</mesh>
 				{/* the pad of pages */}
 				<mesh position={[0, PH / 2 + 0.1, 0.0]} castShadow receiveShadow>
@@ -149,8 +149,8 @@ const FloatingPages: React.FC<{t: number; center: number[]; into?: (i: number) =
 		<>
 			{LOST.slice(0, count).map((key, i) => {
 				const a = (i / 11) * Math.PI * 2 + t * 0.25;
-				const r = 3.2 + 0.6 * hash(i, 7);
-				const home = [center[0] + Math.cos(a) * r, center[1] + 0.6 + (hash(i, 8) - 0.5) * 2.4 + 0.15 * Math.sin(t * 1.3 + i), center[2] + Math.sin(a) * r * 0.6];
+				const r = 4.2 + 0.8 * hash(i, 7);
+				const home = [center[0] + Math.cos(a) * r, center[1] + 0.6 + (hash(i, 8) - 0.5) * 2.4 + 0.15 * Math.sin(t * 1.3 + i), center[2] + Math.sin(a) * r * 0.6 - 1.2];
 				const p = into ? smoother(clamp01(into(i))) : 0;
 				if (p >= 1) return null;
 				const arc = Math.sin(Math.PI * p) * 2.2;
@@ -250,7 +250,7 @@ const Room: React.FC<{t: number; day?: number; candle?: number; placard?: number
 			<Fit name="nightstand" h={TOP} at={[0, 0, -0.6]} />
 			<Fit name="candlestick" h={CANDLE_H} at={CANDLE} />
 			<group position={WATCH as [number, number, number]} rotation={[-0.22, -0.35, 0]}><Fit name="pocket_watch" h={0.85} at={[0, 0, 0]} /></group>
-			<Fit name="bed_old" h={11} at={[-12.5, 0, -0.5]} ry={Math.PI / 2} />
+			<Fit name="bed_old" h={11} at={[-15.5, 0, -0.5]} ry={Math.PI / 2} />
 			<Fit name="grandfather_clock" h={20} at={[8.5, 0, -3.6]} ry={-0.2} />
 			{/* the painting on the wall above the stand: the legend's placard, framed */}
 			<group position={[2.0, TOP + 9.0, -4.85]}>
@@ -288,12 +288,17 @@ const CHEST: number[] = [2.6, 8, -0.4];
 const Studio: React.FC<{gold?: number}> = ({gold = 0}) => (
 	<>
 		<HdrLight name="hdr_studio" intensity={0.16} background="#040405" />
-		<KeyLight position={[-9, 16, 6]} intensity={3.6} color="#ffd9b0" size={6} target={SC} />
+		<KeyLight position={[-6, 18, 10]} intensity={3.4} color="#ffd9b0" size={10} target={SC} />
 		<KeyLight position={[9, 13, -8]} intensity={2.4} color="#a9c3ff" size={6} target={SC} />
 		<mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 8, 0]} receiveShadow>
 			<planeGeometry args={[60, 60]} />
 			<meshStandardMaterial color="#171513" roughness={0.4} metalness={0.15} />
 		</mesh>
+		<mesh position={[0, 16, -9]} receiveShadow>
+			<planeGeometry args={[60, 30]} />
+			<meshStandardMaterial color="#2a2520" roughness={1} />
+		</mesh>
+		<pointLight position={[0, 12, -7]} color="#ffcf9a" intensity={18} distance={16} decay={2} />
 		<Fit name="treasure_chest" h={2.4} at={CHEST} ry={-0.5} />
 		{gold > 0 && <pointLight position={[CHEST[0], CHEST[1] + 2.6, CHEST[2] + 0.6]} color="#ffb84a" intensity={gold * 10} distance={8} decay={2} />}
 	</>
@@ -310,21 +315,21 @@ const move = (a: V, b: V, la: V, lb: V, fov: number, dur = 2.2, roll = 0, roll0 
 
 const AC: V = [ALM[0], TOP + 1.25, ALM[2]]; // almanac centre
 const HOOK_A: V = [ALM[0] + 1.0, TOP + 2.6, ALM[2] + 10.4], HOOK_B: V = [ALM[0] + 0.7, TOP + 2.3, ALM[2] + 9.0];
-const HOOK_LOOK: V = [ALM[0] - 0.6, TOP + 1.5, ALM[2]];
+const HOOK_LOOK: V = [ALM[0] - 0.6, TOP + 2.2, ALM[2]];
 const C_HOOK = move(HOOK_A, HOOK_B, HOOK_LOOK, HOOK_LOOK, 34, 3.0, 0.02, 0);
 const C_CANDLE = move([CANDLE[0] + 1.4, TOP + 3.3, 3.4], [CANDLE[0] + 1.0, TOP + 3.0, 2.7], [CANDLE[0], FLAME[1] - 0.3, CANDLE[2]], [CANDLE[0], FLAME[1] - 0.25, CANDLE[2]], 34, 2.6, -0.02);
 const C_MORNING = move([ALM[0] - 1.6, TOP + 1.6, 4.6], [ALM[0] - 1.0, TOP + 1.5, 3.8], AC, AC, 34, 2.4, 0.02);
 const C_ACT = move([0.8, TOP + 8.4, 4.6], [0.3, TOP + 7.4, 3.8], [0.3, TOP, -1.4], [0.0, TOP, -1.2], 36, 2.6, 0.03);
-const C_GLOBE = (from: V, to: V): CamKey[] => move(from, to, [GLOBE[0], TOP + 1.65, GLOBE[2]], [GLOBE[0], TOP + 1.65, GLOBE[2]], 32, 2.4);
+const C_GLOBE = (from: V, to: V, ly = 1.85): CamKey[] => move(from, to, [GLOBE[0], TOP + ly, GLOBE[2]], [GLOBE[0], TOP + ly, GLOBE[2]], 32, 2.4);
 const WATCH: number[] = [1.45, TOP, 1.55];
 const C_CLOCK = move([WATCH[0] - 0.5, TOP + 0.75, WATCH[2] + 2.6], [WATCH[0] - 0.25, TOP + 0.6, WATCH[2] + 2.0], [WATCH[0], TOP + 0.42, WATCH[2]], [WATCH[0], TOP + 0.42, WATCH[2]], 30, 2.6, -0.02);
 const C_WIDE = move([-3.2, TOP + 3.8, 12.0], [-2.4, TOP + 3.2, 10.6], [0.0, TOP + 2.2, -0.5], [0.0, TOP + 2.0, -0.5], 36, 3.0);
 const C_PLACARD = move([2.3, TOP + 8.8, -1.2], [2.0, TOP + 9.1, -1.6], [2.0, TOP + 9.0, -4.8], [2.0, TOP + 9.0, -4.8], 40, 2.4, 0.03, -0.02);
-const C_REVEAL = move([2.0, TOP + 9.0, -2.0], [0.6, TOP + 5.0, 9.5], [2.0, TOP + 9.0, -4.8], [1.4, TOP + 5.6, -2.0], 38, 2.2);
+const C_REVEAL = move([2.0, TOP + 9.0, -2.0], [0.6, TOP + 5.0, 9.5], [2.0, TOP + 9.0, -4.8], [1.4, TOP + 5.6, -2.0], 38, 1.15);
 const STC: V = [SC[0], SC[1] + 1.3, SC[2]];
 const C_TWIST = move([0, SC[1] + 2.2, 11], [0, SC[1] + 2.0, 8.6], [0, SC[1] + 1.5, 0], STC, 34, 2.6);
 const C_TAX = move([-1.2, SC[1] + 2.0, 6.0], [-0.6, SC[1] + 1.8, 5.0], [1.2, SC[1] + 1.2, 0], [1.2, SC[1] + 1.2, 0], 34, 2.6, -0.02);
-const C_CHEST = move([3.8, SC[1] + 3.8, 5.4], [3.2, SC[1] + 3.2, 4.4], [CHEST[0], CHEST[1] + 1.4, CHEST[2]], [CHEST[0], CHEST[1] + 1.2, CHEST[2]], 34, 2.4, 0.02);
+const C_CHEST = move([0.4, SC[1] + 4.6, 11.6], [0.8, SC[1] + 4.0, 10.4], [1.3, SC[1] + 1.4, -0.2], [1.3, SC[1] + 1.3, -0.2], 36, 2.4, 0.02);
 const C_MACRO = move([0.4, SC[1] + 1.4, 3.6], [0.2, SC[1] + 1.3, 3.0], STC, STC, 32, 2.2);
 const C_ORBIT = (d: number): CamKey[] => [{t: 0, pos: [-3.6, SC[1] + 2.4, 5.6], look: [0.9, SC[1] + 1.2, 0], fov: 34, roll: -0.02}, {t: 0.02, pos: [3.4, SC[1] + 2.6, 6.2], look: [0.9, SC[1] + 1.2, 0], fov: 34, roll: 0.02, dur: Math.max(1, d - 0.1)}];
 const outKeys = (d: number): CamKey[] => [{t: 0, pos: [ALM[0] - 3.0, TOP + 3.6, ALM[2] + 9.0], look: HOOK_LOOK, fov: 36, roll: -0.02}, {t: 0.02, pos: HOOK_A, look: HOOK_LOOK, fov: 34, dur: Math.max(0.6, d - 0.06), roll: 0}];
@@ -379,15 +384,15 @@ export const Days065: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 		// gone. by law: the printed Act, the seal stamps on "law"
 		{start: aGone, end: aEven, render: (lt) => (<><Preload /><Room t={t} candle={0} day={1} /><Act t={t} seal={aLaw + 0.05} /><View t={lt} keys={C_ACT} shake={kicks(lt, [aLaw + 0.05 - aGone], 0.02)} /></>), lens: macro(6.2, 0.9, 3)},
 		// even in the American colonies: the globe turns to North America
-		{start: aEven, end: aWhy, render: (lt) => (<><Preload /><Room t={t} candle={0} day={1} globe={gs(t, aEven, 0.6, 1.2)} /><Almanac t={t} top="s14" position={ALM} /><View t={lt} keys={C_GLOBE([GLOBE[0] - 0.6, TOP + 2.2, 3.4], [GLOBE[0] - 0.3, TOP + 1.9, 2.8])} /></>), lens: macro(3.3, 1.4, 1.5)},
+		{start: aEven, end: aWhy, render: (lt) => (<><Preload /><Room t={t} candle={0} day={1} globe={gs(t, aEven, -0.4, -0.05)} /><Almanac t={t} top="s14" position={ALM} /><View t={lt} keys={C_GLOBE([GLOBE[0] - 0.5, TOP + 3.4, 2.9], [GLOBE[0] - 0.3, TOP + 3.1, 2.4], 1.95)} /></>), lens: macro(3.3, 1.4, 1.5)},
 		// why? the old calendar ran 11 minutes too long: the grandfather clock
 		{start: aWhy, end: aOver, render: (lt) => (<><Preload /><Room t={t} candle={0} day={0.8} /><Almanac t={t} top="s14" position={ALM} /><View t={lt} keys={C_CLOCK} /></>), lens: macro(2.25, 1.6, 0.8)},
 		// over the centuries, minutes piled up into days: the room cycles day and night, pages tear off nonstop
 		{start: aOver, end: aMuch, render: (lt, d) => (<><Preload /><Room t={t} candle={0.5 + 0.5 * Math.cos(lt * 8)} day={0.5 - 0.5 * Math.cos(lt * 8)} /><Almanac t={t} top="s2" tears={Array.from({length: 40}, (_, i) => ({key: LOST[i % 11], at: aOver + 0.1 + i * (d / 40)}))} position={ALM} /><View t={lt} keys={C_WIDE} /></>), lens: SHARP},
 		// much of Europe fixed it in 1582: the globe on Europe
-		{start: aMuch, end: aHeld, render: (lt) => (<><Preload /><Room t={t} candle={1} day={0.25} globe={gs(t, aMuch, -1.2, -1.55)} /><Almanac t={t} top="s2" position={ALM} /><View t={lt} keys={C_GLOBE([GLOBE[0] + 0.8, TOP + 2.4, 3.2], [GLOBE[0] + 0.4, TOP + 2.0, 2.6])} /></>), lens: macro(3.2, 1.4, 1.5)},
+		{start: aMuch, end: aHeld, render: (lt) => (<><Preload /><Room t={t} candle={1} day={0.25} globe={gs(t, aMuch, -1.2, -1.38)} /><Almanac t={t} top="s2" position={ALM} /><View t={lt} keys={C_GLOBE([GLOBE[0] + 0.4, TOP + 4.1, 2.6], [GLOBE[0] + 0.2, TOP + 3.8, 2.1], 2.2)} /></>), lens: macro(3.2, 1.4, 1.5)},
 		// Britain held out for 170 years: tight on Britain, a slow turn
-		{start: aHeld, end: aLegend, render: (lt) => (<><Preload /><Room t={t} candle={1} day={0.25} globe={gs(t, aHeld, -1.6, -1.7)} /><Almanac t={t} top="s2" position={ALM} /><View t={lt} keys={C_GLOBE([GLOBE[0] - 0.2, TOP + 2.6, 2.2], [GLOBE[0] - 0.1, TOP + 2.4, 1.9])} /></>), lens: macro(2.2, 1.8, 0.8)},
+		{start: aHeld, end: aLegend, render: (lt) => (<><Preload /><Room t={t} candle={1} day={0.25} globe={gs(t, aHeld, -1.38, -1.3)} /><Almanac t={t} top="s2" position={ALM} /><View t={lt} keys={C_GLOBE([GLOBE[0], TOP + 4.0, 1.7], [GLOBE[0], TOP + 3.8, 1.45], 2.4)} /></>), lens: macro(2.2, 1.8, 0.8)},
 		// legend says crowds shouted "give us our eleven days": the placard in torchlight
 		{start: aLegend, end: aMyth, render: (lt) => (<><Preload /><Room t={t} candle={1} placard={1} /><Almanac t={t} top="s2" position={ALM} /><View t={lt} keys={C_PLACARD} shake={[0.03 * noise2D('hx', lt * 2, 0), 0.03 * noise2D('hy', 0, lt * 2), 0]} /></>), lens: macro(3.3, 1.0, 2)},
 		// probably a myth: pull back, it's a painting on the bedroom wall
@@ -397,7 +402,7 @@ export const Days065: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, be
 		// the tax year used to start on 25 March (Lady Day)
 		{start: aTax, end: aTreasury, render: (lt) => (<><Preload /><Studio /><Almanac t={t} top="m25" position={SC} /><FloatingPages t={t} center={SC} /><View t={lt} keys={C_TAX} /></>), lens: macro(5.2, 1.2, 2.5)},
 		// the Treasury refused to lose 11 days of tax: the pages fly into the chest, the almanac turns to 5 April
-		{start: aTreasury, end: a1800, render: (lt) => (<><Preload /><Studio gold={smoother(clamp01((t - aTreasury - 0.4) / 1.2))} /><Almanac t={t} top="a5" tears={[{key: 'm25', at: aMoved + 0.3}]} position={SC} /><FloatingPages t={t} center={SC} into={intoChest} target={chestTop} /><View t={lt} keys={C_CHEST} /></>), lens: macro(5.2, 1.0, 3)},
+		{start: aTreasury, end: a1800, render: (lt) => (<><Preload /><Studio gold={smoother(clamp01((t - aTreasury - 0.4) / 1.2))} /><Almanac t={t} top="a5" tears={[{key: 'm25', at: aMoved + 0.3}]} position={SC} /><FloatingPages t={t} center={SC} into={intoChest} target={chestTop} /><View t={lt} keys={C_CHEST} /></>), lens: macro(9.0, 0.8, 4)},
 		// in 1800, one more day: 5 April tears off to 6 April
 		{start: a1800, end: aThats, render: (lt) => (<><Preload /><Studio gold={1} /><Almanac t={t} top="a6" tears={[{key: 'a5', at: a1800 + 0.75}]} position={SC} /><View t={lt} keys={C_MACRO} shake={kicks(lt, [0.8], 0.02)} /></>), lens: macro(3.0, 1.4, 1.6)},
 		// that's why the tax year still starts on 6 April: orbit the almanac and the chest
