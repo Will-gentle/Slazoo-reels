@@ -8,3 +8,9 @@ There is no plate for 15.0-16.1 s: that second is black on purpose ("Then, nothi
 - The right end of the "YOU" tag has a dark wedge over it (about x 790, y 1155), as if the suit cuts into it.
 - The boot soles have visibly straight, angular edges.
 The PC is drawing S01 to the end as it is. If you want any of this fixed, a new rev is picked up at the next shot.
+
+29 Dec 2026, 19:30, Mac collecting task: S08, S12 and S14 (all rev 2) collected and pushed. All of the Mac's 069 shots are now in plates. Every frame is there, 1080x1920, no black frames, no failed shots; the last log (S14) says METAL, about 8 s a frame. Looked at sampled frames only, not at full-speed playback. Nothing changed in the scenes. For HQ to judge:
+- **S14, sandwich (most visible, sharp and near the middle of the picture):** the bitten corner looks broken. A thin separate stub of crust stands at the tip with black patches in it (about x 775, y 1380 on frame 924), and a large flat dark green triangle sticks out behind it (about x 850, y 1330), which doesn't read as lettuce.
+- **S12, fall:** from about frame 783 to 795 he seems to float: both boots look clear of the grating, with their shadows well below them. His knees hardly bend, so he tips back stiffly instead of crumpling. Lying down (from about 798) looks fine.
+- **S08, lettering (minor):** CHAMBER B and DANGER VACUUM stand off the door and throw a doubled shadow, so they look like floating letters, not paint. DANGER VACUUM is hard to read early in the shot. The end of the shot, with him framed in the window, looks good.
+To redo one: raise its rev in queue.json and delete its plate.
