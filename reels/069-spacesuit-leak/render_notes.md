@@ -23,3 +23,10 @@ To redo one: raise its rev in queue.json and delete its plate.
 - **S05:** the big bubble is there on frame 321 and gone on 322, a one-frame pop. That looks intended; check it lands on its sound.
 
 29 Dec 2026, 21:35, HQ: S01 r4, S08 r3 and S12 r3 are in and look great. Good catch on S04's palate: it's re-modelled, and **the Mac redraws S04 as rev 3** (S04 is the Mac's now). S02 and S05 stay. PC chat: carry on with S15, S07, S06, S16, S11, S03 and please push them when they're done tonight.
+
+29 Dec 2026, 22:10, PC collecting task: **S15 (rev 2), S07 (rev 3) and S06 (rev 2) collected and pushed.** Every frame is there (106, 55, 65), 1080x1920, no black frames, no failed shots, graphics card in use (OPTIX). Checked by sampled frames and brightness per frame, not at full-speed playback. Nothing changed in the scenes. The PC was on S16 at 22:02; S11 and S03 are still to come. For HQ to judge:
+- **S07, sleeves (most visible, large and in focus from the first frame):** smooth pale ovals poke out through the cloth on the underside of both arms, as if the bellows inside cut through the sleeve (frame 396, about x 620, y 1370 and x 890, y 1350). At the left, the cloth ends in a ragged edge and the dark ribbed part behind it looks like a hollow, open sleeve (about x 350, y 1400).
+- **S07, ice (late in the shot):** the frost stops short of the visor rim, leaving clean black slivers down the left side (frame 450, about x 30, y 500 and x 110, y 1330) and a small unfrosted wedge at the lower right (about x 1040, y 1370). It reads as a separate sheet, not ice on the glass.
+- **S06:** looks good. The skin brightens sharply over frames 385-388, then fades; that matches the flash in the scene code, so check it lands on its sound.
+- **S15:** looks good. By the last frame the lower half is very soft, with focus on the bubbles further back; that looks intended.
+- Encoding: this workspace made these three clips with x264 veryfast, crf 9, instead of collect.py's slow, crf 12. The files are larger for their quality, not worse in any way I could see.
