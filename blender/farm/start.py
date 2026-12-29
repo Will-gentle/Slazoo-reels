@@ -65,7 +65,7 @@ def sync():
             try:
                 d = get(f"https://raw.githubusercontent.com/{REPO}/{t['commit']}/" + urllib.request.quote(p))
                 if hashlib.sha1(b"blob %d\0" % len(d) + d).hexdigest() != want[p]: raise RuntimeError("bad download")
-                open(dst + ".part", "wb").write(d); os.replace(dst + ".part", dst); return
+                open(dst + ".part", "wb").write(d); return
             except Exception:
                 if k == 3: raise
     if todo:
@@ -73,6 +73,8 @@ def sync():
         with ThreadPoolExecutor(8) as ex:
             for i, _ in enumerate(ex.map(fetch, todo), 1):
                 if i % 20 == 0 or i == len(todo): print(f"  {i}/{len(todo)}", flush=True)
+        for p in todo:      # swapped in only once everything has arrived, so scenes never mix old and new files
+            dst = os.path.join(CODE, *p.split("/")); os.replace(dst + ".part", dst)
     json.dump(t, open(INDEX, "w"))
     new = os.path.join(CODE, "blender", "farm", "start.py"); me = os.path.join(ROOT, "start.py")
     if os.path.exists(new) and blob_sha(new) != blob_sha(me):      # this file updates itself too (used from the next start)

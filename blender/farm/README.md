@@ -16,7 +16,7 @@ William has a Windows PC (RTX 3060 Ti, main renderer, not always available) and 
 - Stills round: `"kind": "stills", "dest": "stills"`, and per shot `"stills": [30, 90]` instead of `frames`.
 - A new reel's shots.py must take `<shot> <out_dir> [still=N]`, name frames `<shot>_####.jpg`, call `lib.setup_render`, and seed all randomness.
 
-**How work is shared:** a shot is skipped once `reels/<reel>/plates/<shot>.mp4` is in the repo. The computers can't see each other's unfinished work, so deliver finished shots often when both are running. A shot is never split between computers (two cards give slightly different noise).
+**How work is shared:** before every shot, each computer fetches the queue and the list of delivered plates again (29 Dec 2026), so moving a shot in `queue.json` takes effect from the next shot. A shot already being drawn is finished, not stopped. A shot is skipped once `reels/<reel>/plates/<shot>.mp4` is in the repo. The computers can't see each other's unfinished work, so deliver finished shots often when both are running. A shot is never split between computers (two cards give slightly different noise).
 
 **Delivering:** finished shots appear as zips in the folder's `finished`. In a chat linked to that computer: stage the zips, `python blender/farm/collect.py <zips>`, look at the plates, commit `reels/<reel>/plates`, push. `status.json` shows progress and speed, `log.txt` the last Blender log.
 

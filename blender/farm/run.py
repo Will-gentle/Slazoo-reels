@@ -20,10 +20,13 @@ class Farm:
 
     # ---- what the repo already has -------------------------------------------------------------
     def refresh(self, first=False):
+        """What's already in the repo, and who draws what. Between shots this fetches everything again, so a shot HQ has
+        moved to the other computer, or that has been delivered, isn't started. Scenes come too: a new rev never uses old code."""
         import start
         try:
-            t = json.load(open(start.INDEX)) if first else start.tree()
-            self.repo = set(t["files"])
+            if not first: start.sync()
+            t = json.load(open(start.INDEX)); q = json.load(open(os.path.join(self.code, "farm", "queue.json")))["reels"]
+            self.repo, self.queue = set(t["files"]), q
         except Exception as e:
             print("  (couldn't check GitHub, using the last list:", e, ")", flush=True)
 
@@ -171,15 +174,21 @@ class Farm:
             self.st["waiting_for"] = "charger"; print("The Mac is on battery. Rendering starts when it's plugged in."); return
         ver = {r["reel"]: self.scene_version(r) for r in self.queue}
         failed = self.go({(r["reel"], s) for r in self.queue for s in r["order"] if old.get(f"{r['reel']}/{s}") == ver[r["reel"]]})
-        json.dump({f"{a}/{b}": ver[a] for a, b in failed}, open(path, "w"))
+        for r in self.queue: ver.setdefault(r["reel"], self.scene_version(r))      # reels that arrived during the pass
+        json.dump({f"{a}/{b}": ver[a] for a, b in failed if a in ver}, open(path, "w"))
         self.st["failed_shots"] = sorted(f"{a}/{b}" for a, b in failed)
 
     def go(self, failed=()):
         failed = set(failed)
-        self.test(redo=False, skip=failed)      # check frames first, so a bad shot is spotted before its hours are spent
+        tested = set()
+        fresh = True      # start.py has just synced
         while True:
+            if not fresh: self.refresh()
+            fresh = False
             todo = [x for x in self.pieces() if (x[0]["reel"], x[1]) not in failed and not os.path.exists(self.zip_path(x[0], x[1]))]
             if not todo: break
+            if todo[0][0]["reel"] not in tested:      # check frames first, so a bad shot is spotted before its hours are spent
+                tested.add(todo[0][0]["reel"]); self.test(redo=False, skip=failed)
             r, s, need = todo[0]; out = self.outdir(r, s); os.makedirs(out, exist_ok=True)
             miss = self.missing(r, s, need, clean=True)
             print(f"\n{r['reel']}  {s}: {len(miss)} of {len(need)} frames to draw ({len(todo)} shots left)", flush=True)
@@ -215,7 +224,6 @@ class Farm:
                 for f in need: zf.write(self.frame(r, s, f), f"{s}_{f:04d}.jpg")
             os.replace(z + ".part", z); self.st.setdefault("finished", []).append(os.path.basename(z)); self.save()
             print("  Finished:", os.path.basename(z), flush=True)
-            self.refresh()   # the other computer may have delivered shots meanwhile
         self.st.pop("now", None); self.save()
         print("\nNothing left for this computer to draw." if not failed else f"\nStopped with problems in: {', '.join(s for _, s in sorted(failed))}.")
         zs = os.listdir(os.path.join(self.root, "finished")) if os.path.isdir(os.path.join(self.root, "finished")) else []
