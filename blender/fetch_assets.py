@@ -32,6 +32,8 @@ for m in spec.get("models", []):
     for rel, inc in g.get("include", {}).items(): get(inc["url"], f"{OUT}/models/{m}/{rel}")
     log.append(f"models/{m}: https://polyhaven.com/a/{m} (Poly Haven, CC0)")
 for u in spec.get("urls", []):
-    get(u["url"], f"{OUT}/{u['name']}"); log.append(f"{u['name']}: {u['url']} ({u['license']})")
+    try: get(u["url"], f"{OUT}/{u['name']}")
+    except Exception as e: print("FAILED", u["name"], e); continue
+    log.append(f"{u['name']}: {u['url']} ({u['license']})")
 old = open(f"{OUT}/SOURCES.md").read() if os.path.exists(f"{OUT}/SOURCES.md") else "# Blender asset sources\n"
 open(f"{OUT}/SOURCES.md", "w").write(old + "".join(f"- {l}\n" for l in log if l not in old))

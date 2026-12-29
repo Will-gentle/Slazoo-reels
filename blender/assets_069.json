@@ -1,0 +1,60 @@
+{
+ "hdris": [
+  "machine_shop_02",
+  "hangar_interior",
+  "industrial_workshop_foundry"
+ ],
+ "textures": [
+  "rough_linen",
+  "fabric_pattern_07",
+  "fabric_leather_02",
+  "denim_fabric",
+  "metal_plate",
+  "blue_metal_plate",
+  "painted_metal_02",
+  "green_metal_rust",
+  "rusty_metal_03",
+  "concrete_floor_worn_001",
+  "factory_brick",
+  "metal_grate_rusty",
+  "brushed_concrete"
+ ],
+ "models": [],
+ "urls": [
+  {
+   "name": "planets/try_sam_0926.jpg",
+   "license": "NASA Worldview Snapshots, public domain",
+   "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2021-09-26T00:00:00Z&BBOX=-8,-73,36,-29&CRS=EPSG:4326&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image/jpeg&WIDTH=1600&HEIGHT=1600"
+  },
+  {
+   "name": "planets/try_sam_0928.jpg",
+   "license": "NASA Worldview Snapshots, public domain",
+   "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2021-09-28T00:00:00Z&BBOX=-4,-78,40,-34&CRS=EPSG:4326&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image/jpeg&WIDTH=1600&HEIGHT=1600"
+  },
+  {
+   "name": "planets/try_sam_0930.jpg",
+   "license": "NASA Worldview Snapshots, public domain",
+   "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2021-09-30T00:00:00Z&BBOX=4,-82,48,-38&CRS=EPSG:4326&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image/jpeg&WIDTH=1600&HEIGHT=1600"
+  },
+  {
+   "name": "planets/try_sam_1002.jpg",
+   "license": "NASA Worldview Snapshots, public domain",
+   "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2021-10-02T00:00:00Z&BBOX=14,-80,58,-36&CRS=EPSG:4326&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image/jpeg&WIDTH=1600&HEIGHT=1600"
+  },
+  {
+   "name": "planets/try_bahamas.jpg",
+   "license": "NASA Worldview Snapshots, public domain",
+   "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2023-03-05T00:00:00Z&BBOX=2,-99,46,-55&CRS=EPSG:4326&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image/jpeg&WIDTH=1600&HEIGHT=1600"
+  },
+  {
+   "name": "planets/try_redsea.jpg",
+   "license": "NASA Worldview Snapshots, public domain",
+   "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2023-01-15T00:00:00Z&BBOX=5,12,49,56&CRS=EPSG:4326&LAYERS=VIIRS_SNPP_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image/jpeg&WIDTH=1600&HEIGHT=1600"
+  },
+  {
+   "name": "hbm/human_base_meshes.zip",
+   "license": "Blender Studio Human Base Meshes, CC0",
+   "url": "https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip"
+  }
+ ]
+}
