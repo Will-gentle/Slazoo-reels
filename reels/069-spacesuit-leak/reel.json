@@ -1,0 +1,36 @@
+{
+ "title": "15 seconds in a leaking spacesuit",
+ "idea": 69,
+ "topic": "Space / human body",
+ "method": "blender",
+ "style_family": "cinematic-blender",
+ "voice": "chatterbox_deep",
+ "loop": true,
+ "ig_audio": true,
+ "hooks": {
+  "A": "Your spacesuit just sprang a leak. You have about 15 seconds."
+ },
+ "titles": [],
+ "long_beats_split": true,
+ "music": "assets/music_dark_times.mp3",
+ "comp": "Suit069",
+ "cover_s": 1.0,
+ "render_concurrency": 2,
+ "render_timeout_ms": 600000,
+ "ai_label": true,
+ "caption": "In December 1966, a hose popped off a man's moon suit inside a NASA vacuum chamber in Houston. He stayed conscious for about 14 seconds, and the last thing he remembered was the saliva on his tongue starting to bubble. They got the air back on, he woke up, and he went home for lunch.\n\nWould you have gone back to work the next day?\n\n#space #science #nasa #astronaut #history",
+ "first_comment": "Would you have gone back to work the next day? 👇",
+ "credits": "Made in Blender (Cycles). Spacesuit and space station: NASA 3D Resources. Earth: NASA Worldview (Hurricane Sam, 30 Sep 2021). Anatomy: Blender Studio (CC0). Textures: Poly Haven (CC0). Music (YouTube): Dark Times by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+ "evolution": "exploit",
+ "genes": {
+  "topic_type": "space / human body",
+  "format": "second-person what-if + real event",
+  "hook_style": "'your X just' + countdown",
+  "ending": "exact loop to frame 1",
+  "loop": true,
+  "first_comment": true,
+  "voice": "chatterbox_deep",
+  "length_target_s": 42,
+  "visual_style": "cinematic-blender, orbit + macro + 1966 chamber"
+ }
+}
