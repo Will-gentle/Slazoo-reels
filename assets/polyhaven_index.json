@@ -10059,6 +10059,28 @@
 }
 },
 "hdris": {
+"aarfontein_broken_dam": {
+"name": "Aarfontein Broken Dam",
+"tags": [
+"beach",
+"dam",
+"water",
+"dry lakebed",
+"cracked",
+"mud",
+"salt flat",
+"sun"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"midday",
+"skies"
+]
+},
 "aarfontein_dawn": {
 "name": "Aarfontein Dawn",
 "tags": [
@@ -10886,6 +10908,104 @@
 "artificial light"
 ]
 },
+"alkantstrand_breakwater": {
+"name": "Alkantstrand Breakwater",
+"tags": [
+"beach",
+"harbor wall",
+"concrete pier",
+"sea defense",
+"ocean",
+"coastal",
+"sun"
+],
+"categories": [
+"outdoor",
+"nature",
+"urban",
+"natural light",
+"high contrast",
+"clear",
+"skies",
+"sunrise-sunset"
+]
+},
+"alkantstrand_dawn": {
+"name": "Alkantstrand Dawn",
+"tags": [
+"beach",
+"ocean",
+"sand",
+"shore",
+"coastal"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"sunrise-sunset"
+]
+},
+"alkantstrand_radio_station": {
+"name": "Alkantstrand Radio Station",
+"tags": [
+"beach",
+"tropical",
+"palm trees",
+"sun",
+"building",
+"sand"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"partly cloudy",
+"midday"
+]
+},
+"alkantstrand_sunrise": {
+"name": "Alkantstrand Sunrise",
+"tags": [
+"beach",
+"sand",
+"coastal",
+"wave",
+"erosion",
+"sun"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"medium contrast",
+"clear",
+"sunrise-sunset"
+]
+},
+"alkantstrand_sunset": {
+"name": "Alkantstrand Sunset",
+"tags": [
+"beach",
+"sand",
+"wave",
+"coastal",
+"sand bank",
+"dunes",
+"sun"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"sunrise-sunset"
+]
+},
 "aloe_farm_shade_house": {
 "name": "Aloe Farm Shade House",
 "tags": [
@@ -11000,6 +11120,26 @@
 "medium contrast",
 "natural light",
 "artificial light"
+]
+},
+"ansteys_beach_evening": {
+"name": "Ansteys Beach Evening",
+"tags": [
+"beach",
+"sand",
+"dunes",
+"coastal",
+"house"
+],
+"categories": [
+"outdoor",
+"nature",
+"urban",
+"natural light",
+"artificial light",
+"low contrast",
+"overcast",
+"morning-afternoon"
 ]
 },
 "approaching_storm": {
@@ -11492,6 +11632,25 @@
 "partly cloudy",
 "high contrast",
 "morning-afternoon"
+]
+},
+"ballito_rocky_beach": {
+"name": "Ballito Rocky Beach",
+"tags": [
+"beach",
+"sun",
+"sand",
+"rocks",
+"beach apartments",
+"coastal"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"partly cloudy",
+"midday"
 ]
 },
 "ballroom": {
@@ -12429,6 +12588,24 @@
 "artificial light"
 ]
 },
+"blue_lagoon_sunny": {
+"name": "Blue Lagoon Sunny",
+"tags": [
+"beach",
+"sun",
+"ocean",
+"post",
+"pier"
+],
+"categories": [
+"outdoor",
+"urban",
+"natural light",
+"high contrast",
+"partly cloudy",
+"midday"
+]
+},
 "blue_photo_studio": {
 "name": "Blue Photo Studio",
 "tags": [
@@ -12916,6 +13093,82 @@
 "partly cloudy",
 "high contrast",
 "natural light"
+]
+},
+"cape_recife_beach": {
+"name": "Cape Recife Beach",
+"tags": [
+"beach",
+"sand",
+"dunes",
+"sun"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"midday",
+"skies"
+]
+},
+"cape_recife_lighthouse": {
+"name": "Cape Recife Lighthouse",
+"tags": [
+"beach",
+"lighthouse",
+"coastal",
+"sand",
+"abandoned",
+"sun"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"midday"
+]
+},
+"cape_recife_rock_pools": {
+"name": "Cape Recife Rock Pools",
+"tags": [
+"beach",
+"sun",
+"tidal pools",
+"shallow water",
+"reef",
+"lighthouse",
+"coastal"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"midday"
+]
+},
+"cape_st_blaize_cave": {
+"name": "Cape St Blaize Cave",
+"tags": [
+"rock overhang",
+"sea cliff",
+"sun",
+"balcony",
+"boardwalk",
+"coastal cave"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"medium contrast",
+"clear",
+"sunrise-sunset"
 ]
 },
 "carpentry_shop_01": {
@@ -13693,6 +13946,25 @@
 "night"
 ]
 },
+"clark_bay_beach_night": {
+"name": "Clark Bay Beach Night",
+"tags": [
+"beach",
+"sand",
+"rocky",
+"beach apartments",
+"coastal"
+],
+"categories": [
+"outdoor",
+"nature",
+"urban",
+"artificial light",
+"high contrast",
+"partly cloudy",
+"night"
+]
+},
 "cliffside": {
 "name": "Cliffside",
 "tags": [
@@ -13812,6 +14084,26 @@
 "overcast",
 "low contrast",
 "natural light"
+]
+},
+"coastal_rocks": {
+"name": "Coastal Rocks",
+"tags": [
+"dusk",
+"rocky beach",
+"evening",
+"coastal",
+"tidal pool",
+"grass"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"skies",
+"sunrise-sunset"
 ]
 },
 "cobblestone_parish_road": {
@@ -14947,6 +15239,44 @@
 "morning-afternoon"
 ]
 },
+"durban_north_beach": {
+"name": "Durban North Beach",
+"tags": [
+"beach",
+"sand",
+"city",
+"pier",
+"birds",
+"coastal"
+],
+"categories": [
+"outdoor",
+"urban",
+"natural light",
+"low contrast",
+"overcast",
+"sunrise-sunset"
+]
+},
+"durban_pier_dawn": {
+"name": "Durban Pier Dawn",
+"tags": [
+"pier",
+"promenade",
+"city",
+"skyline",
+"blue hour"
+],
+"categories": [
+"outdoor",
+"urban",
+"artificial light",
+"natural light",
+"high contrast",
+"overcast",
+"sunrise-sunset"
+]
+},
 "dusseldorf_bridge": {
 "name": "Dusseldorf Bridge",
 "tags": [
@@ -15691,6 +16021,25 @@
 "medium contrast"
 ]
 },
+"festival_island_dusk": {
+"name": "Festival Island Dusk",
+"tags": [
+"coastal",
+"waterfront",
+"harbor",
+"city skyline",
+"bare grass",
+"evening"
+],
+"categories": [
+"outdoor",
+"urban",
+"natural light",
+"low contrast",
+"partly cloudy",
+"sunrise-sunset"
+]
+},
 "fireplace": {
 "name": "Fireplace",
 "tags": [
@@ -16006,6 +16355,46 @@
 "midday",
 "high contrast",
 "skies"
+]
+},
+"fransmanshoek_hill": {
+"name": "Fransmanshoek Hill",
+"tags": [
+"coastal",
+"rocks",
+"ocean",
+"view",
+"sun",
+"cliff"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"partly cloudy",
+"skies",
+"midday"
+]
+},
+"fransmanshoek_house": {
+"name": "Fransmanshoek House",
+"tags": [
+"sun",
+"coastal",
+"rocks",
+"ocean",
+"view",
+"cliff"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"partly cloudy",
+"skies",
+"midday"
 ]
 },
 "freight_station": {
@@ -16476,6 +16865,28 @@
 "nature",
 "clear",
 "high contrast",
+"morning-afternoon"
+]
+},
+"gqeberha_port": {
+"name": "Gqeberha Port",
+"tags": [
+"beach",
+"sun",
+"harbor",
+"marina",
+"quay",
+"breakwater",
+"jetty",
+"boats",
+"industrial"
+],
+"categories": [
+"outdoor",
+"natural light",
+"urban",
+"high contrast",
+"clear",
 "morning-afternoon"
 ]
 },
@@ -17148,6 +17559,45 @@
 "outdoor"
 ]
 },
+"hole_in_the_wall": {
+"name": "Hole In The Wall",
+"tags": [
+"beach",
+"windy",
+"sand",
+"coastal",
+"wave",
+"grassy hill",
+"sun"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"partly cloudy",
+"midday"
+]
+},
+"hole_in_the_wall_sunrise": {
+"name": "Hole In The Wall Sunrise",
+"tags": [
+"beach",
+"sand",
+"coastal",
+"wave",
+"grassy hill",
+"dawn"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"partly cloudy",
+"sunrise-sunset"
+]
+},
 "homecoming_center_rooftop": {
 "name": "Homecoming Center Rooftop",
 "tags": [
@@ -17474,6 +17924,125 @@
 "urban"
 ]
 },
+"ingwe_beach_dawn": {
+"name": "Ingwe Beach Dawn",
+"tags": [
+"beach",
+"sand",
+"coastal",
+"dunes",
+"twilight",
+"cloudbank"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"overcast",
+"sunrise-sunset",
+"skies"
+]
+},
+"ingwe_beach_dusk": {
+"name": "Ingwe Beach Dusk",
+"tags": [
+"beach",
+"sand",
+"coastal",
+"dunes"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"overcast",
+"sunrise-sunset"
+]
+},
+"ingwe_beach_dusk_2": {
+"name": "Ingwe Beach Dusk 2",
+"tags": [
+"beach",
+"sand",
+"coastal",
+"dunes",
+"hill"
+],
+"categories": [
+"skies",
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"overcast",
+"sunrise-sunset"
+]
+},
+"ingwe_beach_estuary": {
+"name": "Ingwe Beach Estuary",
+"tags": [
+"beach",
+"sand",
+"coastal",
+"wave",
+"river",
+"muddy water",
+"sun",
+"river mouth",
+"sandbar"
+],
+"categories": [
+"skies",
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"partly cloudy",
+"midday"
+]
+},
+"ingwe_beach_morning": {
+"name": "Ingwe Beach Morning",
+"tags": [
+"beach",
+"sand",
+"coastal",
+"dunes",
+"ocean",
+"wave"
+],
+"categories": [
+"skies",
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"overcast",
+"morning-afternoon"
+]
+},
+"ingwe_beach_sunny": {
+"name": "Ingwe Beach Sunny",
+"tags": [
+"beach",
+"sun",
+"sand",
+"coastal",
+"wave",
+"ocean"
+],
+"categories": [
+"skies",
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"partly cloudy",
+"midday"
+]
+},
 "interior_construction": {
 "name": "Interior Construction",
 "tags": [
@@ -17512,6 +18081,232 @@
 "partly cloudy"
 ]
 },
+"ivy_beach_afternoon": {
+"name": "Ivy Beach Afternoon",
+"tags": [
+"beach",
+"ocean",
+"wave",
+"sand",
+"coastal",
+"tropical coast"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"partly cloudy",
+"morning-afternoon"
+]
+},
+"ivy_beach_boulders": {
+"name": "Ivy Beach Boulders",
+"tags": [
+"beach",
+"coastal",
+"sand",
+"ocean",
+"rocks",
+"black basalt boulders",
+"volcanic shoreline"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"overcast",
+"morning-afternoon"
+]
+},
+"ivy_beach_dawn": {
+"name": "Ivy Beach Dawn",
+"tags": [
+"beach",
+"coastal",
+"sand",
+"ocean",
+"wave",
+"tropical",
+"dawn",
+"pink horizon"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"medium contrast",
+"partly cloudy",
+"sunrise-sunset"
+]
+},
+"ivy_beach_dunes": {
+"name": "Ivy Beach Dunes",
+"tags": [
+"beach",
+"coastal",
+"sand",
+"rocks",
+"tropical",
+"dunes"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"sunrise-sunset"
+]
+},
+"ivy_beach_dusk": {
+"name": "Ivy Beach Dusk",
+"tags": [
+"beach",
+"coastal",
+"shrub",
+"cross",
+"pathway",
+"grassy headland"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"medium contrast",
+"clear",
+"skies",
+"sunrise-sunset"
+]
+},
+"ivy_beach_high_tide": {
+"name": "Ivy Beach High Tide",
+"tags": [
+"beach",
+"coastal",
+"ocean",
+"wave",
+"rocks",
+"sea spray",
+"black basalt",
+"volcanic rock"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"overcast",
+"morning-afternoon",
+"skies"
+]
+},
+"ivy_beach_moonrise": {
+"name": "Ivy Beach Moonrise",
+"tags": [
+"beach",
+"coastal",
+"sand",
+"ocean",
+"moonlight",
+"moon",
+"stars",
+"calm",
+"long exposure",
+"tropical"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"night"
+]
+},
+"ivy_beach_overcast": {
+"name": "Ivy Beach Overcast",
+"tags": [
+"beach",
+"coastal",
+"sand",
+"rocks",
+"tropical",
+"dunes"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"overcast",
+"morning-afternoon"
+]
+},
+"ivy_beach_rock_shelf": {
+"name": "Ivy Beach Rock Shelf",
+"tags": [
+"beach",
+"coastal",
+"sand",
+"ocean",
+"rocks",
+"dunes",
+"rocky shore",
+"tropical",
+"sea spray"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"sunrise-sunset"
+]
+},
+"ivy_beach_sunrise": {
+"name": "Ivy Beach Sunrise",
+"tags": [
+"beach",
+"coastal",
+"sand",
+"wave",
+"ocean",
+"rocks",
+"tropical",
+"footprints"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"medium contrast",
+"partly cloudy",
+"sunrise-sunset"
+]
+},
+"ivy_beach_tidal_pools": {
+"name": "Ivy Beach Tidal Pools",
+"tags": [
+"beach",
+"sea spray",
+"coastal",
+"rocks",
+"rock pool",
+"tidal pools",
+"rocky shoreline"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"sunrise-sunset"
+]
+},
 "je_gray_02": {
 "name": "J&E Gray 02",
 "tags": [
@@ -17543,6 +18338,73 @@
 "natural light",
 "high contrast",
 "skies"
+]
+},
+"jongersfontein_night": {
+"name": "Jongersfontein Night",
+"tags": [
+"beach",
+"moonlit",
+"milky way",
+"astronomy",
+"stars",
+"galaxy",
+"sand",
+"coastal",
+"ocean",
+"moon"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"skies",
+"night"
+]
+},
+"jongersfontein_rocks": {
+"name": "Jongersfontein Rocks",
+"tags": [
+"beach",
+"coastal",
+"wave",
+"rock pool",
+"tidal pool",
+"sea foam",
+"ocean",
+"sun"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"skies",
+"sunrise-sunset"
+]
+},
+"jongersfontein_rocks_2": {
+"name": "Jongersfontein Rocks 2",
+"tags": [
+"beach",
+"sun",
+"rocks",
+"coastal",
+"wave",
+"ocean",
+"sea spray"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"partly cloudy",
+"sunrise-sunset"
 ]
 },
 "kart_club": {
@@ -18366,6 +19228,30 @@
 "natural light"
 ]
 },
+"kourion_ancient_amphitheater": {
+"name": "Kourion Ancient Amphitheater",
+"tags": [
+"sun",
+"ancient stadium",
+"archaeological site",
+"low sun",
+"kourion",
+"cyprus",
+"stone seating",
+"greco-roman amphitheater",
+"tiered stands",
+"roman ruins",
+"mediterranean sea"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"sunrise-sunset"
+]
+},
 "kourion_stadium": {
 "name": "Kourion Stadium",
 "tags": [
@@ -18754,6 +19640,45 @@
 "overcast",
 "low contrast",
 "natural light"
+]
+},
+"lighthouse_interior": {
+"name": "Lighthouse Interior",
+"tags": [
+"lighthouse",
+"fresnel lens",
+"window",
+"coastal",
+"rusted",
+"balcony"
+],
+"categories": [
+"indoor",
+"urban",
+"natural light",
+"medium contrast",
+"morning-afternoon"
+]
+},
+"lighthouse_top": {
+"name": "Lighthouse Top",
+"tags": [
+"ocean",
+"lighthouse",
+"balcony",
+"tower",
+"coastal",
+"rocks",
+"sun",
+"cliff"
+],
+"categories": [
+"outdoor",
+"urban",
+"natural light",
+"high contrast",
+"partly cloudy",
+"morning-afternoon"
 ]
 },
 "lilienstein": {
@@ -19411,6 +20336,23 @@
 "natural light"
 ]
 },
+"mission_rocks_beach": {
+"name": "Mission Rocks Beach",
+"tags": [
+"beach",
+"coastal",
+"wave",
+"rocky"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"overcast",
+"morning-afternoon"
+]
+},
 "misty_dawn": {
 "name": "Misty Dawn",
 "tags": [
@@ -19756,6 +20698,62 @@
 "low contrast"
 ]
 },
+"moodies_cave": {
+"name": "Moodies Cave",
+"tags": [
+"beach",
+"rocks",
+"coastal cave",
+"sand",
+"layered sandstone",
+"tidal pool"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"medium contrast",
+"clear",
+"sunrise-sunset"
+]
+},
+"moodies_well": {
+"name": "Moodies Well",
+"tags": [
+"beach",
+"coastal",
+"wave",
+"ocean",
+"rocky"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"sunrise-sunset"
+]
+},
+"moodies_well_overlook": {
+"name": "Moodies Well Overlook",
+"tags": [
+"beach",
+"coastal",
+"rocks",
+"hill",
+"cliff",
+"bluff"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"sunrise-sunset"
+]
+},
 "moon_lab": {
 "name": "Moon Lab",
 "tags": [
@@ -19815,6 +20813,27 @@
 "natural light"
 ]
 },
+"morris_point": {
+"name": "Morris Point",
+"tags": [
+"beach",
+"coastal",
+"sand",
+"gravel",
+"rocks",
+"ocean"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"skies",
+"partly cloudy",
+"sunrise-sunset"
+]
+},
 "mosaic_tunnel": {
 "name": "Mosaic Tunnel",
 "tags": [
@@ -19833,6 +20852,25 @@
 "urban",
 "medium contrast",
 "artificial light"
+]
+},
+"mosselbay": {
+"name": "Mosselbay",
+"tags": [
+"beach",
+"coastal",
+"wave",
+"rocks",
+"ocean",
+"sea foam"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"partly cloudy",
+"morning-afternoon"
 ]
 },
 "mossy_forest": {
@@ -20426,6 +21464,49 @@
 "natural light"
 ]
 },
+"noordhoek_sunset": {
+"name": "Noordhoek Sunset",
+"tags": [
+"beach",
+"sun",
+"sand",
+"white sand",
+"ocean",
+"cape town",
+"rippled sand",
+"footprints",
+"coastal"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"sunrise-sunset"
+]
+},
+"noordhoek_sunset_2": {
+"name": "Noordhoek Sunset 2",
+"tags": [
+"beach",
+"sand",
+"white sand",
+"ocean",
+"cape town",
+"coastal",
+"wave",
+"shoreline"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"sunrise-sunset"
+]
+},
 "northcliff": {
 "name": "Northcliff",
 "tags": [
@@ -20527,6 +21608,26 @@
 "partly cloudy",
 "high contrast",
 "natural light"
+]
+},
+"ocean_view_lookout": {
+"name": "Ocean View Lookout",
+"tags": [
+"beach",
+"coastal",
+"overlook",
+"sea cliff",
+"coastal cliffs",
+"rocky shoreline",
+"rocks"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"partly cloudy",
+"sunrise-sunset"
 ]
 },
 "old_apartments_walkway": {
@@ -20954,6 +22055,44 @@
 "partly cloudy",
 "low contrast",
 "natural light"
+]
+},
+"pansy_shell_bank": {
+"name": "Pansy Shell Bank",
+"tags": [
+"beach",
+"sun",
+"sand",
+"coastal",
+"dunes",
+"beach grass",
+"coastal scrub"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"partly cloudy",
+"midday"
+]
+},
+"paradise_ridge": {
+"name": "Paradise Ridge",
+"tags": [
+"beach",
+"coastal",
+"overlook",
+"wave",
+"coastal scrub"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"partly cloudy",
+"sunrise-sunset"
 ]
 },
 "parched_canal": {
@@ -21652,6 +22791,27 @@
 "clear",
 "low contrast",
 "sunrise-sunset"
+]
+},
+"point_beach_promenade": {
+"name": "Point Beach Promenade",
+"tags": [
+"promenade",
+"boardwalk",
+"pier",
+"bench",
+"post",
+"seaside",
+"waterfront"
+],
+"categories": [
+"outdoor",
+"urban",
+"natural light",
+"low contrast",
+"overcast",
+"partly cloudy",
+"midday"
 ]
 },
 "poly_haven_studio": {
@@ -23827,6 +24987,84 @@
 "skies"
 ]
 },
+"salt_rock_beach_cloudy": {
+"name": "Salt Rock Beach Cloudy",
+"tags": [
+"beach",
+"coastal",
+"sand",
+"wave",
+"ocean"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"medium contrast",
+"low contrast",
+"partly cloudy",
+"morning-afternoon"
+]
+},
+"salt_rock_beach_dusk": {
+"name": "Salt Rock Beach Dusk",
+"tags": [
+"beach",
+"coastal",
+"sand",
+"wave",
+"ocean"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"sunrise-sunset"
+]
+},
+"salt_rock_beach_sunrise": {
+"name": "Salt Rock Beach Sunrise",
+"tags": [
+"beach",
+"coastal",
+"sand",
+"ocean",
+"wave",
+"sun"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"sunrise-sunset"
+]
+},
+"salt_rock_tidal_pool": {
+"name": "Salt Rock Tidal Pool",
+"tags": [
+"beach",
+"sun",
+"coastal",
+"ocean",
+"wave",
+"rocks",
+"tidal pools",
+"sea spray",
+"beach apartments"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"partly cloudy",
+"morning-afternoon"
+]
+},
 "san_giuseppe_bridge": {
 "name": "San Giuseppe Bridge",
 "tags": [
@@ -23867,6 +25105,25 @@
 "high contrast",
 "partly cloudy",
 "skies"
+]
+},
+"santos_beach_pavillion": {
+"name": "Santos Beach Pavillion",
+"tags": [
+"beach",
+"sand",
+"wave",
+"ocean",
+"sun",
+"coastal"
+],
+"categories": [
+"morning-afternoon",
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"partly cloudy"
 ]
 },
 "satara_night": {
@@ -24048,6 +25305,48 @@
 "pure skies"
 ]
 },
+"seal_point_lighthouse": {
+"name": "Seal Point Lighthouse",
+"tags": [
+"beach",
+"coastal",
+"sand",
+"rocks",
+"gravel",
+"lighthouse",
+"dramatic clouds"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"partly cloudy",
+"morning-afternoon"
+]
+},
+"seal_point_rocks": {
+"name": "Seal Point Rocks",
+"tags": [
+"beach",
+"sun",
+"coastal",
+"rocks",
+"wave",
+"sea spray",
+"ocean",
+"lighthouse",
+"storm"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"partly cloudy",
+"morning-afternoon",
+"medium contrast"
+]
+},
 "secluded_beach": {
 "name": "Secluded Beach",
 "tags": [
@@ -24159,6 +25458,48 @@
 "clear",
 "natural light",
 "skies"
+]
+},
+"shark_rock_pier": {
+"name": "Shark Rock Pier",
+"tags": [
+"beach",
+"concrete pier",
+"boardwalk",
+"railing",
+"ocean",
+"stars",
+"post",
+"city"
+],
+"categories": [
+"outdoor",
+"urban",
+"artificial light",
+"medium contrast",
+"partly cloudy",
+"night"
+]
+},
+"shark_rock_pier_2": {
+"name": "Shark Rock Pier 2",
+"tags": [
+"beach",
+"concrete pier",
+"boardwalk",
+"railing",
+"ocean",
+"stars",
+"post",
+"city"
+],
+"categories": [
+"outdoor",
+"urban",
+"artificial light",
+"medium contrast",
+"partly cloudy",
+"night"
 ]
 },
 "short_tunnel": {
@@ -25190,6 +26531,47 @@
 "artificial light",
 "urban",
 "medium contrast"
+]
+},
+"st_blaize_cafe_01": {
+"name": "St Blaize Cafe 01",
+"tags": [
+"sun",
+"coastal",
+"ocean",
+"restaurant",
+"terrace",
+"rooftop deck",
+"bar"
+],
+"categories": [
+"outdoor",
+"urban",
+"natural light",
+"high contrast",
+"partly cloudy",
+"morning-afternoon"
+]
+},
+"st_blaize_cafe_02": {
+"name": "St Blaize Cafe 02",
+"tags": [
+"coastal",
+"ocean",
+"restaurant",
+"terrace",
+"rooftop deck",
+"bar",
+"beach"
+],
+"categories": [
+"outdoor",
+"urban",
+"natural light",
+"low contrast",
+"medium contrast",
+"partly cloudy",
+"morning-afternoon"
 ]
 },
 "st_fagans_interior": {
@@ -26915,6 +28297,46 @@
 "artificial light"
 ]
 },
+"thompsons_bay_dawn": {
+"name": "Thompson's Bay Dawn",
+"tags": [
+"beach",
+"coastal",
+"sand",
+"ocean",
+"grass",
+"pathway",
+"palm trees"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"partly cloudy",
+"sunrise-sunset"
+]
+},
+"thompsons_beach_overlook": {
+"name": "Thompson's Beach Overlook",
+"tags": [
+"beach",
+"coastal",
+"wave",
+"ocean",
+"rocks",
+"sun"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"midday"
+]
+},
 "tiber_1": {
 "name": "Tiber 1",
 "tags": [
@@ -28449,6 +29871,28 @@
 "natural light"
 ]
 },
+"wilderness_beach": {
+"name": "Wilderness Beach",
+"tags": [
+"beach",
+"coastal",
+"sand",
+"wave",
+"ocean",
+"rocks",
+"sun",
+"bridge",
+"hillside"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"midday"
+]
+},
 "wildflower_field": {
 "name": "Wildflower Field",
 "tags": [
@@ -28468,6 +29912,27 @@
 "sunrise-sunset",
 "skies",
 "low contrast"
+]
+},
+"willards_beach": {
+"name": "Willards Beach",
+"tags": [
+"beach",
+"coastal",
+"sand",
+"wave",
+"ocean",
+"rocks",
+"coastal town"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"medium contrast",
+"partly cloudy",
+"sunrise-sunset"
 ]
 },
 "winter_evening": {
@@ -28565,6 +30030,125 @@
 "clear",
 "high contrast",
 "natural light"
+]
+},
+"witsand_beach": {
+"name": "Witsand Beach",
+"tags": [
+"beach",
+"coastal",
+"sand",
+"wave",
+"ocean",
+"tidal flat"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"medium contrast",
+"clear",
+"skies",
+"partly cloudy",
+"sunrise-sunset"
+]
+},
+"witsand_beach_overlook": {
+"name": "Witsand Beach Overlook",
+"tags": [
+"beach",
+"coastal",
+"sand dunes",
+"coastal scrub",
+"sand",
+"ocean",
+"shrub"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"sunrise-sunset"
+]
+},
+"witsand_mossy_beach": {
+"name": "Witsand Mossy Beach",
+"tags": [
+"sun",
+"coastal",
+"ocean",
+"beach",
+"marsh",
+"estuary"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"partly cloudy",
+"midday"
+]
+},
+"witsand_private_harbor": {
+"name": "Witsand Private Harbor",
+"tags": [
+"beach",
+"sun",
+"harbor wall",
+"quayside",
+"breakwater",
+"coastal village"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"high contrast",
+"clear",
+"midday"
+]
+},
+"witsand_rocks": {
+"name": "Witsand Rocks",
+"tags": [
+"beach",
+"coastal",
+"rocks",
+"ocean",
+"wave",
+"rocky shore",
+"tidal pool",
+"weathered cliffs"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"sunrise-sunset"
+]
+},
+"witsand_rocky_beach": {
+"name": "Witsand Rocky Beach",
+"tags": [
+"beach",
+"coastal",
+"ocean",
+"rocks",
+"weathered cliffs",
+"rocky shoreline"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"clear",
+"sunrise-sunset"
 ]
 },
 "witsand_woolshop": {
@@ -29162,6 +30746,43 @@
 "medium contrast"
 ]
 },
+"ystervarkpunt_lighthouse": {
+"name": "Ystervarkpunt Lighthouse",
+"tags": [
+"beach",
+"coastal",
+"ocean",
+"rocks",
+"lighthouse"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"low contrast",
+"overcast",
+"partly cloudy",
+"midday"
+]
+},
+"ystervarkpunt_rocky_beach": {
+"name": "Ystervarkpunt Rocky Beach",
+"tags": [
+"coastal",
+"rocky beach",
+"ocean",
+"pebble field"
+],
+"categories": [
+"outdoor",
+"nature",
+"natural light",
+"medium contrast",
+"partly cloudy",
+"skies",
+"midday"
+]
+},
 "zavelstein": {
 "name": "Zavelstein",
 "tags": [
@@ -29223,6 +30844,28 @@
 "clear",
 "high contrast",
 "natural light"
+]
+},
+"zula_beach": {
+"name": "Zula Beach",
+"tags": [
+"beach",
+"sun",
+"waterfront buildings",
+"harbor",
+"sand",
+"restaurant",
+"coastal town",
+"marina"
+],
+"categories": [
+"outdoor",
+"nature",
+"urban",
+"natural light",
+"high contrast",
+"clear",
+"midday"
 ]
 },
 "zwartkops_curve_afternoon": {
@@ -31553,6 +33196,31 @@
 "terrain",
 "outdoor",
 "natural"
+]
+},
+"byzantine_stone_wall": {
+"name": "Byzantine Stone Wall",
+"tags": [
+"wall",
+"weathered",
+"rough",
+"rocks",
+"rock",
+"uneven",
+"worn",
+"stone",
+"stonework",
+"old",
+"byzantine masonry",
+"concrete",
+"mortar",
+"scratched"
+],
+"categories": [
+"wall",
+"outdoor",
+"man made",
+"plaster-concrete"
 ]
 },
 "caban": {

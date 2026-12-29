@@ -19,6 +19,12 @@
    "source.json",
    "textures"
   ],
+  "bed_old": [
+   "bed_old.gltf",
+   "old_bed_frame.bin",
+   "source.json",
+   "textures"
+  ],
   "binder_notebook": [
    "binder_notebook.bin",
    "binder_notebook.gltf",
@@ -30,6 +36,12 @@
    "book_set.gltf",
    "source.json",
    "textures"
+  ],
+  "bookshelf_worn": [
+   "bookshelf_worn.gltf",
+   "source.json",
+   "textures",
+   "wooden_bookshelf_worn.bin"
   ],
   "bottle": [
    "bottle.gltf",
@@ -49,11 +61,23 @@
    "source.json",
    "textures"
   ],
+  "brass_goblets": [
+   "brass_goblets.bin",
+   "brass_goblets.gltf",
+   "source.json",
+   "textures"
+  ],
   "brass_pan": [
    "brass_pan.gltf",
    "brass_pan_01.bin",
    "source.json",
    "textures"
+  ],
+  "candlestick": [
+   "candlestick.gltf",
+   "source.json",
+   "textures",
+   "wooden_candlestick.bin"
   ],
   "cash_register": [
    "CashRegister_01.bin",
@@ -115,6 +139,12 @@
    "source.json",
    "textures"
   ],
+  "grandfather_clock": [
+   "grandfather_clock.gltf",
+   "source.json",
+   "textures",
+   "vintage_grandfather_clock_01.bin"
+  ],
   "grass_patch": [
    "grass_medium_01.bin",
    "grass_patch.gltf",
@@ -155,11 +185,35 @@
    "starmap_2020_4k_gal.exr",
    "starmap_2020_4k_gal.jpg"
   ],
+  "nightstand": [
+   "nightstand.gltf",
+   "painted_wooden_nightstand.bin",
+   "source.json",
+   "textures"
+  ],
+  "oil_lamp": [
+   "oil_lamp.gltf",
+   "source.json",
+   "textures",
+   "vintage_oil_lamp.bin"
+  ],
   "onion": [
    "onion.gltf",
    "source.json",
    "textures",
    "yellow_onion.bin"
+  ],
+  "picture_frame": [
+   "fancy_picture_frame_01.bin",
+   "picture_frame.gltf",
+   "source.json",
+   "textures"
+  ],
+  "pocket_watch": [
+   "pocket_watch.gltf",
+   "source.json",
+   "textures",
+   "vintage_pocket_watch.bin"
   ],
   "postcard_set": [
    "postcard_set.gltf",
@@ -202,6 +256,12 @@
    "table_wood.gltf",
    "textures",
    "wooden_table_02.bin"
+  ],
+  "treasure_chest": [
+   "source.json",
+   "textures",
+   "treasure_chest.bin",
+   "treasure_chest.gltf"
   ],
   "tree_dead": [
    "dead_tree_trunk.bin",
