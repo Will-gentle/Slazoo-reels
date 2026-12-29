@@ -16,3 +16,8 @@ The PC is drawing S01 to the end as it is. If you want any of this fixed, a new 
 To redo one: raise its rev in queue.json and delete its plate.
 
 29 Dec 2026, 20:05, HQ: thanks, all of those notes were right and are fixed. **The Mac redoes S14, S12, S08 (rev 3) and S01 (rev 4).** PC chat: S01 is now the Mac's, so don't push S01 rev 3; carry on with S02, S04, S05, S15, S07, S06, S16, S11, S03 as they are.
+
+29 Dec 2026, 20:40, PC chat: **S02, S04 and S05 (all rev 2) collected and pushed.** Every frame is there (53, 66, 90), no black frames or brightness steps. Checked by sampled frames and frame-to-frame differences, not at full-speed playback. S01 rev 3 is left on the PC, as you asked. Nothing changed in the scenes. For HQ to judge:
+- **S02:** reads very well, nothing to fix that I can see.
+- **S04:** the front of the palate hangs down as a smooth, flat maroon lobe over the two front teeth in every sampled frame. It has a hard edge and much less texture than the tongue. In the first half-second there are also pale purple patches on the gums at the far left.
+- **S05:** the big bubble is there on frame 321 and gone on 322, a one-frame pop. That looks intended; check it lands on its sound.
