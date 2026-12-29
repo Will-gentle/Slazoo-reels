@@ -327,6 +327,72 @@
    "polyhaven": [
     "magnifying_glass_01"
    ]
+  },
+  {
+   "name": "candlestick",
+   "polyhaven": [
+    "wooden_candlestick"
+   ]
+  },
+  {
+   "name": "nightstand",
+   "polyhaven": [
+    "painted_wooden_nightstand"
+   ]
+  },
+  {
+   "name": "bed_old",
+   "polyhaven": [
+    "old_bed_frame"
+   ]
+  },
+  {
+   "name": "grandfather_clock",
+   "polyhaven": [
+    "vintage_grandfather_clock_01"
+   ]
+  },
+  {
+   "name": "treasure_chest",
+   "polyhaven": [
+    "treasure_chest"
+   ]
+  },
+  {
+   "name": "brass_goblets",
+   "polyhaven": [
+    "brass_goblets"
+   ]
+  },
+  {
+   "name": "bookshelf_worn",
+   "polyhaven": [
+    "wooden_bookshelf_worn"
+   ]
+  },
+  {
+   "name": "oil_lamp",
+   "polyhaven": [
+    "vintage_oil_lamp"
+   ]
+  },
+  {
+   "name": "picture_frame",
+   "polyhaven": [
+    "fancy_picture_frame_01"
+   ]
+  },
+  {
+   "name": "pocket_watch",
+   "polyhaven": [
+    "vintage_pocket_watch"
+   ]
+  },
+  {
+   "name": "book_old",
+   "polyhaven": [
+    "decorative_book_set_01"
+   ]
   }
  ],
  "materials": [
