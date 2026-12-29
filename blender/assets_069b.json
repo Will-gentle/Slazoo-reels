@@ -1,0 +1,12 @@
+{
+ "hdris": [],
+ "textures": [],
+ "models": [],
+ "urls": [
+  {
+   "name": "planets/sam_w00.jpg",
+   "license": "NASA Worldview Snapshots, public domain",
+   "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2021-09-30T00:00:00Z&BBOX=1,-82,23,-60&CRS=EPSG:4326&LAYERS=VIIRS_NOAA20_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image/jpeg&WIDTH=4096&HEIGHT=4096"
+  }
+ ]
+}
