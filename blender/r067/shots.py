@@ -25,7 +25,7 @@ def base(sc, pv, samples=112, **kw):
     lib.setup_render(sc, samples=samples, preview=pv); c = sc.cycles; c.max_bounces = 20; c.transmission_bounces = 18; c.transparent_max_bounces = 24; c.glossy_bounces = 6; c.volume_step_rate = 1.0 if not pv else 2.5; c.volume_max_steps = 512; c.sample_clamp_indirect = 6; c.use_light_tree = True; post(sc, **kw)
 
 
-def lab(sc, hdr="machine_shop_02", light=.10, back=.045, rot=2.2, tint=(.55, .75, 1.0), bokeh=True, bench=True, props=False):
+def lab(sc, hdr="machine_shop_02", light=.10, back=.045, rot=2.2, tint=(.55, .75, 1.0), bokeh=8, bench=True, props=False):
     """A dark workshop at night, thrown far out of focus; the machine stands on a walnut bench."""
     p = lib.A("hdri", hdr + ".hdr"); w = lib.world_hdri(sc, p, light, rot, back); g = NT(w); 
     for l in list(g.t.links):
@@ -33,9 +33,9 @@ def lab(sc, hdr="machine_shop_02", light=.10, back=.045, rot=2.2, tint=(.55, .75
     if bench:
         o = lib.plane("bench", 220, 130, (0, 34, machine.FLOOR), mat=lib.pbr("bench", "black_walnut_veneer_01" if os.path.exists(lib.A("tex", "black_walnut_veneer_01_diff.jpg")) else "blue_metal_plate", scale=1.0, rough_mul=.75, coat=.25), uv_size=60)
     if bokeh:
-        r = np.random.default_rng(8)
+        r = np.random.default_rng(bokeh)
         for i in range(15):
-            c = [(1, .55, .22), (.25, .65, 1), (1, .72, .42)][i % 3]; m, g = mat("bk%d" % i, (0, 0, 0), .5, 0.0, Emission_Color=c, Emission_Strength=float(r.uniform(8, 34))); v, f = things.ball("b", float(r.uniform(.25, .7)), 16); o = mesh("bokeh", v + (float(r.uniform(-75, 75)), float(r.uniform(70, 140)), float(r.uniform(-14, 60))), f, m); o.visible_diffuse = o.visible_shadow = False
+            c = [(1, .55, .22), (.25, .65, 1), (1, .72, .42)][i % 3]; m, g = mat("bk%d" % i, (0, 0, 0), .5, 0.0, Emission_Color=c, Emission_Strength=float(r.uniform(5, 19))); v, f = things.ball("b", float(r.uniform(.25, .7)), 16); o = mesh("bokeh", v + (float(r.uniform(-75, 75)), float(r.uniform(70, 140)), float(r.uniform(-14, 60))), f, m); o.visible_diffuse = o.visible_shadow = False
 
 
 def rig(k=1.0, at=(0, 0, 0), s=1.0):
@@ -46,11 +46,11 @@ def rig(k=1.0, at=(0, 0, 0), s=1.0):
 def machine_lights(k=1.0): return [area("mk", (-15, 12, 9), (0, 0, 0), 7, 3400 * k, COOL), area("mw", (17, 7, -3), (0, 0, -1), 5, 1900 * k, WARM), area("mf", (-6, -24, 15), (0, 0, 0), 12, 700 * k, SOFT)]
 
 
-def ants(a, b, run=1.0, loop=True, look=0.0, **kw):
+def ants(a, b, run=1.0, loop=True, look=0.0, clear=0.0, **kw):
     """The floating ant, keyed for the shot. Time runs on the reel's clock (and wraps), so the last shot flows into the first."""
     A = ant.build(**kw); r = A["root"]; r.rotation_mode = "XYZ"
     for f in range(a - 4, b + 6):
-        t = (f if f < END - 90 else f - END) / FPS; ant.pose(A, f, t, run, look); r.location = (.012 * math.sin(3.1 * t), .010 * math.sin(2.3 * t + 1), .006 + .010 * math.sin(4.3 * t)); r.rotation_euler = (math.radians(4 * math.sin(1.7 * t)), math.radians(-5 + 5 * math.sin(1.3 * t + .4)), math.radians(HERO + 7 * math.sin(.9 * t))); r.keyframe_insert("location", frame=f); r.keyframe_insert("rotation_euler", frame=f)
+        t = (f if f < END - 90 else f - END) / FPS; ant.pose(A, f, t, run, look, clear=clear); r.location = (.012 * math.sin(3.1 * t), .010 * math.sin(2.3 * t + 1), .006 + .010 * math.sin(4.3 * t)); r.rotation_euler = (math.radians(4 * math.sin(1.7 * t)), math.radians(-5 + 5 * math.sin(1.3 * t + .4)), math.radians(HERO + 7 * math.sin(.9 * t))); r.keyframe_insert("location", frame=f); r.keyframe_insert("rotation_euler", frame=f)
     return A
 
 
@@ -58,8 +58,8 @@ HERO = -38
 H0, H1 = ((.78, -1.72, -.82), (.0, 0, .30)), ((.40, -1.02, -.28), (.03, 0, .0)); L0, L1 = 20, 27
 
 
-def hero(sc, a, b, keys, gain=.032, lens=30, fstop=5.0):
-    lab(sc, bench=False); L = machine.levitator(); rig(1.0); area("bowl", (-3, -7, -2), (0, 1, 4.5), 2.5, 260, COOL); area("bowlw", (5.5, 2.5, 1.5), (0, 1, 5), 1.5, 160, WARM); o, K = machine.sound(gain); K["stand"].default_value = 1; M = machine.M; M["glow_top"].default_value = .9; M["glow_bot"].default_value = .9; A = ants(a, b); cam(sc, keys, lens, focus=[(a, (.06, -.12, .02)), (b, (.06, -.12, .02))], fstop=fstop, shake=.0025); return A, K
+def hero(sc, a, b, keys, gain=.032, lens=30, fstop=5.0, **snd):
+    lab(sc, bench=False); L = machine.levitator(); rig(1.0); area("bowl", (-3, -7, -2), (0, 1, 4.5), 2.5, 260, COOL); area("bowlw", (5.5, 2.5, 1.5), (0, 1, 5), 1.5, 160, WARM); o, K = machine.sound(gain, **snd); K["stand"].default_value = 1; M = machine.M; M["glow_top"].default_value = .9; M["glow_bot"].default_value = .9; A = ants(a, b); cam(sc, keys, lens, focus=[(a, (.06, -.12, .02)), (b, (.06, -.12, .02))], fstop=fstop, shake=.0025); return A, K
 
 
 def S01(sc, a, b, pv): hero(sc, a, b, [(a, *H0), (b, *H1)], lens=[(a, L0), (b, L1)])
@@ -67,7 +67,7 @@ def S01(sc, a, b, pv): hero(sc, a, b, [(a, *H0), (b, *H1)], lens=[(a, L0), (b, L
 
 def S02(sc, a, b, pv):
     """Face to face: feelers, facets, jaws."""
-    lab(sc, bench=False); machine.levitator(); rig(1.1); A = ants(a, b, look=4); area('face', (1.5, -1.5, .9), (.25, -.15, 0), .7, 26, SOFT, size_y=.35); machine.M["glow_top"].default_value = .9; h = math.radians(HERO); d = np.array((math.cos(h), math.sin(h), 0)); s = np.array((-d[1], d[0], 0)); e = d * .25
+    lab(sc, bench=False); machine.levitator(); rig(1.1); A = ants(a, b, look=4, clear=1.0); area('face', (1.5, -1.5, .9), (.25, -.15, 0), .7, 26, SOFT, size_y=.35); machine.M["glow_top"].default_value = .9; h = math.radians(HERO); d = np.array((math.cos(h), math.sin(h), 0)); s = np.array((-d[1], d[0], 0)); e = d * .25
     cam(sc, [(a, e + d * .95 - s * .75 + (0, 0, .10), e + (0, 0, .0)), (b, e + d * .72 - s * .40 + (0, 0, .02), e + d * .02 + (0, 0, -.01))], 50, focus=[(a, e + d * .05), (b, e + d * .06)], fstop=7.0, shake=.002)
 
 
@@ -79,16 +79,16 @@ def bench_props():
         for o in new:
             if o.parent is None: o.parent = e
         return e
-    put("desk_lamp_arm_01", (-34, 34, 8.8), -35); put("retro_multimeter", (20, 3), -28); put("screwdrivers_02", (-15, -3, 1.4), 38); put("industrial_microscope", (34, 46), 20); put("book_encyclopedia_set_01", (-62, 74), 16); put("vintage_spacecraft_instrument", (-42, 34, 13.5), 30)
+    put("desk_lamp_arm_01", (-34, 34, 8.8), -35); put("retro_multimeter", (31, 27), -28); put("screwdrivers_02", (-15, -3, 1.4), 38); put("industrial_microscope", (34, 46), 20); put("book_encyclopedia_set_01", (-62, 74), 16); put("vintage_spacecraft_instrument", (-42, 34, 13.5), 30)
 
 
 def S03(sc, a, b, pv):
     """Pull right back: one quiet machine on a bench at night. You can barely see the ant."""
-    lab(sc, light=.10, back=.05); machine.levitator(); machine_lights(1.1); bench_props(); ants(a, b, hair=False); area("lampglow", (-22, 14, 26), (-6, 0, -7), 5, 2600, (1, .62, .30)); area("benchkey", (-14, -16, 26), (0, 0, -8), 9, 5200, (.72, .86, 1)); area("back", (26, 34, 26), (6, 26, -8), 9, 3800, (1, .62, .32)); area("antkey", (-3, 5, 4), (0, 0, 0), 1.2, 420, COOL)
+    lab(sc, light=.07, back=.05); Lv = machine.levitator(); Lv["root"].rotation_euler = (0, 0, math.radians(27)); machine.M["glow_top"].default_value = 5.0; machine.M["glow_bot"].default_value = 5.0; machine_lights(.8); bench_props(); ants(a, b, hair=False); area("lampglow", (-22, 14, 26), (-6, 0, -7), 5, 2000, (1, .62, .30)); area("benchkey", (-14, -16, 26), (0, 0, -8), 9, 3300, (.62, .80, 1)); area("back", (26, 34, 26), (6, 26, -8), 9, 3800, (1, .62, .32)); area("antkey", (-3, 5, 4), (0, 0, 0), 1.2, 2600, COOL)
     P = []
-    for i, c in enumerate((0, 1, 0, 1)): v, f = tube(curve([(3.2 + .1 * i, 1.5, (6.8 if i < 2 else -6.9)), (6.2 + .3 * i, .8, (5.5 if i < 2 else -7.6)), (8.6 + .15 * i, -1.5 + .3 * i, machine.FLOOR + (2.0 if i < 2 else .5)), (15.5 + .2 * i, 1.5 + .3 * i, machine.FLOOR + .8)], 14), .085, 10); P.append((v, f, c))
+    for i, c in enumerate((0, 1, 0, 1)): v, f = tube(curve([(2.6 + .1 * i, 2.6, -6.3), (4.4 + .2 * i, 3.4, -7.4), (7.5 + .2 * i, 3.2 + .35 * i, machine.FLOOR + .25), (13 + .2 * i, 6.5 + .4 * i, machine.FLOOR + .10), (22, 9 + .5 * i, machine.FLOOR + .10), (40, 8 + .5 * i, machine.FLOOR + .10)], 14), .085, 10); P.append((v, f, c))
     v, f, i = merge(P); mesh("leads", v, f, [machine.M["wr"], machine.M["wk"]], idx=i)
-    cam(sc, [(a, (1.5, -6.5, .5), (0, 0, 0)), (a + (b - a) * .35, (5, -23, 3.4), (0, 0, -.8)), (b, (9, -40, 7.5), (0, 0, -1.6))], 46, focus=[(a, (0, 0, 0)), (b, (0, 0, 0))], fstop=5.0, roll=[(a, 0), (b, -1.2)])
+    cam(sc, [(a, (1.5, -6.5, .5), (0, 0, 0)), (a + (b - a) * .35, (5, -23, 3.4), (0, 0, -.8)), (b, (6.6, -33, 5.6), (0, 0, -1.5))], 46, focus=[(a, (0, 0, 0)), (b, (0, 0, 0))], fstop=5.0, roll=[(a, 0), (b, -1.2)])
 
 
 def S04(sc, a, b, pv, end=False):
@@ -105,7 +105,7 @@ def S19(sc, a, b, pv):
 
 def S05(sc, a, b, pv):
     """If you could hear it: the waves go past the ant like a gale."""
-    A, K = hero(sc, a, b, [(a, (-.95, -1.55, .30), (.0, 0, .12)), (b, (-.62, -1.12, .18), (.02, 0, .05))], .34, 32, 5.5); K["stand"].default_value = 0; K["top"].default_value = 1; key(K["phase"], [(a - 5, 0), (b + 5, -2 * math.pi * 2.6 * (b - a + 10) / 30)]); 
+    A, K = hero(sc, a, b, [(a, (-2.05, -3.50, .62), (.0, 0, .04)), (b, (-1.40, -2.45, .36), (.02, 0, .0))], .62, 30, 5.5, front=(.5, .87, 0), sharp=3.2, clear=(-.40, .10)); K["stand"].default_value = 0; K["top"].default_value = 1; key(K["phase"], [(a - 5, 0), (b + 5, -2 * math.pi * 2.6 * (b - a + 10) / 30)]); 
     for c in K["phase"].id_data.animation_data.action.layers[0].strips[0].channelbags[0].fcurves if hasattr(K["phase"].id_data.animation_data.action, "layers") else K["phase"].id_data.animation_data.action.fcurves:
         for k in c.keyframe_points: k.interpolation = "LINEAR"
     r = A["root"]
@@ -130,27 +130,27 @@ def waves(K, a, b, rate=1.7):
 
 def S07(sc, a, b, pv):
     """Look up: 36 speakers scream down."""
-    lab(sc, bench=False); machine.levitator(); rig(.5); area("bowl", (-3, -6, -1), (0, 0, 5), 2.5, 170, COOL); o, K = machine.sound(.34); K["top"].default_value = 1; waves(K, a, b); ants(a, b); key(machine.M["glow_top"], [(f, 2.2 + 1.6 * math.sin(f * 1.1)) for f in range(a - 2, b + 3)])
-    cam(sc, [(a, (.7, -2.3, -2.5), (0, .1, 2.6)), (b, (.35, -1.5, -1.9), (0, .1, 2.7))], 24, focus=[(a, (0, 0, 3.5)), (b, (0, 0, 2.5))], fstop=6.5, roll=[(a, -10), (b, 5)])
+    lab(sc, bench=False); machine.levitator(); rig(1.1); area("bowl", (-3, -6, -1), (0, 0, 5), 2.5, 170, COOL); area("belly", (-1.6, -.6, -1.5), (0, 0, 0), .8, 30, COOL, size_y=.3); o, K = machine.sound(.42, front=(-.2, .45, 1), sharp=2.6); K["top"].default_value = 1; waves(K, a, b); ants(a, b); key(machine.M["glow_top"], [(f, 2.2 + 1.6 * math.sin(f * 1.1)) for f in range(a - 2, b + 3)])
+    cam(sc, [(a, (.55, -1.35, -2.9), (0, .15, 2.1)), (b, (.32, -1.0, -2.1), (0, .1, 1.45))], 24, focus=[(a, (0, 0, 3.5)), (b, (0, 0, 2.5))], fstop=6.5, roll=[(a, -10), (b, 5)])
 
 
 def S08(sc, a, b, pv):
     """Look down: 36 scream up."""
-    lab(sc, bench=False); machine.levitator(); rig(.5); area("bowl", (-3, -6, 1), (0, 0, -5), 2.5, 170, COOL); o, K = machine.sound(.62); K["bot"].default_value = 1; waves(K, a, b); ants(a, b); key(machine.M["glow_bot"], [(f, 2.4 + 1.7 * math.sin(f * 1.1)) for f in range(a - 2, b + 3)])
-    cam(sc, [(a, (.6, -2.2, 2.6), (0, .1, -2.6)), (b, (.3, -1.4, 2.0), (0, .1, -2.7))], 24, focus=[(a, (0, 0, -3.5)), (b, (0, 0, -2.5))], fstop=6.5, roll=[(a, 10), (b, -5)])
+    lab(sc, bench=False); machine.levitator(); rig(1.0); area("bowl", (-3, -6, 1), (0, 0, -5), 2.5, 170, COOL); o, K = machine.sound(.62, front=(-.2, .6, -1), sharp=2.6); K["bot"].default_value = 1; waves(K, a, b); ants(a, b); key(machine.M["glow_bot"], [(f, 2.4 + 1.7 * math.sin(f * 1.1)) for f in range(a - 2, b + 3)])
+    cam(sc, [(a, (.6, -2.0, 2.7), (0, .1, -1.6)), (b, (.3, -1.35, 2.05), (0, .1, -1.35))], 24, focus=[(a, (0, 0, -3.5)), (b, (0, 0, -2.5))], fstop=6.5, roll=[(a, 10), (b, -5)])
 
 
 def S09(sc, a, b, pv):
     """They meet, and the sound freezes into layers: the computed field of all 72 speakers."""
-    lab(sc, bench=False, back=.03); L = machine.levitator(); L["root"].rotation_euler = (0, 0, math.radians(27)); machine_lights(.42); rig(.7); ants(a, b, hair=not pv); o, K = machine.sound(.42); c = F(CUE.get("freezes", (a / 30 + b / 30) / 2)); waves(K, a, b, 1.5); key(K["top"], [(a, 1.0), (c - 5, 1.0), (c + 7, .05)]); key(K["bot"], [(a, 1.0), (c - 5, 1.0), (c + 7, .05)]); key(K["stand"], [(a, 0.0), (c - 6, .05), (c + 5, 1.25), (c + 20, 1.0)])
+    lab(sc, bench=False, back=.03, bokeh=21); L = machine.levitator(); L["root"].rotation_euler = (0, 0, math.radians(27)); machine_lights(.42); rig(.7); ants(a, b, hair=not pv); o, K = machine.sound(.44, front=(0, 1, 0), clear=(-.45, -.12)); c = F(CUE.get("freezes", (a / 30 + b / 30) / 2)); waves(K, a, b, 1.5); key(K["top"], [(a, 1.0), (c - 5, 1.0), (c + 7, .05)]); key(K["bot"], [(a, 1.0), (c - 5, 1.0), (c + 7, .05)]); key(K["stand"], [(a, 0.0), (c - 6, .05), (c + 5, 1.25), (c + 20, 1.0)])
     for q in ("glow_top", "glow_bot"): machine.M[q].default_value = 2.0
     cam(sc, [(a, (2.2, -17.5, 1.6), (0, 0, 0)), (c, (1.2, -14.5, .8), (0, 0, 0)), (b, (-.4, -7.0, .15), (0, 0, 0))], 42, focus=[(a, (0, 0, 0)), (b, (0, 0, 0))], fstop=5.5)
 
 
 def S10(sc, a, b, pv):
     """Something tiny drops through the layers and the quiet gap catches it."""
-    lab(sc, bench=False, back=.03); machine.levitator(); rig(.9); o, K = machine.sound(.13); K["stand"].default_value = 1; hit = F(CUE.get("gaps", a / 30 + 1.4)); g0 = .47; B = []
-    for i, (z, dt, sz, x) in enumerate(((0.0, 0, .105, .0), (g0, 24, .085, .02), (-g0, 40, .095, -.015), (2 * g0, 54, .075, .0))):
+    lab(sc, bench=False, back=.03, bokeh=False); machine.levitator(); rig(1.5); area("beadrim", (1.4, 1.6, .9), (0, 0, .2), .5, 34, WARM, size_y=1.6); o, K = machine.sound(.13); K["stand"].default_value = 1; hit = F(CUE.get("gaps", a / 30 + 1.4)); g0 = .47; B = []
+    for i, (z, dt, sz, x) in enumerate(((-g0, 0, .095, -.015), (0.0, 27, .105, .0), (g0, 47, .085, .02), (2 * g0, 63, .075, .0))):
         q = things.foam(sz); h = hit + dt
         for f in range(a - 3, b + 5):
             u = (f - h) / FPS
@@ -158,18 +158,18 @@ def S10(sc, a, b, pv):
     cam(sc, [(a, (1.1, -4.4, 1.2), (0, 0, .60)), (hit, (.6, -3.7, .30), (0, 0, .14)), (b, (-.45, -3.1, .05), (0, 0, .18))], 44, focus=[(a, (0, 0, 0)), (b, (0, 0, 0))], fstop=6.5)
 
 
-def sample(sc, a, b, make, spin, d=1.0, az=0.0, lens=40, anim=None, fs=7.5):
-    lab(sc, bench=False, light=.16, back=.07); machine.levitator(); rig(1.25); area("under", (.3, -.4, -1.6), (0, 0, 0), .6, 16, (.4, .7, 1)); area("halo", (.2, 2.6, .3), (0, 0, 0), 1.1, 22, (.35, .6, 1), camera=False).visible_transmission = False; o, K = machine.sound(.022); K["stand"].default_value = 1; q = make(); q.rotation_mode = "XYZ"; r0 = V(q.rotation_euler)
+def sample(sc, a, b, make, spin, d=1.0, az=0.0, lens=40, anim=None, fs=7.5, back=.07):
+    lab(sc, bench=False, light=.16, back=back); machine.levitator(); rig(1.25); area("under", (.3, -.4, -1.6), (0, 0, 0), .6, 16, (.4, .7, 1)); area("halo", (.2, 2.6, .3), (0, 0, 0), 1.1, 22, (.35, .6, 1), camera=False).visible_transmission = False; o, K = machine.sound(.022); K["stand"].default_value = 1; q = make(); q.rotation_mode = "XYZ"; r0 = V(q.rotation_euler)
     for f in range(a - 3, b + 4):
         t = (f - a) / FPS; q.location = (.006 * math.sin(5 * t), .004 * math.sin(4 * t), .008 * math.sin(7 * t)); q.rotation_euler = (r0[0] + spin[0] * t, r0[1] + spin[1] * t, r0[2] + spin[2] * t); q.keyframe_insert("location", frame=f); q.keyframe_insert("rotation_euler", frame=f)
         if anim: anim(q, f, t)
     c0, c1 = math.radians(az - 14), math.radians(az + 10); cam(sc, [(a, (1.25 * d * math.sin(c0), -1.25 * d * math.cos(c0), .20 * d), (0, 0, 0)), (b, (.95 * d * math.sin(c1), -.95 * d * math.cos(c1), .06 * d), (0, 0, 0))], lens, focus=[(a, (0, -.10, 0)), (b, (0, -.10, 0))], fstop=fs); return q
 
 
-def S11(sc, a, b, pv): sample(sc, a, b, things.drop, (0, 0, .3), d=1.32, anim=things.shiver)
+def S11(sc, a, b, pv): sample(sc, a, b, things.drop, (0, 0, .3), d=1.32, back=.20, anim=things.shiver)
 
 
-def S12(sc, a, b, pv): sample(sc, a, b, things.ketchup, (.1, .15, 1.5), az=10)
+def S12(sc, a, b, pv): sample(sc, a, b, things.ketchup, (.1, .15, 1.5), d=1.22, az=10)
 
 
 def S13(sc, a, b, pv):
@@ -179,7 +179,7 @@ def S13(sc, a, b, pv):
 
 def xian(sc, w=1.0, face=True):
     """The 2006 lab: daylight from tall windows, steel machine, a ladybird and an ant in their own gaps."""
-    n = "hospital_room" if os.path.exists(lib.A("hdri", "hospital_room.hdr")) else "modern_bathroom"; lib.world_hdri(sc, lib.A("hdri", n + ".hdr"), .42 * w, .6, .50 * w); R = things.rig2006(3.0); win = area("win", (-7, 5, 5), (0, 0, 0), 4.4, 1150 * w, (.80, .91, 1.0), size_y=2.4); area("fil", (5, -8, 3), (0, 0, 0), 3, 130 * w, (1, .93, .84), size_y=.8); area("rim", (4, 6, 1), (0, 0, 0), 1.2, 520 * w, (1, .72, .44))
+    n = "aerodynamics_workshop"; lib.world_hdri(sc, lib.A("hdri", n + ".hdr"), .42 * w, float(os.environ.get("ROT", 3.14)), .50 * w); R = things.rig2006(3.0); win = area("win", (-7, 5, 5), (0, 0, 0), 4.4, 1150 * w, (.80, .91, 1.0), size_y=2.4); area("fil", (5, -8, 3), (0, 0, 0), 3, 130 * w, (1, .93, .84), size_y=.8); area("rim", (4, 6, 1), (0, 0, 0), 1.2, 520 * w, (1, .72, .44))
     if not face:                                             # close-ups: the window would mirror straight into the lens off the steel face
         c = bpy.data.collections.new("nowin"); c.objects.link(bpy.data.objects["face"]); win.light_linking.receiver_collection = c; c.collection_objects[0].light_linking.link_state = "EXCLUDE"
     return R
@@ -197,7 +197,7 @@ def ladies(a, b, z=GL, yaw=-30, open_=None, beat=None, run=1.0, hair=True, at=No
 
 def S14(sc, a, b, pv):
     xian(sc); ladies(a, b); A = ants(a, b); e = empty("up", (0, 0, GA)); A["root"].parent = e
-    cam(sc, [(a, (3.2, -13.5, 1.6), (0, 0, -.5)), (a + (b - a) * .5, (1.9, -7.6, .7), (0, 0, -.45)), (b, (1.0, -5.2, .15), (0, 0, -.40))], 46, focus=[(a, (0, 0, 0)), (b, (.05, -.2, 0))], fstop=6.0)
+    cam(sc, [(a, (3.2, -13.5, 1.6), (0, 0, -.5)), (a + (b - a) * .5, (2.0, -8.6, .8), (0, 0, -.25)), (b, (1.15, -6.3, .20), (0, 0, -.12))], 46, focus=[(a, (0, 0, 0)), (b, (.05, -.2, 0))], fstop=6.0)
 
 
 def S15(sc, a, b, pv):
@@ -221,9 +221,9 @@ def S17(sc, a, b, pv):
     xian(sc); FL = -7.5; lib.plane("table", 120, 90, (0, 20, FL), mat=lib.pbr("table", "oak_veneer_01" if os.path.exists(lib.A("tex", "oak_veneer_01_diff.jpg")) else "blue_metal_plate", scale=1.0, rough_mul=.8, coat=.2), uv_size=50); c = F(CUE.get("catch", a / 30 + 1.2)); P0 = V((1.1, -3.0, FL + .32)); area("jarkey", (-1.2, -1.2, FL + 5.0), P0, 1.2, 150, (.85, .93, 1), size_y=.5); area("jarwarm", (4.6, -1.6, FL + 1.8), P0, .8, 90, (1, .68, .38), size_y=1.4)
     def at(f):
         u = (c - 5 - f) / FPS; w = max(0, u); land = 1 - sm(f, c - 14, c - 5); return ((P0.x - 2.2 * w ** 1.3, P0.y + 3.0 * w ** 1.2, P0.z + 3.4 * w ** 1.15 + .05 * math.sin(f * .9) * land), (0, -20 * land, -60 + 24 * land + (6 * math.sin(f * .3) if f > c else 0)))
-    ladies(a, b, open_=lambda f: 1 - sm(f, c - 8, c + 3), beat=lambda f: 62 * math.sin(2 * math.pi * 6.2 * f / FPS) * (1 - sm(f, c - 9, c - 2)), at=at, run=.8); j = things.jar(1.5, 3.4)
+    ladies(a, b, open_=lambda f: 1 - sm(f, c - 8, c + 3), beat=lambda f: 62 * math.sin(2 * math.pi * 6.2 * f / FPS) * (1 - sm(f, c - 9, c - 2)), at=at, run=.8); j = things.jar(.98, 2.35); j.cycles.use_motion_blur = False; area("jarrim", (P0.x - 3.2, P0.y + 2.4, FL + 2.6), P0 + V((0, 0, 1)), .5, 190, (.85, .93, 1), size_y=3.2)
     for f in range(a - 3, b + 5): u = (f - c) / FPS; h = 5.5 * max(0, -u / .30) ** 1.5 if u < 0 else .16 * math.exp(-9 * u) * abs(math.sin(24 * u)); j.location = (P0.x, P0.y, FL + .01 + min(h, 9)); j.rotation_euler = (math.radians(-14 * sm(-u, 0, .3)), math.radians(9 * sm(-u, 0, .3)), 0); j.keyframe_insert("location", frame=f); j.keyframe_insert("rotation_euler", frame=f)
-    cam(sc, [(a, (3.6, -10.6, FL + 3.2), (.5, -2.2, FL + 2.5)), (c, (2.7, -8.6, FL + 2.0), (1.0, -2.9, FL + .95)), (b, (2.2, -7.3, FL + 1.5), (1.1, -3.0, FL + .45))], 46, focus=[(a, (1.1, -3, FL + .4)), (b, (1.1, -3.2, FL + .4))], fstop=6.5, shake=.002)
+    cam(sc, [(a, (3.6, -10.6, FL + 3.2), (.5, -2.2, FL + 2.5)), (c, (2.9, -10.4, FL + 2.3), (1.05, -2.9, FL + 1.15)), (b, (2.45, -9.9, FL + 1.9), (1.1, -3.0, FL + .70))], 46, focus=[(a, (1.1, -3, FL + .4)), (b, (1.1, -3.2, FL + .4))], fstop=6.5, shake=.002)
 
 
 def S18(sc, a, b, pv):

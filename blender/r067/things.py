@@ -19,7 +19,7 @@ def shiver(o, f, t, amp=1.0):
 
 
 def ketchup(r=.17, parent=None):
-    m, g = mat("ketchup", (.42, .012, .004), .16, 0.0, Subsurface_Weight=.75, Subsurface_Radius=(1, .12, .04), Subsurface_Scale=.05, Coat_Weight=.9, Coat_Roughness=.06); ob = g.obj(); n1 = g.n("TexNoise", Vector=ob, Scale=26.0, Detail=5.0, Roughness=.62)[0]; n2 = g.n("TexVoronoi", Vector=ob, Scale=42.0)[0]; g.set(Base_Color=g.mix(g.m("MULTIPLY", g.m("SUBTRACT", n1, .60), 5.0, clamp=True), (.50, .016, .004), (.26, .006, .002)), Normal=g.bump(g.m("ADD", n1, g.m("MULTIPLY", n2, .3)), .28, .005), Roughness=g.m("ADD", .07, g.m("MULTIPLY", n1, .20)))
+    m, g = mat("ketchup", (.42, .012, .004), .16, 0.0, Subsurface_Weight=.75, Subsurface_Radius=(1, .12, .04), Subsurface_Scale=.05, Coat_Weight=.9, Coat_Roughness=.06); ob = g.obj(); n1 = g.n("TexNoise", Vector=ob, Scale=26.0, Detail=5.0, Roughness=.62)[0]; n2 = g.n("TexVoronoi", Vector=ob, Scale=42.0)[0]; g.set(Base_Color=g.mix(g.m("MULTIPLY", g.m("SUBTRACT", n1, .60), 5.0, clamp=True), (.50, .016, .004), (.26, .006, .002)), Normal=g.bump(g.m("ADD", n1, g.m("MULTIPLY", n2, .3)), .42, .007), Roughness=g.m("ADD", .13, g.m("MULTIPLY", n1, .30)))
     v, f = ball("k", 1.0, 200); a = np.arctan2(v[:, 1], v[:, 0]); s = np.hypot(v[:, 0], v[:, 1]); up = np.clip(v[:, 2], 0, 1); tw = a + 5.5 * up; R = 1 + .06 * np.sin(2 * a + 1) * s + .035 * np.sin(3 * a + 3 * v[:, 2]) * s + .014 * np.sin(4 * v[:, 2] + 2 * a) * s; z = v[:, 2] * .74; q = np.clip((v[:, 2] - .80) / .20, 0, 1); x = v * R[:, None]; x[:, 2] = z + .34 * q ** 2.2; x[:, 0] += .26 * q ** 2.6; x[:, :2] *= (1 + .008 * np.sin(9 * v[:, 2]) * s)[:, None]; o = mesh("ketchup", x * r, f, m, parent=parent); return o
 
 
@@ -32,7 +32,7 @@ def sapphire(r=.17, parent=None):
 
 
 def foam(r=.10, parent=None):
-    m, g = mat("foam", (.90, .90, .88), .6, 0.0, Subsurface_Weight=.6, Subsurface_Scale=.03); vo = g.n("TexVoronoi", {"feature": "DISTANCE_TO_EDGE"}, Vector=g.obj(), Scale=26.0)[0]; g.set(Normal=g.bump(g.m("MINIMUM", g.m("MULTIPLY", vo, 6.0), 1.0), .5, .006)); v, f = ball("foam", r, 64); return mesh("foam", v, f, m, parent=parent)
+    m, g = mat("foam", (.90, .90, .88), .6, 0.0, Subsurface_Weight=.6, Subsurface_Scale=.03); vo = g.n("TexVoronoi", {"feature": "DISTANCE_TO_EDGE"}, Vector=g.obj(), Scale=95.0)[0]; pk = g.n("TexNoise", Vector=g.obj(), Scale=14.0, Detail=3.0)[0]; g.set(Normal=g.bump(g.m("ADD", g.m("MINIMUM", g.m("MULTIPLY", vo, 5.0), 1.0), g.m("MULTIPLY", pk, 1.6)), .42, .0022)); v, f = ball("foam", r, 64); return mesh("foam", v, f, m, parent=parent)
 
 
 def turbofan(parent=None):
@@ -66,7 +66,7 @@ def rig2006(gap=3.0, parent=None):
 
 
 def jar(r=1.5, h=3.6, parent=None):
-    m, g = mat("glass", (.97, 1, .985), 0.0, 0.0, Transmission_Weight=1.0, IOR=1.47); w = .10; out = [(0, h), (r * .62, h), (r * .90, h - .10), (r, h - .42), (r, .35), (r + .06, .22), (r + .10, .10), (r + .06, 0)]; inn = [(r - w * .4, 0), (r - w, .12), (r - w, h - .48), (r * .86 - w, h - .22), (r * .60, h - .15), (0, h - .15)]; P = curve([(a, b, 0) for a, b in out[:0]] or [(a, b, 0) for a, b in out], 6)[:, :2].tolist() + curve([(a, b, 0) for a, b in inn], 6)[:, :2].tolist(); P = [(max(0.0, a), b) for a, b in P]; v, f = lathe(P, 160); bm = bmesh.new(); bv = [bm.verts.new(q) for q in v]
+    m, g = mat("glass", (.97, 1, .985), 0.0, 0.0, Transmission_Weight=1.0, IOR=1.47); w = .045; out = [(0, h), (r * .62, h), (r * .90, h - .10), (r, h - .42), (r, .35), (r + .06, .22), (r + .10, .10), (r + .06, 0)]; inn = [(r - w * .4, 0), (r - w, .12), (r - w, h - .48), (r * .86 - w, h - .22), (r * .60, h - .15), (0, h - .15)]; P = curve([(a, b, 0) for a, b in out[:0]] or [(a, b, 0) for a, b in out], 6)[:, :2].tolist() + curve([(a, b, 0) for a, b in inn], 6)[:, :2].tolist(); P = [(max(0.0, a), b) for a, b in P]; v, f = lathe(P, 160); bm = bmesh.new(); bv = [bm.verts.new(q) for q in v]
     for q in f:
         try: bm.faces.new([bv[i] for i in q])
         except ValueError: pass

@@ -11,7 +11,7 @@ def mats():
         if M and M["pla"].name in bpy.data.materials: return M
     except ReferenceError: pass
     M.clear(); m, g = mat("pla", (.020, .022, .026), .46); ob = g.n("NewGeometry")["Position"]; z = g.n("SeparateXYZ", _0=ob)[2]; wob = g.m("MULTIPLY", g.n("TexNoise", Vector=ob, Scale=2.2, Detail=3.0)[0], .012); lay = g.m("PINGPONG", g.m("ADD", z, wob), .012)
-    fine = g.n("TexNoise", Vector=g.n("Mapping", Vector=ob, Scale=(3, 3, 90))[0], Scale=6.0, Detail=4.0)[0]; g.set(Normal=g.bump(g.m("ADD", g.m("MULTIPLY", g.m("POWER", g.m("DIVIDE", lay, .012), .5), 1.0), g.m("MULTIPLY", fine, .35)), .55, .006), Specular_IOR_Level=.6, Sheen_Weight=.05)
+    fine = g.n("TexNoise", Vector=g.n("Mapping", Vector=ob, Scale=(3, 3, 90))[0], Scale=6.0, Detail=4.0)[0]; g.set(Normal=g.bump(g.m("ADD", g.m("MULTIPLY", g.m("POWER", g.m("DIVIDE", lay, .012), .5), 1.0), g.m("MULTIPLY", fine, .20)), .26, .004), Specular_IOR_Level=.6, Sheen_Weight=.05)
     g.set(Roughness=g.m("ADD", .36, g.m("MULTIPLY", fine, .22))); M["pla"] = m
     m, g = mat("alu", (.86, .87, .88), .24, 1.0, Anisotropic=.6); ob = g.obj(); s = g.n("SeparateXYZ", _0=ob); ring = g.n("TexNoise", Vector=g.n("CombineXYZ", X=g.m("MULTIPLY", s[2], 60), Y=0.0, Z=g.m("MULTIPLY", g.m("SQRT", g.m("ADD", g.m("MULTIPLY", s[0], s[0]), g.m("MULTIPLY", s[1], s[1]))), 60))[0], Scale=5.0, Detail=5.0)[0]; sm = g.n("TexNoise", Vector=g.n("NewGeometry")["Position"], Scale=3.0, Detail=6.0, Roughness=.65)[0]
     g.set(Roughness=g.m("ADD", .14, g.m("ADD", g.m("MULTIPLY", ring, .12), g.m("MULTIPLY", g.m("POWER", sm, 3.0), .8))), Normal=g.bump(ring, .12, .002)); M["alu"] = m
@@ -24,15 +24,17 @@ def mats():
 
 
 def grille(R=.405, pitch=.066, hole=.0235, th=.010):
-    """A real perforated disc: every hole is geometry."""
-    parts = []; n = 12; ca = [math.radians(60 * k + 30) for k in range(6)]
-    hexr = pitch / math.sqrt(3); outer = np.array([[hexr * math.cos(a), hexr * math.sin(a)] for a in ca]); mids = (outer + np.roll(outer, -1, 0)) / 2; O = np.empty((12, 2)); O[0::2] = outer; O[1::2] = mids; I = np.array([[hole * math.cos(math.radians(30 * k + 30)), hole * math.sin(math.radians(30 * k + 30))] for k in range(12)])
+    """A real perforated disc: every hole is geometry, properly round, and none is cut by the rim."""
+    parts = []; N = 36; A = [math.radians(10 * k) for k in range(N)]; hexr = pitch / math.sqrt(3); lim = R - .006
+    O = np.array([[hexr * math.cos(math.pi / 6) / math.cos((a % (math.pi / 3)) - math.pi / 6) * math.cos(a + math.pi / 6), hexr * math.cos(math.pi / 6) / math.cos((a % (math.pi / 3)) - math.pi / 6) * math.sin(a + math.pi / 6)] for a in A])
+    I = np.array([[hole * math.cos(a + math.pi / 6), hole * math.sin(a + math.pi / 6)] for a in A])
     for i in range(-8, 9):
         for j in range(-8, 9):
-            c = np.array([pitch * (i + .5 * j), pitch * j * math.sqrt(3) / 2])
-            if np.hypot(*c) > R - pitch * .4: continue
-            v = np.concatenate([np.c_[O + c, np.full(12, th)], np.c_[I + c, np.full(12, th)], np.c_[I + c, np.zeros(12)]]); f = [(k, (k + 1) % 12, 12 + (k + 1) % 12, 12 + k) for k in range(12)] + [(12 + k, 12 + (k + 1) % 12, 24 + (k + 1) % 12, 24 + k) for k in range(12)]; parts.append((v, f, 1))
-    v, f = lathe([(R - .035, 0), (R - .035, th * 1.02), (R + .05, th * 1.02), (R + .05, 0)], 96); parts.append((v, f, 1)); return merge(parts)
+            c = np.array([pitch * (i + .5 * j), pitch * j * math.sqrt(3) / 2]); d = np.hypot(*c)
+            if d > R + pitch * .4: continue
+            if d + hole > lim - .004: parts.append((np.c_[O + c, np.full(N, th)], [tuple(range(N))], 1)); continue
+            v = np.concatenate([np.c_[O + c, np.full(N, th)], np.c_[I + c, np.full(N, th)], np.c_[I + c, np.zeros(N)]]); f = [(k, (k + 1) % N, N + (k + 1) % N, N + k) for k in range(N)] + [(N + k, N + (k + 1) % N, 2 * N + (k + 1) % N, 2 * N + k) for k in range(N)]; parts.append((v, f, 1))
+    v, f = lathe([(lim, 0), (lim, th * 1.02), (R + .05, th * 1.02), (R + .05, 0)], 96); parts.append((v, f, 1)); return merge(parts)
 
 
 def transducer():
@@ -80,7 +82,7 @@ def levitator():
     r = empty("levitator"); return dict(root=r, top=bowl(True, r), bot=bowl(False, r), col=columns(r))
 
 
-def sound(gain=1.0):
+def sound(gain=1.0, front=None, sharp=1.6, clear=(.10, .75)):
     """The computed field as glowing air. Keys: top, bot (0..1 travelling waves from each bowl), phase (radians), stand (0..1 frozen layers)."""
     n = "field067"
     d = np.load(os.path.join(AS, "ant067", "field.npz")); T, S = d["top"].astype(np.float32), d["stand"].astype(np.float32); nz, nr = S.shape; px = np.ones((nz, nr, 4), np.float32); px[..., 0] = T[..., 0]; px[..., 1] = T[..., 1]; px[..., 2] = S; im = bpy.data.images.new(n, nr, nz, float_buffer=True, is_data=True); im.pixels.foreach_set(px.ravel()); im.pack()
@@ -88,9 +90,11 @@ def sound(gain=1.0):
     def look(zz): return g.n("SeparateColor", _0=g.n("TexImage", {"image": im, "extension": "EXTEND", "interpolation": "Cubic"}, Vector=g.n("CombineXYZ", X=g.m("DIVIDE", r, field.RM), Y=g.m("ADD", g.m("DIVIDE", zz, 2 * field.ZM), .5), Z=0.0)[0])[0])
     A, B = look(s[2]), look(g.m("MULTIPLY", s[2], -1.0)); K = {k: g.value(v) for k, v in dict(top=0, bot=0, phase=0, stand=0, gain=gain).items()}; co, si = g.m("COSINE", K["phase"]), g.m("SINE", K["phase"])
     wave = lambda c: g.m("ADD", g.m("MULTIPLY", c[0], co), g.m("MULTIPLY", c[1], si)); pos = lambda x, p: g.m("POWER", g.m("MAXIMUM", x, 0.0), p); edge = g.m("MULTIPLY", g.m("SUBTRACT", 1.0, g.m("POWER", g.m("MINIMUM", g.m("DIVIDE", r, 3.3), 1.0), 6.0)), g.m("SUBTRACT", 1.0, g.m("POWER", g.m("MINIMUM", g.m("DIVIDE", g.m("SQRT", g.m("ADD", g.m("MULTIPLY", r, r), g.m("MULTIPLY", s[2], s[2]))), 5.95), 1.0), 10.0)))
-    a, b = g.m("MULTIPLY", pos(wave(A), 1.6), K["top"]), g.m("MULTIPLY", pos(wave(B), 1.6), K["bot"]); st = g.m("MULTIPLY", g.m("POWER", A[2], 1.7), K["stand"])
+    a, b = g.m("MULTIPLY", pos(wave(A), sharp), K["top"]), g.m("MULTIPLY", pos(wave(B), sharp), K["bot"]); st = g.m("MULTIPLY", g.m("POWER", A[2], 1.7), K["stand"])
     def lit(c, x): return g.n("VectorMath", {"operation": "SCALE"}, _0=c, Scale=x)[0]
     col = g.n("VectorMath", {"operation": "ADD"}, _0=g.n("VectorMath", {"operation": "ADD"}, _0=lit((1.0, .33, .05), a), _1=lit((.04, .42, 1.0), b))[0], _1=lit(g.n("Mix", {"data_type": "VECTOR"}, _0=g.m("MINIMUM", st, 1.0), _4=(.10, .45, 1.0), _5=(.75, .95, 1.0))[1], g.m("MULTIPLY", st, 1.5)))[0]
+    if front is not None:                                    # (direction lens -> subject, clear distance): the air in front of the subject stays clear
+        d = np.array(front, float); d /= np.linalg.norm(d); dd = g.m("ADD", g.m("ADD", g.m("MULTIPLY", s[0], float(d[0])), g.m("MULTIPLY", s[1], float(d[1]))), g.m("MULTIPLY", s[2], float(d[2]))); edge = g.m("MULTIPLY", edge, g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=dd, From_Min=clear[0], From_Max=clear[1])[0])
     e = g.n("Emission", Color=col, Strength=g.m("MULTIPLY", g.m("MULTIPLY", edge, K["gain"]), 2.2)); t.links.new(e[0], out.inputs["Volume"])
     v, f = lathe([(0, -5.3), (3.3, -5.3), (3.3, 5.3), (0, 5.3)], 48); o = mesh("soundair", v, f, m, smooth=False); o.visible_shadow = False
     try: m.cycles.volume_sampling = "DISTANCE"

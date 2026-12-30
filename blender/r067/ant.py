@@ -72,13 +72,13 @@ def build(hair=True, parent=None):
     return out
 
 
-def pose(a, f, t, run=1.0, look=0.0, seed=0.0):
+def pose(a, f, t, run=1.0, look=0.0, seed=0.0, clear=0.0):
     """Key one frame. t in seconds: the legs run on nothing (two sets of three, out of step), feelers sweep, tail flexes."""
     for i, (ch, s, k, x) in enumerate(a["legs"]):
-        j = i % 3; w = 2 * math.pi * 2.1 * (1 + .05 * math.sin(i * 2.1)); p = w * t + math.pi * ((j + (s > 0)) % 2) + .5 * math.sin(i * 3.3) + seed; sw = math.sin(p); up = max(0, math.cos(p)); base = (52, 88, 128)[j]; amp = (24, 20, 22)[j] * run
+        j = i % 3; w = 2 * math.pi * 2.1 * (1 + .05 * math.sin(i * 2.1)); p = w * t + math.pi * ((j + (s > 0)) % 2) + .5 * math.sin(i * 3.3) + seed; sw = math.sin(p); up = max(0, math.cos(p)); base = (52 + 26 * clear, 88 + 10 * clear, 128)[j]; amp = (24, 20, 22)[j] * run
         ch[0].rotation_euler = (0, math.radians(18), s * math.radians(base + .35 * amp * sw)); ch[1].rotation_euler = (0, math.radians(-46 - 16 * up * run), s * math.radians(.65 * amp * sw)); ch[2].rotation_euler = (0, math.radians(82 + 22 * up * run + 6 * math.sin(p * .5 + i)), 0); ch[3].rotation_euler = (0, math.radians(-14 + 26 * up * run), s * math.radians(4 * math.sin(p + 1)))
         for c in ch: c.keyframe_insert("rotation_euler", frame=f)
     for i, (A, B, s) in enumerate(a["ant"]):
-        q = 2 * math.pi * 1.35 * t + i * 1.9 + seed; A.rotation_euler = (0, math.radians(-26 + 10 * math.sin(q)), s * math.radians(52 + 11 * math.sin(q * .83 + 1))); B.rotation_euler = (0, math.radians(52 + 15 * math.sin(q * 1.21 + 2)), -s * math.radians(44 + 14 * math.sin(q * .9))); A.keyframe_insert("rotation_euler", frame=f); B.keyframe_insert("rotation_euler", frame=f)
+        q = 2 * math.pi * 1.35 * t + i * 1.9 + seed; A.rotation_euler = (0, math.radians(-26 - 22 * clear + 10 * math.sin(q)), s * math.radians(52 + 34 * clear + 11 * math.sin(q * .83 + 1))); B.rotation_euler = (0, math.radians(52 + 15 * math.sin(q * 1.21 + 2)), -s * math.radians(44 + 14 * math.sin(q * .9))); A.keyframe_insert("rotation_euler", frame=f); B.keyframe_insert("rotation_euler", frame=f)
     for J, s in a["jaws"]: J.rotation_euler = (0, 0, s * math.radians(9 + 8 * math.sin(2 * math.pi * .9 * t + seed))); J.keyframe_insert("rotation_euler", frame=f)
     H, G = a["head"], a["gaster"]; H.rotation_euler = (math.radians(4 * math.sin(2.3 * t + seed)), math.radians(26 + 6 * math.sin(3.1 * t + seed)), math.radians(look + 9 * math.sin(1.9 * t + seed))); H.keyframe_insert("rotation_euler", frame=f); G.rotation_euler = (0, math.radians(-4 + 7 * math.sin(2.7 * t + 1 + seed)), math.radians(5 * math.sin(2.1 * t + seed))); G.keyframe_insert("rotation_euler", frame=f)

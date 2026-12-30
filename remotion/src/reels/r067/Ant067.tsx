@@ -98,7 +98,7 @@ export const Ant067: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, mus
 			fx(0, 'scream', 0.30, 3.86), fx(2.2, 'legs', 0.16, 1.6), fx(3.84, 'room', 0.35),
 			fx(5.45, 'climb', 0.20), fx(5.15, 'whoosh', 0.22), fx(7.5, 'gale', 0.34), fx(9.45, 'whoosh', 0.2),
 			fx(10.74, 'jet', 0.52, 1.78), fx(12.5, 'down', 0.24), fx(14.6, 'up', 0.24), fx(17.66, 'freeze', 0.50),
-			fx(20.55, 'catch0', 0.42), fx(21.35, 'catch1', 0.36), fx(21.88, 'catch2', 0.36), fx(22.35, 'catch3', 0.34),
+			fx(19.85, 'catch0', 0.42), fx(20.75, 'catch1', 0.36), fx(21.42, 'catch2', 0.36), fx(21.95, 'catch3', 0.34),
 			fx(22.86, 'water', 0.46), fx(23.98, 'squelch', 0.5), fx(25.08, 'gem', 0.30),
 			fx(26.45, 'whoosh', 0.2), fx(26.5, 'lab', 0.34, 5.1), fx(29.75, 'legs', 0.14, 1.8),
 			fx(33.93, 'takeoff', 0.46, 1.0), fx(34.9, 'flyin', 0.34), fx(36.0, 'jar', 0.55), fx(36.7, 'legs', 0.17, 2.4), fx(37.55, 'rise', 0.30),
