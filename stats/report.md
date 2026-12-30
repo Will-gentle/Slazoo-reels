@@ -1,22 +1,22 @@
 # Reel performance report
 
-23 reels with at least 24 h of data.
+24 reels with at least 24 h of data.
 
 
 ## By voice
 
 | voice | reels | median views | median likes | median shares | vs the rest (p) | verdict |
 |---|---|---|---|---|---|---|
-| maya_female_energetic | 2 | 1454 | 18 | 0 | 0.080 | too few reels |
-| indextts2_deep | 9 | 1281 | 17 | 0 | 0.118 | could be luck |
-| indextts2_british | 2 | 921 | 14 | 2 | 0.439 | too few reels |
-| maya_deep_deadpan | 2 | 792 | 14 | 2 | 0.738 | too few reels |
-| chatterbox_default | 1 | 750 | 17 | 1 | - | too few reels |
+| maya_female_energetic | 2 | 1454 | 18 | 0 | 0.082 | too few reels |
+| indextts2_deep | 9 | 1281 | 17 | 0 | 0.228 | could be luck |
+| chatterbox_default | 2 | 1058 | 12 | 0 | 0.386 | too few reels |
+| indextts2_british | 2 | 921 | 14 | 2 | 0.515 | too few reels |
+| maya_deep_deadpan | 2 | 792 | 14 | 2 | 0.766 | too few reels |
 | orpheus_dan | 1 | 315 | 5 | 0 | - | too few reels |
 | maya_deep_deadpan_polished | 1 | 203 | 5 | 2 | - | too few reels |
 | orpheus_zac | 1 | 165 | 4 | 0 | - | too few reels |
 | chatterbox_deep | 1 | 161 | 6 | 0 | - | too few reels |
-| orpheus_tara | 2 | 154 | 4 | 0 | 0.357 | too few reels |
+| orpheus_tara | 2 | 154 | 4 | 0 | 0.316 | too few reels |
 | chatterbox_turbo_deep | 1 | 122 | 3 | 0 | - | too few reels |
 
 ## By style
@@ -25,10 +25,10 @@
 |---|---|---|---|---|---|---|
 | blueprint | 1 | 1668 | 22 | 3 | - | too few reels |
 | cinematic-blender | 1 | 1415 | 24 | 5 | - | too few reels |
-| macro-material | 6 | 1368 | 18 | 0 | 0.126 | could be luck |
+| macro-material | 7 | 1365 | 17 | 0 | 0.191 | could be luck |
 | studio-3d | 1 | 1288 | 19 | 0 | - | too few reels |
-| cinematic-3d | 10 | 286 | 6 | 0 | 0.208 | could be luck |
-| illustrated | 2 | 238 | 6 | 0 | 0.561 | too few reels |
+| cinematic-3d | 10 | 286 | 6 | 0 | 0.210 | could be luck |
+| illustrated | 2 | 238 | 6 | 0 | 0.422 | too few reels |
 | diorama-3d | 1 | 174 | 5 | 0 | - | too few reels |
 | archival-doc | 1 | 122 | 3 | 0 | - | too few reels |
 
@@ -36,13 +36,13 @@
 
 | topic | reels | median views | median likes | median shares | vs the rest (p) | verdict |
 |---|---|---|---|---|---|---|
-| Maths | 5 | 1281 | 17 | 0 | 0.317 | could be luck |
-| Brain and body | 2 | 898 | 12 | 2 | 0.496 | too few reels |
-| Biology | 2 | 890 | 12 | 0 | 0.537 | too few reels |
-| space | 2 | 809 | 14 | 4 | 0.696 | too few reels |
+| Maths | 6 | 1284 | 12 | 0 | 0.266 | could be luck |
+| Brain and body | 2 | 898 | 12 | 2 | 0.557 | too few reels |
+| Biology | 2 | 890 | 12 | 0 | 0.591 | too few reels |
+| space | 2 | 809 | 14 | 4 | 0.714 | too few reels |
 | History | 1 | 750 | 17 | 1 | - | too few reels |
-| Space | 4 | 744 | 10 | 0 | 0.794 | could be luck |
-| Everyday physics | 4 | 712 | 7 | 0 | 0.778 | could be luck |
+| Space | 4 | 744 | 10 | 0 | 0.853 | could be luck |
+| Everyday physics | 4 | 712 | 7 | 0 | 0.883 | could be luck |
 | Physics, tech | 1 | 315 | 5 | 0 | - | too few reels |
 | Strange science stories | 1 | 137 | 6 | 0 | - | too few reels |
 | Psychology | 1 | 122 | 3 | 0 | - | too few reels |
@@ -51,6 +51,6 @@
 
 | method | reels | median views | median likes | median shares | vs the rest (p) | verdict |
 |---|---|---|---|---|---|---|
-| remotion | 3 | 1456 | 22 | 3 | 0.128 | too few reels |
+| remotion | 3 | 1456 | 22 | 3 | 0.124 | too few reels |
 | blender | 1 | 1415 | 24 | 5 | - | too few reels |
-| remotion-3d | 19 | 315 | 5 | 0 | 0.078 | could be luck |
+| remotion-3d | 20 | 342 | 6 | 0 | 0.077 | could be luck |
