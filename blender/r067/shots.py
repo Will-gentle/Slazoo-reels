@@ -131,7 +131,7 @@ def waves(K, a, b, rate=1.7):
 def S07(sc, a, b, pv):
     """Look up: 36 speakers scream down."""
     lab(sc, bench=False); machine.levitator(); rig(1.1); area("bowl", (-3, -6, -1), (0, 0, 5), 2.5, 170, COOL); area("belly", (-1.6, -.6, -1.5), (0, 0, 0), .8, 30, COOL, size_y=.3); o, K = machine.sound(.42, front=(-.2, .45, 1), sharp=2.6); K["top"].default_value = 1; waves(K, a, b); ants(a, b); key(machine.M["glow_top"], [(f, 2.2 + 1.6 * math.sin(f * 1.1)) for f in range(a - 2, b + 3)])
-    cam(sc, [(a, (.55, -1.35, -2.9), (0, .15, 2.1)), (b, (.32, -1.0, -2.1), (0, .1, 1.45))], 24, focus=[(a, (0, 0, 3.5)), (b, (0, 0, 2.5))], fstop=6.5, roll=[(a, -10), (b, 5)])
+    cam(sc, [(a, (.55, -1.35, -2.9), (0, .12, 1.55)), (b, (.32, -1.0, -2.1), (0, .08, .85))], 24, focus=[(a, (0, 0, 3.5)), (b, (0, 0, 2.5))], fstop=6.5, roll=[(a, -10), (b, 5)])
 
 
 def S08(sc, a, b, pv):
@@ -174,7 +174,7 @@ def S12(sc, a, b, pv): sample(sc, a, b, things.ketchup, (.1, .15, 1.5), d=1.22, 
 
 def S13(sc, a, b, pv):
     def mk(): q = things.sapphire(); q.rotation_euler = (1.15, .25, .4); return q
-    sample(sc, a, b, mk, (.35, .2, 1.1), az=-8)
+    sample(sc, a, b, mk, (.35, .2, 1.1), d=1.16, az=-8)
 
 
 def xian(sc, w=1.0, face=True):
