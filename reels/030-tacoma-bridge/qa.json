@@ -1,0 +1,51 @@
+{
+  "reel": "030-tacoma-bridge",
+  "checks": {
+    "hook_A": {
+      "ok": true,
+      "detail": "51 (OK) 'This bridge ripped itself apart. The wind was only about 40 miles an hour.'"
+    },
+    "beats": {
+      "ok": true,
+      "detail": "beats over 4.5 s: [1, 8, 10, 12]; Beat 1 takes 5.1s to say. Cut it to 8 words or fewer, or the hook lands after the decision has been made.; Beat(s) 1, 4, 8, 10, 12 run past 4s. Either split the line or change what is on screen inside it. A static frame is where people leave.; No loop. The last beat shares no word with the hook, so the video ends flat. Echoing one word from beat 1 is the cheapest replay you get."
+    },
+    "human": {
+      "ok": true,
+      "detail": "76.4 PASS"
+    },
+    "titles": {
+      "ok": true,
+      "detail": "over 6 words: none"
+    },
+    "facts": {
+      "ok": true,
+      "detail": "sources: 3, numbers not in facts.md: none"
+    }
+  },
+  "variants": {
+    "A": {
+      "ok": true,
+      "checks": {
+        "length": {
+          "ok": true,
+          "detail": "47.7 s"
+        },
+        "frames": {
+          "ok": true,
+          "detail": "black none, frozen from none"
+        },
+        "audio": {
+          "ok": true,
+          "detail": "-13.9 LUFS, true peak -1.4 dBTP"
+        },
+        "speech": {
+          "ok": true,
+          "detail": "word error rate 0.0%"
+        }
+      },
+      "seconds": 47.7
+    }
+  },
+  "ok": true,
+  "at": "2026-12-30T02:06:11Z"
+}
