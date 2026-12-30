@@ -36,5 +36,11 @@
  "audio_id": "1135705503282477",
  "audio_title": "Dystopia",
  "audio_artist": "Brent Bourgeois",
- "audio_lufs": -17.0
+ "audio_lufs": -17.0,
+ "planned_black": [
+  [
+   14.9,
+   16.15
+  ]
+ ]
 }

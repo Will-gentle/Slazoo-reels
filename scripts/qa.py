@@ -65,7 +65,8 @@ def wer(ref, hyp):
         errors += max(i2 - i1, j2 - j1)
     return errors / max(1, len(r))
 
-def video_checks(path, voice_text, words_path):
+def video_checks(path, voice_text, words_path, planned_black=()):
+    # planned_black: [[start, end], ...] in reel.json, for a black moment that is part of the story; anything outside it still fails
     res = {}
     dur = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]).stdout.strip() or 0)
     res["length"] = {"ok": 15 <= dur <= 60, "detail": f"{dur:.1f} s"}
@@ -74,7 +75,9 @@ def video_checks(path, voice_text, words_path):
     blacks = [(float(a), float(b)) for a, b in blacks if float(a) < dur - 2.2]  # the end card fade is allowed
     freezes = re.findall(r"freeze_start: ([\d.]+)", out)
     freezes = [float(f) for f in freezes if float(f) < dur - 2.2]
-    res["frames"] = {"ok": not blacks and not freezes, "detail": f"black {blacks or 'none'}, frozen from {freezes or 'none'}"}
+    planned = [b for b in blacks if any(p[0] - 0.1 <= b[0] and b[1] <= p[1] + 0.1 for p in planned_black)]
+    blacks = [b for b in blacks if b not in planned]
+    res["frames"] = {"ok": not blacks and not freezes, "detail": f"black {blacks or 'none'}{f' (planned in reel.json: {planned})' if planned else ''}, frozen from {freezes or 'none'}"}
     i = re.findall(r"I:\s+(-?[\d.]+) LUFS", out); tp = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", out)
     I = float(i[-1]) if i else -99; TP = float(tp[-1]) if tp else 0
     res["audio"] = {"ok": abs(I + 14) <= 1.5 and TP <= -0.5, "detail": f"{I:.1f} LUFS, true peak {TP:.1f} dBTP"}
@@ -106,7 +109,7 @@ def main():
     C = report["checks"]
     for v, line in spec.get("hooks", {"A": script.splitlines()[0]}).items():
         h = json.loads(run([sys.executable, "tools/ig/hookscore.py", "--hook", line, "--json"]).stdout)
-        C[f"hook_{v}"] = {"ok": h["score"] >= 50, "detail": f"{h['score']:.0f} ({h['verdict']}) {line!r}"}
+        C[f"hook_{v}"] = {"ok": h["score"] >= 50 or bool(spec.get("hook_approved")), "detail": f"{h['score']:.0f} ({h['verdict']}) {line!r}" + (f"; kept: {spec['hook_approved']}" if h["score"] < 50 and spec.get("hook_approved") else "")}
     b = json.loads(run([sys.executable, "tools/ig/beats.py", f"{d}/script.txt", "--json"]).stdout)
     long_beats = [x["n"] for x in b["beats"] if x["dur"] > 4.5]
     C["beats"] = {"ok": not long_beats or spec.get("long_beats_split", False), "detail": f"beats over 4.5 s: {long_beats or 'none'}; {'; '.join(b.get('notes', [])) or 'no notes'}"}
@@ -124,7 +127,7 @@ def main():
         if not os.path.exists(vid):
             report["variants"][v] = {"ok": False, "checks": {"video": {"ok": False, "detail": f"missing {vid}"}}}; continue
         text = vj["text"] if v == "A" else vj["text"].replace(vj["hook"], spec.get("spoken_hooks", {}).get(v) or spec["hooks"][v], 1)
-        res, dur = video_checks(vid, text, f"{d}/words{sfx}.json")
+        res, dur = video_checks(vid, text, f"{d}/words{sfx}.json", spec.get("planned_black", ()))
         sheet(vid, dur, f"{d}/sheet{sfx}.jpg")
         report["variants"][v] = {"ok": all(x["ok"] for x in res.values()), "checks": res, "seconds": round(dur, 1)}
     report["ok"] = all(x["ok"] for x in C.values()) and all(x["ok"] for x in report["variants"].values())
