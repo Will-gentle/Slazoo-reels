@@ -7,14 +7,17 @@ M = {}
 
 def mats():
     """Printed plastic with real layer lines, spun aluminium, steel mesh, copper, solder."""
-    if M and M["pla"].name in bpy.data.materials: return M
+    try:
+        if M and M["pla"].name in bpy.data.materials: return M
+    except ReferenceError: pass
     M.clear(); m, g = mat("pla", (.020, .022, .026), .46); ob = g.n("NewGeometry")["Position"]; z = g.n("SeparateXYZ", _0=ob)[2]; wob = g.m("MULTIPLY", g.n("TexNoise", Vector=ob, Scale=2.2, Detail=3.0)[0], .012); lay = g.m("PINGPONG", g.m("ADD", z, wob), .012)
     fine = g.n("TexNoise", Vector=g.n("Mapping", Vector=ob, Scale=(3, 3, 90))[0], Scale=6.0, Detail=4.0)[0]; g.set(Normal=g.bump(g.m("ADD", g.m("MULTIPLY", g.m("POWER", g.m("DIVIDE", lay, .012), .5), 1.0), g.m("MULTIPLY", fine, .35)), .55, .006), Specular_IOR_Level=.6, Sheen_Weight=.05)
     g.set(Roughness=g.m("ADD", .36, g.m("MULTIPLY", fine, .22))); M["pla"] = m
     m, g = mat("alu", (.86, .87, .88), .24, 1.0, Anisotropic=.6); ob = g.obj(); s = g.n("SeparateXYZ", _0=ob); ring = g.n("TexNoise", Vector=g.n("CombineXYZ", X=g.m("MULTIPLY", s[2], 60), Y=0.0, Z=g.m("MULTIPLY", g.m("SQRT", g.m("ADD", g.m("MULTIPLY", s[0], s[0]), g.m("MULTIPLY", s[1], s[1]))), 60))[0], Scale=5.0, Detail=5.0)[0]; sm = g.n("TexNoise", Vector=g.n("NewGeometry")["Position"], Scale=3.0, Detail=6.0, Roughness=.65)[0]
     g.set(Roughness=g.m("ADD", .14, g.m("ADD", g.m("MULTIPLY", ring, .12), g.m("MULTIPLY", g.m("POWER", sm, 3.0), .8))), Normal=g.bump(ring, .12, .002)); M["alu"] = m
     m, g = mat("mesh", (.33, .34, .36), .34, 1.0); g.set(Normal=g.bump(g.n("TexNoise", Vector=g.obj(), Scale=240.0, Detail=3.0)[0], .25, .002)); M["mesh"] = m
-    m, g = mat("cone", (.95, .70, .36), .22, 1.0); M["cone"] = m; m, g = mat("dark", (.006, .006, .007), .8); M["dark"] = m
+    m, g = mat("cone", (.95, .70, .36), .22, 1.0); M["cone"] = m; zz = g.n("SeparateXYZ", _0=g.n("NewGeometry")["Position"])[2]; up = g.m("GREATER_THAN", zz, 0.0); M["glow_top"], M["glow_bot"] = g.value(0), g.value(0)
+    g.set(Emission_Color=g.mix(up, (.05, .45, 1.0), (1.0, .36, .06)), Emission_Strength=g.n("Mix", {"data_type": "FLOAT"}, _0=up, _2=M["glow_bot"], _3=M["glow_top"])[0]); m, g = mat("dark", (.006, .006, .007), .8); M["dark"] = m
     m, g = mat("copper", (.92, .45, .24), .25, 1.0); M["copper"] = m; m, g = mat("solder", (.75, .76, .78), .18, 1.0); g.set(Normal=g.bump(g.n("TexNoise", Vector=g.obj(), Scale=22.0)[0], .3, .02)); M["solder"] = m
     for k, c in (("wr", (.55, .018, .012)), ("wk", (.012, .012, .014)), ("wy", (.75, .36, .02))): m, g = mat(k, c, .38, 0.0, Coat_Weight=.3); M[k] = m
     return M
