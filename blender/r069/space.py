@@ -301,7 +301,7 @@ def tear(origin, normal, along, parent=None, size=.055, wide=1.0):
     """A ragged slit: torn outer cloth curling out, silver insulation layers and a black hole."""
     nrm, al = Vector(normal).normalized(), Vector(along).normalized(); sd = nrm.cross(al).normalized(); r = random.Random(4); obs = []
     M = Matrix((al, sd, nrm)).transposed().to_4x4(); M.translation = Vector(origin)
-    cloth = lib.principled("torn", (.78, .77, .74, 1), .8); foil = lib.principled("foil", (.85, .86, .88, 1), .16, 1.0); hole = lib.principled("hole", (.004, .004, .005, 1), .9)
+    cloth = lib.principled("torn", (.78, .77, .74, 1), .8); foil = lib.principled("foil", (.55, .56, .58, 1), .34, 1.0); hole = lib.principled("hole", (.004, .004, .005, 1), .9)
     def frill(k, L_, w, lift, mat, nm):
         lift = lift * min(1.0, size / .055) ** (.9 if wide == 1 else 1.7)
         V, F = [], []; n_ = 46
@@ -312,8 +312,8 @@ def tear(origin, normal, along, parent=None, size=.055, wide=1.0):
             for j in range(2): F.append((i * 3 + j, (i + 1) * 3 + j, (i + 1) * 3 + j + 1, i * 3 + j + 1))
         me = bpy.data.meshes.new(nm); me.from_pydata([v[:] for v in V], [], F); me.materials.append(mat); me.shade_smooth(); o = bpy.data.objects.new(nm, me); bpy.context.scene.collection.objects.link(o); o.matrix_world = M
         so = o.modifiers.new("so", "SOLIDIFY"); so.thickness = .0011 * min(1.0, size / .04); ss = o.modifiers.new("s", "SUBSURF"); ss.render_levels = 2; tx = bpy.data.textures.new(nm, "CLOUDS"); tx.noise_scale = .012; dm = o.modifiers.new("d", "DISPLACE"); dm.texture = tx; dm.strength = (.006 if wide == 1 else .002) * min(1.0, size / .055); obs.append(o)
-    frill(0, size, size * .34 * wide, .010, cloth, "torn1"); frill(1, size * .86, size * .24 * wide, .012 if wide == 1 else .004, foil, "torn2"); frill(2, size * .74, size * .17 * wide, .006, cloth, "torn3")
-    bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=40, radius=1); h = lib.obj_from_bm("hole", bm, hole); h.matrix_world = M @ Matrix.Diagonal((size * .95, size * (.34 if wide == 1 else .50) * wide, 1, 1)); h.location = h.location + nrm * (.0015 if wide == 1 else .0022); obs.append(h)
+    frill(0, size, size * (.46 if wide == 1 else .34 * wide), .008 if wide == 1 else .010, cloth, "torn1"); frill(1, size * .86, size * .24 * wide, .006 if wide == 1 else .004, foil, "torn2"); frill(2, size * .74, size * .17 * wide, .006, cloth, "torn3")
+    bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=40, radius=1); h = lib.obj_from_bm("hole", bm, hole); h.matrix_world = M @ Matrix.Diagonal((size * .95, size * (.62 if wide == 1 else .50) * wide, 1, 1)); h.location = h.location + nrm * (.0040 if wide == 1 else .0022); obs.append(h)
     if parent:
         for o in obs: mw = o.matrix_world.copy(); o.parent = parent; o.matrix_parent_inverse = Matrix.Identity(4); o.matrix_basis = mw
     return obs

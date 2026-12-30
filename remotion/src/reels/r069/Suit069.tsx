@@ -24,7 +24,7 @@ const Clock: React.FC = () => {
 	const r = 118, L = 2 * Math.PI * r;
 	const op = left === 0 ? (Math.floor((t - 15) * 6) % 2 ? 0.25 : 1) * interpolate(t, [15.55, 15.75], [1, 0], c) : 1;
 	return (
-		<div style={{position: 'absolute', left: 545, top: 232, width: 270, height: 270, opacity: op, transform: `scale(${beat})`}}>
+		<div style={{position: 'absolute', left: 752, top: 232, width: 270, height: 270, opacity: op, transform: `scale(${beat})`}}>
 			<svg width="270" height="270" style={{position: 'absolute', filter: 'drop-shadow(0 4px 14px rgba(0,0,0,0.55))'}}>
 				<circle cx="135" cy="135" r={r} fill="rgba(4,8,16,0.42)" stroke="rgba(255,255,255,0.22)" strokeWidth="9" />
 				<circle cx="135" cy="135" r={r} fill="none" stroke={col} strokeWidth="9" strokeLinecap="round" strokeDasharray={`${L * k} ${L}`} transform="rotate(-90 135 135)" />
@@ -69,12 +69,12 @@ const Plates: React.FC = () => {
 	const a = 9 * Math.exp(-t / 0.5) + sh(5.3, 0.4, 7) + sh(24.58, 0.6, 16) + sh(26.88, 0.45, 14);
 	const drain = interpolate(t, [13.8, 14.9], [1, 0.1], c);
 	const old = t >= 16.1 && t < 30.8, dial = t >= 27.4 && t < 29.65;
-	const lunch = f >= F(29.65) && f < F(30.8);
+	const bright = interpolate(t, [25.9, 26.5, 27.39, 27.4], [1.16, 1.0, 0.98, 1.16], c); // the lamps are nearer once he is down: hold his suit at the same cream
 	return (
-		<div style={{position: 'absolute', inset: 0, transform: `translate(${a * Math.sin(f * 2.3)}px, ${a * Math.cos(f * 3.1)}px) scale(${1 + a * 0.0022})`, filter: t >= 13.2 && t < 15 ? `saturate(${drain}) blur(${(1 - drain) * 7}px)` : dial ? 'brightness(0.92) saturate(0.95) sepia(0.12) contrast(1.05)' : old ? 'brightness(1.16) saturate(0.95) sepia(0.12) contrast(1.05)' : undefined}}>
+		<div style={{position: 'absolute', inset: 0, transform: `translate(${a * Math.sin(f * 2.3)}px, ${a * Math.cos(f * 3.1)}px) scale(${1 + a * 0.0022})`, filter: t >= 13.2 && t < 15 ? `saturate(${drain}) blur(${(1 - drain) * 7}px)` : dial ? 'brightness(0.92) saturate(0.95) sepia(0.12) contrast(1.05)' : old ? `brightness(${bright}) saturate(0.95) sepia(0.12) contrast(1.05)` : undefined}}>
 			{SHOTS.map(([id, x, y]) => (
 				<Sequence key={id} from={F(x)} durationInFrames={F(y) - F(x)}>
-					<OffthreadVideo src={staticFile(`reels/069-spacesuit-leak/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover', transform: lunch ? 'translateY(96px) scale(1.12)' : undefined}} />
+					<OffthreadVideo src={staticFile(`reels/069-spacesuit-leak/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 				</Sequence>
 			))}
 		</div>
@@ -92,7 +92,7 @@ export const Suit069: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, mu
 		background="#000"
 		grain={0.04}
 		vignette={0.12}
-		captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21}}
+		captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, shift: [[0, 1.85, 150], [27.4, 29.65, 190], [29.65, 30.8, -200], [34.3, 60, -90]]}}
 		music={music ? {src: music, bed: 0.12, swell: 0.24} : undefined}
 		sfx={[
 			fx(0, 'leak', 0.34, 15), fx(0, 'burst', 0.5), fx(0.25, 'alarm', 0.10), fx(0, 'heart', 0.62, 15),
@@ -110,8 +110,8 @@ export const Suit069: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, mu
 				<Dither />
 				<Clock />
 				<Tag text="STILL ONLY 37 °C" at={8.3} until={10.65} />
-				<Tag text="AIR BACK ON" at={28.3} until={29.6} />
-				<Tag text="HOUSTON, 1966 (RECREATED)" at={16.35} until={20.5} />
+				<Tag text="HOUSTON, 1966 (RECREATED)" at={16.12} until={17.3} />
+				<Tag text="HOUSTON, 1966 (RECREATED)" at={18.5} until={20.5} />
 			</>
 		}
 	/>

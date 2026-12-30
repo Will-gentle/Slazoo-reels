@@ -215,7 +215,7 @@ def S16(sc, a, b, pv):
     space.tear(p, nr, wr - e, parent=r, size=.020, wide=.42); space.jet(p + nr * .002, jd, n=5200, spread=.050, speed=(.35, 1.2), life=.6, size=(.00018, .0009), start=f - 22, ramp_up=30, parent=r, seed=3); pl, pm = space.plume(p + nr * .004, jd, length=.5, r1=.045, dens=1.6, parent=r); pl.visible_shadow = False; key(pm, "on", [(a, 0.0), (f - 20, 0.0), (b, 1.0)])
     M3 = r.matrix_world.to_3x3(); q = r.matrix_world @ p; n_ = (M3 @ nr).normalized(); u = (M3 @ (wr - e)).normalized(); sd = n_.cross(u).normalized()
     ar(q + sd * .5 + n_ * .12 + u * .2, q, .35, 1.6, (.62, .78, 1))          # Earthlight on the near, shadowed side of the sleeve
-    cam(sc, 50, [(a, q + sd * .30 + u * .10 + n_ * .17, q + n_ * .07), (b, q + sd * .20 + u * .04 + n_ * .105, q + n_ * .058)], dof=[(a, .36), (b, .235)], fstop=8.0, roll=[(a, 0), (b, 0)])
+    cam(sc, 50, [(a, q + sd * .30 + u * .10 + n_ * .17, q + n_ * .058), (b, q + sd * .20 + u * .04 + n_ * .105, q + n_ * .048)], dof=[(a, .36), (b, .235)], fstop=8.0, roll=[(a, 0), (b, 0)])
 
 
 # ---- small helpers for the shots above
@@ -250,7 +250,7 @@ def hoses(s, m, loose=None):
     """Two umbilicals from the chest to the wall; one is red and, in S12, loose."""
     root, rig, ob, mats = s; root_z = root.location; red = lib.principled("hred", (.42, .025, .018, 1), .45); grey = lib.principled("hgrey", (.10, .10, .11, 1), .5); st = m["st"]; bpy.context.view_layer.update()
     p1, n1 = surf(ob, "P01", (.10, 0, 1.33), (.10, -1, 0)); p2, n2 = surf(ob, "P01", (-.10, 0, 1.33), (-.10, -1, 0)); o = V((0, .2, 0))
-    for p, n in ((p1, n1), (p2, n2)): q = space.ring("fit", p + n * .012, n, .036, .040, mats["red"] if p is p1 else mats["blue"]); space.attach(q, "torso", rig, root); q.location = p + n * .012
+    for p, n in ((p1, n1), (p2, n2)): q = space.ring("fit", p + n * .012, n, .036, .040, (mats["alu"] if loose else mats["red"]) if p is p1 else mats["blue"]); space.attach(q, "torso", rig, root); q.location = p + n * .012
     if loose:
         a, b = loose; sc = bpy.context.scene; cur = sc.frame_current
         for f in range(a, b + 1):
@@ -260,9 +260,15 @@ def hoses(s, m, loose=None):
         sc.frame_set(cur)
     if not loose: space.tube("hose1", [o + p1 + n1 * .03, o + p1 + n1 * .16 + V((.02, 0, -.03)), o + V((.42, -.55, .92)), (.86, -.45, .62), (1.30, -.10, .90), (1.50, .10, 1.05)], .024, red, ribs=60, rib=.08)
     else:
-        a, b = loose; prev = None
+        a, b = loose; collar, _ = chamber.coupling(None)
+        for o_ in _ + [c for c in bpy.data.objects if c.name.startswith("cb")]: o_.hide_render = True                       # the suit's half of the fitting is on his chest
+        for c in collar.children:
+            if c.name.startswith("chose"): c.hide_render = True
+        collar.rotation_mode = "QUATERNION"; collar.scale = (1.15,) * 3
         for f in range(a, b + 1):
             t = (f - a) / FPS; w = math.exp(-t * .8); g = space.tube("hz", [(1.50, .10, 1.05), (1.16, -.10, .86 + .05 * math.sin(9 * t)), (.72 + .10 * w * math.sin(13 * t), -.30, .62 + .12 * w * math.sin(11 * t + 1)), (.36 + .16 * w * math.sin(15 * t + 2), -.40 + .10 * w * math.cos(12 * t), .80 + .22 * w * math.sin(14 * t)), (.10 + .24 * w * math.sin(16 * t + 2.4), -.46 + .14 * w * math.cos(13 * t), .98 + .26 * w * math.sin(15 * t + .6))], .024, red, ribs=60, rib=.08, seg=16)
+            e_ = V((.10 + .24 * w * math.sin(16 * t + 2.4), -.46 + .14 * w * math.cos(13 * t), .98 + .26 * w * math.sin(15 * t + .6))); d_ = (e_ - V((.36 + .16 * w * math.sin(15 * t + 2), -.40 + .10 * w * math.cos(12 * t), .80 + .22 * w * math.sin(14 * t)))).normalized()
+            collar.location = e_ + d_ * .085; collar.rotation_quaternion = d_.to_track_quat("Y", "Z"); collar.keyframe_insert("location", frame=f); collar.keyframe_insert("rotation_quaternion", frame=f)
             for q, h in ((a - 1, True), (f, False), (f + 1, True)): g.hide_render = h; g.keyframe_insert("hide_render", frame=q)
     space.tube("hose2", [o + p2 + n2 * .03, o + p2 + n2 * .15 + V((-.02, 0, -.04)), o + V((-.45, -.50, .85)), (-.90, -.35, .55), (-1.30, 0, .80), (-1.50, .15, .95)], .022, grey, ribs=60, rib=.08) if not loose else None
 

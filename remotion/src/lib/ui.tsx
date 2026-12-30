@@ -102,7 +102,7 @@ export const Card: React.FC<{text: string; at: number; until: number; color?: st
 
 /** Burned-in captions: up to 3 words at a time, current word highlighted. */
 /** cuts: a finished caption disappears at the next cut instead of hanging over it. maxChars: break long groups early. */
-export const Captions: React.FC<{words: Word[]; until: number; cuts?: number[]; maxChars?: number}> = ({words, until, cuts, maxChars}) => {
+export const Captions: React.FC<{words: Word[]; until: number; cuts?: number[]; maxChars?: number; shift?: [number, number, number][]}> = ({words, until, cuts, maxChars, shift}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const t = frame / fps;
@@ -134,7 +134,7 @@ export const Captions: React.FC<{words: Word[]; until: number; cuts?: number[]; 
 		<div
 			style={{
 				position: 'absolute',
-				top: 1210,
+				top: 1210 + (shift?.find(([a, b]) => t >= a - 0.001 && t < b - 0.001)?.[2] ?? 0),
 				left: 70,
 				right: 250,
 				textAlign: 'center',

@@ -49,7 +49,7 @@ export const ReelShell2D: React.FC<{
 	background?: string;
 	grain?: number;
 	vignette?: number;
-	captions?: {cuts?: number[]; maxChars?: number};
+	captions?: {cuts?: number[]; maxChars?: number; shift?: [number, number, number][]};
 }> = ({words, voiceSrc, voiceEnd, shots, overlays, leaks = [], sfx = [], music: musicIn, background = '#000', grain = 0.08, vignette = 0.6, captions}) => {
 	// William, 14 Dec 2026: Instagram gets a trending track attached at publish time, so those renders carry voice + SFX only
 	const music = (getInputProps() as {ig_audio?: boolean}).ig_audio ? undefined : musicIn;

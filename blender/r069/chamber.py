@@ -161,26 +161,46 @@ def lunch(at=(0, 0, 0)):
     for x in (-.24, -.10): box("latch", at + Vector((x, .035, .118)), (.022, .006, .034), st, .002)
     tube("handle", [at + Vector(p) for p in ((-.215, .10, .186), (-.212, .10, .212), (-.17, .10, .220), (-.128, .10, .212), (-.125, .10, .186))], .0065, lib.principled("bak", (.03, .015, .01, 1), .35))
     fl = lathe("flask", [(0, .0), (.041, .0), (.043, .004), (.043, .185), (.038, .200), (.033, .206)], paint("fl", (.45, .07, .05), .32, .25), 96); fl.rotation_euler = (math.radians(-90), 0, 0); fl.rotation_euler.x = math.radians(90); fl.scale = (1, -1, 1); fl.location = at + Vector((.255, .20, 0)); cp = lathe("cup", [(.034, .200), (.036, .204), (.034, .262), (.030, .268), (0, .268)], st, 96); cp.rotation_euler = fl.rotation_euler; cp.scale = fl.scale; cp.location = fl.location
-    crust, nt, p = newmat("crust"); N, L, n, m = nodes(nt); ob = n("ShaderNodeTexCoord").outputs["Object"]; g = n("ShaderNodeNewGeometry").outputs["Normal"]; up = m("GREATER_THAN", m("ABSOLUTE", n("ShaderNodeSeparateXYZ", _0=n("ShaderNodeTexCoord").outputs["Normal"]).outputs[2]), .72); f1 = n("ShaderNodeTexNoise", Vector=ob, Scale=130.0, Detail=5.0).outputs[0]; f2 = n("ShaderNodeTexVoronoi", Vector=ob, Scale=330.0).outputs[0]
-    L.new(n("ShaderNodeMix", {"data_type": "RGBA"}, _0=up, _6=(.36, .16, .055, 1), _7=(.80, .68, .47, 1)).outputs[2], p.inputs["Base Color"]); p.inputs["Roughness"].default_value = .9; p.inputs["Subsurface Weight"].default_value = .3; p.inputs["Subsurface Scale"].default_value = .004; L.new(n("ShaderNodeBump", Strength=.8, Distance=.0015, Height=m("ADD", f1, m("MULTIPLY", f2, .8))).outputs[0], p.inputs["Normal"])
-    def slab(z, h, mat, grow=0.0, wav=0.0, seed=1):                                            # a triangle of bread, its near tip bitten off in three scallops
-        A, C, T_ = Vector((-.062, -.045)), Vector((.066, -.045)), Vector((-.062, .075)); th1 = math.atan2(T_.y - C.y, T_.x - C.x); out = []
-        L1, L2 = (C - A).length, (T_ - C).length; r0 = .046 - grow * .6
-        out += [A.lerp(C, k / 60 * (L1 - r0) / L1) for k in range(60)]
-        for k in range(61): u = k / 60; th = math.pi + (th1 - math.pi) * u; rr = r0 + .0075 * abs(math.sin(3 * math.pi * u)); out.append(C + Vector((math.cos(th), math.sin(th))) * rr)
-        out += [C.lerp(T_, r0 / L2 + (1 - r0 / L2) * k / 70) for k in range(1, 71)]; out += [T_.lerp(A, k / 60) for k in range(1, 60)]
-        cen = sum(out, Vector((0, 0))) / len(out); n_ = len(out); pts = []
-        for k, q in enumerate(out):
-            tn = (out[(k + 1) % n_] - out[k - 1]).normalized(); nr = Vector((tn.y, -tn.x)); w_ = wav * (math.sin(k * .55 + seed) + .7 * math.sin(k * 1.31 + 2 * seed)); bite = 60 <= k <= 120; pts.append(q + nr * ((grow if not bite else grow * .3) + (w_ if not bite else w_ * .3)))
-        bm = bmesh.new(); vs = [bm.verts.new((q.x, q.y, 0)) for q in pts]; f = bm.faces.new(vs); e = bmesh.ops.extrude_face_region(bm, geom=[f]); zz = {v: h + wav * .5 * math.sin(v.co.x * 260 + v.co.y * 190 + seed) for v in e["geom"] if isinstance(v, bmesh.types.BMVert)}
-        for v, q in zz.items(): v.co.z = q
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4], ngon_method="EAR_CLIP")
-        o = lib.obj_from_bm("slab", bm, mat, smooth=True); o.location = at + Vector((.095, -.01, z * 1.12)); o.rotation_euler = (0, 0, -.86); o.scale = (1.22, 1.22, 1.12); o.data.set_sharp_from_angle(angle=math.radians(50)); b = o.modifiers.new("b", "BEVEL"); b.width = .0022; b.segments = 3; b.limit_method = "ANGLE"; b.angle_limit = math.radians(50); return o
-    slab(.004, .014, crust); ham = lib.principled("ham", (.72, .27, .24, 1), .35, **{"Subsurface Weight": .5, "Subsurface Scale": .004}); ch = lib.principled("cheese", (.85, .48, .07, 1), .4, **{"Subsurface Weight": .4, "Subsurface Scale": .004}); le = lib.principled("lettuce", (.18, .36, .05, 1), .4, **{"Subsurface Weight": .3, "Subsurface Scale": .003})
-    slab(.0185, .0035, ham, .003, .0012, 2); slab(.0225, .003, ch, .002, .0003, 3); slab(.0258, .003, le, .004, .0022, 4); slab(.0290, .014, crust, 0, 0, 5)
+    rg = np.random.default_rng(11); base = at + Vector((.082, -.035, 0)); turn = math.radians(-160)              # half a sandwich, cut face to the lens
+    A, C, T_ = Vector((-.066, -.066)), Vector((.066, -.066)), Vector((-.066, .066)); cen = (A + C + T_) / 3                # A is the crusty corner; C to T_ is the knife cut
+    br, nt, p = newmat("bread"); N, L, n, m = nodes(nt); ob = n("ShaderNodeTexCoord").outputs["Object"]; q = n("ShaderNodeSeparateXYZ", _0=ob); wob = m("MULTIPLY", m("SUBTRACT", n("ShaderNodeTexNoise", Vector=ob, Scale=55.0, Detail=4.0).outputs[0], .5), .0035)
+    edge = m("ADD", m("MINIMUM", m("ADD", q.outputs[0], .066), m("ADD", q.outputs[1], .066)), wob); cr = m("SUBTRACT", 1.0, m("MULTIPLY", m("SUBTRACT", edge, .0016), 420.0, clamp=True)); tan = m("SUBTRACT", 1.0, m("MULTIPLY", m("SUBTRACT", edge, .003), 160.0, clamp=True))
+    mix = lambda f, a_, b_: n("ShaderNodeMix", {"data_type": "RGBA"}, _0=f, _6=a_, _7=b_).outputs[2]; v1 = n("ShaderNodeTexVoronoi", {"feature": "SMOOTH_F1"}, Vector=ob, Scale=310.0, Smoothness=.35).outputs[0]; v2 = n("ShaderNodeTexVoronoi", {"feature": "SMOOTH_F1"}, Vector=ob, Scale=640.0, Smoothness=.3).outputs[0]
+    pore = m("MULTIPLY", m("SUBTRACT", .42, v1), 3.0, clamp=True); crumb = mix(m("MULTIPLY", pore, .55), (.82, .70, .50, 1), (.55, .38, .20, 1)); L.new(mix(cr, mix(m("MULTIPLY", tan, .5), crumb, (.62, .38, .16, 1)), mix(n("ShaderNodeTexNoise", Vector=ob, Scale=38.0, Detail=5.0).outputs[0], (.16, .055, .016, 1), (.42, .19, .06, 1))), p.inputs["Base Color"])
+    p.inputs["Roughness"].default_value = .82; p.inputs["Subsurface Weight"].default_value = .45; p.inputs["Subsurface Radius"].default_value = (1, .6, .35); p.inputs["Subsurface Scale"].default_value = .004; L.new(n("ShaderNodeBump", Strength=.9, Distance=.0011, Height=m("MULTIPLY", m("SUBTRACT", 1.0, cr), m("ADD", v1, m("MULTIPLY", v2, .5)))).outputs[0], p.inputs["Normal"])
+    def rim(k):                                                                                        # outline of the triangle with soft crust corners
+        P_ = []; R_ = .010
+        for i, (u, v, w_) in enumerate(((T_, A, C), (A, C, T_), (C, T_, A))):
+            r_ = R_ if i == 0 else .0035; d1, d2 = (u - v).normalized(), (w_ - v).normalized(); s0, s1 = v + d1 * r_, v + d2 * r_
+            P_ += [s0 * (1 - t) ** 2 + v * 2 * t * (1 - t) + s1 * t * t for t in np.linspace(0, 1, 10)]; e1 = w_ - d2 * (R_ if i == 2 else .0035); P_ += [s1.lerp(e1, t) for t in np.linspace(0, 1, k)[1:-1]]
+        return P_
+    def place(o, z, tilt=(0, 0)): o.location = base + Vector((0, 0, z)); o.rotation_euler = (math.radians(tilt[0]), math.radians(tilt[1]), turn); return o
+    def bread(z, h, sag, seed, tilt=(0, 0)):
+        bm = bmesh.new(); f = bm.faces.new([bm.verts.new((q_.x, q_.y, 0)) for q_ in rim(24)]); e = bmesh.ops.extrude_face_region(bm, geom=[f]); bmesh.ops.translate(bm, verts=[g for g in e["geom"] if isinstance(g, bmesh.types.BMVert)], vec=(0, 0, h)); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        o = lib.obj_from_bm("bread", bm, br, smooth=True); r_ = o.modifiers.new("r", "REMESH"); r_.mode = "VOXEL"; r_.voxel_size = .00085; r_.use_smooth_shade = True; sm = o.modifiers.new("s", "SMOOTH"); sm.factor = .5; sm.iterations = 7
+        for nm, sc_, st_ in (("big", .035, .0030), ("mid", .009, .0013), ("fine", .0024, .0008)):
+            tx = bpy.data.textures.new(nm + str(seed), "CLOUDS"); tx.noise_scale = sc_; d = o.modifiers.new(nm, "DISPLACE"); d.texture = tx; d.strength = st_; d.texture_coords = "LOCAL"
+        return place(o, z, tilt)
+    def leaf(z, grow, amp, freq, th, mat, seed, droop=0.0, pull=1.0):                                    # a thin filling: flat inside, free to ripple where it leaves the bread
+        O_ = [q_ for q_ in rim(110)]; n_ = len(O_); V_, F2 = [], []; ph = rg.uniform(0, 6.28, 8); nv = 26
+        for j in range(nv):
+            v = (j / (nv - 1)) ** .7
+            for i, q_ in enumerate(O_):
+                u = 2 * math.pi * i / n_; w_ = sum(math.sin(u * freq * k_ + ph[k_]) / k_ ** .8 for k_ in (1, 2, 3)); out = (q_ - cen).normalized(); far = max(0.0, (v - .70) / .30)
+                c_ = cen + (q_ - cen) * v * pull + out * (grow + .35 * grow * math.sin(u * 5 + ph[4])) * far; V_.append((c_.x, c_.y, amp * w_ * far ** 1.4 - droop * far ** 2 + .0004 * math.sin(c_.x * 210 + ph[5]) * math.sin(c_.y * 180 + ph[6])))
+        for j in range(nv - 1):
+            for i in range(n_): F2.append((j * n_ + i, j * n_ + (i + 1) % n_, (j + 1) * n_ + (i + 1) % n_, (j + 1) * n_ + i))
+        me = bpy.data.meshes.new("leaf"); me.from_pydata(V_, [], F2); me.shade_smooth(); me.materials.append(mat); o = bpy.data.objects.new("leaf", me); bpy.context.scene.collection.objects.link(o); so = o.modifiers.new("so", "SOLIDIFY"); so.thickness = th; so.offset = 0; o.modifiers.new("ss", "SUBSURF").render_levels = 1; return place(o, z)
+    def food(nm, c1, c2, sc_, rough, sss, bump, trans=0.0):
+        mt, nt_, p_ = newmat(nm); N_, L_, n2, m2 = nodes(nt_); ob_ = n2("ShaderNodeTexCoord").outputs["Object"]; f_ = n2("ShaderNodeTexNoise", Vector=ob_, Scale=sc_, Detail=6.0, Roughness=.6).outputs[0]
+        L_.new(n2("ShaderNodeMix", {"data_type": "RGBA"}, _0=m2("MULTIPLY", m2("SUBTRACT", f_, .3), 2.4, clamp=True), _6=c1, _7=c2).outputs[2], p_.inputs["Base Color"]); p_.inputs["Roughness"].default_value = rough; p_.inputs["Subsurface Weight"].default_value = sss; p_.inputs["Subsurface Scale"].default_value = .004; p_.inputs["Transmission Weight"].default_value = trans; L_.new(n2("ShaderNodeBump", Strength=.5, Distance=bump, Height=f_).outputs[0], p_.inputs["Normal"]); return mt
+    ham = food("ham", (.62, .20, .17, 1), (.86, .46, .40, 1), 60.0, .26, .5, .0006); che = food("cheese", (.86, .50, .09, 1), (.90, .60, .16, 1), 20.0, .34, .5, .0002); tom = food("tomato", (.52, .03, .015, 1), (.74, .12, .05, 1), 75.0, .12, .5, .0006); let = food("lettuce", (.10, .25, .03, 1), (.42, .58, .16, 1), 48.0, .34, .35, .0009, .12)
+    bread(.0010, .0135, 0, 1); leaf(.0158, .0030, .0011, 4, .0016, ham, 2); leaf(.0178, .0022, .0010, 5, .0016, ham, 3); leaf(.0196, .0040, .0003, 2, .0020, che, 4, droop=.0030); leaf(.0225, -.0005, .0002, 3, .0040, tom, 5); leaf(.0262, .0068, .0032, 9, .0006, let, 6); leaf(.0274, .0050, .0026, 11, .0006, let, 7); bread(.0288, .0135, 0, 2, (1.5, -1.0))
+    for k in range(26):                                                                                # crumbs on the paper
+        x_, y_ = rg.normal(0, .045, 2); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=float(rg.uniform(.0005, .0017)), location=base + Vector((x_ * 1.2 + .01, y_ - .075, .0022))); c = bpy.context.object; c.scale = rg.uniform(.6, 1.3, 3); c.data.materials.append(br)
     wx = lib.principled("wax", (.84, .82, .74, 1), .35, **{"Transmission Weight": .25}); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=60, y_segments=60, size=.12); r = np.random.default_rng(3)
     for v in bm.verts: x, y = v.co.x, v.co.y; v.co.z = .0015 + .010 * max(0, max(abs(x), abs(y)) / .12 - .72) * 3.2 * (1 + math.sin(31 * x + 17 * y)) * .5 + .0012 * math.sin(90 * x + 40 * y) * math.sin(55 * y - 20 * x)
-    w = lib.obj_from_bm("paper", bm, wx); w.location = at + Vector((.095, -.02, .0005)); w.rotation_euler = (0, 0, .22)
+    w = lib.obj_from_bm("paper", bm, wx); w.location = at + Vector((.078, -.02, .0005)); w.rotation_euler = (0, 0, .22)
 
 
 def panel(mat):

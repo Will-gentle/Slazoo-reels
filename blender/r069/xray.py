@@ -81,7 +81,9 @@ def lung_mat():
     L.new(n("ShaderNodeBump", Strength=.55, Distance=.0018, Height=mm("SUBTRACT", mm("MULTIPLY", big, 1.5), mm("MULTIPLY", v, .6))).outputs[0], p.inputs["Normal"])
     wp = vm(nt, "ADD", ob, vm(nt, "SCALE", n("ShaderNodeTexNoise", Vector=ob, Scale=26.0, Detail=5.0).outputs[1], scale=.035)); cr = n("ShaderNodeTexVoronoi", {"feature": "DISTANCE_TO_EDGE"}, Vector=wp, Scale=15.0).outputs[0]
     zone = n("ShaderNodeMapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=n("ShaderNodeTexNoise", Vector=ob, Scale=9.0, Detail=2.0).outputs[0], _1=mm("SUBTRACT", .74, mm("MULTIPLY", rip, .36)), _2=mm("SUBTRACT", .80, mm("MULTIPLY", rip, .34))).outputs[0]
-    crack = mm("MULTIPLY", zone, mm("LESS_THAN", cr, mm("MULTIPLY", rip, .013))); p.inputs["Emission Color"].default_value = (.55, .85, 1, 1); L.new(mm("ADD", mm("MULTIPLY", crack, 9.0), mm("MULTIPLY", mm("MULTIPLY", n("ShaderNodeLayerWeight", Blend=.4).outputs["Facing"], st), .35)), p.inputs["Emission Strength"]); return m
+    core = mm("MULTIPLY", zone, mm("LESS_THAN", cr, mm("MULTIPLY", rip, .0125))); lip = mm("MULTIPLY", zone, mm("LESS_THAN", cr, mm("MULTIPLY", rip, .021)))      # a dark wound with a raw red lip, not lightning
+    bc = p.inputs["Base Color"].links[0].from_socket; bc = n("ShaderNodeMix", {"data_type": "RGBA"}, _0=lip, _6=bc, _7=(.55, .015, .012, 1)).outputs[2]; L.new(n("ShaderNodeMix", {"data_type": "RGBA"}, _0=core, _6=bc, _7=(.035, .0, .002, 1)).outputs[2], p.inputs["Base Color"])
+    L.new(n("ShaderNodeMix", {"data_type": "RGBA"}, _0=lip, _6=(.55, .85, 1, 1), _7=(1.0, .06, .03, 1)).outputs[2], p.inputs["Emission Color"]); L.new(mm("ADD", mm("MULTIPLY", mm("SUBTRACT", lip, core), 1.6), mm("MULTIPLY", mm("MULTIPLY", n("ShaderNodeLayerWeight", Blend=.4).outputs["Facing"], st), .35)), p.inputs["Emission Strength"]); return m
 
 
 def airway(mat, seed=3):
