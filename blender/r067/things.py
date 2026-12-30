@@ -20,7 +20,7 @@ def shiver(o, f, t, amp=1.0):
 
 def ketchup(r=.17, parent=None):
     m, g = mat("ketchup", (.42, .012, .004), .16, 0.0, Subsurface_Weight=.75, Subsurface_Radius=(1, .12, .04), Subsurface_Scale=.05, Coat_Weight=.9, Coat_Roughness=.06); ob = g.obj(); n1 = g.n("TexNoise", Vector=ob, Scale=26.0, Detail=5.0, Roughness=.62)[0]; n2 = g.n("TexVoronoi", Vector=ob, Scale=42.0)[0]; g.set(Base_Color=g.mix(g.m("MULTIPLY", g.m("SUBTRACT", n1, .60), 5.0, clamp=True), (.50, .016, .004), (.26, .006, .002)), Normal=g.bump(g.m("ADD", n1, g.m("MULTIPLY", n2, .3)), .28, .005), Roughness=g.m("ADD", .07, g.m("MULTIPLY", n1, .20)))
-    v, f = ball("k", 1.0, 200); a = np.arctan2(v[:, 1], v[:, 0]); s = np.hypot(v[:, 0], v[:, 1]); up = np.clip(v[:, 2], 0, 1); tw = a + 5.5 * up; R = 1 + .06 * np.sin(2 * a + 1) * s + .035 * np.sin(3 * a + 3 * v[:, 2]) * s + .03 * np.sin(5 * v[:, 2] + 2 * a) * s; z = v[:, 2] * .74; q = np.clip((v[:, 2] - .80) / .20, 0, 1); x = v * R[:, None]; x[:, 2] = z + .34 * q ** 2.2; x[:, 0] += .26 * q ** 2.6; x[:, :2] *= (1 + .04 * np.sin(9 * v[:, 2]) * s)[:, None]; o = mesh("ketchup", x * r, f, m, parent=parent); return o
+    v, f = ball("k", 1.0, 200); a = np.arctan2(v[:, 1], v[:, 0]); s = np.hypot(v[:, 0], v[:, 1]); up = np.clip(v[:, 2], 0, 1); tw = a + 5.5 * up; R = 1 + .06 * np.sin(2 * a + 1) * s + .035 * np.sin(3 * a + 3 * v[:, 2]) * s + .014 * np.sin(4 * v[:, 2] + 2 * a) * s; z = v[:, 2] * .74; q = np.clip((v[:, 2] - .80) / .20, 0, 1); x = v * R[:, None]; x[:, 2] = z + .34 * q ** 2.2; x[:, 0] += .26 * q ** 2.6; x[:, :2] *= (1 + .008 * np.sin(9 * v[:, 2]) * s)[:, None]; o = mesh("ketchup", x * r, f, m, parent=parent); return o
 
 
 def sapphire(r=.17, parent=None):

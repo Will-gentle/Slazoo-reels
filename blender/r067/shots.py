@@ -153,7 +153,7 @@ def S10(sc, a, b, pv):
 
 
 def sample(sc, a, b, make, spin, d=1.0, az=0.0, lens=40, anim=None, fs=7.5):
-    lab(sc, bench=False, light=.16, back=.07); machine.levitator(); rig(1.25); area("under", (.3, -.4, -1.6), (0, 0, 0), .6, 16, (.4, .7, 1)); area("halo", (.2, 2.6, .3), (0, 0, 0), 1.1, 22, (.35, .6, 1), camera=False); o, K = machine.sound(.022); K["stand"].default_value = 1; q = make(); q.rotation_mode = "XYZ"; r0 = V(q.rotation_euler)
+    lab(sc, bench=False, light=.16, back=.07); machine.levitator(); rig(1.25); area("under", (.3, -.4, -1.6), (0, 0, 0), .6, 16, (.4, .7, 1)); area("halo", (.2, 2.6, .3), (0, 0, 0), 1.1, 22, (.35, .6, 1), camera=False).visible_transmission = False; o, K = machine.sound(.022); K["stand"].default_value = 1; q = make(); q.rotation_mode = "XYZ"; r0 = V(q.rotation_euler)
     for f in range(a - 3, b + 4):
         t = (f - a) / FPS; q.location = (.006 * math.sin(5 * t), .004 * math.sin(4 * t), .008 * math.sin(7 * t)); q.rotation_euler = (r0[0] + spin[0] * t, r0[1] + spin[1] * t, r0[2] + spin[2] * t); q.keyframe_insert("location", frame=f); q.keyframe_insert("rotation_euler", frame=f)
         if anim: anim(q, f, t)
@@ -173,7 +173,7 @@ def S13(sc, a, b, pv):
 
 def xian(sc, w=1.0):
     """The 2006 lab: daylight from tall windows, steel machine, a ladybird and an ant in their own gaps."""
-    n = "hospital_room" if os.path.exists(lib.A("hdri", "hospital_room.hdr")) else "modern_bathroom"; lib.world_hdri(sc, lib.A("hdri", n + ".hdr"), .20 * w, .6, .16 * w); R = things.rig2006(3.0); area("win", (-7, 5, 5), (0, 0, 0), 2.6, 1500 * w, (.80, .91, 1.0), size_y=.9); area("fil", (5, -8, 3), (0, 0, 0), 3, 130 * w, (1, .93, .84), size_y=.8); area("rim", (4, 6, 1), (0, 0, 0), 1.2, 520 * w, (1, .72, .44)); return R
+    n = "hospital_room" if os.path.exists(lib.A("hdri", "hospital_room.hdr")) else "modern_bathroom"; lib.world_hdri(sc, lib.A("hdri", n + ".hdr"), .34 * w, .6, .26 * w); R = things.rig2006(3.0); area("win", (-7, 5, 5), (0, 0, 0), 2.6, 820 * w, (.80, .91, 1.0), size_y=.9); area("fil", (5, -8, 3), (0, 0, 0), 3, 130 * w, (1, .93, .84), size_y=.8); area("rim", (4, 6, 1), (0, 0, 0), 1.2, 520 * w, (1, .72, .44)); return R
 
 
 GA, GL = .52, -.50
@@ -209,7 +209,7 @@ def S16(sc, a, b, pv):
 
 def S17(sc, a, b, pv):
     """And somebody has to catch them: a glass jar comes down."""
-    xian(sc); FL = -7.5; lib.plane("table", 120, 90, (0, 20, FL), mat=lib.pbr("table", "oak_veneer_01" if os.path.exists(lib.A("tex", "oak_veneer_01_diff.jpg")) else "blue_metal_plate", scale=1.0, rough_mul=.8, coat=.2), uv_size=50); c = F(CUE.get("catch", a / 30 + 1.2)); P0 = V((1.1, -3.0, FL + .32))
+    xian(sc); FL = -7.5; lib.plane("table", 120, 90, (0, 20, FL), mat=lib.pbr("table", "oak_veneer_01" if os.path.exists(lib.A("tex", "oak_veneer_01_diff.jpg")) else "blue_metal_plate", scale=1.0, rough_mul=.8, coat=.2), uv_size=50); c = F(CUE.get("catch", a / 30 + 1.2)); P0 = V((1.1, -3.0, FL + .32)); area("jarkey", (-1.2, -1.2, FL + 5.0), P0, 1.2, 150, (.85, .93, 1), size_y=.5); area("jarwarm", (4.6, -1.6, FL + 1.8), P0, .8, 90, (1, .68, .38), size_y=1.4)
     def at(f):
         u = (c - 5 - f) / FPS; w = max(0, u); land = 1 - sm(f, c - 14, c - 5); return ((P0.x - 2.2 * w ** 1.3, P0.y + 3.0 * w ** 1.2, P0.z + 3.4 * w ** 1.15 + .05 * math.sin(f * .9) * land), (0, -20 * land, -60 + 24 * land + (6 * math.sin(f * .3) if f > c else 0)))
     ladies(a, b, open_=lambda f: 1 - sm(f, c - 8, c + 3), beat=lambda f: 62 * math.sin(2 * math.pi * 6.2 * f / FPS) * (1 - sm(f, c - 9, c - 2)), at=at, run=.8); j = things.jar(1.5, 3.4)
