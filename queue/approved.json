@@ -565,5 +565,29 @@
     "audio_artist": "Daria Novo",
     "audio_lufs": -15.6,
     "first_comment": "Would you have gone up to the roof to watch? \ud83d\udc47"
+  },
+  {
+    "reel": "030-tacoma-bridge",
+    "title": "This bridge ripped itself apart",
+    "caption": "On 7 November 1940 the Tacoma Narrows Bridge, open for just four months, twisted itself apart in a wind of about 40 mph. Physics textbooks used it for decades as the classic example of resonance, but that explanation is wrong: the wind didn't push in rhythm. The twisting fed itself (torsional flutter), each twist catching more wind than the last.\n\nWere you taught the resonance version too?\n\nSources: WSDOT Tacoma Narrows Bridge history; APS News (Nov 2016); Billah & Scanlan, American Journal of Physics (1991).\n\n#engineering #physics #history #science #bridge",
+    "credits": "3D models, materials and lighting: Poly Haven and ambientCG (CC0). Facts: WSDOT; APS; Billah & Scanlan (1991).",
+    "variants": [
+      "A"
+    ],
+    "cover_s": null,
+    "voice": "chatterbox_deep",
+    "method": "remotion-3d",
+    "topic": "Engineering history",
+    "ai_label": true,
+    "style_family": "diorama-3d",
+    "idea": 30,
+    "ig_audio": true,
+    "loop": true,
+    "audio_id": "275476500527361",
+    "audio_title": "Evidence",
+    "audio_artist": "Dhruv Goel",
+    "audio_lufs": -13.4,
+    "yt_credits": "Music: Investigations by Kevin MacLeod (incompetech.com), CC BY 4.0. Facts: WSDOT Tacoma Narrows Bridge history; APS News (2016); Billah & Scanlan, Am. J. Phys. (1991).",
+    "first_comment": "Were you taught the resonance version in school? \ud83d\udc47"
   }
 ]
