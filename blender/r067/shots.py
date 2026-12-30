@@ -55,7 +55,7 @@ def ants(a, b, run=1.0, loop=True, look=0.0, **kw):
 
 
 HERO = -38
-H0, H1 = ((.78, -1.72, -.82), (.0, 0, .40)), ((.40, -1.02, -.28), (.03, 0, .06)); L0, L1 = 20, 27
+H0, H1 = ((.78, -1.72, -.82), (.0, 0, .30)), ((.40, -1.02, -.28), (.03, 0, .0)); L0, L1 = 20, 27
 
 
 def hero(sc, a, b, keys, gain=.032, lens=30, fstop=5.0):
@@ -194,13 +194,13 @@ def ladies(a, b, z=GL, yaw=-30, open_=None, beat=None, run=1.0, hair=True, at=No
 
 def S14(sc, a, b, pv):
     xian(sc); ladies(a, b); A = ants(a, b); e = empty("up", (0, 0, GA)); A["root"].parent = e
-    cam(sc, [(a, (3.2, -13.5, 1.6), (0, 0, -.5)), (a + (b - a) * .5, (1.9, -7.6, .7), (0, 0, -.1)), (b, (1.0, -5.2, .15), (0, 0, .02))], 46, focus=[(a, (0, 0, 0)), (b, (.05, -.2, 0))], fstop=6.0)
+    cam(sc, [(a, (3.2, -13.5, 1.6), (0, 0, -.5)), (a + (b - a) * .5, (1.9, -7.6, .7), (0, 0, -.45)), (b, (1.0, -5.2, .15), (0, 0, -.40))], 46, focus=[(a, (0, 0, 0)), (b, (.05, -.2, 0))], fstop=6.0)
 
 
 def S15(sc, a, b, pv):
     """Thirty minutes later: still walking on nothing, perfectly fine."""
     xian(sc); ladies(a, b, yaw=-28, run=1.25); A = ants(a, b); e = empty("up", (0, 0, GA)); A["root"].parent = e
-    cam(sc, [(a, (.75, -2.5, -.62), (.0, 0, GL + .10)), (b, (1.55, -1.95, -.22), (.0, 0, GL + .10))], 48, focus=[(a, (.12, -.22, GL)), (b, (.16, -.18, GL))], fstop=7.0)
+    cam(sc, [(a, (.75, -2.5, -.62), (.0, 0, GL - .10)), (b, (1.55, -1.95, -.22), (.0, 0, GL - .10))], 48, focus=[(a, (.12, -.22, GL)), (b, (.16, -.18, GL))], fstop=7.0)
 
 
 def S16(sc, a, b, pv):
@@ -220,7 +220,7 @@ def S17(sc, a, b, pv):
         u = (c - 5 - f) / FPS; w = max(0, u); land = 1 - sm(f, c - 14, c - 5); return ((P0.x - 2.2 * w ** 1.3, P0.y + 3.0 * w ** 1.2, P0.z + 3.4 * w ** 1.15 + .05 * math.sin(f * .9) * land), (0, -20 * land, -60 + 24 * land + (6 * math.sin(f * .3) if f > c else 0)))
     ladies(a, b, open_=lambda f: 1 - sm(f, c - 8, c + 3), beat=lambda f: 62 * math.sin(2 * math.pi * 6.2 * f / FPS) * (1 - sm(f, c - 9, c - 2)), at=at, run=.8); j = things.jar(1.5, 3.4)
     for f in range(a - 3, b + 5): u = (f - c) / FPS; h = 5.5 * max(0, -u / .30) ** 1.5 if u < 0 else .16 * math.exp(-9 * u) * abs(math.sin(24 * u)); j.location = (P0.x, P0.y, FL + .01 + min(h, 9)); j.rotation_euler = (math.radians(-14 * sm(-u, 0, .3)), math.radians(9 * sm(-u, 0, .3)), 0); j.keyframe_insert("location", frame=f); j.keyframe_insert("rotation_euler", frame=f)
-    cam(sc, [(a, (3.6, -10.6, FL + 3.2), (.5, -2.2, FL + 2.5)), (c, (2.7, -8.6, FL + 2.0), (1.0, -2.9, FL + 1.5)), (b, (2.2, -7.3, FL + 1.5), (1.1, -3.0, FL + 1.15))], 46, focus=[(a, (1.1, -3, FL + .4)), (b, (1.1, -3.2, FL + .4))], fstop=6.5, shake=.002)
+    cam(sc, [(a, (3.6, -10.6, FL + 3.2), (.5, -2.2, FL + 2.5)), (c, (2.7, -8.6, FL + 2.0), (1.0, -2.9, FL + .95)), (b, (2.2, -7.3, FL + 1.5), (1.1, -3.0, FL + .45))], 46, focus=[(a, (1.1, -3, FL + .4)), (b, (1.1, -3.2, FL + .4))], fstop=6.5, shake=.002)
 
 
 def S18(sc, a, b, pv):
