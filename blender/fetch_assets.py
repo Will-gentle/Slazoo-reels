@@ -10,6 +10,8 @@ def get(url, path):
     print("got", path, os.path.getsize(path) // 1024, "KB")
 log = []
 spec = json.load(open(sys.argv[1]))
+for kind in spec.get("list", []):  # print the catalogue (names and tags) in the run log
+    for k, v in J(f"https://api.polyhaven.com/assets?type={kind}").items(): print("CAT", kind, k, ",".join(v.get("categories", []))[:90])
 for h in spec.get("hdris", []):
     f = J(f"https://api.polyhaven.com/files/{h}")["hdri"]["2k"]["hdr"]["url"]
     get(f, f"{OUT}/hdri/{h}.hdr"); log.append(f"hdri/{h}.hdr: https://polyhaven.com/a/{h} (Poly Haven, CC0)")
