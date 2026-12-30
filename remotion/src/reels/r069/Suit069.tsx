@@ -95,7 +95,8 @@ export const Suit069: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, mu
 		background="#000"
 		grain={0.04}
 		vignette={0.12}
-		captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, shift: [[0, 1.85, 150], [27.4, 29.5, 190], [29.5, 30.8, -200], [34.3, 60, -90]]}}
+		markTop={985}
+		captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, shift: [[0, 1.85, 150], [27.4, 29.65, 190], [29.65, 30.8, -200], [34.3, 60, -90]]}}
 		music={music ? {src: music, bed: 0.12, swell: 0.24} : undefined}
 		sfx={[
 			fx(0, 'leak', 0.34, 15), fx(0, 'burst', 0.5), fx(0.25, 'alarm', 0.10), fx(0, 'heart', 0.62, 15),

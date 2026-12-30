@@ -179,14 +179,14 @@ export const EndCard: React.FC<{at: number}> = ({at}) => {
 
 /** Looped reels (William, 18 Dec 2026): a small slazoo.com mark in the lower left for the last few seconds,
  * instead of the full end card, so the reel runs straight back into its opening line. Inside the safe zone. */
-export const CornerMark: React.FC<{from: number}> = ({from}) => {
+export const CornerMark: React.FC<{from: number; top?: number}> = ({from, top = 1350}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const t = frame / fps;
 	if (t < from) return null;
 	const p = interpolate(t, [from, from + 0.4], [0, 1], {...clamp, easing: ease});
 	return (
-		<div style={{position: 'absolute', left: 64, top: 1350, opacity: 0.85 * p, fontFamily: INTER, fontSize: 40, fontWeight: 800, color: '#fff',
+		<div style={{position: 'absolute', left: 64, top, opacity: 0.85 * p, fontFamily: INTER, fontSize: 40, fontWeight: 800, color: '#fff',
 			letterSpacing: -0.5, textShadow: '0 2px 12px rgba(0,0,0,0.6)'}}>
 			slazoo<span style={{color: YELLOW}}>.com</span>
 		</div>
