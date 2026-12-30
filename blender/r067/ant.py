@@ -47,7 +47,7 @@ def build(hair=True, parent=None):
         if hair and n[0]: a = hairs(v, f, n[0], L, .0062, .25, rng); b = hairs(v, f, n[1], (.05, .10), .0030, .72, rng); V_, F_, _ = merge([(*a, 0), (*b, 0)]); mesh(name + "_hair", V_ - np.array(off), F_, hm, parent=o)
         return o
     out["thorax"] = put("thorax", red, R, n=(170, 1300)); put("petiole", red, R, n=(26, 60)); G = empty("gast", (-1.34, 0, .02), R); out["gaster"] = G; put("gaster", blk, G, (-1.34, 0, .02), n=(300, 3600), L=(.13, .24))
-    H = empty("head", HEAD, R); H.rotation_euler = (0, math.radians(26), 0); out["head"] = H; put("head", red, H, n=(150, 1300), L=(.08, .20)); em, g = mat("eye", (.006, .005, .006), .10, 0.0, Coat_Weight=1.0, Coat_Roughness=.03, Specular_IOR_Level=.8)
+    H = empty("head", HEAD, R); H.rotation_euler = (0, math.radians(26), 0); out["head"] = H; put("head", red, H, n=(150, 1300), L=(.08, .20)); em, g = mat("eye", (.006, .005, .006), .20, 0.0, Coat_Weight=.30, Coat_Roughness=.08, Specular_IOR_Level=.30)
     P = []; e0 = np.array((.60, .555, .165)); er = np.array((.185, .085, .150)); N = 420; i = np.arange(N) + .5; ph = np.arccos(1 - 2 * i / N); th = math.pi * (1 + 5 ** .5) * i; D = np.stack([np.cos(th) * np.sin(ph), np.cos(ph), np.sin(th) * np.sin(ph)], 1); v, f = lathe([(0, 1.0), (.5, .87), (.87, .5), (1.0, 0)], 8)      # every facet is its own tiny lens
     for d in D[D[:, 1] > -.15]: nn = d / er; nn /= np.linalg.norm(nn); q = np.array(V(nn).to_track_quat("Z", "Y").to_matrix()); P.append((v * np.array((.0175, .0175, .012)) @ q.T + d * er, f, 0))
     v, f, _ = merge(P + [(lambda a: (a[0][:, [0, 2, 1]] * er / 1.0, [q[::-1] for q in a[1]], 0))(lathe([(max(1e-4, math.sin(t)), math.cos(t)) for t in np.linspace(0, math.pi, 24)], 40))]); 
