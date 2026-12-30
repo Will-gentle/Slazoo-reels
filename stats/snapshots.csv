@@ -827,3 +827,28 @@ taken_at,reel,media_id,hours_live,views,reach,likes,comments,shares,saved,total_
 2026-12-30T00:48Z,011-saturn-bath,18110076938018582,50.2,1415,1083,24,0,5,1,30,28357,blender,indextts2_deep,space,main,A,cinematic-blender
 2026-12-30T00:48Z,046-one-in-a-million,18123883325594752,25.1,1365,1048,8,1,0,1,10,14972,remotion-3d,chatterbox_default,Maths,main,A,macro-material
 2026-12-30T00:48Z,064-octopus-arms,18483039274185338,0.9,147,67,1,0,0,0,1,10519,blender,orpheus_tara,biology,main,A,cinematic-blender
+2026-12-30T06:42Z,001-sun-vanished,18122876432107218,442.8,203,158,5,0,2,0,7,20448,remotion-3d,maya_deep_deadpan_polished,space,main,A,cinematic-3d
+2026-12-30T06:42Z,048-immortal-jellyfish,18114603755351900,431.0,161,137,6,0,0,0,6,13046,remotion,chatterbox_deep,Biology,main,A,illustrated
+2026-12-30T06:42Z,023-shorter-tonight,18149479474510400,428.8,1668,1318,22,0,3,2,27,15525,remotion,indextts2_british,Brain and body,main,A,blueprint
+2026-12-30T06:42Z,033-hot-water-freezes,18069751829755733,427.7,1456,1220,27,2,3,2,34,21180,remotion,maya_deep_deadpan,Everyday physics,main,A,macro-material
+2026-12-30T06:42Z,053-mammoths-pyramids,18010144667793339,377.1,750,635,17,0,1,1,19,15978,remotion-3d,chatterbox_default,History,main,A,cinematic-3d
+2026-12-30T06:42Z,029-head-in-beam,18042550007854096,375.3,137,116,6,0,0,0,6,11513,remotion-3d,orpheus_tara,Strange science stories,main,A,cinematic-3d
+2026-12-30T06:42Z,036-brain-decides-first,17924550495459878,373.7,122,107,3,0,0,0,3,7342,remotion-3d,chatterbox_turbo_deep,Psychology,main,A,archival-doc
+2026-12-30T06:42Z,015-paper-12-folds,18060243755816346,372.0,1634,1242,47,5,0,0,52,31294,remotion-3d,indextts2_deep,Maths,main,A,macro-material
+2026-12-30T06:42Z,056-space-flask,18111574225966083,355.6,315,256,5,0,0,0,5,16620,remotion-3d,orpheus_dan,"Physics, tech",main,A,illustrated
+2026-12-30T06:42Z,012-leidenfrost,18120085220112837,352.3,165,143,4,0,0,0,4,12450,remotion-3d,orpheus_zac,Everyday physics,main,B,macro-material
+2026-12-30T06:42Z,044-rope-round-earth,18024349478739559,347.6,1288,1092,19,0,0,2,21,17854,remotion-3d,maya_female_energetic,Maths,main,B,studio-3d
+2026-12-30T06:42Z,019-three-doors,17947946019091917,322.5,174,157,5,0,0,0,5,11034,remotion-3d,indextts2_british,Maths,main,B,diorama-3d
+2026-12-30T06:42Z,043-first-digit,18045299651909713,302.2,172,143,3,0,0,0,3,13603,remotion-3d,orpheus_tara,Maths,main,A,macro-material
+2026-12-30T06:42Z,017-shuffled-deck,17945417730394905,281.8,1281,1119,17,0,0,1,19,19196,remotion-3d,indextts2_deep,Maths,main,A,macro-material
+2026-12-30T06:42Z,022-nose-deleted,18168575821451363,253.8,129,108,2,0,0,0,2,8815,remotion-3d,maya_deep_deadpan,Brain and body,main,A,cinematic-3d
+2026-12-30T06:42Z,057-fall-through-earth,17949604290438982,227.5,369,273,3,0,0,0,3,15532,remotion-3d,indextts2_deep,Everyday physics,main,A,cinematic-3d
+2026-12-30T06:42Z,003-earth-stops,18164532214456723,208.4,1054,754,10,0,0,0,10,34533,remotion-3d,indextts2_deep,Everyday physics,main,A,cinematic-3d
+2026-12-30T06:42Z,034-black-hole,18514423375102706,179.2,1347,1037,18,0,0,0,18,30229,remotion-3d,indextts2_deep,Space,main,A,cinematic-3d
+2026-12-30T06:42Z,047-tardigrade-space,18122985482329113,155.2,1619,1136,18,0,1,1,20,29392,remotion-3d,maya_female_energetic,Biology,main,A,macro-material
+2026-12-30T06:42Z,002-moon-vanished,17968819497256362,140.2,57,42,0,0,0,0,0,17294,remotion-3d,indextts2_deep,Space,main,A,cinematic-3d
+2026-12-30T06:42Z,063-starship-catch,18357044995269931,103.5,140,118,1,0,0,0,1,7511,remotion-3d,indextts2_deep,Space,main,A,cinematic-3d
+2026-12-30T06:42Z,009-neutron-sugar,18124732280045784,80.3,1458,1126,20,0,0,1,22,23405,remotion-3d,indextts2_deep,Space,main,A,cinematic-3d
+2026-12-30T06:42Z,011-saturn-bath,18110076938018582,56.0,1415,1083,24,0,5,1,30,28357,blender,indextts2_deep,space,main,A,cinematic-blender
+2026-12-30T06:42Z,046-one-in-a-million,18123883325594752,31.0,1365,1048,8,1,0,1,10,14972,remotion-3d,chatterbox_default,Maths,main,A,macro-material
+2026-12-30T06:42Z,064-octopus-arms,18483039274185338,6.8,215,169,3,0,0,0,3,13320,blender,orpheus_tara,biology,main,A,cinematic-blender
