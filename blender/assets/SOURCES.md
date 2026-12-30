@@ -45,3 +45,23 @@
 - suit069/iss.blend: NASA IGOAL space station model, same library, reduced
 - suit069/anatomy.blend: Blender Studio Human Base Meshes v1.4.1 (CC0), https://www.blender.org/download/demo-files/
 - suit069/lungs.npz: made by r069/lungs_build.py
+- hdri/aerodynamics_workshop.hdr: https://polyhaven.com/a/aerodynamics_workshop (Poly Haven, CC0)
+- hdri/monochrome_studio_02.hdr: https://polyhaven.com/a/monochrome_studio_02 (Poly Haven, CC0)
+- hdri/hospital_room.hdr: https://polyhaven.com/a/hospital_room (Poly Haven, CC0)
+- tex/black_walnut_veneer_01_*: https://polyhaven.com/a/black_walnut_veneer_01 (Poly Haven, CC0)
+- tex/oak_veneer_01_*: https://polyhaven.com/a/oak_veneer_01 (Poly Haven, CC0)
+- tex/metal_plate_02_*: https://polyhaven.com/a/metal_plate_02 (Poly Haven, CC0)
+- models/desk_lamp_arm_01: https://polyhaven.com/a/desk_lamp_arm_01 (Poly Haven, CC0)
+- models/circuit_board: https://polyhaven.com/a/circuit_board (Poly Haven, CC0)
+- models/retro_multimeter: https://polyhaven.com/a/retro_multimeter (Poly Haven, CC0)
+- models/screwdrivers_02: https://polyhaven.com/a/screwdrivers_02 (Poly Haven, CC0)
+- models/pliers: https://polyhaven.com/a/pliers (Poly Haven, CC0)
+- models/industrial_microscope: https://polyhaven.com/a/industrial_microscope (Poly Haven, CC0)
+- models/steel_frame_shelves_01: https://polyhaven.com/a/steel_frame_shelves_01 (Poly Haven, CC0)
+- models/office_notepads: https://polyhaven.com/a/office_notepads (Poly Haven, CC0)
+- models/book_encyclopedia_set_01: https://polyhaven.com/a/book_encyclopedia_set_01 (Poly Haven, CC0)
+- models/magnifying_glass_01: https://polyhaven.com/a/magnifying_glass_01 (Poly Haven, CC0)
+- models/metal_tool_chest: https://polyhaven.com/a/metal_tool_chest (Poly Haven, CC0)
+- models/vintage_spacecraft_instrument: https://polyhaven.com/a/vintage_spacecraft_instrument (Poly Haven, CC0)
+- models/stationery_supplies: https://polyhaven.com/a/stationery_supplies (Poly Haven, CC0)
+- models/chemistry_set: https://polyhaven.com/a/chemistry_set (Poly Haven, CC0)
