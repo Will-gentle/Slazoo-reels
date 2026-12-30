@@ -28,6 +28,7 @@ import {Hole034} from './reels/r034/Hole034';
 import {Bear047} from './reels/r047/Bear047';
 import {Million046} from './reels/r046/Million046';
 import {Days065} from './reels/r065/Days065';
+import {Tacoma030} from './reels/r030/Tacoma030';
 import {Beam029} from './reels/r029/Beam029';
 import {Flask056} from './reels/r056/Flask056';
 import {Saturn011} from './reels/r011/Saturn011';
@@ -82,6 +83,9 @@ export const RemotionRoot: React.FC = () => (
 		calculateMetadata={reelMetadata} />
 	<Composition id="Bear047" component={Bear047} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '047-tardigrade-space', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_investigations.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata} />
+	<Composition id="Tacoma030" component={Tacoma030} width={1080} height={1920} fps={30} durationInFrames={300}
+		defaultProps={{reel: '030-tacoma-bridge', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_investigations.mp3'} as ReelProps}
 		calculateMetadata={reelMetadata} />
 	<Composition id="Days065" component={Days065} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '065-lost-eleven-days', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_echoes_of_time_v2.mp3'} as ReelProps}

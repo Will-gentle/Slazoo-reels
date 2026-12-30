@@ -16,7 +16,7 @@
  "spoken_hooks": {
   "A": "This bridge ripped itself apart. The wind was only about forty miles an hour."
  },
- "caption": "On 7 November 1940 the Tacoma Narrows Bridge, open for just four months, twisted itself apart in a wind of about 40 mph. Physics textbooks used it for decades as the classic example of resonance, but that explanation is wrong: the twisting fed itself (torsional flutter), each twist catching more wind than the last.\n\nWere you taught the resonance version too?\n\nSources: WSDOT Tacoma Narrows Bridge history; APS News (Nov 2016); Billah & Scanlan, American Journal of Physics (1991).\n\n#engineering #physics #history #science #bridge",
+ "caption": "On 7 November 1940 the Tacoma Narrows Bridge, open for just four months, twisted itself apart in a wind of about 40 mph. Physics textbooks used it for decades as the classic example of resonance, but that explanation is wrong: the wind didn't push in rhythm. The twisting fed itself (torsional flutter), each twist catching more wind than the last.\n\nWere you taught the resonance version too?\n\nSources: WSDOT Tacoma Narrows Bridge history; APS News (Nov 2016); Billah & Scanlan, American Journal of Physics (1991).\n\n#engineering #physics #history #science #bridge",
  "first_comment": "Were you taught the resonance version in school? 👇",
  "credits": "3D models, materials and lighting: Poly Haven and ambientCG (CC0). Facts: WSDOT; APS; Billah & Scanlan (1991).",
  "yt_credits": "Music: Investigations by Kevin MacLeod (incompetech.com), CC BY 4.0. Facts: WSDOT Tacoma Narrows Bridge history; APS News (2016); Billah & Scanlan, Am. J. Phys. (1991).",
@@ -29,13 +29,13 @@
   "topic_type": "strange true story / engineering (first engineering story)",
   "format": "simulation HUD (live wind-speed and twist-angle readout on one fixed subject, the bridge)",
   "hook_style": "event already happening by 2 s (the twist on screen at frame 1) + small number",
-  "ending": "anticlimax myth-bust / premise-flip twist ('it was never the wind') + exact loop to frame 1",
+  "ending": "myth-bust premise flip ('nothing pushed it in rhythm') + exact loop to frame 1",
   "loop": true,
   "first_comment": true,
   "voice": "chatterbox_deep (12)",
   "length_target_s": 45,
   "visual_style": "diorama-3d: tilt-shift miniature of the strait and bridge, stormy grey sky",
-  "posting_time": "18:37 UTC slot",
+  "posting_time": "evening slot (post.yml cron, ~18:37-24:00 UTC in practice)",
   "music": "Instagram instrumental via find-audio",
   "research_genes": [
    "simulation HUD readout",
@@ -44,5 +44,10 @@
   "why_wild_card": "new topic type (engineering story), new format (simulation HUD), new style family on a story reel; no 'you' hook (YouTube hint: hook_you rho -0.62, n=19)"
  },
  "preferred_hook": "A",
- "status": "script + voice; comp not built yet"
+ "status": "comp built 30 Dec 2026; render-reel dispatched",
+ "voice_note": "30 Dec 2026: last sentence 'It was never the wind.' cut (inaccurate: flutter is wind-driven; only forced resonance is wrong); pauses tightened.",
+ "critic": {
+  "round1": 4.0,
+  "round2": 4.5
+ }
 }
