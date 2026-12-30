@@ -179,7 +179,7 @@ def S13(sc, a, b, pv):
 
 def xian(sc, w=1.0):
     """The 2006 lab: daylight from tall windows, steel machine, a ladybird and an ant in their own gaps."""
-    n = "hospital_room" if os.path.exists(lib.A("hdri", "hospital_room.hdr")) else "modern_bathroom"; lib.world_hdri(sc, lib.A("hdri", n + ".hdr"), .34 * w, .6, .26 * w); R = things.rig2006(3.0); area("win", (-7, 5, 5), (0, 0, 0), 2.6, 820 * w, (.80, .91, 1.0), size_y=.9); area("fil", (5, -8, 3), (0, 0, 0), 3, 130 * w, (1, .93, .84), size_y=.8); area("rim", (4, 6, 1), (0, 0, 0), 1.2, 520 * w, (1, .72, .44)); return R
+    n = "hospital_room" if os.path.exists(lib.A("hdri", "hospital_room.hdr")) else "modern_bathroom"; lib.world_hdri(sc, lib.A("hdri", n + ".hdr"), .34 * w, .6, .26 * w); R = things.rig2006(3.0); area("win", (-7, 5, 5), (0, 0, 0), 4.4, 1150 * w, (.80, .91, 1.0), size_y=2.4); area("fil", (5, -8, 3), (0, 0, 0), 3, 130 * w, (1, .93, .84), size_y=.8); area("rim", (4, 6, 1), (0, 0, 0), 1.2, 520 * w, (1, .72, .44)); return R
 
 
 GA, GL = .52, -.50
@@ -210,7 +210,7 @@ def S16(sc, a, b, pv):
     def at(f):
         t = f / FPS; u = max(0, f - go) / FPS; return ((.05 * math.sin(2 * t) + 1.5 * u ** 1.8, -.02 - 3.2 * u ** 1.7, GL + .014 * math.sin(3.7 * t) + 1.7 * u ** 1.6 - .05 * sm(f, c - 6, c) * (1 - sm(f, c, go + 3))), (4 * math.sin(2 * t) - 14 * u, -8 - 26 * sm(f, c - 4, go + 6), -24 + 5 * math.sin(.8 * t)))
     ladies(a, b, open_=lambda f: min(1.0, op(f)), beat=bt, at=at)
-    cam(sc, [(a, (2.05, -1.55, .55), (.0, 0, GL + .06)), (c - 10, (2.25, -1.70, .66), (-.02, 0, GL + .08)), (go, (3.05, -2.45, .92), (-.02, 0, GL + .16)), (b, (3.4, -3.0, .75), (.20, -.3, GL + .36))], 46, focus=[(a, (.1, -.15, GL)), (go, (.1, -.15, GL)), (b, (.35, -.7, GL + .4))], fstop=8.0)
+    cam(sc, [(a, (2.05, -1.55, .55), (.0, 0, GL + .06)), (c - 14, (1.80, -1.36, .50), (-.02, 0, GL + .03)), (go, (3.05, -2.45, .92), (-.02, 0, GL + .16)), (b, (3.4, -3.0, .75), (.20, -.3, GL + .36))], 46, focus=[(a, (.1, -.15, GL)), (go, (.1, -.15, GL + .05)), (b, (.35, -.7, GL + .4))], fstop=8.0)
 
 
 def S17(sc, a, b, pv):
