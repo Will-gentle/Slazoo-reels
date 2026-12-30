@@ -6,8 +6,8 @@
 - ✅ titles: over 6 words: none
 - ✅ facts: sources: 11, numbers not in facts.md: none
 
-## Variant A: FAIL
+## Variant A: PASS
 - ✅ length: 36.2 s
-- ❌ frames: black [(14.933, 16.099)], frozen from none
+- ✅ frames: black none (planned in reel.json: [(14.933, 16.099)]), frozen from none
 - ✅ audio: -14.3 LUFS, true peak -1.1 dBTP
 - ✅ speech: word error rate 0.0%

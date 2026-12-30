@@ -24,15 +24,15 @@
   },
   "variants": {
     "A": {
-      "ok": false,
+      "ok": true,
       "checks": {
         "length": {
           "ok": true,
           "detail": "36.2 s"
         },
         "frames": {
-          "ok": false,
-          "detail": "black [(14.933, 16.099)], frozen from none"
+          "ok": true,
+          "detail": "black none (planned in reel.json: [(14.933, 16.099)]), frozen from none"
         },
         "audio": {
           "ok": true,
@@ -47,5 +47,5 @@
     }
   },
   "ok": false,
-  "at": "2026-12-30T13:31:12Z"
+  "at": "2026-12-30T16:09:25Z"
 }
