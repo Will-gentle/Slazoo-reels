@@ -154,7 +154,7 @@ def S07(sc, a, b, pv):
 def S08(sc, a, b, pv):
     """Houston, 1966: a bank-vault of a door, one lit window, and a man in a moon suit behind the glass."""
     m = chamber.door(); lit = space.suit("stand"); retro(lit); r = lit[0]; r.location = (.03, .95, -.52); r.rotation_euler = (0, 0, math.radians(-8))
-    chamber.painted("VACUUM CHAMBER", .118, chamber.CZ + 1.00, (.80, .78, .68)); chamber.painted("DANGER  KEEP CLEAR", .078, chamber.CZ + .64, (.70, .05, .03)); chamber.box("wallback", (0, 4.0, 4.0), (16, .1, 14), chamber.paint("bay", (.20, .23, .22), .3, .6), 0)
+    chamber.painted("CHAMBER B", .165, chamber.CZ + 1.00, (.80, .78, .68)); chamber.painted("DANGER  VACUUM", .088, chamber.CZ + .64, (.70, .05, .03)); chamber.box("wallback", (0, 4.0, 4.0), (16, .1, 14), chamber.paint("bay", (.20, .23, .22), .3, .6), 0)
     chamber.box("floor", (0, -3, -.52), (12, 12, .1), chamber.paint("floorp", (.17, .17, .16), .5, .30, 1.2), 0); hdri(sc, .10)
     for x, z in ((-1.95, 2.2), (2.02, 1.2)): space.tube("cond", [(x, .5, -.4), (x, .5, z), (x * 1.15, .5, 4)], .045, m["trim"])
     for p, e, c, sz in (((-.7, .2, 1.9), 22, (1, .78, .50), .25), ((.8, 1.9, 1.5), 40, (.60, .84, 1), .5), ((-.5, 2.6, 2.4), 60, (1, .78, .5), .5)): ar(p, r.location + V((0, 0, 1.6)), sz, e, c)
@@ -193,7 +193,7 @@ def S13(sc, a, b, pv):
     """'They got the air back on': the altitude needle falls out of the red and the room lights up."""
     f = F(CUE["on"]); g = [(a, 121)] + [(q, 121 + 1.2 * math.sin(q * 1.7)) for q in range(a + 3, f - 6, 3)] + [(f - 4, 120), (f + 6, 74), (f + 16, 34), (f + 26, 15.5), (f + 32, 13.2), (b + 4, 14)]
     chamber.gauge((0, 0, 0), .115, g); p = chamber.paint("panel", (.20, .28, .25), .22, .35, 6.0); chamber.box("panel", (0, .035, 0), (1.6, .05, 1.6), p, .004); st = space.metal("steel", (.58, .57, .55), .30); chamber.bolts("pb", [(x, .008, z) for x in (-.21, .21) for z in (-.24, .24)], [(0, -1, 0)] * 4, .010, st)
-    chamber.stencil("CHAMBER", .030, (0, .0085, .172)); chamber.stencil("REPRESS", .026, (0, .0085, -.335), (.75, .10, .05)); chamber.gauge((.31, 0, .16), .055, [(a, 20), (b, 130)]); chamber.gauge((.31, 0, -.02), .055, [(a, 100), (f, 100), (b, 40)])
+    chamber.stencil("CHAMBER B", .030, (0, .0085, .172)); chamber.stencil("REPRESS", .026, (0, .0085, -.335), (.75, .10, .05)); chamber.gauge((.31, 0, .16), .055, [(a, 20), (b, 130)]); chamber.gauge((.31, 0, -.02), .055, [(a, 100), (f, 100), (b, 40)])
     chamber.lathe("vl", [(0, -.05), (.030, -.05), (.033, -.045), (.033, -.030), (.012, -.028), (.012, .01)], chamber.paint("rk", (.55, .04, .03), .3, .3), 64, at=(0, 0, -.25)); hdri(sc, .05, "machine_shop_02")
     k = lambda e: [(a, e * .30), (f - 4, e * .30), (f + 4, e * .75), (f + 12, e), (b, e)]
     for loc, e, c, sz in (((-.5, -.6, .55), 14, (1, .80, .55), .18), ((.6, -.5, .1), 7, (.55, .76, 1), .3)):

@@ -62,3 +62,5 @@ First full draft put together from all 16 shots; fresh critic 7.0/10. Seven shot
 
 ## HQ, 30 Dec 14:00
 All 16 in, first full render sent to William; fresh critic 7.2/10. Four short redraws go to the MAC now: S01 rev 6 (arms locked so the hole no longer sinks into the sleeve, padded elbows, legs kick, stray wire triangles gone), S16 rev 4 (a real puncture in the sleeve's own cloth), S08 rev 4 and S13 rev 2 (lettering: "Chamber B" removed because no source names the chamber; softer light change). William says the Mac MAY run overnight; only the PC may not.
+
+**HQ, 30 Dec 14:05:** William is happy with "Chamber B" on set (background details don't need a source; what the reel says and captions still does). S08 rev 3 is back and final. S13 rev 2 says CHAMBER B again. The Mac draws S01, S16, S13.
