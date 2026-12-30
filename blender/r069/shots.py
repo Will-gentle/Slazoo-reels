@@ -68,10 +68,22 @@ def flyer(sc, sun_dir, sub, gain=1.0, leak=True, iss=None, spin=0.0, jet_start=-
 def S01(sc, a, b, pv):
     """Already happening: the forearm has burst, the jet screams past the lens, Earth and his own hand in the visor."""
     w = flyer(sc, (-.74, -.30, .46), (25.2, -60.9), spin=188); r = w["root"]; r.location = (0, .12, -1.52)
-    for f, q in ((a - 4, (-4, 15, -15)), (b + 4, (2, 5, -5))): r.rotation_euler = [math.radians(x) for x in q]; r.keyframe_insert("rotation_euler", frame=f)
+    for f, q in ((a - 4, (-9, 20, -21)), (b + 4, (4, 3, -4))): r.rotation_euler = [math.radians(x) for x in q]; r.keyframe_insert("rotation_euler", frame=f)
     space.linear(r)
-    for i, f in enumerate(range(a - 6, b + 12, 5)): q = 1.6 * math.sin(i * 2.1), 1.3 * math.cos(i * 1.7); pose(w["rig"], f, armR=(q[0], 0, q[1]), armL=(q[0], 0, q[1]), thighL=(3 * math.sin(i * .5), 0, 0), shinL=(5 * math.sin(i * .6 + 1), 0, 0), thighR=(3 * math.cos(i * .45), 0, 0), shinR=(5 * math.cos(i * .55), 0, 0))
+    for i, f in enumerate(range(a - 6, b + 12, 5)): pose(w["rig"], f, thighL=(9 * math.sin(i * .9), 0, 2 * math.sin(i * .7)), shinL=(15 * math.sin(i * .9 + 1.2), 0, 0), thighR=(9 * math.sin(i * .9 + 2.6), 0, 0), shinR=(15 * math.sin(i * .9 + 3.8), 0, 0))      # legs kick; the arms stay locked, so the hole never sinks into the sleeve
+    elbows(w)
+    for k in ("P28", "P29"): w["ob"][k].hide_render = True                     # two stray wire triangles on the chest
     cam(sc, 27, [(a, (-.26, -1.72, .74), (.02, 0, -.10)), (b, (-.14, -1.18, .60), (.02, 0, .04))], dof=[(a, 1.60), (b, 1.08)], fstop=8.0, roll=[(a, -13), (b, -6)])
+
+
+def elbows(w):
+    """Padded elbows of the suit's own cloth close the open sleeve ends; the ribbed joints would show through at this angle."""
+    B = w["rig"].data.bones; fab = w["ob"]["P03"].data.materials[0]
+    for s_, part in (("R", "P03"), ("L", "P02")):
+        w["ob"]["bellow" + s_].hide_render = True; e, a_, w_ = B["fore" + s_].head_local, B["arm" + s_].head_local, B["fore" + s_].tail_local; d1, d2 = (e - a_).normalized(), (w_ - e).normalized(); bi = (d1 - d2).normalized()
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=40, radius=1, location=(0, 0, 0)); o = bpy.context.object; o.name = "elbow" + s_; o.data.materials.append(fab); bpy.ops.object.shade_smooth()
+        o.parent = w["root"]; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = d2.to_track_quat("Z", "Y"); o.scale = (.090, .090, .082); o.location = e + d2 * .035 + bi * .012
+        tx = bpy.data.textures.new("elb" + s_, "CLOUDS"); tx.noise_scale = .35; d = o.modifiers.new("d", "DISPLACE"); d.texture = tx; d.strength = .10
 
 
 def S02(sc, a, b, pv):
@@ -142,7 +154,7 @@ def S07(sc, a, b, pv):
 def S08(sc, a, b, pv):
     """Houston, 1966: a bank-vault of a door, one lit window, and a man in a moon suit behind the glass."""
     m = chamber.door(); lit = space.suit("stand"); retro(lit); r = lit[0]; r.location = (.03, .95, -.52); r.rotation_euler = (0, 0, math.radians(-8))
-    chamber.painted("CHAMBER B", .165, chamber.CZ + 1.00, (.80, .78, .68)); chamber.painted("DANGER  VACUUM", .088, chamber.CZ + .64, (.70, .05, .03)); chamber.box("wallback", (0, 4.0, 4.0), (16, .1, 14), chamber.paint("bay", (.20, .23, .22), .3, .6), 0)
+    chamber.painted("VACUUM CHAMBER", .118, chamber.CZ + 1.00, (.80, .78, .68)); chamber.painted("DANGER  KEEP CLEAR", .078, chamber.CZ + .64, (.70, .05, .03)); chamber.box("wallback", (0, 4.0, 4.0), (16, .1, 14), chamber.paint("bay", (.20, .23, .22), .3, .6), 0)
     chamber.box("floor", (0, -3, -.52), (12, 12, .1), chamber.paint("floorp", (.17, .17, .16), .5, .30, 1.2), 0); hdri(sc, .10)
     for x, z in ((-1.95, 2.2), (2.02, 1.2)): space.tube("cond", [(x, .5, -.4), (x, .5, z), (x * 1.15, .5, 4)], .045, m["trim"])
     for p, e, c, sz in (((-.7, .2, 1.9), 22, (1, .78, .50), .25), ((.8, 1.9, 1.5), 40, (.60, .84, 1), .5), ((-.5, 2.6, 2.4), 60, (1, .78, .5), .5)): ar(p, r.location + V((0, 0, 1.6)), sz, e, c)
@@ -181,9 +193,9 @@ def S13(sc, a, b, pv):
     """'They got the air back on': the altitude needle falls out of the red and the room lights up."""
     f = F(CUE["on"]); g = [(a, 121)] + [(q, 121 + 1.2 * math.sin(q * 1.7)) for q in range(a + 3, f - 6, 3)] + [(f - 4, 120), (f + 6, 74), (f + 16, 34), (f + 26, 15.5), (f + 32, 13.2), (b + 4, 14)]
     chamber.gauge((0, 0, 0), .115, g); p = chamber.paint("panel", (.20, .28, .25), .22, .35, 6.0); chamber.box("panel", (0, .035, 0), (1.6, .05, 1.6), p, .004); st = space.metal("steel", (.58, .57, .55), .30); chamber.bolts("pb", [(x, .008, z) for x in (-.21, .21) for z in (-.24, .24)], [(0, -1, 0)] * 4, .010, st)
-    chamber.stencil("CHAMBER B", .034, (0, .0085, .205)); chamber.stencil("REPRESS", .026, (0, .0085, -.335), (.75, .10, .05)); chamber.gauge((.31, 0, .16), .055, [(a, 20), (b, 130)]); chamber.gauge((.31, 0, -.02), .055, [(a, 100), (f, 100), (b, 40)])
+    chamber.stencil("CHAMBER", .030, (0, .0085, .172)); chamber.stencil("REPRESS", .026, (0, .0085, -.335), (.75, .10, .05)); chamber.gauge((.31, 0, .16), .055, [(a, 20), (b, 130)]); chamber.gauge((.31, 0, -.02), .055, [(a, 100), (f, 100), (b, 40)])
     chamber.lathe("vl", [(0, -.05), (.030, -.05), (.033, -.045), (.033, -.030), (.012, -.028), (.012, .01)], chamber.paint("rk", (.55, .04, .03), .3, .3), 64, at=(0, 0, -.25)); hdri(sc, .05, "machine_shop_02")
-    k = lambda e: [(a, e * .30), (f - 1, e * .30), (f + 3, e * 1.5), (f + 9, e), (b, e)]
+    k = lambda e: [(a, e * .30), (f - 4, e * .30), (f + 4, e * .75), (f + 12, e), (b, e)]
     for loc, e, c, sz in (((-.5, -.6, .55), 14, (1, .80, .55), .18), ((.6, -.5, .1), 7, (.55, .76, 1), .3)):
         o = ar(loc, (0, 0, 0), sz, e, c)
         for q, v in k(e): o.data.energy = v; o.data.keyframe_insert("energy", frame=q)
@@ -206,15 +218,47 @@ def S15(sc, a, b, pv):
     cam(sc, 35, [(a, (-.70, 1.75, 1.45), (.0, -.75, .18)), (b, (.10, .78, .84), (.0, -.75, .16))], dof=[(a, 2.3), (b, 1.35)], fstop=.80, roll=[(a, 6), (b, -4)])
 
 
+def puncture(o, p, nr, al, root):
+    """Splits the sleeve's own mesh: cloth puckers up round a small dark slit, silver layers show inside, threads fray."""
+    import random; rn = random.Random(7); sd = nr.cross(al).normalized(); al = sd.cross(nr).normalized(); Mi = o.matrix_local.inverted() if o.parent else Matrix.Identity(4); bm = bmesh.new(); bm.from_mesh(o.data)
+    for R in (.040, .032, .024, .019, .016, .014):
+        L_ = max((e_.calc_length() for f in bm.faces if (f.calc_center_median() - p).length < R * .6 for e_ in f.edges), default=1)
+        if L_ < .00045: break
+        ed = {e_ for f in bm.faces if (f.calc_center_median() - p).length < R for e_ in f.edges}; bmesh.ops.subdivide_edges(bm, edges=list(ed), cuts=2 if R > .03 else 1, use_grid_fill=True)
+    bm.faces.ensure_lookup_table(); hole = lib.principled("hole", (.003, .003, .004, 1), .9); foil = lib.principled("foil", (.50, .51, .53, 1), .32, 1.0); base = len(o.data.materials); o.data.materials.append(foil); o.data.materials.append(hole); mv = []
+    prof = lambda q: ((q - p).dot(al), (q - p).dot(sd))
+    def rad(x, y): t = math.atan2(y * 2.1, x); return math.hypot(x / .0100, y / .0046) * (1 + .10 * math.sin(3 * t + 1) + .07 * math.sin(7 * t) + .04 * math.sin(13 * t + 2)), t
+    for v in bm.verts:
+        d = v.co - p
+        if d.length > .045 or abs(d.dot(nr)) > .02: continue
+        x, y = prof(v.co); k, t = rad(x, y)
+        if k < 1: h = -.0065 * (1 - k ** 3) + .0016 * k ** 6
+        else: h = .0016 * math.exp(-(k - 1) / .55) * (1 + .5 * math.sin(5 * t + .6)) + .0008 * math.exp(-(k - 1) / 1.6) * math.sin(9 * t + 1.7 * math.sin(2 * t)) * min(1, (k - 1) * 3)
+        mv.append((v, h))
+    for f in bm.faces:
+        c = f.calc_center_median()
+        if (c - p).length < .02 and abs((c - p).dot(nr)) < .02:
+            k, t = rad(*prof(c)); f.material_index = base + 1 if k < .90 else base if k < .97 else f.material_index
+    for v, h in mv: v.co += nr * h
+    bm.to_mesh(o.data); bm.free(); o.data.shade_smooth()
+    white = lib.principled("thread", (.80, .79, .76, 1), .8)
+    for i in range(22):                                                                                # frayed threads leaning out of the split
+        t = rn.uniform(0, 2 * math.pi); q = p + al * .0098 * math.cos(t) + sd * .0045 * math.sin(t); out = (al * math.cos(t) * .5 + sd * math.sin(t)).normalized(); ln = rn.uniform(.0015, .0042); c = nr.cross(out) * rn.uniform(-.0012, .0012)
+        th = space.tube("thread", [q + nr * .0008, q + out * ln * .35 + nr * ln * .55 + c, q + out * ln * rn.uniform(.5, 1.0) + nr * ln * rn.uniform(.5, 1.1) + c * 2.5], rn.uniform(.00010, .00018), white, seg=8); th.parent = root
+
+
 def S16(sc, a, b, pv):
     """'If you ever hear a hiss': a pinprick in the sleeve, one thread of ice. Then the reel starts again."""
     w = flyer(sc, (-.74, -.30, .46), (20.4, -61.5), spin=25, leak=False, glint=0); r = w["root"]; r.location = (0, 0, -1.55); r.rotation_euler = [math.radians(x) for x in (-14, 12, -6)]; bpy.context.view_layer.update()
     for k, o in w["ob"].items():                                  # only the sleeve and Earth: anything else behind it is just a white blur
         if o.type == "MESH" and k not in ("P03", "bellowR"): o.hide_render = True
     B = w["rig"].data.bones; e, wr = B["foreR"].head_local, B["foreR"].tail_local; p, nr = surf(w["ob"], "P03", e.lerp(wr, .42), LEAK); jd = (nr + V(JET)).normalized(); f = F(35.45)
-    space.tear(p, nr, wr - e, parent=r, size=.020, wide=.42); space.jet(p + nr * .002, jd, n=5200, spread=.050, speed=(.35, 1.2), life=.6, size=(.00018, .0009), start=f - 22, ramp_up=30, parent=r, seed=3); pl, pm = space.plume(p + nr * .004, jd, length=.5, r1=.045, dens=1.6, parent=r); pl.visible_shadow = False; key(pm, "on", [(a, 0.0), (f - 20, 0.0), (b, 1.0)])
+    puncture(w["ob"]["P03"], p, nr, (wr - e).normalized(), r); space.jet(p + nr * .001, jd, n=5200, spread=.050, speed=(.35, 1.2), life=.6, size=(.00018, .0009), start=f - 22, ramp_up=30, parent=r, seed=3)
+    for o in bpy.data.objects:
+        if o.name.startswith(("jet", "ice", "grain", "flake")): o.visible_shadow = False                    # its shadow drew a black crack down the sleeve
+    pl, pm = space.plume(p + nr * .004, jd, length=.5, r1=.045, dens=1.6, parent=r); pl.visible_shadow = False; key(pm, "on", [(a, 0.0), (f - 20, 0.0), (b, 1.0)])
     M3 = r.matrix_world.to_3x3(); q = r.matrix_world @ p; n_ = (M3 @ nr).normalized(); u = (M3 @ (wr - e)).normalized(); sd = n_.cross(u).normalized()
-    ar(q + sd * .5 + n_ * .12 + u * .2, q, .35, 1.6, (.62, .78, 1))          # Earthlight on the near, shadowed side of the sleeve
+    ar(q + sd * .5 + n_ * .12 + u * .2, q, .45, 3.2, (.62, .78, 1))          # Earthlight on the near, shadowed side of the sleeve
     cam(sc, 50, [(a, q + sd * .30 + u * .10 + n_ * .17, q + n_ * .058), (b, q + sd * .20 + u * .04 + n_ * .105, q + n_ * .048)], dof=[(a, .36), (b, .235)], fstop=8.0, roll=[(a, 0), (b, 0)])
 
 

@@ -58,3 +58,7 @@ First full draft put together from all 16 shots; fresh critic 7.0/10. Seven shot
 - **S14:** good. The sandwich looks real now.
 - **S04 rev 4, two frames seen early (178, 206), plate not in yet:** the panel and the dark half-moon patch are gone. The roof of the mouth now has pale, jagged, vertical lines (frame 178, about x 380 to 470, y 0 to 350), more like torn film than ridges. The upper teeth look brown next to the white lower ones.
 - Encoding: this workspace used x264 veryfast, crf 9, instead of collect.py's slow, crf 12.
+
+
+## HQ, 30 Dec 14:00
+All 16 in, first full render sent to William; fresh critic 7.2/10. Four short redraws go to the MAC now: S01 rev 6 (arms locked so the hole no longer sinks into the sleeve, padded elbows, legs kick, stray wire triangles gone), S16 rev 4 (a real puncture in the sleeve's own cloth), S08 rev 4 and S13 rev 2 (lettering: "Chamber B" removed because no source names the chamber; softer light change). William says the Mac MAY run overnight; only the PC may not.

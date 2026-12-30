@@ -43,10 +43,10 @@ const Tunnel: React.FC = () => {
 };
 
 /** Small, honest label: the 1966 pictures are computer-made. */
-const Tag: React.FC<{text: string; at: number; until: number}> = ({text, at, until}) => {
+const Tag: React.FC<{text: string; at: number; until: number; top?: number}> = ({text, at, until, top = 245}) => {
 	const t = useCurrentFrame() / 30;
 	if (t < at || t > until) return null;
-	return <div style={{position: 'absolute', left: 70, top: 245, opacity: interpolate(t, [at, at + 0.25, until - 0.15, until], [0, 1, 1, 0], c), padding: '10px 18px', background: 'rgba(6,10,20,0.62)', fontFamily: INTER, fontWeight: 800, fontSize: 32, letterSpacing: 1, color: '#fff'}}>{text}</div>;
+	return <div style={{position: 'absolute', left: 70, top, opacity: interpolate(t, [at, at + 0.25, until - 0.15, until], [0, 1, 1, 0], c), padding: '10px 18px', background: 'rgba(6,10,20,0.62)', fontFamily: INTER, fontWeight: 800, fontSize: 32, letterSpacing: 1, color: '#fff'}}>{text}</div>;
 };
 
 const Dither: React.FC = () => {
@@ -69,9 +69,10 @@ const Plates: React.FC = () => {
 	const a = 9 * Math.exp(-t / 0.5) + sh(5.3, 0.4, 7) + sh(24.58, 0.6, 16) + sh(26.88, 0.45, 14);
 	const drain = interpolate(t, [13.8, 14.9], [1, 0.1], c);
 	const old = t >= 16.1 && t < 30.8, dial = t >= 27.4 && t < 29.65;
-	const bright = interpolate(t, [25.9, 26.5, 27.39, 27.4], [1.16, 1.0, 0.98, 1.16], c); // the lamps are nearer once he is down: hold his suit at the same cream
+	const bright = interpolate(t, [25.9, 26.5, 27.39, 27.4], [1.16, 0.97, 0.93, 1.16], c); // the lamps are nearer once he is down: hold his suit at the same cream
+	const warm = t >= 24.3 && t < 25.4 ? 0.42 : interpolate(t, [25.9, 26.5, 27.39, 27.4], [0.12, 0.34, 0.34, 0.12], c); // hose close-up and fall sit in the same cream as the wide
 	return (
-		<div style={{position: 'absolute', inset: 0, transform: `translate(${a * Math.sin(f * 2.3)}px, ${a * Math.cos(f * 3.1)}px) scale(${1 + a * 0.0022})`, filter: t >= 13.2 && t < 15 ? `saturate(${drain}) blur(${(1 - drain) * 7}px)` : dial ? 'brightness(0.92) saturate(0.95) sepia(0.12) contrast(1.05)' : old ? `brightness(${bright}) saturate(0.95) sepia(0.12) contrast(1.05)` : undefined}}>
+		<div style={{position: 'absolute', inset: 0, transform: `translate(${a * Math.sin(f * 2.3)}px, ${a * Math.cos(f * 3.1)}px) scale(${1 + a * 0.0022})`, filter: t >= 13.2 && t < 15 ? `saturate(${drain}) blur(${(1 - drain) * 7}px)` : dial ? 'brightness(0.92) saturate(0.95) sepia(0.12) contrast(1.05)' : old ? `brightness(${t >= 24.3 && t < 25.4 ? 0.94 : bright}) saturate(${t >= 24.3 && t < 25.4 ? 1.15 : 0.95}) sepia(${warm}) contrast(1.05)` : undefined}}>
 			{SHOTS.map(([id, x, y]) => (
 				<Sequence key={id} from={F(x)} durationInFrames={F(y) - F(x)}>
 					<OffthreadVideo src={staticFile(`reels/069-spacesuit-leak/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
@@ -93,7 +94,7 @@ export const Suit069: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, mu
 		background="#000"
 		grain={0.04}
 		vignette={0.12}
-		captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, shift: [[0, 1.85, 150], [27.4, 29.65, 190], [29.65, 30.8, -200], [34.3, 60, -90]]}}
+		captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, shift: [[0, 1.85, 150], [27.4, 29.5, 190], [29.5, 30.8, -200], [34.3, 60, -90]]}}
 		music={music ? {src: music, bed: 0.12, swell: 0.24} : undefined}
 		sfx={[
 			fx(0, 'leak', 0.34, 15), fx(0, 'burst', 0.5), fx(0.25, 'alarm', 0.10), fx(0, 'heart', 0.62, 15),
@@ -111,8 +112,7 @@ export const Suit069: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, mu
 				<Dither />
 				<Clock />
 				<Tag text="STILL ONLY 37 °C" at={8.3} until={10.65} />
-				<Tag text="HOUSTON, 1966 (RECREATED)" at={16.12} until={17.3} />
-				<Tag text="HOUSTON, 1966 (RECREATED)" at={18.5} until={20.5} />
+				<Tag text="HOUSTON, 1966 (RECREATED)" at={16.12} until={22.6} top={1405} />
 			</>
 		}
 	/>
