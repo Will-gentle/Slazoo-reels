@@ -77,6 +77,7 @@ const Plates: React.FC = () => {
 					<OffthreadVideo src={staticFile(`reels/069-spacesuit-leak/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 				</Sequence>
 			))}
+			{t >= 13.2 && t < 15 && <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 400px 330px at 40px 1475px, rgba(4,8,13,1) 0%, rgba(4,8,13,0.97) 45%, rgba(4,8,13,0) 100%)'}} />}
 		</div>
 	);
 };
