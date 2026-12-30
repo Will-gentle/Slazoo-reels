@@ -130,7 +130,7 @@ def waves(K, a, b, rate=1.7):
 
 def S07(sc, a, b, pv):
     """Look up: 36 speakers scream down."""
-    lab(sc, bench=False); machine.levitator(); rig(.5); area("bowl", (-3, -6, -1), (0, 0, 5), 2.5, 170, COOL); o, K = machine.sound(.55); K["top"].default_value = 1; waves(K, a, b); ants(a, b); key(machine.M["glow_top"], [(f, 2.2 + 1.6 * math.sin(f * 1.1)) for f in range(a - 2, b + 3)])
+    lab(sc, bench=False); machine.levitator(); rig(.5); area("bowl", (-3, -6, -1), (0, 0, 5), 2.5, 170, COOL); o, K = machine.sound(.34); K["top"].default_value = 1; waves(K, a, b); ants(a, b); key(machine.M["glow_top"], [(f, 2.2 + 1.6 * math.sin(f * 1.1)) for f in range(a - 2, b + 3)])
     cam(sc, [(a, (.7, -2.3, -2.5), (0, .1, 2.6)), (b, (.35, -1.5, -1.9), (0, .1, 2.7))], 24, focus=[(a, (0, 0, 3.5)), (b, (0, 0, 2.5))], fstop=6.5, roll=[(a, -10), (b, 5)])
 
 
@@ -166,7 +166,7 @@ def sample(sc, a, b, make, spin, d=1.0, az=0.0, lens=40, anim=None, fs=7.5):
     c0, c1 = math.radians(az - 14), math.radians(az + 10); cam(sc, [(a, (1.25 * d * math.sin(c0), -1.25 * d * math.cos(c0), .20 * d), (0, 0, 0)), (b, (.95 * d * math.sin(c1), -.95 * d * math.cos(c1), .06 * d), (0, 0, 0))], lens, focus=[(a, (0, -.10, 0)), (b, (0, -.10, 0))], fstop=fs); return q
 
 
-def S11(sc, a, b, pv): sample(sc, a, b, things.drop, (0, 0, .3), anim=things.shiver)
+def S11(sc, a, b, pv): sample(sc, a, b, things.drop, (0, 0, .3), d=1.32, anim=things.shiver)
 
 
 def S12(sc, a, b, pv): sample(sc, a, b, things.ketchup, (.1, .15, 1.5), az=10)
@@ -177,9 +177,12 @@ def S13(sc, a, b, pv):
     sample(sc, a, b, mk, (.35, .2, 1.1), az=-8)
 
 
-def xian(sc, w=1.0):
+def xian(sc, w=1.0, face=True):
     """The 2006 lab: daylight from tall windows, steel machine, a ladybird and an ant in their own gaps."""
-    n = "hospital_room" if os.path.exists(lib.A("hdri", "hospital_room.hdr")) else "modern_bathroom"; lib.world_hdri(sc, lib.A("hdri", n + ".hdr"), .34 * w, .6, .26 * w); R = things.rig2006(3.0); area("win", (-7, 5, 5), (0, 0, 0), 4.4, 1150 * w, (.80, .91, 1.0), size_y=2.4); area("fil", (5, -8, 3), (0, 0, 0), 3, 130 * w, (1, .93, .84), size_y=.8); area("rim", (4, 6, 1), (0, 0, 0), 1.2, 520 * w, (1, .72, .44)); return R
+    n = "hospital_room" if os.path.exists(lib.A("hdri", "hospital_room.hdr")) else "modern_bathroom"; lib.world_hdri(sc, lib.A("hdri", n + ".hdr"), .42 * w, .6, .50 * w); R = things.rig2006(3.0); win = area("win", (-7, 5, 5), (0, 0, 0), 4.4, 1150 * w, (.80, .91, 1.0), size_y=2.4); area("fil", (5, -8, 3), (0, 0, 0), 3, 130 * w, (1, .93, .84), size_y=.8); area("rim", (4, 6, 1), (0, 0, 0), 1.2, 520 * w, (1, .72, .44))
+    if not face:                                             # close-ups: the window would mirror straight into the lens off the steel face
+        c = bpy.data.collections.new("nowin"); c.objects.link(bpy.data.objects["face"]); win.light_linking.receiver_collection = c; c.collection_objects[0].light_linking.link_state = "EXCLUDE"
+    return R
 
 
 GA, GL = .52, -.50
@@ -199,13 +202,13 @@ def S14(sc, a, b, pv):
 
 def S15(sc, a, b, pv):
     """Thirty minutes later: still walking on nothing, perfectly fine."""
-    xian(sc); ladies(a, b, yaw=-28, run=1.25); A = ants(a, b); e = empty("up", (0, 0, GA)); A["root"].parent = e
+    xian(sc, face=False); ladies(a, b, yaw=-28, run=1.25); A = ants(a, b); e = empty("up", (0, 0, GA)); A["root"].parent = e
     cam(sc, [(a, (.75, -2.5, -.62), (.0, 0, GL - .10)), (b, (1.55, -1.95, -.22), (.0, 0, GL - .10))], 48, focus=[(a, (.12, -.22, GL)), (b, (.16, -.18, GL))], fstop=7.0)
 
 
 def S16(sc, a, b, pv):
     """Ladybirds can fly: the cases snap up, the wings unfold, and she's off."""
-    xian(sc); c = F(CUE.get("fly", b / 30 - .6)); go = c + 7
+    xian(sc, face=False); c = F(CUE.get("fly", b / 30 - .6)); go = c + 7
     op = lambda f: sm(f, c - 12, c + 3) * (1 + .06 * math.sin((f - c) * 1.4) * math.exp(-max(0, f - c) / 6)); bt = lambda f: 62 * math.sin(2 * math.pi * 6.2 * (f - c + 4) / FPS) * sm(f, c - 4, c + 5)
     def at(f):
         t = f / FPS; u = max(0, f - go) / FPS; return ((.05 * math.sin(2 * t) + 1.5 * u ** 1.8, -.02 - 3.2 * u ** 1.7, GL + .014 * math.sin(3.7 * t) + 1.7 * u ** 1.6 - .05 * sm(f, c - 6, c) * (1 - sm(f, c, go + 3))), (4 * math.sin(2 * t) - 14 * u, -8 - 26 * sm(f, c - 4, go + 6), -24 + 5 * math.sin(.8 * t)))
