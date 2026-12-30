@@ -590,8 +590,8 @@
    "angle": "Open on the floating ant between two bowls of tiny speakers. Then build it part by part on a workbench: ultrasound at 40 kHz, two facing arrays of 36, sound pressure makes a trap. Twist: Bristol researchers showed a tractor beam can be built at home for under GBP 70. Honest limit: it only lifts things up to about 4 mm.",
    "fact_check": "TO DO before the voice, against the papers: TinyLev (Marzo, Barnes, Drinkwater 2017, doi 10.1063/1.4989995): 72 transducers, 40 kHz, about 4 mm limit, ant levitated in the research video. Under-GBP-70 tractor beam is a DIFFERENT device (Applied Physics Letters 2017, bristol.ac.uk/news/2017/january/tractor-beam-.html): don't merge the two. Check 'screaming so loudly' against the measured sound level.",
    "round": "viral research 28 Dec 2026",
-   "status": "approved",
-   "reel": null,
+   "status": "in_production",
+   "reel": "067-floating-ant",
    "approved": "William in Slazoo HQ, 28 Dec 2026",
    "source_idea": "vr-1228-2",
    "hook_score": 67.3,
@@ -618,8 +618,8 @@
    "angle": "The 1966 NASA vacuum-chamber accident (Jim LeBlanc): he stayed conscious about 14 s and remembered the saliva on his tongue bubbling; you don't explode; he survived after repressurisation.",
    "fact_check": "TO DO before the voice: NASA account of the 1966 Houston chamber accident; consciousness time; LeBlanc's own quotes",
    "round": "viral research 28 Dec 2026",
-   "status": "approved",
-   "reel": null,
+   "status": "queued",
+   "reel": "069-spacesuit-leak",
    "approved": "William in Slazoo HQ, 28 Dec 2026",
    "source_idea": "vr-1228-4"
   }

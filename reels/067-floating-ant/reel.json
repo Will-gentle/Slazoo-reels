@@ -1,0 +1,34 @@
+{
+ "title": "72 speakers make this ant float",
+ "idea": 67,
+ "topic": "Physics, tech",
+ "method": "blender",
+ "style_family": "cinematic-blender",
+ "voice": "chatterbox_default",
+ "loop": true,
+ "ig_audio": true,
+ "hooks": {
+  "A": "72 speakers are screaming at this ant. So loudly that it floats."
+ },
+ "titles": [],
+ "long_beats_split": true,
+ "comp": "Ant067",
+ "cover_s": 0.8,
+ "render_concurrency": 2,
+ "render_timeout_ms": 600000,
+ "ai_label": true,
+ "caption": "This is a real machine. 72 tiny speakers play a note too high for you to hear, and the sound is strong enough to hold up water, ketchup, a sapphire or an ant.\n\nWhat would you float first?\n\n#physics #science #sound #insects #engineering",
+ "first_comment": "What would you float first? 👇",
+ "evolution": "exploit",
+ "genes": {
+  "topic_type": "physics / insects",
+  "format": "impossible real machine + true story twist",
+  "hook_style": "big number + absurd true claim",
+  "ending": "exact loop to frame 1",
+  "loop": true,
+  "first_comment": true,
+  "voice": "chatterbox_default",
+  "length_target_s": 38,
+  "visual_style": "cinematic-blender, insect macro + real simulated sound field"
+ }
+}
