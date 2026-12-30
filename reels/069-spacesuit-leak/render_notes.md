@@ -46,3 +46,6 @@ To redo it: fix the scene and raise S04 to rev 4. The Mac finishes the shot it's
 
 29 Dec 2026, 23:15, PC chat: **S03 (rev 2) collected and pushed. That's every shot the PC was given.** 71 frames, no black frames, no jumps. Sampled frames only, not full-speed playback. Looks very good: clean see-through bones and skin, clear lungs, cracks spreading well. Two small things for HQ to judge: the spine stops in mid-air above the hips in the first half (frame 108, about y 1800), and one lung has a pale, wavy-edged strip beside the spine early on (frame 108, about x 620, y 1000).
 **The PC may be off from now on.** If S07 or S16 is redone, give it to the Mac with `mac`, unless docs/render_status_pc.md says the PC is on.
+
+## HQ, 30 Dec 01:35
+Three shots go to the MAC again (all other 13 are done and good): S04 (new roof of the mouth), S07 (elbow joints, frost to the edge), S16 (sun glare gone, cleaner tear). Nothing left for the PC.

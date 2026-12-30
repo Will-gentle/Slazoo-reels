@@ -53,7 +53,7 @@ def sky(sc, sun_dir, stars=.25, disc=60.0, air=1.0):
     o = bpy.data.objects.new("sun", l); sc.collection.objects.link(o); o.rotation_euler = S.to_track_quat("Z", "Y").to_euler(); return o
 
 
-def earth(sub, sun_dir, gain=1.0, spin=0.0):
+def earth(sub, sun_dir, gain=1.0, spin=0.0, glint=1.0):
     """sub: (lat, lon) under the astronaut. spin: degrees the scene is turned about the vertical."""
     la0, lo0 = map(math.radians, sub); n_ = 420
     la, lo = np.radians(np.linspace(WIDE[0], WIDE[2], n_)), np.radians(np.linspace(WIDE[1], WIDE[3], n_)); LO, LA = np.meshgrid(lo, la)
@@ -81,7 +81,7 @@ def earth(sub, sun_dir, gain=1.0, spin=0.0):
     geo = n("ShaderNodeNewGeometry"); nor = geo.outputs["Normal"]; inc = geo.outputs["Incoming"]
     mu = m("MAXIMUM", vm(nt, "DOT_PRODUCT", nor, inc), .015); sunup = m("MAXIMUM", vm(nt, "DOT_PRODUCT", nor, tuple(S)), 0.0)
     ocean = m("SUBTRACT", 1.0, m("MULTIPLY", lum, 5.0, clamp=True))
-    hv = vm(nt, "NORMALIZE", vm(nt, "ADD", inc, tuple(S))); gl = m("MULTIPLY", m("POWER", m("MAXIMUM", vm(nt, "DOT_PRODUCT", hv, nor), 0.0), 420.0), m("MULTIPLY", ocean, 2.4))
+    hv = vm(nt, "NORMALIZE", vm(nt, "ADD", inc, tuple(S))); gl = m("MULTIPLY", m("POWER", m("MAXIMUM", vm(nt, "DOT_PRODUCT", hv, nor), 0.0), 420.0), m("MULTIPLY", ocean, 2.4 * glint))
     c1 = vm(nt, "SCALE", vm(nt, "MULTIPLY", col, vm(nt, "ADD", vm(nt, "SCALE", col, scale=.62), (.36, .39, .44))), scale=m("MULTIPLY", relief, m("MULTIPLY", m("POWER", sunup, .55), 1.75 * gain)))
     c1 = vm(nt, "ADD", c1, vm(nt, "SCALE", (1.0, .93, .80), scale=gl))
     t = m("SUBTRACT", 1.0, m("EXPONENT", m("DIVIDE", -.105, mu)))                                   # air between us and the ground
@@ -195,10 +195,10 @@ def suit(pose="float", visor=True):
     def stick(o, bone):                                                # rigid parts ride on a bone
         o.parent = root; c = o.modifiers.new("rig", "ARMATURE") if o.type == "MESH" else None
         if c: g = o.vertex_groups.new(name=bone); g.add(range(len(o.data.vertices)), 1.0, "REPLACE"); c.object = rig; bpy.context.view_layer.update()
-    bel = lib.principled("bellows", (.42, .42, .43, 1), .62)
+    bel = lib.principled("bellows", (.60, .59, .56, 1), .85)
     for s in "LR":
         e, a, w = jt("fore" + s), jt("arm" + s), jt("hand" + s); d1, d2 = (e - a).normalized(), (w - e).normalized()
-        t = tube("bellow" + s, [e - d1 * .10, e - d1 * .03, e + d2 * .03, e + d2 * .15], .084, bel, ribs=46, rib=.07); stick(t, "arm" + s); ob["bellow" + s] = t
+        t = tube("bellow" + s, [e - d1 * .10, e - d1 * .03, e + d2 * .03, e + d2 * .09], .071, bel, ribs=60, rib=.035); stick(t, "arm" + s); ob["bellow" + s] = t
         r_ = tube("wristring" + s, [w - d2 * .012, w + d2 * .012], .001, mats["blue"]); bpy.data.objects.remove(r_)
     return root, rig, ob, mats
 
@@ -303,17 +303,17 @@ def tear(origin, normal, along, parent=None, size=.055, wide=1.0):
     M = Matrix((al, sd, nrm)).transposed().to_4x4(); M.translation = Vector(origin)
     cloth = lib.principled("torn", (.78, .77, .74, 1), .8); foil = lib.principled("foil", (.85, .86, .88, 1), .16, 1.0); hole = lib.principled("hole", (.004, .004, .005, 1), .9)
     def frill(k, L_, w, lift, mat, nm):
-        lift = lift * min(1.0, size / .055) ** .9
+        lift = lift * min(1.0, size / .055) ** (.9 if wide == 1 else 1.7)
         V, F = [], []; n_ = 46
         for i in range(n_ + 1):
-            u = i / n_ * 2 * math.pi; ex, ey = math.cos(u), math.sin(u); sp = 1 + .16 * r.uniform(-1, 1); base = Vector((ex * L_ * 1.18, ey * w * 1.7, -.002)); mid = Vector((ex * L_ * .98 * sp, ey * w * 1.05 * sp, lift * .8)); tip = Vector((ex * L_ * (.92 + .32 * r.random()), ey * w * (.95 + 1.1 * r.random()), lift * r.uniform(.9, 2.1)))
+            u = i / n_ * 2 * math.pi; ex, ey = math.cos(u), math.sin(u); sp = 1 + .16 * r.uniform(-1, 1); lf = lift * (1 if wide == 1 else 1 - .88 * max(0.0, ey) ** .5); base = Vector((ex * L_ * 1.18, ey * w * 1.7, -.002)); mid = Vector((ex * L_ * .98 * sp, ey * w * 1.05 * sp, lf * .8)); tip = Vector((ex * L_ * (.92 + .32 * r.random()), ey * w * (.95 + 1.1 * r.random()), lf * r.uniform(.9, 2.1)))
             V += [base, mid, tip] if i < n_ else V[:3]
         for i in range(n_):
             for j in range(2): F.append((i * 3 + j, (i + 1) * 3 + j, (i + 1) * 3 + j + 1, i * 3 + j + 1))
         me = bpy.data.meshes.new(nm); me.from_pydata([v[:] for v in V], [], F); me.materials.append(mat); me.shade_smooth(); o = bpy.data.objects.new(nm, me); bpy.context.scene.collection.objects.link(o); o.matrix_world = M
-        so = o.modifiers.new("so", "SOLIDIFY"); so.thickness = .0011 * min(1.0, size / .04); ss = o.modifiers.new("s", "SUBSURF"); ss.render_levels = 2; tx = bpy.data.textures.new(nm, "CLOUDS"); tx.noise_scale = .012; dm = o.modifiers.new("d", "DISPLACE"); dm.texture = tx; dm.strength = .006 * min(1.0, size / .055); obs.append(o)
+        so = o.modifiers.new("so", "SOLIDIFY"); so.thickness = .0011 * min(1.0, size / .04); ss = o.modifiers.new("s", "SUBSURF"); ss.render_levels = 2; tx = bpy.data.textures.new(nm, "CLOUDS"); tx.noise_scale = .012; dm = o.modifiers.new("d", "DISPLACE"); dm.texture = tx; dm.strength = (.006 if wide == 1 else .002) * min(1.0, size / .055); obs.append(o)
     frill(0, size, size * .34 * wide, .010, cloth, "torn1"); frill(1, size * .86, size * .24 * wide, .012 if wide == 1 else .004, foil, "torn2"); frill(2, size * .74, size * .17 * wide, .006, cloth, "torn3")
-    bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=40, radius=1); h = lib.obj_from_bm("hole", bm, hole); h.matrix_world = M @ Matrix.Diagonal((size * .95, size * .34 * wide, 1, 1)); h.location = h.location + nrm * .0015; obs.append(h)
+    bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=40, radius=1); h = lib.obj_from_bm("hole", bm, hole); h.matrix_world = M @ Matrix.Diagonal((size * .95, size * (.34 if wide == 1 else .50) * wide, 1, 1)); h.location = h.location + nrm * (.0015 if wide == 1 else .0022); obs.append(h)
     if parent:
         for o in obs: mw = o.matrix_world.copy(); o.parent = parent; o.matrix_parent_inverse = Matrix.Identity(4); o.matrix_basis = mw
     return obs
@@ -326,7 +326,7 @@ def helmet_inside(parent, frost):
     obs += [loop(.128, .150, -.100, .012, rub, bulge=.030), loop(.142, .165, -.088, .010, alu, bulge=.034), loop(.158, .182, -.060, .026, pad, bulge=.045)]
     V, F_ = [], []; nu, nv = 120, 80
     for j in range(nv + 1):
-        for i in range(nu + 1): a, b = math.radians(-68 + 136 * i / nu), math.radians(-66 + 132 * j / nv); V.append((.150 * math.sin(a) * math.cos(b), -.118 - .030 * math.cos(a) * math.cos(b), .176 * math.sin(b) - .02))
+        for i in range(nu + 1): a, b = math.radians(-68 + 136 * i / nu), math.radians(-66 + 132 * j / nv); V.append((.178 * math.sin(a) * math.cos(b), -.118 - .030 * math.cos(a) * math.cos(b), .205 * math.sin(b) - .02))
     for j in range(nv):
         for i in range(nu): k = j * (nu + 1) + i; F_.append((k, k + 1, k + nu + 2, k + nu + 1))
     me = bpy.data.meshes.new("glass"); me.from_pydata(V, [], F_); me.shade_smooth(); g = bpy.data.objects.new("glass", me); bpy.context.scene.collection.objects.link(g); obs.append(g); g.visible_shadow = False
@@ -335,7 +335,7 @@ def helmet_inside(parent, frost):
     wp = vm(nt, "ADD", ob, vm(nt, "SCALE", n("ShaderNodeTexNoise", Vector=ob, Scale=45.0, Detail=6.0).outputs[1], scale=.022)); fern = n("ShaderNodeTexVoronoi", {"feature": "DISTANCE_TO_EDGE"}, Vector=wp, Scale=120.0).outputs[0]; needle = n("ShaderNodeTexNoise", Vector=n("ShaderNodeMapping", Vector=wp, Scale=(1, 1, .45), Rotation=(.3, 0, .5)).outputs[0], Scale=95.0, Detail=11.0, Roughness=.74, Distortion=1.6).outputs[0]
     e = n("ShaderNodeMapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=m("ADD", rr, m("ADD", m("MULTIPLY", m("SUBTRACT", wv, .5), 1.0), m("SUBTRACT", m("MULTIPLY", fr, 1.25), 1.15))), _1=0.0, _2=.42).outputs[0]
     ice = m("MULTIPLY", e, m("ADD", m("MULTIPLY", e, .58), m("MULTIPLY", m("ADD", m("MULTIPLY", needle, .9), m("SUBTRACT", .30, m("MULTIPLY", fern, .8, clamp=True))), .55)), clamp=True); p = n("ShaderNodeBsdfPrincipled"); p.inputs["Base Color"].default_value = (.85, .92, 1, 1); p.inputs["Roughness"].default_value = .4; p.inputs["Subsurface Weight"].default_value = .6; p.inputs["Subsurface Scale"].default_value = .004; L.new(n("ShaderNodeBump", Strength=.9, Distance=.0012, Height=m("ADD", fern, m("MULTIPLY", needle, .5))).outputs[0], p.inputs["Normal"])
-    p.inputs["Emission Color"].default_value = (.55, .75, 1, 1); L.new(m("ADD", .16, m("MULTIPLY", m("ADD", m("MULTIPLY", wv, .8), m("MULTIPLY", needle, .5)), .34)), p.inputs["Emission Strength"]); tr = n("ShaderNodeBsdfTransparent", Color=(.93, .96, .98, 1)); gl = n("ShaderNodeBsdfGlossy", Roughness=.02); a0 = n("ShaderNodeMixShader", _0=0.0); L.new(tr.outputs[0], a0.inputs[1]); L.new(gl.outputs[0], a0.inputs[2]); tl = n("ShaderNodeBsdfTranslucent", Color=(.8, .9, 1, 1)); a1 = n("ShaderNodeMixShader", _0=.55); L.new(p.outputs[0], a1.inputs[1]); L.new(tl.outputs[0], a1.inputs[2]); mx = n("ShaderNodeMixShader", _0=ice); L.new(a0.outputs[0], mx.inputs[1]); L.new(a1.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], n("ShaderNodeOutputMaterial").inputs["Surface"])
+    p.inputs["Emission Color"].default_value = (.55, .75, 1, 1); L.new(m("ADD", .05, m("ADD", m("MULTIPLY", m("POWER", m("MULTIPLY", needle, 1.75), 5.0), .55), m("MULTIPLY", m("POWER", m("MULTIPLY", wv, 1.8), 3.0), .22))), p.inputs["Emission Strength"]); tr = n("ShaderNodeBsdfTransparent", Color=(.93, .96, .98, 1)); gl = n("ShaderNodeBsdfGlossy", Roughness=.02); a0 = n("ShaderNodeMixShader", _0=0.0); L.new(tr.outputs[0], a0.inputs[1]); L.new(gl.outputs[0], a0.inputs[2]); tl = n("ShaderNodeBsdfTranslucent", Color=(.8, .9, 1, 1)); a1 = n("ShaderNodeMixShader", _0=.55); L.new(p.outputs[0], a1.inputs[1]); L.new(tl.outputs[0], a1.inputs[2]); mx = n("ShaderNodeMixShader", _0=ice); L.new(a0.outputs[0], mx.inputs[1]); L.new(a1.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], n("ShaderNodeOutputMaterial").inputs["Surface"])
     me.materials.append(mt); key(mt, "frost", frost)
     for o in obs: o.parent = parent
     l = bpy.data.lights.new("hud", "POINT"); l.energy = .05; l.color = (.6, .85, 1); l.shadow_soft_size = .02; lo = bpy.data.objects.new("hud", l); bpy.context.scene.collection.objects.link(lo); lo.location = (0, -.02, .12); lo.parent = parent; return obs

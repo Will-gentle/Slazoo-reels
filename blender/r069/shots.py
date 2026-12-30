@@ -3,7 +3,7 @@ Usage: shots.py -- <shot> <out_dir> [preview] [pct=N] [every=N] [still=FRAME[+FR
 T holds shot start/end seconds on the reel timeline (from words.json); CUE holds the words that events land on."""
 import math, os, sys, random
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import bpy
+import bpy, bmesh
 import numpy as np
 from mathutils import Vector, Matrix, Euler
 import space, mouth, xray, chamber
@@ -55,9 +55,9 @@ def surf(ob, name, origin, direction):
     o = ob[name]; d = V(direction).normalized(); hit, p, n, i = o.ray_cast(V(origin) + d * 1.0, -d); assert hit, name; return p, n
 
 
-def flyer(sc, sun_dir, sub, gain=1.0, leak=True, iss=None, spin=0.0, jet_start=-60, n=9000, disc=60.0):
+def flyer(sc, sun_dir, sub, gain=1.0, leak=True, iss=None, spin=0.0, jet_start=-60, n=9000, disc=60.0, glint=1.0):
     """The hero set: astronaut (root at its waist), Earth, sky, and the leak on the right forearm."""
-    space.sky(sc, sun_dir, disc=disc); space.earth(sub, sun_dir, gain, spin); root, rig, ob, mats = space.suit("grab"); out = dict(root=root, rig=rig, ob=ob, mats=mats)
+    space.sky(sc, sun_dir, disc=disc); space.earth(sub, sun_dir, gain, spin, glint); root, rig, ob, mats = space.suit("grab"); out = dict(root=root, rig=rig, ob=ob, mats=mats)
     if leak:
         B = rig.data.bones; e, w = B["foreR"].head_local, B["foreR"].tail_local; mid = e.lerp(w, .42); p, nr = surf(ob, "P03", mid, LEAK)
         name_tape(out); space.gear(out); out["tear"] = space.tear(p, nr, w - e, parent=root); jd = (nr + V(JET)).normalized(); out["leak"], out["jd"] = p, jd
@@ -133,6 +133,7 @@ def S07(sc, a, b, pv):
     sun = (-.62, .42, .52); space.sky(sc, sun, stars=.3); space.earth((21.8, -61.2), sun, spin=205); space.station((14, -92, 22), (70, 30, 40)); w = flyer_suit(sc); r = w["root"]; hub = bpy.data.objects.new("hub", None); sc.collection.objects.link(hub); r.parent = hub; r.location = (0, 0, -1.72)
     for k, o in w["ob"].items():                                  # from in here you only see your own arms
         if o.type == "MESH" and k not in ("P02", "P03", "P17", "P18", "bellowL", "bellowR"): o.visible_camera = o.visible_glossy = False
+    q = ar((.55, -.05, .35), (.12, -.40, -.25), .5, 5.5, (.62, .78, 1)); q.parent = hub; q.visible_glossy = False      # Earthlight into the shadow side of his left arm
     space.helmet_inside(hub, [(a, .02), (a + 25, .26), (b, .66)])
     for f, rx, ry, rz in ((a - 5, 6, -10, -4), (b + 5, -26, 16, 14)): hub.rotation_euler = [math.radians(x) for x in (rx, ry, rz)]; hub.keyframe_insert("rotation_euler", frame=f)
     space.linear(hub); c = cam(sc, 17, [(a, (0, .085, .0), (0, -1, -.10)), (b, (0, .080, -.004), (.05, -1, -.16))]); c.parent = hub; c.data.clip_start = .004
@@ -207,11 +208,14 @@ def S15(sc, a, b, pv):
 
 def S16(sc, a, b, pv):
     """'If you ever hear a hiss': a pinprick in the sleeve, one thread of ice. Then the reel starts again."""
-    w = flyer(sc, (-.74, -.30, .46), (20.4, -61.5), spin=25, leak=False); r = w["root"]; r.location = (0, 0, -1.55); r.rotation_euler = [math.radians(x) for x in (-14, 12, -6)]; bpy.context.view_layer.update()
+    w = flyer(sc, (-.74, -.30, .46), (20.4, -61.5), spin=25, leak=False, glint=0); r = w["root"]; r.location = (0, 0, -1.55); r.rotation_euler = [math.radians(x) for x in (-14, 12, -6)]; bpy.context.view_layer.update()
+    for k, o in w["ob"].items():                                  # only the sleeve and Earth: anything else behind it is just a white blur
+        if o.type == "MESH" and k not in ("P03", "bellowR"): o.hide_render = True
     B = w["rig"].data.bones; e, wr = B["foreR"].head_local, B["foreR"].tail_local; p, nr = surf(w["ob"], "P03", e.lerp(wr, .42), LEAK); jd = (nr + V(JET)).normalized(); f = F(35.45)
-    space.tear(p, nr, wr - e, parent=r, size=.020, wide=.42); space.jet(p + nr * .002, jd, n=5200, spread=.050, speed=(.35, 1.2), life=.6, size=(.00018, .0009), start=f - 22, ramp_up=30, parent=r, seed=3); pl, pm = space.plume(p + nr * .001, jd, length=.5, r1=.045, dens=4, parent=r); key(pm, "on", [(a, 0.0), (f - 20, 0.0), (b, 1.0)])
+    space.tear(p, nr, wr - e, parent=r, size=.020, wide=.42); space.jet(p + nr * .002, jd, n=5200, spread=.050, speed=(.35, 1.2), life=.6, size=(.00018, .0009), start=f - 22, ramp_up=30, parent=r, seed=3); pl, pm = space.plume(p + nr * .004, jd, length=.5, r1=.045, dens=1.6, parent=r); pl.visible_shadow = False; key(pm, "on", [(a, 0.0), (f - 20, 0.0), (b, 1.0)])
     M3 = r.matrix_world.to_3x3(); q = r.matrix_world @ p; n_ = (M3 @ nr).normalized(); u = (M3 @ (wr - e)).normalized(); sd = n_.cross(u).normalized()
-    cam(sc, 50, [(a, q + sd * .30 + u * .10 + n_ * .17, q + n_ * .07), (b, q + sd * .21 + u * .04 + n_ * .085, q + n_ * .06)], dof=[(a, .36), (b, .235)], fstop=8.0, roll=[(a, 0), (b, 0)])
+    ar(q + sd * .5 + n_ * .12 + u * .2, q, .35, 1.6, (.62, .78, 1))          # Earthlight on the near, shadowed side of the sleeve
+    cam(sc, 50, [(a, q + sd * .30 + u * .10 + n_ * .17, q + n_ * .07), (b, q + sd * .20 + u * .04 + n_ * .105, q + n_ * .058)], dof=[(a, .36), (b, .235)], fstop=8.0, roll=[(a, 0), (b, 0)])
 
 
 # ---- small helpers for the shots above
