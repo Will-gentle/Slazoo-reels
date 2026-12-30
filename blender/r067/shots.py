@@ -79,22 +79,28 @@ def bench_props():
         for o in new:
             if o.parent is None: o.parent = e
         return e
-    put("desk_lamp_arm_01", (-31, 26), -35); put("circuit_board", (9.5, -4.5, .3), 24); put("retro_multimeter", (17, 5), -28); put("screwdrivers_02", (-13, -6), 38); put("pliers", (-16.5, 1), -20); put("industrial_microscope", (28, 40), 20); put("book_encyclopedia_set_01", (-26, 48), 8); put("office_notepads", (19, -9), 14); put("steel_frame_shelves_01", (-10, 118), 0); put("vintage_spacecraft_instrument", (6, 46), -6)
+    put("desk_lamp_arm_01", (-34, 34, 8.8), -35); put("retro_multimeter", (20, 3), -28); put("screwdrivers_02", (-15, -3, 1.4), 38); put("industrial_microscope", (34, 46), 20); put("book_encyclopedia_set_01", (-62, 74), 16); put("vintage_spacecraft_instrument", (-42, 34, 13.5), 30)
 
 
 def S03(sc, a, b, pv):
     """Pull right back: one quiet machine on a bench at night. You can barely see the ant."""
-    lab(sc, light=.10, back=.05); machine.levitator(); machine_lights(.8); bench_props(); ants(a, b, hair=False); area("lampglow", (-22, 14, 26), (-6, 0, -7), 5, 2600, (1, .62, .30)); m, g = mat("led", (0, 0, 0), .5, 0.0, Emission_Color=(.1, 1, .35), Emission_Strength=30); v, f = things.ball("led", .12, 16); mesh("led", v + (9.2, -4.0, machine.FLOOR + .75), f, m)
+    lab(sc, light=.10, back=.05); machine.levitator(); machine_lights(1.1); bench_props(); ants(a, b, hair=False); area("lampglow", (-22, 14, 26), (-6, 0, -7), 5, 2600, (1, .62, .30)); area("benchkey", (-14, -16, 26), (0, 0, -8), 9, 5200, (.72, .86, 1)); area("back", (26, 34, 26), (6, 26, -8), 9, 3800, (1, .62, .32)); area("antkey", (-3, 5, 4), (0, 0, 0), 1.2, 420, COOL)
     P = []
-    for i, c in enumerate((0, 1, 0, 1)): v, f = tube(curve([(3.2 + .1 * i, 1.5, (6.8 if i < 2 else -6.9)), (6.2 + .3 * i, .8, (5.5 if i < 2 else -7.6)), (8.6 + .15 * i, -1.5 + .3 * i, machine.FLOOR + (2.0 if i < 2 else .5)), (9.4 + .2 * i, -4.2, machine.FLOOR + .7)], 14), .085, 10); P.append((v, f, c))
+    for i, c in enumerate((0, 1, 0, 1)): v, f = tube(curve([(3.2 + .1 * i, 1.5, (6.8 if i < 2 else -6.9)), (6.2 + .3 * i, .8, (5.5 if i < 2 else -7.6)), (8.6 + .15 * i, -1.5 + .3 * i, machine.FLOOR + (2.0 if i < 2 else .5)), (15.5 + .2 * i, 1.5 + .3 * i, machine.FLOOR + .8)], 14), .085, 10); P.append((v, f, c))
     v, f, i = merge(P); mesh("leads", v, f, [machine.M["wr"], machine.M["wk"]], idx=i)
     cam(sc, [(a, (1.5, -6.5, .5), (0, 0, 0)), (a + (b - a) * .35, (5, -23, 3.4), (0, 0, -.8)), (b, (9, -40, 7.5), (0, 0, -1.6))], 46, focus=[(a, (0, 0, 0)), (b, (0, 0, 0))], fstop=5.0, roll=[(a, 0), (b, -1.2)])
 
 
-def S04(sc, a, b, pv):
+def S04(sc, a, b, pv, end=False):
     """Along the speakers of the lower bowl, close enough to see the cones ring behind the mesh, ending square on one."""
     lab(sc, bench=False); L = machine.levitator(); S = field.seats(False); area("rake", (-5, 5, 1.5), (0, 0, -5.5), 2.0, 300, COOL, size_y=.5); area("rakew", (6, 1, .5), (0, 0, -5.5), 1.2, 170, WARM, size_y=.4); area("top", (0, -2, 5), (0, 0, -5), 1.6, 40, SOFT); M = machine.M; g = [(f, .5 + .5 * (1 + math.sin(f * 2.4))) for f in range(a - 2, b + 3)]; key(M["glow_bot"], g); i, j = 24, 21; p = S[i]; n = -p / np.linalg.norm(p); q = S[8]; nq = -q / np.linalg.norm(q)
-    cam(sc, [(a, q + nq * 1.5 + (-1.2, -.6, .2), q + (.2, .1, 0)), (a + (b - a) * .55, (q + p) / 2 + nq * 1.25 + (0, -.2, .1), (q + p) / 2), (b, p + n * 1.62, p)], 42, focus=[(a, q), (a + (b - a) * .5, (q + p) / 2), (b, p)], fstop=4.2, roll=[(a, -8), (b, 0)], shake=.001); globals()["GR"] = (p, n)
+    if end: cam(sc, [(a, p + n * 2.9 + (.5, -.5, 0), p), (b, p + n * 1.60, p)], 42, focus=[(a, p), (b, p)], fstop=6.0, roll=[(a, -16), (b, 0)], shake=.001); return
+    q2, q3 = S[25], S[22]; m1, m2 = q2 * .80 + (0, -.3, .2), q3 * .80 + (-.2, -.2, .15); cam(sc, [(a, q + nq * 1.35 + (-1.3, -.9, .35), q + (.1, .1, 0)), (a + (b - a) * .5, (q + p) / 2 + nq * 1.3 + (-.2, -.7, .15), (q + p) / 2), (b, p + n * 1.7 + (.9, -.8, .3), p + (.35, .2, 0))], 40, focus=[(a, q), (a + (b - a) * .5, (q + p) / 2), (b, p)], fstop=3.6, roll=[(a, -12), (b, 6)], shake=.001)
+
+
+def S19(sc, a, b, pv):
+    """Push into one speaker until its round face fills the frame; the jet cuts in on the same circle."""
+    S04(sc, a, b, pv, True)
 
 
 def S05(sc, a, b, pv):
@@ -204,7 +210,7 @@ def S16(sc, a, b, pv):
     def at(f):
         t = f / FPS; u = max(0, f - go) / FPS; return ((.05 * math.sin(2 * t) + 1.5 * u ** 1.8, -.02 - 3.2 * u ** 1.7, GL + .014 * math.sin(3.7 * t) + 1.7 * u ** 1.6 - .05 * sm(f, c - 6, c) * (1 - sm(f, c, go + 3))), (4 * math.sin(2 * t) - 14 * u, -8 - 26 * sm(f, c - 4, go + 6), -24 + 5 * math.sin(.8 * t)))
     ladies(a, b, open_=lambda f: min(1.0, op(f)), beat=bt, at=at)
-    cam(sc, [(a, (2.05, -1.55, .55), (.0, 0, GL + .06)), (c - 8, (2.15, -1.62, .62), (.0, 0, GL + .08)), (go, (2.65, -2.15, .72), (.02, 0, GL + .14)), (b, (3.0, -2.75, .55), (.22, -.3, GL + .34))], 46, focus=[(a, (.1, -.15, GL)), (go, (.1, -.15, GL)), (b, (.35, -.7, GL + .4))], fstop=8.0)
+    cam(sc, [(a, (2.05, -1.55, .55), (.0, 0, GL + .06)), (c - 10, (2.25, -1.70, .66), (-.02, 0, GL + .08)), (go, (3.05, -2.45, .92), (-.02, 0, GL + .16)), (b, (3.4, -3.0, .75), (.20, -.3, GL + .36))], 46, focus=[(a, (.1, -.15, GL)), (go, (.1, -.15, GL)), (b, (.35, -.7, GL + .4))], fstop=8.0)
 
 
 def S17(sc, a, b, pv):
