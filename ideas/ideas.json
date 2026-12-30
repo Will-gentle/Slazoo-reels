@@ -259,8 +259,8 @@
    "topic": "Strange science stories",
    "fact_check": "Tacoma Narrows; aeroelastic flutter, not simple resonance",
    "round": 1,
-   "status": "approved",
-   "reel": null
+   "status": "queued",
+   "reel": "030-tacoma-bridge"
   },
   {
    "id": 31,
