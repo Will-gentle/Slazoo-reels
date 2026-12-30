@@ -567,6 +567,29 @@
     "first_comment": "Would you have gone up to the roof to watch? \ud83d\udc47"
   },
   {
+    "reel": "069-spacesuit-leak",
+    "title": "15 seconds in a leaking spacesuit",
+    "caption": "In December 1966, a hose popped off a man's moon suit inside a NASA vacuum chamber in Houston. He stayed conscious for about 14 seconds, and the last thing he remembered was the saliva on his tongue starting to bubble. They got the air back on, he woke up, and he went home for lunch.\n\nWould you have gone back to work the next day?\n\n#space #science #nasa #astronaut #history",
+    "credits": "Made in Blender (Cycles). Spacesuit and space station: NASA 3D Resources. Earth: NASA Worldview (Hurricane Sam, 30 Sep 2021). Anatomy: Blender Studio (CC0). Textures: Poly Haven (CC0). Music (YouTube): Dark Times by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+    "variants": [
+      "A"
+    ],
+    "cover_s": 1.0,
+    "voice": "chatterbox_deep",
+    "method": "blender",
+    "topic": "Space / human body",
+    "ai_label": true,
+    "style_family": "cinematic-blender",
+    "idea": 69,
+    "ig_audio": true,
+    "loop": true,
+    "audio_id": "1135705503282477",
+    "audio_title": "Dystopia",
+    "audio_artist": "Brent Bourgeois",
+    "audio_lufs": -17.0,
+    "first_comment": "Would you have gone back to work the next day? \ud83d\udc47"
+  },
+  {
     "reel": "030-tacoma-bridge",
     "title": "This bridge ripped itself apart",
     "caption": "On 7 November 1940 the Tacoma Narrows Bridge, open for just four months, twisted itself apart in a wind of about 40 mph. Physics textbooks used it for decades as the classic example of resonance, but that explanation is wrong: the wind didn't push in rhythm. The twisting fed itself (torsional flutter), each twist catching more wind than the last.\n\nWere you taught the resonance version too?\n\nSources: WSDOT Tacoma Narrows Bridge history; APS News (Nov 2016); Billah & Scanlan, American Journal of Physics (1991).\n\n#engineering #physics #history #science #bridge",
@@ -589,28 +612,5 @@
     "audio_lufs": -13.4,
     "yt_credits": "Music: Investigations by Kevin MacLeod (incompetech.com), CC BY 4.0. Facts: WSDOT Tacoma Narrows Bridge history; APS News (2016); Billah & Scanlan, Am. J. Phys. (1991).",
     "first_comment": "Were you taught the resonance version in school? \ud83d\udc47"
-  },
-  {
-    "reel": "069-spacesuit-leak",
-    "title": "15 seconds in a leaking spacesuit",
-    "caption": "In December 1966, a hose popped off a man's moon suit inside a NASA vacuum chamber in Houston. He stayed conscious for about 14 seconds, and the last thing he remembered was the saliva on his tongue starting to bubble. They got the air back on, he woke up, and he went home for lunch.\n\nWould you have gone back to work the next day?\n\n#space #science #nasa #astronaut #history",
-    "credits": "Made in Blender (Cycles). Spacesuit and space station: NASA 3D Resources. Earth: NASA Worldview (Hurricane Sam, 30 Sep 2021). Anatomy: Blender Studio (CC0). Textures: Poly Haven (CC0). Music (YouTube): Dark Times by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-    "variants": [
-      "A"
-    ],
-    "cover_s": 1.0,
-    "voice": "chatterbox_deep",
-    "method": "blender",
-    "topic": "Space / human body",
-    "ai_label": true,
-    "style_family": "cinematic-blender",
-    "idea": 69,
-    "ig_audio": true,
-    "loop": true,
-    "audio_id": "1135705503282477",
-    "audio_title": "Dystopia",
-    "audio_artist": "Brent Bourgeois",
-    "audio_lufs": -17.0,
-    "first_comment": "Would you have gone back to work the next day? \ud83d\udc47"
   }
 ]
