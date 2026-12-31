@@ -25,7 +25,7 @@ const MoonLabel: React.FC = () => {
 	if (t < a || t >= b) return null;
 	const u0 = (F(t) - F(a)) / (F(b) - 1 - F(a)), u = Math.min(1, Math.max(0, u0)), k = (F(t) - F(a) + 5) / (F(b) - 1 - F(a) + 10);
 	const lens = 50 + 16 * u, az = -1.6 - 0.8 * u, el = 12.6 + 1.0 * u, px = (lens / 36) * 1920;
-	const mx = -0.262 + 0.177 * k, my = 0.05 - 0.038 * k; // the Moon's place on the plane facing Jupiter (el 13.4)
+	const mx = -0.205 + 0.22 * k, my = 0.052 - 0.042 * k; // the Moon's place on the plane facing Jupiter (el 13.4)
 	const x = 540 + px * Math.tan(Math.atan(mx) - az * rad), y = 960 - px * Math.tan(Math.atan(my) + (13.4 - el) * rad);
 	const op = interpolate(t, [a + 0.08, a + 0.28, b - 0.08, b], [0, 1, 1, 0], c), r = (0.00452 * px) + 12;
 	return (
