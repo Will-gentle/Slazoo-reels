@@ -78,3 +78,11 @@ S03 S04 S06 S07 S08 S12 S16 S17 S22 (532 frames) are complete, so **all 11 PC sh
 S03, S07 and S22 look fine. S03 cuts from moonlight to Jupiter light between 121 and 126, which looks intended.
 
 Encoding: as in batch 1, the sandbox used x264 veryfast, crf 9 instead of slow, crf 12. Frame counts are right; files are larger than usual.
+
+## Mac redo, rev 2, collected 31 Dec 2026 19:25 UTC
+S04 (70 frames) and S12 (64 frames) are complete, drawn on the Mac (METAL) from 18:55 to 19:20 UTC, after commit e999a6b. No failed shots in status.json, no stray frames. First, middle and last frames checked: nothing blank or noisy.
+
+- S04: the clock is fixed. Both hands point at XII from one hub in the middle of the dial.
+- S12: the white streak on the sand is gone, the lamp stands on the sand and the hands meet. **Still there, small:** pale notches at the trouser hems of both figures, just above the wet sand (all three frames). A hard diagonal shadow crosses the adult's back, probably the arm or the child blocking the lamp.
+- Encoding: the sandbox swapped x264 slow, crf 12 for veryfast, crf 9, as in the PC batches. Frame counts are right.
+- Not collected: the S14 and S18 zips on the Mac are rev 1, so out of date. Still to draw: S10 (started 19:20), then S06 S17 S22 S07 S18 S14.
