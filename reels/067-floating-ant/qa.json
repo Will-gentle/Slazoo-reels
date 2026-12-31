@@ -2,8 +2,8 @@
   "reel": "067-floating-ant",
   "checks": {
     "hook_A": {
-      "ok": false,
-      "detail": "46 (WEAK) '72 speakers are screaming at this ant. So loudly that it floats.'"
+      "ok": true,
+      "detail": "46 (WEAK) '72 speakers are screaming at this ant. So loudly that it floats.'; kept: William, 28 Dec 2026, with the idea"
     },
     "beats": {
       "ok": true,
@@ -46,6 +46,6 @@
       "seconds": 39.3
     }
   },
-  "ok": false,
-  "at": "2026-12-31T07:39:23Z"
+  "ok": true,
+  "at": "2026-12-31T08:08:00Z"
 }
