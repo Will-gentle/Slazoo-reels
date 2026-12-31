@@ -45,14 +45,14 @@ def tex(g, slug, kind, vec, box=False):
     g.put(t.inputs[0], vec); return t.outputs[0]
 
 
-def sand(level=0.0, slug="coast_sand_01", scale=.4, wet_band=.10, puddles=.0, tint=(1, 1, 1)):
+def sand(level=0.0, slug="coast_sand_01", scale=.4, wet_band=.10, puddles=.0, tint=(1, 1, 1), damp=1.0):
     """Sand that is dark and mirror-wet near and below the waterline. g.level: the height the water last reached (keyable)."""
     m, g = mat("sand", (.5, .4, .3), .9); p = g.obj(); q = g.n("Mapping", Vector=p, Scale=(scale,) * 3)[0]; q2 = g.n("Mapping", Vector=p, Scale=(scale * .23,) * 3, Rotation=(0, 0, .7))[0]; col = g.mix(.45, tex(g, slug, "diff", q), tex(g, slug, "diff", q2)); col = g.mix(1.0, col, (*tint, 1), "MULTIPLY"); z = g.n("SeparateXYZ", _0=g.n("NewGeometry")["Position"])[2]; lv = g.value(level); g.level = lv
-    n0 = g.n("TexNoise", Vector=p, Scale=.35, Detail=5.0)[0]; dz = g.m("SUBTRACT", g.m("ADD", lv, g.m("MULTIPLY", g.m("SUBTRACT", n0, .5), wet_band * 1.6)), z); wet = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=dz, From_Min=-wet_band, From_Max=wet_band * .3)[0]
+    n0 = g.n("TexNoise", Vector=p, Scale=.35, Detail=5.0)[0]; dz = g.m("SUBTRACT", g.m("ADD", lv, g.m("MULTIPLY", g.m("SUBTRACT", n0, .5), wet_band * 1.6)), z); wet = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=dz, From_Min=-wet_band, From_Max=wet_band * .3)[0]; wet = g.m("MULTIPLY", wet, damp) if damp < 1 else wet
     wp = vm(g, "ADD", p, vm(g, "SCALE", vm(g, "SUBTRACT", g.n("TexNoise", Vector=p, Scale=1.5, Detail=3.0)["Color"], (.5, .5, .5)), scale=.62)); rip = g.n("TexWave", {"wave_type": "BANDS", "bands_direction": "Y"}, Vector=g.n("Mapping", Vector=wp, Scale=(.35, 1.0, 1))[0], Scale=3.2, Distortion=9.0, Detail=3.0, Detail_Scale=.8)[0]; rip = g.m("MULTIPLY", rip, g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=g.n("TexNoise", Vector=p, Scale=.9, Detail=3.0)[0], From_Min=.36, From_Max=.60)[0])
     pud = g.m("MULTIPLY", g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=g.n("TexNoise", Vector=g.n("Mapping", Vector=p, Scale=(.10, .22, 1))[0], Scale=1.0, Detail=4.0)[0], From_Min=.55, From_Max=.61)[0], g.m("MULTIPLY", wet, puddles)); g.pud = pud
-    col2 = g.mix(wet, col, g.mix(1.0, col, (.36, .34, .33, 1), "MULTIPLY")); g.set(Base_Color=g.mix(pud, col2, (.02, .03, .035, 1)), Roughness=g.m("ADD", .03, g.m("MULTIPLY", g.m("SUBTRACT", 1.0, pud), g.m("SUBTRACT", .88, g.m("MULTIPLY", wet, .68)))), Coat_Weight=g.m("MULTIPLY", wet, .75), Coat_Roughness=.06, Specular_IOR_Level=.5)
-    h = g.m("ADD", g.m("MULTIPLY", tex(g, slug, "disp", q), 1.0), g.m("MULTIPLY", rip, g.m("MULTIPLY", wet, .7))); g.set(Normal=g.bump(h, .75, .02), Coat_Normal=g.bump(g.n("TexNoise", Vector=p, Scale=2.2, Detail=4.0)[0], .10, .02)); g.wet = wet; return m, g
+    col2 = g.mix(wet, col, g.mix(1.0, col, (.36, .34, .33, 1), "MULTIPLY")); g.set(Base_Color=g.mix(pud, col2, (.02, .03, .035, 1)), Roughness=g.m("ADD", .03, g.m("MULTIPLY", g.m("SUBTRACT", 1.0, pud), g.m("SUBTRACT", .88, g.m("MULTIPLY", wet, .68)))), Coat_Weight=g.m("MULTIPLY", wet if damp >= 1 else pud, .75), Coat_Roughness=.06, Specular_IOR_Level=.5)
+    h = g.m("ADD", g.m("MULTIPLY", tex(g, slug, "disp", q), 1.0), g.m("MULTIPLY", rip, g.m("MULTIPLY", wet, .7) if damp >= 1 else 1.5)); g.set(Normal=g.bump(h, .75 if damp >= 1 else 1.0, .02 if damp >= 1 else .05), Coat_Normal=g.bump(g.n("TexNoise", Vector=p, Scale=2.2, Detail=4.0)[0], .10, .02)); g.wet = wet; return m, g
 
 
 def water(name="sea", deep=(.004, .020, .028), shallow=(.05, .17, .17), rough=.06, chop=.35, foam=1.0, bed=None, sss=.0):
