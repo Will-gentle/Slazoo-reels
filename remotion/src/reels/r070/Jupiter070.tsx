@@ -83,7 +83,7 @@ const Plates: React.FC = () => {
 		<div style={{position: 'absolute', inset: 0, transform: `translate(${a * Math.sin(f * 2.3)}px, ${a * Math.cos(f * 3.1)}px) scale(${1 + a * 0.0024})`}}>
 			{SHOTS.map(([id, x, y]) => (
 				<Sequence key={id} from={F(x)} durationInFrames={F(y) - F(x)}>
-					<OffthreadVideo src={staticFile(`reels/070-jupiter-close/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover', transform: id === 'S19' ? `scale(${interpolate(t, [42.2, 43.13], [1, 1.03], {...c, easing: (q) => q * q * (3 - 2 * q)})})` : undefined, transformOrigin: '64% 40%'}} />
+					<OffthreadVideo src={staticFile(`reels/070-jupiter-close/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: {S04: 'brightness(1.28) contrast(0.96)', S10: 'saturate(1.35)', S07: 'saturate(0.88)'}[id as string], transform: id === 'S19' ? `scale(${interpolate(t, [42.2, 43.13], [1, 1.03], {...c, easing: (q) => q * q * (3 - 2 * q)})})` : undefined, transformOrigin: '64% 40%'}} />
 				</Sequence>
 			))}
 		</div>
@@ -103,7 +103,7 @@ export const Jupiter070: React.FC<ReelProps> = ({reel, variant, words, voiceEnd,
 		vignette={0.14}
 		markTop={120}
 		mark={[41.0, 42.9]}
-		captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, shift: [[at('S04'), end('S04'), -300], [at('S20'), end('S20'), -400], [at('S12'), end('S12'), 95], [at('S22'), end('S22'), -960]]}}
+		captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, shift: [[at('S04'), end('S04'), -385], [at('S20'), end('S20'), -870], [at('S19'), end('S19'), -150], [at('S12'), end('S12'), 95], [at('S22'), end('S22'), -920]]}}
 		music={music ? {src: music, bed: 0.16, swell: 0.2} : undefined}
 		sfx={[
 			fx(0, 'jup', 0.42), fx(0, 'shore', 0.20), fx(at('S02'), 'whoosh', 0.16), fx(at('S03') - 0.05, 'night', 0.16, 0.7), fx(4.12, 'light', 0.50),
@@ -119,12 +119,11 @@ export const Jupiter070: React.FC<ReelProps> = ({reel, variant, words, voiceEnd,
 				<Tag text="MIDNIGHT, OUR MOON" at={at('S03')} until={4.15} />
 				<Tag text="MIDNIGHT, JUPITER" at={4.2} until={end('S03')} />
 				<Tag text="TIDE (EXAGGERATED)" at={at('S06') + 0.25} until={end('S06')} />
-				<Tag text="TIDE (EXAGGERATED)" at={at('S21')} until={end('S21')} top={540} />
 				<DarkClock at={at('S12')} until={end('S12')} />
 				<Tag text="384,400 KM APART" at={at('S14') + 0.35} until={end('S14')} />
 				<Tag text="IO, A REAL MOON OF JUPITER" at={at('S16') + 0.2} until={end('S16')} />
-				<Tag text="IO: 421,700 KM AWAY" at={at('S22') + 0.5} until={end('S22')} top={1612} left={90} />
-				<Tag text="EARTH: 384,400 KM AWAY" at={at('S22') + 0.1} until={end('S22')} top={1545} left={90} />
+				<Tag text="IO: 421,700 KM AWAY" at={at('S22') + 0.5} until={end('S22')} top={185} left={90} />
+				<Tag text="EARTH: 384,400 KM AWAY" at={at('S22') + 0.1} until={end('S22')} top={118} left={90} />
 				<Rise />
 			</>
 		}

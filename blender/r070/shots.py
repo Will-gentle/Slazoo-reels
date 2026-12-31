@@ -166,14 +166,15 @@ def S07(sc, a, b, pv):
     put("lateral_sea_marker", (-7.5, 30, f(-7.5, 30) - .3), 30, scale=1.0, tilt=(0, 14)); put("ocean_buoy", (-1.55, 13.5, f(-1.55, 13.5) - .25), 40, scale=1.0, tilt=(0, 62)); put("coast_rocks_05", (3.9, 13, f(3.9, 13) - .35), 200, scale=1.0); put("coast_rocks_05", (-4.9, 18, f(-4.9, 18) - .4), 20, scale=1.3)
     # the last sheet of water draining off
     wm, wg = water(rough=.03, chop=.18, deep=(.010, .022, .026)); s = lib.plane("sheet", 700, 900, (0, 420, 0), mat=wm)
-    for fr, z in ((a - 2, .10), (a + (b - a) * .50, -.62), (b, -1.25)): s.location.z = z; s.keyframe_insert("location", frame=fr)
+    for fr, z in ((a - 2, .22), (a + (b - a) * .40, -.12), (a + (b - a) * .78, -.62), (b, -1.25)): s.location.z = z; s.keyframe_insert("location", frame=fr)
     cam(sc, [(a, (-.3, -2, 1.35), aim((-.3, -2, 1.35), 9.6, 2.2)), (b, (.4, 1.2, 1.05), aim((.4, 1.2, 1.05), 10.2, 2.6))], 40)
 
 
 def wave_mat():
     m, g = mat("wall", (.006, .045, .050), .07); g.set(IOR=1.333); p = g.obj(); at = lambda n: g.n("Attribute", {"attribute_name": n})["Fac"]; h, fo = at("h"), at("foam"); t = g.value(0.0); key(t, [(0, 0), (3000, 100.0)]); _lin(m)
     q = g.n("Mapping", Vector=p, Scale=(1, 1, .35))[0]; n1 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=q, W=t, Scale=.30, Detail=9.0, Roughness=.62)[0]; n2 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=q, W=t, Scale=1.6, Detail=7.0, Roughness=.65)[0]; n3 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=p, W=t, Scale=2.6, Detail=10.0, Roughness=.75)[0]
-    f = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=g.m("ADD", fo, g.m("MULTIPLY", g.m("SUBTRACT", g.m("ADD", g.m("MULTIPLY", n1, .5), g.m("MULTIPLY", n2, .5)), .5), 1.7)), From_Min=.42, From_Max=.72)[0]
+    n4 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=g.n("Mapping", Vector=p, Scale=(.42, .10, .045))[0], W=t, Scale=1.0, Detail=9.0, Roughness=.68, Distortion=.5)[0]; lace = g.m("MULTIPLY", g.m("MAXIMUM", g.m("SUBTRACT", n4, .53), 0.0), 3.4)          # torn foam drawn up the face
+    f = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=g.m("ADD", g.m("ADD", fo, lace), g.m("MULTIPLY", g.m("SUBTRACT", g.m("ADD", g.m("MULTIPLY", n1, .5), g.m("MULTIPLY", n2, .5)), .5), 1.7)), From_Min=.42, From_Max=.72)[0]
     glow = g.ramp(h, [(0, (.002, .012, .016)), (.55, (.010, .075, .080)), (.86, (.06, .30, .28)), (1, (.18, .50, .44))]); g.set(Emission_Color=(.80, .90, .95, 1), Emission_Strength=g.m("MULTIPLY", f, .20), Base_Color=g.mix(f, glow, (.90, .93, .95, 1)), Roughness=g.m("ADD", .06, g.m("MULTIPLY", f, .8)), Normal=g.bump(g.m("ADD", g.m("MULTIPLY", n1, 1.0), g.m("ADD", g.m("MULTIPLY", n2, .35), g.m("MULTIPLY", g.m("MULTIPLY", f, n3), 1.1))), .8, 1.5))
     tr = g.n("BsdfTranslucent", Color=g.mix(f, glow, (.7, .74, .76, 1)))[0]; k = g.m("MULTIPLY", g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=h, From_Min=.45, From_Max=1.0)[0], .62); mx = g.n("MixShader", _0=k, _1=g.p.outputs[0], _2=tr)[0]; o = next(n for n in g.t.nodes if n.type == "OUTPUT_MATERIAL"); g.t.links.new(mx, o.inputs[0]); return m
 
@@ -208,8 +209,12 @@ def S08(sc, a, b, pv):
     for fr, z in ((a, -.30), (b, .12)): s.location.z = z; s.keyframe_insert("location", frame=fr)
     spray(o, D, a, b)
     # torn water: soft, lit white cards of mist off the lip, along the foot and round the hull
-    for i_, (y_, z_, h_, k_) in enumerate(((-19, 37.0, 15, .62), (-13, 40.5, 17, .80), (-4, 42.0, 21, .60))): mist(o, (0, y_, z_), 520, h_, k_, 11 + i_, .085, a)
+    for i_, (y_, z_, h_, k_) in enumerate(((-19, 36.0, 10, .66), (-13, 41.0, 11, .86), (-4, 43.0, 13, .62))): mist(o, (0, y_, z_), 520, h_, k_, 11 + i_, .085, a)
     for i_, (y_, z_, h_, k_) in enumerate(((-52, -2.5, 9, .72), (-44, -2.0, 14, .60))): mist(o, (0, y_, z_), 520, h_, k_, 21 + i_, .14, a)
+    # the foot of the wave reaches the lens on 'back'
+    for i_, (y_, w_, h_, k_, z0_, z1_, lag) in enumerate(((26, 90, 13, .74, -13, -3.0, 13), (13, 60, 9.5, .92, -11, -1.6, 9))):
+        q_ = mist(None, (0, y_, z0_), w_, h_, k_, 41 + i_, .55, a)
+        for fr, z in ((b - lag, z0_), (b + 1, z1_)): q_.location.z = z; q_.keyframe_insert("location", index=2, frame=fr)
     for i_, (y_, h_, k_) in enumerate(((63.5, 4.6, .62), (59, 3.0, .74))):
         q_ = mist(None, (0, y_, -6), 150, h_, k_, 31 + i_, .42, a)
         for fr, z in ((a + (b - a) * .30, -5.5), (a + (b - a) * .62, -2.0), (b + 2, -.7)): q_.location.z = z; q_.keyframe_insert("location", index=2, frame=fr)
@@ -219,9 +224,9 @@ def S08(sc, a, b, pv):
 def mist(parent, loc, w, h, k, seed, sc_, a):
     """A card of flying spray: thick at the bottom, ragged and thin at the top, shaded as if lit from the upper right."""
     m = bpy.data.materials.new("mist"); m.node_tree.nodes.clear(); g = NT(m); p = g.obj(); s = g.n("SeparateXYZ", _0=p); M = g.m; t = g.value(0.0); key(t, [(0, 0), (1500, 50.0)]); _lin(m); v = M("DIVIDE", s[2], h)
-    q = g.n("CombineXYZ", X=s[0], Y=M("ADD", M("MULTIPLY", t, .8), seed * 7.3), Z=M("SUBTRACT", s[2], M("MULTIPLY", t, h * .30)))[0]; N = lambda off, sc__, dt: g.n("TexNoise", Vector=vm(g, "ADD", q, off), Scale=sc__, Detail=dt, Roughness=.66, Distortion=.35)[0]
+    q = g.n("CombineXYZ", X=s[0], Y=M("ADD", M("MULTIPLY", t, .8), seed * 7.3), Z=M("SUBTRACT", s[2], M("MULTIPLY", t, h * .30)))[0]; N = lambda off, sc__, dt: g.n("TexNoise", Vector=vm(g, "ADD", q, off), Scale=sc__, Detail=dt, Roughness=.73, Distortion=.35)[0]
     big = N((0, 0, 0), sc_ * .35, 4.0); n1 = N((0, 0, 0), sc_, 11.0); n2 = N((.9 / sc_ * .12, 0, .9 / sc_ * .16), sc_, 11.0); top = M("ADD", .35, M("MULTIPLY", big, 1.0)); f = M("SUBTRACT", 1.0, M("DIVIDE", v, top))
-    al = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=M("ADD", M("MULTIPLY", f, .85), M("MULTIPLY", M("SUBTRACT", n1, .5), 2.3)), From_Min=.10, From_Max=.85)[0]; al = M("MULTIPLY", al, M("MULTIPLY", v, 9.0, clamp=True)); li = M("ADD", .70, M("MULTIPLY", M("SUBTRACT", n1, n2), 3.4)); li = M("MINIMUM", M("MAXIMUM", li, .34), 1.15)
+    al = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=M("ADD", M("MULTIPLY", f, .85), M("MULTIPLY", M("SUBTRACT", n1, .5), 3.6)), From_Min=.10, From_Max=.85)[0]; al = M("MULTIPLY", al, M("MULTIPLY", v, 9.0, clamp=True)); li = M("ADD", .70, M("MULTIPLY", M("SUBTRACT", n1, n2), 3.4)); li = M("MINIMUM", M("MAXIMUM", li, .34), 1.15)
     g.n("OutputMaterial", Surface=g.n("MixShader", _0=M("MULTIPLY", al, .92), _1=g.n("BsdfTransparent")[0], _2=g.n("Emission", Color=(.90, .96, 1.0, 1), Strength=M("MULTIPLY", li, k))[0])[0]); m.cycles.emission_sampling = "NONE"
     o = mesh("mist", [(-w / 2, 0, 0), (w / 2, 0, 0), (w / 2, 0, h), (-w / 2, 0, h)], [(0, 1, 2, 3)], m, parent=parent); o.location = loc; o.visible_shadow = False; return o
 
@@ -263,7 +268,7 @@ def swell(o, P, N_, amp, k, w, a, b, env_=None):
     """A travelling wave as two shape keys (sine and cosine), so it runs exactly and costs nothing."""
     ph = k * P[:, 1]; e = env_ if env_ is not None else 1.0; o.shape_key_add(name="b"); s1 = o.shape_key_add(name="s"); s2 = o.shape_key_add(name="c"); Z = np.zeros_like(P); Q = P.copy(); Q[:, 2] += amp * e * np.sin(ph); s1.data.foreach_set("co", Q.astype(np.float32).ravel()); Q = P.copy(); Q[:, 2] += amp * e * np.cos(ph); s2.data.foreach_set("co", Q.astype(np.float32).ravel())
     for s_ in (s1, s2): s_.slider_min = -10; s_.slider_max = 10
-    for f in range(a - 2, b + 3): g_ = sm(f, a - 1, a + 14); s1.value = g_ * math.cos(w * f / FPS); s2.value = g_ * math.sin(w * f / FPS); s1.keyframe_insert("value", frame=f); s2.keyframe_insert("value", frame=f)
+    for f in range(a - 2, b + 3): g_ = sm(f, a + 3, a + 20); s1.value = g_ * math.cos(w * f / FPS); s2.value = g_ * math.sin(w * f / FPS); s1.keyframe_insert("value", frame=f); s2.keyframe_insert("value", frame=f)
 
 
 def verts(o): P = np.empty(len(o.data.vertices) * 3); o.data.vertices.foreach_get("co", P); return P.reshape(-1, 3)
@@ -277,7 +282,7 @@ def S09(sc, a, b, pv):
     m, g = mat("road", (.05, .05, .05), .8); p = g.obj(); s = g.n("SeparateXYZ", _0=p); q = g.n("Mapping", Vector=p, Scale=(.24,) * 3)[0]; wear = g.n("TexNoise", Vector=p, Scale=3.0, Detail=8.0, Roughness=.7)[0]; dash = g.m("MULTIPLY", g.m("LESS_THAN", g.m("ABSOLUTE", s[0]), .075), g.m("LESS_THAN", g.m("FRACT", g.m("DIVIDE", s[1], 9.0)), .42)); side = g.m("LESS_THAN", g.m("ABSOLUTE", g.m("SUBTRACT", g.m("ABSOLUTE", s[0]), 3.15)), .065); pt = g.m("MULTIPLY", g.m("ADD", dash, side, clamp=True), g.n("MapRange", Value=wear, From_Min=.62, From_Max=.50)[0]); g.set(Base_Color=g.mix(pt, g.mix(1.0, tex(g, "asphalt_02", "diff", q), (.62, .60, .60, 1), "MULTIPLY"), (.72, .66, .50, 1)), Roughness=.72, Normal=g.bump(tex(g, "asphalt_02", "disp", q), .8, .02))
     o = grid("road", np.linspace(-3.5, 3.5, 15), geo_y(-8, 1400, 640, 2.2), lambda X, Y: .05 * (1 - (X / 3.5) ** 2) + .008, m); P = verts(o); swell(o, P, None, AMP, k, w, a, b, ev(P[:, 1]))
     wd, g = mat("pole", (.10, .070, .045), .9); wi, _ = mat("wire", (.01, .01, .01), .5); ys = [14 + 34 * i for i in range(14)]
-    zt = lambda y, fr: AMP * float(ev(np.array(y))) * sm(fr, a - 1, a + 14) * math.sin(k * y + w * fr / FPS)
+    zt = lambda y, fr: AMP * float(ev(np.array(y))) * sm(fr, a + 3, a + 20) * math.sin(k * y + w * fr / FPS)
     for i, y in enumerate(ys):
         e = empty("pole", (5.2, y, 0)); v, fc = tube([(0, 0, -.6), (0, 0, 7.6)], [.15, .11], 14); mesh("p", v, fc, wd, parent=e); v, fc = tube([(-1.1, -.1, 7.0), (1.1, -.1, 7.0)], .065, 10); mesh("x", v, fc, wd, parent=e)
         for x in (-.95, -.35, .35, .95): v, fc = lathe([(0, .0), (.045, 0), (.05, .06), (.03, .10), (.05, .13), (.02, .18), (0, .18)], 12); q = mesh("ins", v, fc, mat("ceramic", (.35, .20, .13), .2)[0] if not bpy.data.materials.get("ceramic") else bpy.data.materials["ceramic"], parent=e); q.location = (x, -.1, 7.06)
@@ -286,7 +291,7 @@ def S09(sc, a, b, pv):
         L_ = [(5.2 + x, y + 34 * u, 7.24 - 1.3 * 4 * u * (1 - u)) for y in ys[:-1] for u in np.linspace(0, 1, 14, endpoint=False)]; v, fc = tube(L_, .016, 5, cap=False); o = mesh("wire", v, fc, wi); P = np.asarray(v, float); yy = P[:, 1]; i0 = np.clip(((yy - ys[0]) // 34).astype(int), 0, len(ys) - 2); u = np.clip((yy - np.array(ys)[i0]) / 34, 0, 1); A_, B_ = np.array(ys, float)[i0], np.array(ys, float)[i0 + 1]; o.shape_key_add(name="b"); K2 = [o.shape_key_add(name=n_) for n_ in "sc"]
         for kk, fn in zip(K2, (np.sin, np.cos)): Q = P.copy(); Q[:, 2] += AMP * ((1 - u) * ev(A_) * fn(k * A_) + u * ev(B_) * fn(k * B_)); kk.data.foreach_set("co", Q.astype(np.float32).ravel()); kk.slider_min, kk.slider_max = -10, 10
         for fr in range(a - 2, b + 3):
-            g_ = sm(fr, a - 1, a + 14)
+            g_ = sm(fr, a + 3, a + 20)
             for kk, v_ in zip(K2, (math.cos, math.sin)): kk.value = g_ * v_(w * fr / FPS); kk.keyframe_insert("value", frame=fr)
     cz = lambda fr, y: 2.3 + zt(y, fr) * 1.0
     cam(sc, [(fr, (-1.1, -3 + 7 * (fr - a) / max(1, b - a), cz(fr, 6) - .0), aim((-1.1, -3, cz(fr, 6)), 9.6, 1.0)) for fr in range(a, b + 1, 4)] + ([(b, (-1.1, 4, cz(b, 6)), aim((-1.1, 4, cz(b, 6)), 9.6, 1.0))] if (b - a) % 4 else []), 36)
@@ -476,7 +481,7 @@ def tint_rock(e, m):
 
 def ride(e, y, AMP, k, w, a, b):
     z = e.location.z
-    for fr in range(a - 2, b + 3): e.location.z = z + AMP * min(1, max(.05, (y - 2) / 40)) * sm(fr, a - 1, a + 14) * math.sin(k * y + w * fr / FPS); e.keyframe_insert("location", index=2, frame=fr)
+    for fr in range(a - 2, b + 3): e.location.z = z + AMP * min(1, max(.05, (y - 2) / 40)) * sm(fr, a + 3, a + 20) * math.sin(k * y + w * fr / FPS); e.keyframe_insert("location", index=2, frame=fr)
 
 
 def fnt(sc, loc, a, b, H=95.0):
