@@ -52,7 +52,7 @@ const Rise: React.FC = () => {
 			<div style={{position: 'absolute', left: 0, top: 0, width: 8, height: H, background: 'rgba(255,255,255,0.35)', borderRadius: 4}} />
 			<div style={{position: 'absolute', left: 0, top: H * (1 - v), width: 8, height: H * v, background: '#ffc23d', borderRadius: 4}} />
 			{[0, 0.5, 1].map((q) => <div key={q} style={{position: 'absolute', left: 0, top: H * (1 - q) - 2, width: q === 0.5 ? 26 : 40, height: 5, background: '#fff'}} />)}
-			<div style={{position: 'absolute', left: 54, top: H * (1 - v) - 40, fontWeight: 900, fontSize: 76, letterSpacing: -2, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums'}}>{Math.round(100 * v)} m</div>
+			<div style={{position: 'absolute', left: 54, top: H * (1 - (t >= TP ? 1 : v)) - 40, fontWeight: 900, fontSize: 76, letterSpacing: -2, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums'}}>{t >= TP ? 100 : Math.round(100 * v)} m</div>
 		</div>
 	);
 };
