@@ -172,9 +172,9 @@ def S07(sc, a, b, pv):
 
 def wave_mat():
     m, g = mat("wall", (.006, .045, .050), .07); g.set(IOR=1.333); p = g.obj(); at = lambda n: g.n("Attribute", {"attribute_name": n})["Fac"]; h, fo = at("h"), at("foam"); t = g.value(0.0); key(t, [(0, 0), (3000, 100.0)]); _lin(m)
-    q = g.n("Mapping", Vector=p, Scale=(1, 1, .35))[0]; n1 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=q, W=t, Scale=.30, Detail=9.0, Roughness=.62)[0]; n2 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=q, W=t, Scale=1.6, Detail=7.0, Roughness=.65)[0]
+    q = g.n("Mapping", Vector=p, Scale=(1, 1, .35))[0]; n1 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=q, W=t, Scale=.30, Detail=9.0, Roughness=.62)[0]; n2 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=q, W=t, Scale=1.6, Detail=7.0, Roughness=.65)[0]; n3 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=p, W=t, Scale=2.6, Detail=10.0, Roughness=.75)[0]
     f = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=g.m("ADD", fo, g.m("MULTIPLY", g.m("SUBTRACT", g.m("ADD", g.m("MULTIPLY", n1, .5), g.m("MULTIPLY", n2, .5)), .5), 1.7)), From_Min=.42, From_Max=.72)[0]
-    glow = g.ramp(h, [(0, (.002, .012, .016)), (.55, (.010, .075, .080)), (.86, (.06, .30, .28)), (1, (.18, .50, .44))]); g.set(Base_Color=g.mix(f, glow, (.84, .88, .90, 1)), Roughness=g.m("ADD", .06, g.m("MULTIPLY", f, .8)), Normal=g.bump(g.m("ADD", g.m("MULTIPLY", n1, 1.0), g.m("MULTIPLY", n2, .35)), .8, 1.5))
+    glow = g.ramp(h, [(0, (.002, .012, .016)), (.55, (.010, .075, .080)), (.86, (.06, .30, .28)), (1, (.18, .50, .44))]); g.set(Base_Color=g.mix(f, glow, (.84, .88, .90, 1)), Roughness=g.m("ADD", .06, g.m("MULTIPLY", f, .8)), Normal=g.bump(g.m("ADD", g.m("MULTIPLY", n1, 1.0), g.m("ADD", g.m("MULTIPLY", n2, .35), g.m("MULTIPLY", g.m("MULTIPLY", f, n3), 1.1))), .8, 1.5))
     tr = g.n("BsdfTranslucent", Color=g.mix(f, glow, (.7, .74, .76, 1)))[0]; k = g.m("MULTIPLY", g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=h, From_Min=.45, From_Max=1.0)[0], .62); mx = g.n("MixShader", _0=k, _1=g.p.outputs[0], _2=tr)[0]; o = next(n for n in g.t.nodes if n.type == "OUTPUT_MATERIAL"); g.t.links.new(mx, o.inputs[0]); return m
 
 
@@ -182,9 +182,9 @@ def wall(H=46.0, width=520, nx=760, ns=330, seed=3):
     """A breaking wall of water. s runs from the trough in front, up the face, over the lip and down the back."""
     s = np.linspace(0, 1, ns); C = np.array([(-46, -1.5), (-26, .5), (-12, 5), (-3.5, 15), (.5, 27), (.0, 37), (-3.8, 43.5), (-8.5, 45.6), (-6.5, 47.6), (1.5, 48.0), (14, 45), (40, 34), (95, 16), (170, 2)], float); C[:, 1] *= H / 46
     d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; d /= d[-1]; from scipy.interpolate import PchipInterpolator as PI; w_ = np.interp(s, [0, .62, 1], [0, .50, 1]); Yp, Zp = PI(d, C[:, 0])(w_), PI(d, C[:, 1])(w_)
-    X, S = np.meshgrid(np.linspace(-width / 2, width / 2, nx), np.arange(ns)); Y0, Z0 = Yp[S], Zp[S]; var = 1 + .16 * fbm(X, X * 0, .012, seed, 4); adv = 9 * fbm(X, X * 0, .010, seed + 5, 4)
-    hgt = np.clip(Z0 / Z0.max(), 0, 1); L = w_[S] * 260; n = 2.6 * fbm(X, L, .045, seed + 1, 6) * (.3 + hgt) + 1.1 * fbm(X * 1.0, L * .35, .17, seed + 2, 5) * hgt; ty = np.gradient(Yp); tz = np.gradient(Zp); q = np.hypot(ty, tz); ny, nz = -tz / q, ty / q
-    Y = Y0 * var + adv + n * ny[S]; Z = Z0 * var + n * nz[S] * .9; lip = np.exp(-((w_[S] - d[7]) / .030) ** 2); foam = 1.05 * lip + .42 * np.clip((w_[S] - d[6]) / .05, 0, 1) * np.exp(-np.clip(w_[S] - d[8], 0, 1) * 7) + .98 * np.exp(-((w_[S] - d[1] - .02) / .050) ** 2) * (.75 + .45 * fbm(X, L, .05, seed + 9, 4)) + .16 * hgt
+    X, S = np.meshgrid(np.linspace(-width / 2, width / 2, nx), np.arange(ns)); Y0, Z0 = Yp[S], Zp[S]; var = 1 + .16 * fbm(X, X * 0, .012, seed, 4); adv = 9 * fbm(X, X * 0, .010, seed + 5, 4) + 3.2 * fbm(X, X * 0, .09, seed + 7, 5) * np.clip(Z0 / Z0.max() - .6, 0, 1) * 2.5
+    hgt = np.clip(Z0 / Z0.max(), 0, 1); L = w_[S] * 260; n = 2.6 * fbm(X, L, .045, seed + 1, 6) * (.3 + hgt) + 1.5 * np.abs(fbm(X, L, .22, seed + 11, 6)) * np.clip((hgt - .80) / .15, 0, 1) + 1.1 * fbm(X * 1.0, L * .35, .17, seed + 2, 5) * hgt; ty = np.gradient(Yp); tz = np.gradient(Zp); q = np.hypot(ty, tz); ny, nz = -tz / q, ty / q
+    Y = Y0 * var + adv + n * ny[S]; Z = Z0 * var + n * nz[S] * .9; lip = np.exp(-((w_[S] - d[7]) / .030) ** 2); foam = 1.05 * lip + .42 * np.clip((w_[S] - d[6]) / .05, 0, 1) * np.exp(-np.clip(w_[S] - d[8], 0, 1) * 7) + .80 * np.exp(-((w_[S] - d[1] - .015) / .036) ** 2) * (.75 + .45 * fbm(X, L, .05, seed + 9, 4)) + .16 * hgt
     return X, Y, Z, hgt, foam
 
 
@@ -366,7 +366,7 @@ def S20(sc, a, b, pv):
         t = (f - a) / FPS; th = math.radians(5.5 * math.exp(-1.3 * t) * math.cos(4.2 * t)); B.rotation_euler = (0, th, 0); B.keyframe_insert("rotation_euler", frame=f)
         for s, E in pans: E.location = (s * W * math.cos(th), 1.6, 7.62 - s * W * math.sin(th)); E.keyframe_insert("location", frame=f)
     area("key", (-7, -7, 11), (0, 1.6, 3), 3.5, 1500, (1, .84, .66)); area("rim", (8, 9, 8), (0, 1.6, 3), 4, 1700, (.62, .80, 1)); area("front", (3, -11, 4), (1.5, 1.6, 2), 5, 330, (.9, .95, 1))
-    cam(sc, [(a, (-1.7, -15.6, 4.6), (-.25, 1.6, 4.75)), (b, (1.5, -13.6, 4.9), (.35, 1.6, 4.45))], 30, focus=[(a, (-3, .8, 2.6)), (b, (2.6, .4, 2.6))], fstop=60)
+    cam(sc, [(a, (-2.4, -19.6, 4.7), (-.05, 1.6, 4.55)), (b, (1.9, -18.4, 5.1), (.05, 1.6, 4.35))], 30, focus=[(a, (-3, .8, 2.6)), (b, (2.6, .4, 2.6))], fstop=60)
 
 
 def orbit_ring(R, m_col=(.55, .75, 1.0), k=1.0, w=.16, seg=720, a0=0, a1=2 * math.pi):
@@ -398,14 +398,14 @@ def S22(sc, a, b, pv):
 
 def S16(sc, a, b, pv):
     """Io itself, sulphur-yellow, with a plume standing off its edge."""
-    S = orb.space(sc, (-.86, -.42, .16), stars=.12); orb.jupiter(71.5, (-34, 400, 112), lon=.60, tilt=(4, -16), spin=.0016); R = 1.8216; orb.io(R, (0, 0, 0), lon=.215, spin=.0035, rot=(6, -8, 0), glow=1.2); orb.fountain((0, 0, 0), R, math.radians(40), math.radians(-14), h=.17, k=.7); orb.fountain((0, 0, 0), R, math.radians(62), math.radians(-150), h=.13, k=.7)
+    S = orb.space(sc, (-.86, -.42, .16), stars=.12); orb.jupiter(71.5, (-34, 400, 112), lon=.60, tilt=(4, -16), spin=.0016); R = 1.8216; orb.io(R, (0, 0, 0), lon=.215, spin=.0035, rot=(6, -8, 0), glow=1.2); orb.fountain((0, 0, 0), R, math.radians(40), math.radians(-14), h=.17, k=.7, eye=(.4, -8.6, .5)); orb.fountain((0, 0, 0), R, math.radians(62), math.radians(-150), h=.13, k=.7, eye=(.4, -8.6, .5))
     cam(sc, [(a, (1.5, -10.2, .4), (.10, 0, 1.75)), ((a + b) // 2, (.5, -8.6, .5), (.10, 0, 1.55)), (b, (-.6, -7.4, .7), (.10, 0, 1.35))], 37)
 
 
 def S17(sc, a, b, pv):
     """'400 volcanoes': low over the night side, plumes on the skyline."""
     S = orb.space(sc, (.62, .74, .17), stars=.22, sun_e=4.5); orb.jupiter(71.5, (-120, 420, 70), lon=.60, tilt=(4, -16)); R = 1.8216; orb.io(R, (0, 0, 0), lon=.72, spin=.004, glow=26.0, rot=(0, 0, 0)); area("jshine", (-5, -4, 4), (0, 0, 0), 5, 210, (.95, .84, .74), glossy=False)
-    for la, lo, h, k in ((58, -78, .17, .8), (49, -112, .11, .7), (52, -52, .13, .7), (60, -140, .20, .6), (40, -98, .07, .7), (44, -66, .08, .7)): orb.fountain((0, 0, 0), R, math.radians(la), math.radians(lo), h=h, k=k)
+    for la, lo, h, k in ((58, -78, .17, .8), (49, -112, .11, .7), (52, -52, .13, .7), (60, -140, .20, .6), (40, -98, .07, .7), (44, -66, .08, .7)): orb.fountain((0, 0, 0), R, math.radians(la), math.radians(lo), h=h, k=k, eye=(0, -2.5, .77))
     cam(sc, [(a, (.10, -2.62, .62), (.02, 0, 1.58)), (b, (-.12, -2.36, .92), (-.04, 0, 1.66))], 30)
 
 
@@ -433,7 +433,7 @@ def S18(sc, a, b, pv):
     K = io_ground(sc, a, b, jup=(-3, 17.5), sun=(118, 9)); m = K["mat"][0]; AMP, k, w = 7.5, 2 * math.pi / 210, 2.2; f = lambda X, Y: io_z(X, Y) + 2.0 * np.clip(1 - np.abs(np.hypot((X - 2) / 1.25, Y - 62) - 25) / 7, 0, 1) ** 1.5 - 5.0 * np.clip((25 - np.hypot((X - 2) / 1.25, Y - 62)) / 5, 0, 1)
     o = grid("io", np.concatenate([np.linspace(-420, -60, 80)[:-1], np.linspace(-60, 60, 380), np.linspace(60, 420, 80)[1:]]), geo_y(-8, 520, 560, 2.0), f, m); P = verts(o); ev = np.clip((P[:, 1] - 2) / 40, .05, 1); swell(o, P, None, AMP, k, w, a, b, ev); L_ = grid("lake", np.linspace(-34, 38, 60), np.linspace(34, 90, 60), lambda X, Y: 0 * X - 1.9, lava_mat(1.0)); Q = verts(L_); swell(L_, Q, None, AMP, k, w, a, b, np.clip((Q[:, 1] - 2) / 40, .05, 1)); io_far(m)
     for x, y, s, ro in ((-3.2, 9, 1.7, 20), (3.4, 11, 1.2, 100), (-6, 17, 2.6, 200), (7.5, 21, 2.2, 300)): e = put("namaqualand_boulder_05", (x, y, float(f(np.array(x), np.array(y))) - .2), ro, width=s); [setattr(q.data, "x", 1) if False else None for q in e.children]; tint_rock(e, m); ride(e, y, AMP, k, w, a, b)
-    fnt(sc, (60, 330, 0), a, b); cam(sc, [(a, (-1.0, -3.5, 4.0), aim((-1.0, -3.5, 4.0), 5.2, .6)), (b, (.6, .5, 3.4), aim((.6, .5, 3.4), 6.6, .4))], 34)
+    fnt(sc, (60, 330, 0), a, b); cam(sc, [(a, (-1.0, -3.5, 14.5), aim((-1.0, -3.5, 14.5), 2.6, .6)), (b, (.6, 1.5, 12.5), aim((.6, 1.5, 12.5), 3.4, .4))], 32)
 
 
 def tint_rock(e, m):
@@ -447,7 +447,7 @@ def ride(e, y, AMP, k, w, a, b):
 
 def fnt(sc, loc, a, b, H=95.0):
     """A volcanic plume on Io's skyline: tall, blue-white, falling back in an umbrella."""
-    e = orb.fountain(V(loc) - V((0, 0, 1000)), 1000, math.pi / 2, 0.0, h=H / 1000, wide=.62, k=.75, col=(.70, .78, 1.0)); return e
+    e = orb.fountain(V(loc) - V((0, 0, 1000)), 1000, math.pi / 2, 0.0, h=H / 1000, wide=.75, k=.62, col=(.70, .78, 1.0), eye=(0, -4, 6)); return e
 
 
 def S19(sc, a, b, pv):
