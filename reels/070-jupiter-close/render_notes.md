@@ -64,3 +64,17 @@ S09 (40 frames) and S10 (52 frames) are complete. RTX 3060 Ti (OPTIX), no failed
 - S09 was drawn at 16:29, before commit 807114e (16:42). That commit doesn't change anything S09 uses, so it is current. Looks fine.
 - S10 was drawn after that commit. The lava streams are orange now, but the glow above the crater and the sparks are still pale peach to white, and the sparks are round dots of similar size with no streaks. The bottom third is still very dark; the snowy trees are there but barely visible.
 - Encoding: the sandbox that made these two clips swapped collect.py's x264 settings (slow, crf 12) for veryfast, crf 9. Frame count, size and 30 fps are right; the files are just larger than usual.
+
+## PC full render, batch 2, collected 31 Dec 2026 18:30 UTC
+S03 S04 S06 S07 S08 S12 S16 S17 S22 (532 frames) are complete, so **all 11 PC shots are now in the repo**. Zips finished between 17:20 and 18:09 UTC, after commit 807114e. No failed shots in status.json; the last log (S07) shows the RTX 3060 Ti (OPTIX). collect.py found no stray frames. First, middle and last frames checked: nothing blank or noisy, no missing subjects.
+
+**Seen in the frames, worth a look:**
+- S04 (all): the clock is still wrong. The two hands have separate round hubs, side by side and both off the middle of the dial, and the red hand starts from a third point.
+- S06 (middle and last): the raised water is a smooth turquoise dome with a hard edge, more like a glass egg around Earth than sea. Its lower half shows as a darker second egg below Earth.
+- S08 (about 463 to 476): spray now covers most of the waterline, but the ship still tilts up with the straight keel edge showing over the foam, so it looks laid on top. The foam at the bottom ends in a straight horizontal line against flat grey water. The crest foam reads as cloud, with a dark ragged band under it.
+- S12: hands now meet and the figures are lit. Small gaps still show at the ankles, just above the wet sand. By 719 a bright, hard-edged white streak has appeared on the sand left of the lamp; it isn't there at 656 or 688.
+- S16, S17: the plumes are softer, but the big one in S17 still has a flat lower edge that ends above the horizon, so it looks detached from the ground. S17's lava patches are nearly white in the middle.
+
+S03, S07 and S22 look fine. S03 cuts from moonlight to Jupiter light between 121 and 126, which looks intended.
+
+Encoding: as in batch 1, the sandbox used x264 veryfast, crf 9 instead of slow, crf 12. Frame counts are right; files are larger than usual.
