@@ -407,5 +407,22 @@
     "hook": "A",
     "style": "macro-material",
     "idea": 65
+  },
+  {
+    "reel": "028-space-bomb",
+    "variant": "A",
+    "kind": "main",
+    "media_id": "17999880921049508",
+    "permalink": "https://www.instagram.com/reel/Dhn4WBJu7d2/",
+    "posted_at": "2026-12-31T18:34:23Z",
+    "voice": "chatterbox_deep",
+    "audio_id": "933329764668111",
+    "audio_title": "Deep Dark Secrets",
+    "audio_artist": "Daria Novo",
+    "method": "blender",
+    "topic": "Space history",
+    "hook": "A",
+    "style": "cinematic-blender",
+    "idea": 28
   }
 ]

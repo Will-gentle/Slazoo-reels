@@ -1,5 +1,24 @@
 # Ready for TikTok (newest first)
 
+## 028-space-bomb · The night a nuke went off in space
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/028-space-bomb/render_yt.mp4)
+
+Caption:
+
+```
+On 8 July 1962, Hawaii time, the US set off a 1.4 megaton bomb 400 km above the Pacific. The test was called Starfish Prime. Fuses blew on about 300 of Oahu's streetlights, roughly 1,400 km away, and the radiation it left behind damaged at least 6 satellites.
+
+Would you have gone up to the roof to watch?
+
+#space #history #science #physics #coldwar
+Made in Blender (Cycles). Sand and boulders: Poly Haven (CC0). Earth and star maps: Solar System Scope, CC BY 4.0. Music (YouTube): Dark Times by Kevin MacLeod (incompetech.com), CC BY 4.0.
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 065-lost-eleven-days · Britain deleted 11 days in 1752
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/065-lost-eleven-days/render_yt.mp4)
