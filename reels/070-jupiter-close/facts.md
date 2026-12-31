@@ -16,3 +16,4 @@
 | solid ground rises and falls by up to 100 metres | "as much as 330 feet (100 meters)" | NASA Io facts (above) |
 
 A what-if: it skips how Jupiter got there and its radiation. On-screen numbers are the ones above.
+- 100 metres on screen: a rising and falling marker, in step with the shot.
