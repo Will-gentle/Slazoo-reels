@@ -124,8 +124,8 @@ export const Jupiter070: React.FC<ReelProps> = ({reel, variant, words, voiceEnd,
 				<DarkClock at={at('S12')} until={end('S12')} />
 				<Tag text="384,400 KM APART" at={at('S14') + 0.35} until={end('S14')} />
 				<Tag text="IO, A REAL MOON OF JUPITER" at={at('S16') + 0.2} until={end('S16')} />
-				<Tag text="421,700 KM: IO" at={at('S22') + 0.1} until={end('S22')} top={1120} />
-				<Tag text="384,400 KM: OUR MOON'S DISTANCE" at={at('S22') + 0.1} until={end('S22')} />
+				<Tag text="IO: 421,700 KM" at={at('S22') + 0.5} until={end('S22')} top={1530} left={150} />
+				<Tag text="EARTH: 384,400 KM" at={at('S22') + 0.1} until={end('S22')} top={1615} left={530} />
 				<Rise />
 			</>
 		}
