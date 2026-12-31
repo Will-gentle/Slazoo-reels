@@ -4,7 +4,7 @@
    "reel": "070-jupiter-close",
    "script": "r070/shots.py",
    "kind": "stills",
-   "dest": "stills",
+   "dest": "stills2",
    "order": [
     "S10",
     "S03",

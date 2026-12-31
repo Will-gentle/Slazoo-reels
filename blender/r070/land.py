@@ -114,22 +114,32 @@ def put(slug, loc, rot=0.0, scale=1.0, height=None, width=None, only=None, tilt=
     return e
 
 
-def person(loc, height=1.76, rot=0.0, child=False, shirt=(.10, .12, .16), legs=(.06, .07, .09), hair=(.03, .02, .015), look=0.0, arms=13, stance=.0, long=True, hand=None):
+def person(loc, height=1.76, rot=0.0, child=False, shirt=(.10, .12, .16), legs=(.06, .07, .09), hair=(.03, .02, .015), look=0.0, arms=13, stance=.0, long=True, hand=None, up=12):
     """A clothed figure from Blender Studio's CC0 body: shirt and trousers are pulled out of the body mesh and given folds. Seen from behind and small."""
     with bpy.data.libraries.load(lib.A("suit069", "anatomy.blend")) as (a, b): b.objects = ["GEO-body_male_realistic"]
     src = b.objects[0]; me = src.data; n = len(me.vertices); P = np.empty(n * 3); me.vertices.foreach_get("co", P); P = P.reshape(-1, 3); N = np.empty(n * 3); me.vertices.foreach_get("normal", N); N = N.reshape(-1, 3); P = P - [0, 0, P[:, 2].min()]; H = P[:, 2].max(); P /= H; F = [tuple(f.vertices) for f in me.polygons]; bpy.data.objects.remove(src)
     sm = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1)); X, Y, Z = P.T.copy()
     # bring the arms down
     for s in (-1, 1):
-        w = sm(s * X - (.100 + .022 * sm(Z, .80, .55)), 0, .022) * (Z < .87); a_ = math.radians(arms if not (hand == s) else arms - 12); px, pz = s * .105, .815; dx, dz = X - px, Z - pz; c, q = np.cos(a_ * w * s), np.sin(a_ * w * s); X, Z = np.where(w > 0, px + dx * c + dz * q, X), np.where(w > 0, pz + dz * c - dx * q, Z)
+        w = sm(s * X - (.100 + .022 * sm(Z, .80, .55)), 0, .022) * (Z < .87) * ((Z > .56) | ((np.abs(X) > .140) & (Z > .36))); a_ = math.radians(arms if not (hand == s) else arms - up); px, pz = s * .105, .815; dx, dz = X - px, Z - pz; c, q = np.cos(a_ * w * s), np.sin(a_ * w * s); X, Z = np.where(w > 0, px + dx * c + dz * q, X), np.where(w > 0, pz + dz * c - dx * q, Z)
     if child: k = sm(Z, .84, .90); X, Y = X * (1 + .30 * k), Y * (1 + .30 * k); Z = Z + .30 * np.maximum(Z - .86, 0)
-    Z = np.where(np.abs(X) > .5, Z, Z); X = X + stance * np.sign(X) * sm(Z, .48, .0) * .5; P2 = np.stack([X, Y, Z], -1); arm = sm(np.abs(X), .105, .125)
+    Z = np.where(np.abs(X) > .5, Z, Z); X = X * (1 - .34 * sm(Z, .47, .06) * (np.abs(X) < .2)) + stance * np.sign(X) * sm(Z, .48, .0) * .5; P2 = np.stack([X, Y, Z], -1); arm = sm(np.abs(X), .105, .125)
     e = empty("person", loc); e.rotation_euler.z = math.radians(rot); S = height
-    def part(name, sel, off, mt, fold=.0, seed=1):
-        idx = np.flatnonzero(sel); mp = -np.ones(n, int); mp[idx] = np.arange(len(idx)); f = [tuple(mp[list(q)]) for q in F if all(sel[i] for i in q)]; d = np.broadcast_to(off, (n,))[idx] + fold * (fbm(X[idx] * 9 + Y[idx] * 5, Z[idx] * 16, 1.0, seed, 3)); v = (P2[idx] + N[idx] * d[:, None]) * S; o = mesh(name, v, f, mt, parent=e); s_ = o.modifiers.new("s", "SUBSURF"); s_.render_levels = 1; s_.levels = 0; return o
+    def part(name, sel, off, mt, fold=.0, seed=1, shape=None):
+        idx = np.flatnonzero(sel); mp = -np.ones(n, int); mp[idx] = np.arange(len(idx)); f = [tuple(mp[list(q)]) for q in F if all(sel[i] for i in q)]; d = np.broadcast_to(off, (n,))[idx] + fold * (fbm(X[idx] * 9 + Y[idx] * 5, Z[idx] * 16, 1.0, seed, 3)); v = (P2[idx] + N[idx] * d[:, None]); v = shape(v, Z[idx], np.abs(X[idx])) if shape else v; v = v * S; o = mesh(name, v, f, mt, parent=e); s_ = o.modifiers.new("s", "SUBSURF"); s_.render_levels = 1; s_.levels = 0; return o
+    def drape(v, cx, w, z, grow=1.0, seed=1):
+        # hang the cloth: pull each slice out to a smooth oval, so it doesn't cling
+        zs = np.linspace(z[w > 0].min(), z[w > 0].max(), 26); A = []
+        for q in zs: s_ = (np.abs(z - q) < .02) & (w > 0); s_ = s_ if s_.any() else (w > 0); y0, y1 = v[s_, 1].min(), v[s_, 1].max(); A.append((np.abs(v[s_, 0] - cx).max(), (y1 - y0) / 2, (y0 + y1) / 2))
+        A = np.array(A); A = np.stack([np.convolve(np.pad(A[:, i], 2, "edge"), np.ones(5) / 5, "valid") for i in range(3)], 1); ax, ay, yc = [np.interp(z, zs, A[:, i]) for i in range(3)]; t = np.arctan2((v[:, 1] - yc) / ay, (v[:, 0] - cx) / ax); r_ = grow * (1 + .035 * np.sin(5 * t + 9 * z + seed) + .03 * fbm(t * 2, z * 14, 1.0, seed, 3)); o_ = v.copy(); o_[:, 0] = cx + ax * np.sign(np.cos(t)) * np.abs(np.cos(t)) ** .86 * r_; o_[:, 1] = yc + ay * np.sign(np.sin(t)) * np.abs(np.sin(t)) ** .86 * r_; return v + (o_ - v) * w[:, None]
+    def jacket(v, z, ax): return drape(v, 0.0, np.where(ax < .118, sm(z, .74, .62), 0) + 1e-9 * 0, z, 1.0, 3)
+    def slacks(v, z, ax):
+        for s in (-1, 1):
+            w = np.where(np.sign(v[:, 0]) == s, sm(z, .455, .40), 0.0); cx = s * np.median(np.abs(v[(w > .5), 0])); v = drape(v, cx, w, z, .90, 5 + s)
+        return v
     skin, _ = mat("skin", (.42, .24, .16), .5, Subsurface_Weight=.15, Subsurface_Radius=(.01, .004, .002)); one = np.ones(n)
     def cloth(nm, c):
         m_, g = mat(nm, c, .92, Sheen_Weight=.25); nz = g.n("TexNoise", Vector=g.obj(), Scale=9.0, Detail=6.0)[0]; g.set(Base_Color=g.mix(nz, (*[x * .6 for x in c], 1), (*[min(1, x * 1.35) for x in c], 1)), Normal=g.bump(nz, .4, .02)); return m_
-    part("body", Z > -1, 0 * one, skin); part("shirt", (Z > .445) & (Z < .855) & ((np.abs(X) < .122) | (Z > .535)), .014 + .026 * sm(Z, .76, .47), cloth("shirt", shirt), .012, 2)
-    part("trousers", (Z < .57) & (Z > (.045 if long else .28)) & (np.abs(X) < np.where(Z > .40, .128, .16)), .017 + .012 * sm(Z, .34, .05), cloth("trousers", legs), .010, 3); part("shoes", Z < .052, .006 * one, cloth("shoes", (.03, .03, .035)))
+    part("body", Z > -1, 0 * one, skin); part("shirt", (Z > .425) & (Z < .868) & ((np.abs(X) < .122) | (Z > .535)), .012 + .020 * sm(Z, .76, .47), cloth("shirt", shirt), .006, 2, jacket)
+    part("trousers", (Z < .57) & (Z > (.018 if long else .28)) & (np.abs(X) < np.where(Z > .40, .128, .16)), .017 + .012 * sm(Z, .34, .05), cloth("trousers", legs), .005, 3, slacks); part("shoes", Z < .052, .006 * one, cloth("shoes", (.03, .03, .035)))
     head = (Z > .875) if not child else (Z > .885); hs = head & (Z > .925 - .0 * Y) | (head & (Y > .012) & (Z > .885)); part("hair", hs, .010 + .004 * fbm(X * 60, Z * 60, 1, 4, 3) * 1.0, cloth("hair", hair), .003, 5); return e

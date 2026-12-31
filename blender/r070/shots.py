@@ -35,7 +35,7 @@ def aim(p, pitch, az=0.0, dist=100): return V(p) + direction(az, pitch) * dist
 def beach(sc, a, b, sun=(118, 5), jup=(0, 13.4), people=True, wet=.50, sea_z=0.0, **kw):
     kw = {**dict(sky_k=.034, jup_k=2.1, sun_lamp=1.1, lon=.60, tilt=-16, cloud=.85), **kw}; K = sky(sc, sun=sun, jup=jup, **kw); m, g = sand(wet); xs = np.linspace(-60, 60, 420); ys = np.concatenate([np.linspace(-20, 12, 560), np.linspace(12.3, 60, 80)]); grid("beach", xs, ys, beach_z, m)
     wm, wg = water(bed=(SLOPE, WL, 0)); K["sea"] = ocean(wm, sea_z, near=60, scale=.34, wind=5.5, rep=4, centre=(0, 0), res=16); K["sand"], K["water"] = g, wg
-    if people: K["dad"] = person((-.45, 6.6, beach_z(np.array(-.4), np.array(6.6)).item()), 1.80, rot=180 + 4, hand=1, shirt=(.05, .10, .17), stance=.05); K["kid"] = person((.36, 6.8, beach_z(np.array(.4), np.array(6.8)).item()), 1.14, rot=180 - 8, child=True, shirt=(.62, .10, .05), legs=(.07, .08, .11), stance=.05)
+    if people: K["dad"] = person((-.45, 6.6, beach_z(np.array(-.4), np.array(6.6)).item()), 1.80, rot=180, hand=-1, up=6, shirt=(.05, .10, .17), stance=.03); K["kid"] = person((.36, 6.6, beach_z(np.array(.4), np.array(6.6)).item()), 1.14, rot=180, child=True, hand=1, up=46, shirt=(.62, .10, .05), legs=(.07, .08, .11), stance=.03)
     return K
 
 
@@ -141,7 +141,7 @@ def S04(sc, a, b, pv):
     clock_to(c, 12, 0)
     sp = put("round_spectacles", (-.155, .10, Z), 170, scale=.95)
     area("fill", (-.9, -1.3, Z + 1.1), (.1, 0, Z), 1.0, 5.5, (.80, .88, 1.0), glossy=False)
-    cam(sc, [(a, (-.06, -.58, Z + .34), aim((-.06, -.58, Z + .34), -5.5, 5.5)), (b, (-.03, -.53, Z + .28), aim((-.03, -.53, Z + .28), -2.0, 4.0))], 24, focus=[(a, (-.03, -.08, Z + .02)), (a + (b - a) * .45, (0, -.02, Z + .02)), (b, (.08, .15, Z + .08))], fstop=80)
+    cam(sc, [(a, (-.06, -.58, Z + .34), aim((-.06, -.58, Z + .34), -10.5, 5.5)), (b, (-.03, -.53, Z + .30), aim((-.03, -.53, Z + .30), -7.0, 4.0))], 24, focus=[(a, (-.03, -.08, Z + .02)), (a + (b - a) * .45, (0, -.02, Z + .02)), (b, (.08, .15, Z + .08))], fstop=80)
 
 
 def S05(sc, a, b, pv):
@@ -232,14 +232,14 @@ def water_shell(R, loc, e0, e1, a, b, f0, f1):
 
 def S06(sc, a, b, pv):
     """The whole sea hauled up towards Jupiter (stretched far beyond scale so it can be seen)."""
-    S = orb.space(sc, (-.42, -.86, .26), stars=.12); f = Fr(CUE.get("pull", a / 30 + .45)); orb.jupiter(71.5, (6, 118, 86), lon=.57, tilt=(20, -16), spin=.0012); E, A = orb.earth(S, 6.371, (0, 0, 0), lon=.42, clouds=.35, spin=-.0008, shine=(.15, .8, .6)); water_shell(6.371, (0, 0, 0), .06, .62, a, b, f, f + 14)
-    area("rimw", (14, 12, 16), (0, 0, 2), 14, 5200, (1, .86, .72)); area("k", (-16, -14, 10), (0, 0, 1), 8, 1500, (.85, .93, 1), glossy=False)
+    S = orb.space(sc, (-.42, -.86, .26), stars=.12); f = Fr(CUE.get("pull", a / 30 + .45)); orb.jupiter(71.5, (6, 118, 86), lon=.57, tilt=(20, -16), spin=.0012); E, A = orb.earth(S, 6.371, (0, 0, 0), lon=.42, clouds=.35, spin=-.0008, shine=(.15, .8, .6)); bpy.data.objects.remove(A); water_shell(6.371, (0, 0, 0), .06, .62, a, b, f, f + 14)
+    area("rimw", (14, 12, 16), (0, 0, 2), 14, 5200, (1, .86, .72), glossy=False); area("k", (-16, -14, 10), (0, 0, 1), 8, 1500, (.85, .93, 1), glossy=False)
     cam(sc, [(a, (-3.5, -38, -3.5), (.2, 0, 3.6)), (b, (2.0, -34, -2.6), (.2, 0, 3.2))], 34)
 
 
 def S21(sc, a, b, pv):
     """And what our own Moon manages, for comparison."""
-    S = orb.space(sc, (-.42, -.86, .26), stars=.12); E, A = orb.earth(S, 6.371, (0, 0, 0), lon=.45, clouds=.35, spin=-.0008); water_shell(6.371, (0, 0, 0), .05, .075, a, b, a, b); m, g = mat("moon", (.4, .4, .4), .95, Specular_IOR_Level=.1); t = orb.tex_ll(g, "8k_moon.jpg", vm(g, "NORMALIZE", g.obj())); g.set(Base_Color=vm(g, "SCALE", t, scale=1.2), Normal=g.bump(t, .4, .03)); orb.ball("moon", 1.737, (1.2, 5, 14.6), m); area("k", (-16, -14, 10), (0, 0, 1), 8, 1500, (.85, .93, 1), glossy=False)
+    S = orb.space(sc, (-.42, -.86, .26), stars=.12); E, A = orb.earth(S, 6.371, (0, 0, 0), lon=.45, clouds=.35, spin=-.0008); bpy.data.objects.remove(A); water_shell(6.371, (0, 0, 0), .05, .075, a, b, a, b); m, g = mat("moon", (.4, .4, .4), .95, Specular_IOR_Level=.1); t = orb.tex_ll(g, "8k_moon.jpg", vm(g, "NORMALIZE", g.obj())); g.set(Base_Color=vm(g, "SCALE", t, scale=1.2), Normal=g.bump(t, .4, .03)); orb.ball("moon", 1.737, (1.2, 5, 14.6), m); area("k", (-16, -14, 10), (0, 0, 1), 8, 1500, (.85, .93, 1), glossy=False)
     cam(sc, [(a, (2.0, -36, -2.6), (.2, 0, 3.6)), (b, (1.2, -34, -2.2), (.2, 0, 3.6))], 34)
 
 
@@ -257,9 +257,9 @@ def S09(sc, a, b, pv):
     """'Even the ground bends': a road across a plain, with a slow wave of rock running under it."""
     K = sky(sc, sun=(126, 7), jup=(1.5, 14.5), sky_k=.036, jup_k=2.0, sun_lamp=3.6, sun_col=(1, .74, .50), lon=.575, tilt=-16, cloud=.7, cloud_seed=7.7); AMP, k, w = 3.4, 2 * math.pi / 62, 2.9; ev = lambda Y: np.clip((Y - 6) / 26, .12, 1)
     m, g = mat("plain", (.3, .2, .12), .95); p = g.obj(); q = g.n("Mapping", Vector=p, Scale=(.13,) * 3)[0]; q2 = g.n("Mapping", Vector=p, Scale=(.031,) * 3, Rotation=(0, 0, .8))[0]; g.set(Base_Color=g.mix(1.0, g.mix(.5, tex(g, "rocky_terrain_02", "diff", q), tex(g, "rocky_terrain_02", "diff", q2)), (1.0, .78, .58, 1), "MULTIPLY"), Normal=g.bump(tex(g, "rocky_terrain_02", "disp", q), .9, .12))
-    f = lambda X, Y: .5 * fbm(X, Y, .05, 4, 5) * np.clip((np.abs(X) - 4) / 8, 0, 1) - .06; o = grid("plain", np.concatenate([np.linspace(-420, -26, 70)[:-1], np.linspace(-26, 26, 220), np.linspace(26, 420, 70)[1:]]), geo_y(-8, 1400, 640, 2.2), f, m); P = verts(o); swell(o, P, None, AMP, k, w, a, b, ev(P[:, 1]))
+    f = lambda X, Y: .5 * fbm(X, Y, .05, 4, 5) * np.clip((np.abs(X) - 4) / 8, 0, 1) - .06 * np.clip(1 - (np.abs(X) - 3.0) / .3, 0, 1); o = grid("plain", np.concatenate([np.linspace(-420, -26, 70)[:-1], np.linspace(-26, 26, 220), np.linspace(26, 420, 70)[1:]]), geo_y(-8, 1400, 640, 2.2), f, m); P = verts(o); swell(o, P, None, AMP, k, w, a, b, ev(P[:, 1]))
     m, g = mat("road", (.05, .05, .05), .8); p = g.obj(); s = g.n("SeparateXYZ", _0=p); q = g.n("Mapping", Vector=p, Scale=(.24,) * 3)[0]; wear = g.n("TexNoise", Vector=p, Scale=3.0, Detail=8.0, Roughness=.7)[0]; dash = g.m("MULTIPLY", g.m("LESS_THAN", g.m("ABSOLUTE", s[0]), .075), g.m("LESS_THAN", g.m("FRACT", g.m("DIVIDE", s[1], 9.0)), .42)); side = g.m("LESS_THAN", g.m("ABSOLUTE", g.m("SUBTRACT", g.m("ABSOLUTE", s[0]), 3.15)), .065); pt = g.m("MULTIPLY", g.m("ADD", dash, side, clamp=True), g.n("MapRange", Value=wear, From_Min=.62, From_Max=.50)[0]); g.set(Base_Color=g.mix(pt, g.mix(1.0, tex(g, "asphalt_02", "diff", q), (.62, .60, .60, 1), "MULTIPLY"), (.72, .66, .50, 1)), Roughness=.72, Normal=g.bump(tex(g, "asphalt_02", "disp", q), .8, .02))
-    o = grid("road", np.linspace(-3.5, 3.5, 15), geo_y(-8, 1400, 640, 2.2), lambda X, Y: .05 * (1 - (X / 3.5) ** 2) + .02, m); P = verts(o); swell(o, P, None, AMP, k, w, a, b, ev(P[:, 1]))
+    o = grid("road", np.linspace(-3.5, 3.5, 15), geo_y(-8, 1400, 640, 2.2), lambda X, Y: .05 * (1 - (X / 3.5) ** 2) + .008, m); P = verts(o); swell(o, P, None, AMP, k, w, a, b, ev(P[:, 1]))
     wd, g = mat("pole", (.10, .070, .045), .9); wi, _ = mat("wire", (.01, .01, .01), .5); ys = [14 + 34 * i for i in range(14)]
     zt = lambda y, fr: AMP * float(ev(np.array(y))) * sm(fr, a - 1, a + 14) * math.sin(k * y + w * fr / FPS)
     for i, y in enumerate(ys):
@@ -282,7 +282,7 @@ def volcano_z(X, Y, cx=-40.0, cy=1500.0, H=520.0):
 
 def S10(sc, a, b, pv):
     """'Old volcanoes wake up.'"""
-    K = sky(sc, sun=(120, -3.5), jup=(13, 19), jsun=(.80, -.42, .02), sky_k=.040, jup_k=1.9, night=.006, stars=.05, sun_lamp=0, lon=.60, tilt=-16, jlamp=1.1, dust=1.0); r = np.random.default_rng(3); cx, cy, H = -40.0, 1500.0, 520.0
+    K = sky(sc, sun=(120, -3.5), jup=(13, 19), jsun=(.80, -.42, .02), sky_k=.040, jup_k=1.9, night=.006, stars=.05, sun_lamp=0, lon=.60, tilt=-16, jlamp=3.4, dust=1.0); r = np.random.default_rng(3); cx, cy, H = -40.0, 1500.0, 520.0
     m, g = mat("lava_rock", (.02, .018, .018), .9); geo = g.n("NewGeometry")["Position"]; q = g.n("Mapping", Vector=geo, Scale=(.006,) * 3)[0]; s = g.n("SeparateXYZ", _0=geo); dx, dy = g.m("SUBTRACT", s[0], cx), g.m("SUBTRACT", s[1], cy); R = g.m("SQRT", g.m("ADD", g.m("MULTIPLY", dx, dx), g.m("MULTIPLY", dy, dy))); th = g.m("ARCTAN2", dy, dx); t = g.value(0.0); key(t, [(0, 0), (1500, 50.0)]); _lin(m)
     ch = g.n("TexNoise", Vector=g.n("CombineXYZ", X=g.m("MULTIPLY", g.m("COSINE", th), 5.5), Y=g.m("MULTIPLY", g.m("SINE", th), 5.5), Z=g.m("MULTIPLY", R, .0035))[0], Scale=1.4, Detail=4.0, Distortion=.4)[0]; riv = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=g.m("ABSOLUTE", g.m("SUBTRACT", ch, .5)), From_Min=.026, From_Max=.004)[0]; front = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=g.m("SUBTRACT", g.m("ADD", 260.0, g.m("MULTIPLY", g.m("SUBTRACT", t, a / 30), 190.0)), R), From_Min=0.0, From_Max=90.0)[0]
     cr = g.n("TexNoise", Vector=g.n("CombineXYZ", X=g.m("MULTIPLY", dx, .05), Y=g.m("MULTIPLY", dy, .05), Z=g.m("MULTIPLY", t, .8))[0], Scale=1.0, Detail=5.0)[0]; hot = g.m("MULTIPLY", g.m("MULTIPLY", riv, front), g.m("ADD", .25, g.m("MULTIPLY", cr, 1.5))); pit = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=R, From_Min=74.0, From_Max=48.0)[0]; em = g.m("ADD", hot, g.m("MULTIPLY", pit, 1.3))
@@ -392,7 +392,6 @@ def S15(sc, a, b, pv):
 def S22(sc, a, b, pv):
     """'Only a bit further away.' Io in front, Earth at the Moon's distance, Jupiter behind: real sizes, real gaps."""
     S = orb.space(sc, (-.80, -.55, .26), stars=.14); orb.jupiter(71.5, (0, 0, 0), lon=.585, tilt=(0, -14), spin=.002); E, A = orb.earth(S, 6.371, (5.2, -384.4, 0), lon=.46, spin=.002, shine=(0, .3, .02)); orb.io(1.8216, (-1.15, -421.7, .35), lon=.23, spin=.004, glow=.8)
-    q = math.radians(-90); orbit_ring(384.4, (.45, .72, 1.0), 1.5, .11, 2400, q - .7, q + .7); orbit_ring(421.7, (1, .78, .38), 1.5, .030, 4000, q - .5, q + .5)
     cam(sc, [(a, (-.6, -434.5, 3.5), (.2, -384, 2.6)), (b, (.5, -432.0, 3.0), (.5, -384, 2.8))], 44)
 
 
