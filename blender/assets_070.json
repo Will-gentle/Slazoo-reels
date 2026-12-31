@@ -1,11 +1,57 @@
 {
- "list": [
-  "models",
-  "hdris"
- ],
+ "list": [],
  "hdris": [],
- "textures": [],
- "models": [],
+ "textures": [
+  "asphalt_02",
+  "asphalt_04",
+  "aerial_rocks_02",
+  "aerial_asphalt_01",
+  "aerial_grass_rock",
+  "volcanic_rock_tiles",
+  "burned_ground_01",
+  "rock_ground_02",
+  "cracked_concrete",
+  "dry_riverbed_rock",
+  "mud_cracked_dry_03",
+  "mud_cracked_dry_riverbed_002",
+  "rocky_terrain_02",
+  "grass_path_2",
+  "weathered_planks"
+ ],
+ "models": [
+  "modular_wooden_pier",
+  "lateral_sea_marker",
+  "ocean_buoy",
+  "alarm_clock_01",
+  "wooden_picnic_table",
+  "round_spectacles",
+  "vintage_oil_lamp",
+  "plastic_monobloc_chair_01",
+  "island_tree_01",
+  "island_tree_02",
+  "dutch_ship_medium",
+  "modular_electricity_poles",
+  "street_lamp_01",
+  "coast_land_rocks_02",
+  "coast_land_rocks_04",
+  "coast_rocks_01",
+  "coast_rocks_05",
+  "coastal_cliff_01",
+  "mountainside",
+  "moon_rock_01",
+  "moon_rock_03",
+  "moon_rock_05",
+  "moon_rock_07",
+  "namaqualand_cliff_01",
+  "lambis_shell",
+  "decorative_book_set_01",
+  "brass_pan_01",
+  "brass_goblets",
+  "fishermans_hat",
+  "lifebuoy",
+  "grass_medium_01",
+  "rock_face_01"
+ ],
  "urls": [
   {
    "name": "planets/8k_jupiter.jpg",
@@ -37,13 +83,6 @@
   {
    "name": "planets/jup_cassini.jpg",
    "url": "https://photojournal.jpl.nasa.gov/jpeg/PIA07782.jpg",
-   "license": "NASA/JPL/USGS, public domain"
-  },
-  {
-   "name": "planets/jup_cassini_tif.tif",
-   "out": "planets/jup_cassini_hi.jpg",
-   "max_w": 8192,
-   "url": "https://photojournal.jpl.nasa.gov/tiff/PIA07782.tif",
    "license": "NASA/JPL/USGS, public domain"
   }
  ]

@@ -38,7 +38,9 @@ for u in spec.get("urls", []):
     except Exception as e: print("FAILED", u["name"], e); continue
     if u.get("max_w"):  # big science maps: shrink and store as JPEG
         from PIL import Image; Image.MAX_IMAGE_PIXELS = None
-        src = f"{OUT}/{u['name']}"; im = Image.open(src).convert("RGB"); print("size", im.size)
+        src = f"{OUT}/{u['name']}"
+        try: im = Image.open(src).convert("RGB"); print("size", im.size)
+        except Exception as e: print("FAILED", u["name"], e); os.remove(src); continue
         if im.width > u["max_w"]: im = im.resize((u["max_w"], round(im.height * u["max_w"] / im.width)), Image.LANCZOS)
         im.save(u.get("out") and f"{OUT}/{u['out']}" or src, quality=93)
         if u.get("out"): os.remove(src)
