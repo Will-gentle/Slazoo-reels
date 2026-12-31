@@ -1,0 +1,35 @@
+{
+ "title": "What if Jupiter was as close as the Moon?",
+ "idea": 70,
+ "topic": "Space",
+ "method": "blender",
+ "style_family": "cinematic-blender",
+ "voice": "chatterbox_deep",
+ "loop": true,
+ "ig_audio": true,
+ "hooks": {
+  "A": "What if Jupiter was as close as the Moon?"
+ },
+ "titles": [],
+ "long_beats_split": true,
+ "comp": "Jupiter070",
+ "cover_s": 0.6,
+ "render_concurrency": 2,
+ "render_timeout_ms": 600000,
+ "ai_label": true,
+ "caption": "At the Moon's distance, Jupiter would look 40 times wider than the Moon and the sea wouldn't stand a chance. And Io really does live about that close.\n\nWould you want that view?\n\n#space #jupiter #whatif #physics #astronomy",
+ "first_comment": "Would you want that view, or no chance? 👇",
+ "evolution": "wild card",
+ "hook_approved": "William picked this exact line, 31 Dec 2026",
+ "genes": {
+  "topic_type": "space",
+  "format": "escalation what-if",
+  "hook_style": "plain what-if question, impossible sky in frame 1",
+  "ending": "premise-flip twist (Io) + exact loop",
+  "loop": true,
+  "first_comment": true,
+  "voice": "chatterbox_deep",
+  "length_target_s": 44,
+  "visual_style": "cinematic-blender landscapes"
+ }
+}

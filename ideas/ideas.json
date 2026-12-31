@@ -39,8 +39,8 @@
    "topic": "Space",
    "fact_check": "Tides shrink to about a third (solar tides remain); nights far darker",
    "round": 1,
-   "status": "approved",
-   "reel": null
+   "status": "made",
+   "reel": "002-moon-vanished"
   },
   {
    "id": 3,
@@ -49,7 +49,7 @@
    "topic": "Everyday physics",
    "fact_check": "Equator moves ~465 m/s (1,670 km/h); air and oceans keep going",
    "round": 1,
-   "status": "in_production",
+   "status": "made",
    "reel": "003-earth-stops"
   },
   {
@@ -79,8 +79,8 @@
    "topic": "Space",
    "fact_check": "Density ~10^17 kg/m^3; 5 ml gives ~10^12 kg",
    "round": 1,
-   "status": "approved",
-   "reel": null
+   "status": "made",
+   "reel": "009-neutron-sugar"
   },
   {
    "id": 11,
@@ -89,8 +89,8 @@
    "topic": "Space",
    "fact_check": "Mean density ~0.69 g/cm^3 (caveat: it's gas, so it wouldn't really float)",
    "round": 1,
-   "status": "approved",
-   "reel": null
+   "status": "made",
+   "reel": "011-saturn-bath"
   },
   {
    "id": 12,
@@ -141,7 +141,7 @@
    "topic": "Maths",
    "fact_check": "52! is about 8 x 10^67 orderings",
    "round": 1,
-   "status": "in_production",
+   "status": "made",
    "reel": "017-shuffled-deck",
    "voice": "indextts2_deep",
    "style": "macro-material"
@@ -175,7 +175,7 @@
    "topic": "Brain and body",
    "fact_check": "Brain filters constant, unchanging input",
    "round": 1,
-   "status": "in_production",
+   "status": "made",
    "reel": "022-nose-deleted"
   },
   {
@@ -291,8 +291,8 @@
    "topic": "Space",
    "fact_check": "Spaghettification, time dilation from outside view",
    "round": 1,
-   "status": "approved",
-   "reel": null
+   "status": "made",
+   "reel": "034-black-hole"
   },
   {
    "id": 36,
@@ -385,7 +385,7 @@
    "topic": "Maths",
    "fact_check": "Littlewood's law",
    "round": 2,
-   "status": "in_production",
+   "status": "made",
    "reel": "046-one-in-a-million"
   },
   {
@@ -395,7 +395,7 @@
    "topic": "Biology",
    "fact_check": "Tardigrades on FOTON-M3, 2007",
    "round": 2,
-   "status": "in_production",
+   "status": "made",
    "reel": "047-tardigrade-space"
   },
   {
@@ -491,8 +491,8 @@
    "topic": "Space",
    "fact_check": "Roman first images 7 Dec 2026",
    "round": 3,
-   "status": "approved",
-   "reel": null
+   "status": "made",
+   "reel": "057-fall-through-earth"
   },
   {
    "id": 58,
@@ -563,7 +563,7 @@
    "angle": "Switching from the Julian to the Gregorian calendar dropped 11 days; the 'give us our eleven days' riots are mostly a myth; the UK tax year still starts on 6 April because of it.",
    "fact_check": "TO DO before the voice: Calendar (New Style) Act 1750; riot myth (historians); 6 April tax year origin",
    "round": "viral research 28 Dec 2026",
-   "status": "queued",
+   "status": "made",
    "reel": "065-lost-eleven-days",
    "approved": "William in Slazoo HQ, 28 Dec 2026",
    "source_idea": "vr-1228-5",
@@ -622,6 +622,19 @@
    "reel": "069-spacesuit-leak",
    "approved": "William in Slazoo HQ, 28 Dec 2026",
    "source_idea": "vr-1228-4"
+  },
+  {
+   "id": 70,
+   "hook": "What if Jupiter was as close as the Moon?",
+   "format": "escalation what-if, exact loop",
+   "topic": "Space",
+   "angle": "It fills the sky -> no real night -> monster tides -> volcanoes -> two-hour eclipses -> we'd be its moon; twist: Io already lives there",
+   "fact_check": "computed from NASA fact sheets; Io as the real example",
+   "round": 4,
+   "status": "in_production",
+   "reel": "070-jupiter-close",
+   "approved": "William, 31 Dec 2026 (picked from three)",
+   "source_idea": null
   }
  ],
  "style_rule": "William, 11 Dec 2026: families give contrast for testing, never at the cost of the professional finish. Every family keeps the Sun-v2 house style: same typography (mono kicker, masked titles, HUD readouts), same captions, grade, grain/vignette, light leaks, word-anchored cuts, moving camera and end card. Only the world/look of the shots changes, and only as much as needed to tell styles apart.",
