@@ -11,7 +11,6 @@ const SHOTS: [string, number, number][] = [
 const F = (s: number) => Math.round(s * 30);
 const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const INTER = 'Inter, sans-serif';
-const rad = Math.PI / 180;
 
 const Tag: React.FC<{text: string; at: number; until: number; top?: number; left?: number; size?: number}> = ({text, at, until, top = 262, left = 70, size = 42}) => {
 	const t = useCurrentFrame() / 30;
@@ -23,11 +22,10 @@ const Tag: React.FC<{text: string; at: number; until: number; top?: number; left
 const MoonLabel: React.FC = () => {
 	const t = useCurrentFrame() / 30, [, a, b] = SHOTS[1];
 	if (t < a || t >= b) return null;
-	const u0 = (F(t) - F(a)) / (F(b) - 1 - F(a)), u = Math.min(1, Math.max(0, u0)), k = (F(t) - F(a) + 5) / (F(b) - 1 - F(a) + 10);
-	const lens = 50 + 16 * u, az = -1.6 - 0.8 * u, el = 12.6 + 1.0 * u, px = (lens / 36) * 1920;
-	const mx = -0.205 + 0.22 * k, my = 0.052 - 0.042 * k; // the Moon's place on the plane facing Jupiter (el 13.4)
-	const x = 540 + px * Math.tan(Math.atan(mx) - az * rad), y = 960 - px * Math.tan(Math.atan(my) + (13.4 - el) * rad);
-	const op = interpolate(t, [a + 0.08, a + 0.28, b - 0.08, b], [0, 1, 1, 0], c), r = (0.00452 * px) + 12;
+	// where the Moon really is in the finished shot (tracked in S02.mp4)
+	const f = F(t) - F(a), FR = [11, 13, 17, 22, 28, 33, 39];
+	const x = interpolate(f, FR, [20, 74, 188, 337, 526, 671, 800], c), y = interpolate(f, FR, [742, 751, 778, 814, 857, 891, 918], c);
+	const op = interpolate(f, [13, 17, 38, 40], [0, 1, 1, 0], c), r = 34;
 	return (
 		<div style={{position: 'absolute', inset: 0, opacity: op}}>
 			<div style={{position: 'absolute', left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: '50%', border: '4px solid #fff', boxShadow: '0 0 14px rgba(0,0,0,0.6)'}} />

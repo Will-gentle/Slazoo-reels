@@ -114,14 +114,14 @@ def S03(sc, a, b, pv):
     p = (.6, 0, 2.1); cam(sc, [(a, p, aim(p, 10.6)), (b, (.4, 1.6, 1.95), aim((.4, 1.6, 1.95), 10.0))], 40)
 
 
-def clock_to(c, h, m_):
+def clock_to(c, h, m_, k=1.0):
     """Turn the alarm clock's hands (each hand's own mesh is spun about the dial centre). The model shows 10:10-ish; work from where each hand points."""
     for o in c.children:
         if "hand" not in o.name: continue
-        Q = np.array([tuple(o.matrix_basis @ v.co) for v in o.data.vertices]); hub = CLOCK_HUB; d = Q[:, [0, 2]] - hub; k = np.argmax((d ** 2).sum(1)); now = math.atan2(d[k, 0], d[k, 1]); want = math.radians((h % 12 + m_ / 60) * 30 if "ho" in o.name else m_ * 6 if "minute" in o.name else 200) * CLOCK_SIGN; T = Matrix.Translation(V((hub[0], 0, hub[1]))); o.matrix_basis = T @ Matrix.Rotation(want - now, 4, "Y") @ T.inverted() @ o.matrix_basis
+        Q = np.array([tuple(o.matrix_basis @ v.co) for v in o.data.vertices]); hub = CLOCK_HUB * k; d = Q[:, [0, 2]] - hub; k = np.argmax((d ** 2).sum(1)); now = math.atan2(d[k, 0], d[k, 1]); want = math.radians((h % 12 + m_ / 60) * 30 if "ho" in o.name else m_ * 6 if "minute" in o.name else 200) * CLOCK_SIGN; T = Matrix.Translation(V((hub[0], 0, hub[1]))); o.matrix_basis = T @ Matrix.Rotation(want - now, 4, "Y") @ T.inverted() @ o.matrix_basis
 
 
-CLOCK_HUB, CLOCK_SIGN = np.array([0.0, .0676]), 1
+CLOCK_HUB, CLOCK_SIGN = np.array([0.0, .0658]), 1
 
 
 def S04(sc, a, b, pv):
@@ -138,7 +138,7 @@ def S04(sc, a, b, pv):
         for yy in (-1, 1): w_ = [(x, yy * H / 2, z) for x, z in zip(X, prof)] + [(x, yy * H / 2, .0005) for x in X]; mesh("edge", w_, [(j, j + 1, 41 + j, 40 + j) for j in range(39)], pe, parent=B)
         w_ = [(X[-1], y, z) for y in (-H / 2, H / 2) for z in (.0005, prof[-1])]; mesh("edge", w_, [(0, 1, 3, 2)], pe, parent=B); c_ = lib.plane("cov", W + .008, H + .012, (s * (W / 2 + .002), 0, .0002), mat=cv); c_.parent = B
     c = put("alarm_clock_01", (.085, .185, Z), -12, scale=1.15)
-    clock_to(c, 12, 0)
+    clock_to(c, 12, 0, 1.15)
     sp = put("round_spectacles", (-.155, .10, Z), 170, scale=.95)
     area("fill", (-.9, -1.3, Z + 1.1), (.1, 0, Z), 1.0, 5.5, (.80, .88, 1.0), glossy=False)
     cam(sc, [(a, (-.06, -.58, Z + .34), aim((-.06, -.58, Z + .34), -10.5, 5.5)), (b, (-.03, -.53, Z + .30), aim((-.03, -.53, Z + .30), -7.0, 4.0))], 24, focus=[(a, (-.03, -.08, Z + .02)), (a + (b - a) * .45, (0, -.02, Z + .02)), (b, (.08, .15, Z + .08))], fstop=80)
@@ -351,7 +351,7 @@ def S11(sc, a, b, pv):
 
 def S12(sc, a, b, pv):
     """Two hours of this: a black hole in the sky with a burning rim, and one lamp on the beach."""
-    K = beach(sc, a, b, jup=(0, 13.4), sky_k=.00085, jup_k=.6, sun_lamp=0, stars=2.4, sun=(4, 8), jsun=(.02, .97, .24), ring=1.7, ring_w=.0055, cloud=.35, cloud_col=(.9, .30, .14), cloud_k=.045, below=(.002, .003, .005)); H = K["dad"].location; L_ = put("vintage_oil_lamp", (H.x - .55, H.y - .25, H.z), 20, height=.42); l = bpy.data.lights.new("flame", "POINT"); l.color = (1, .50, .18); l.shadow_soft_size = .05; o = link(bpy.data.objects.new("flame", l)); o.location = (H.x - .55, H.y - .25, H.z + .24)
+    K = beach(sc, a, b, sea_z=-.05, jup=(0, 13.4), sky_k=.00085, jup_k=.6, sun_lamp=0, stars=2.4, sun=(4, 8), jsun=(.02, .97, .24), ring=1.7, ring_w=.0055, cloud=.35, cloud_col=(.9, .30, .14), cloud_k=.045, below=(.002, .003, .005)); H = K["dad"].location; L_ = put("vintage_oil_lamp", (H.x - .55, H.y - .25, H.z), 20, height=.42); l = bpy.data.lights.new("flame", "POINT"); l.color = (1, .50, .18); l.shadow_soft_size = .05; o = link(bpy.data.objects.new("flame", l)); o.location = (H.x - .55, H.y - .25, H.z + .24); o.visible_glossy = False
     for f in range(a - 1, b + 3): l.energy = 60 * (1 + .10 * math.sin(f * .9) + .07 * math.sin(f * 2.3)); l.keyframe_insert("energy", frame=f)
     for q in L_.children:
         if "flame" in q.name or "glass" in q.name: q.visible_shadow = False
@@ -392,7 +392,7 @@ def orbit_ring(R, m_col=(.55, .75, 1.0), k=1.0, w=.16, seg=720, a0=0, a1=2 * mat
 
 def S14(sc, a, b, pv):
     """'We'd be its moon.' To scale: 384,400 km out, one lap every 37 hours."""
-    S = orb.space(sc, (-.80, -.52, .30), stars=.16); J = orb.jupiter(71.5, (0, 0, 0), lon=.55, tilt=(0, -3), spin=.004); R = 384.4; e = empty("orb", (0, 0, 0)); th = lambda f: math.radians(-101 + 17 * (f - a) / (b - a)); q = th(a); E, A = orb.earth(S, 6.371, (0, 0, 0), lon=.45, spin=.002, shine=(0, .3, .02))
+    S = orb.space(sc, (-.80, -.52, .30), stars=.16); J = orb.jupiter(71.5, (0, 0, 0), lon=.55, tilt=(0, -3), spin=.004); R = 384.4; e = empty("orb", (0, 0, 0)); th = lambda f: math.radians(-101 + 17 * (f - a) / (b - a)); q = th(a); E, A = orb.earth(S, 6.371, (0, 0, 0), lon=.45, spin=.002, shine=(0, .3, .02), limb=1)
     for o in (E, A):
         for f in (a - 2, (a + b) // 2, b + 2): t = th(f); o.location = (R * math.cos(t), R * math.sin(t), 0); o.keyframe_insert("location", frame=f)
     ring = orbit_ring(R, k=1.1, w=.15); sc.render.motion_blur_shutter = .22; p0 = V((R * math.cos(q), R * math.sin(q), 0)); p1 = V((R * math.cos(th(b)), R * math.sin(th(b)), 0))
@@ -408,7 +408,7 @@ def S15(sc, a, b, pv):
 
 def S22(sc, a, b, pv):
     """'Only a bit further away.' Io in front, Earth at the Moon's distance, Jupiter behind: real sizes, real gaps."""
-    S = orb.space(sc, (-.80, -.55, .26), stars=.14); orb.jupiter(71.5, (0, 0, 0), lon=.585, tilt=(0, -14), spin=.002); E, A = orb.earth(S, 6.371, (5.4, -384.4, -5.2), lon=.46, spin=.002, shine=(0, .3, .02)); orb.io(1.8216, (-2.5, -421.7, -4.1), lon=.23, spin=.004, glow=.8)
+    S = orb.space(sc, (-.80, -.55, .26), stars=.14); orb.jupiter(71.5, (0, 0, 0), lon=.585, tilt=(0, -14), spin=.002); E, A = orb.earth(S, 6.371, (5.4, -384.4, -5.2), lon=.46, spin=.002, shine=(0, .3, .02), limb=1); orb.io(1.8216, (-2.5, -421.7, -4.1), lon=.23, spin=.004, glow=.8)
     cam(sc, [(a, (-1.6, -474, 1.2), (-.2, 0, 1.0)), (b, (1.2, -468, .8), (.2, 0, 1.0))], 50)
 
 
@@ -421,7 +421,7 @@ def S16(sc, a, b, pv):
 def S17(sc, a, b, pv):
     """'400 volcanoes': low over the night side, plumes on the skyline."""
     S = orb.space(sc, (.62, .74, .17), stars=.22, sun_e=4.5); orb.jupiter(71.5, (-120, 420, 70), lon=.60, tilt=(4, -16)); R = 1.8216; orb.io(R, (0, 0, 0), lon=.72, spin=.004, glow=26.0, rot=(0, 0, 0)); area("jshine", (-5, -4, 4), (0, 0, 0), 5, 210, (.95, .84, .74), glossy=False)
-    for la, lo, h, k in ((58, -78, .17, .8), (49, -112, .11, .7), (52, -52, .13, .7), (60, -140, .20, .6), (40, -98, .07, .7), (44, -66, .08, .7)): orb.fountain((0, 0, 0), R, math.radians(la), math.radians(lo), h=h, k=k, eye=(0, -2.5, .77))
+    for la, lo, h, k in ((58, -78, .17, .8), (49, -112, .11, .7), (52, -52, .13, .7), (60, -140, .20, .6), (40, -98, .07, .7), (44, -66, .08, .7)): orb.fountain((0, 0, 0), R, math.radians(la), math.radians(lo), h=h, k=k, eye=(0, -2.5, .77), sink=.16)
     cam(sc, [(a, (.10, -2.62, .62), (.02, 0, 1.58)), (b, (-.12, -2.36, .92), (-.04, 0, 1.66))], 30)
 
 

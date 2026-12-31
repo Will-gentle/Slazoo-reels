@@ -24,7 +24,7 @@ def tex_ll(g, img, N, lon=0.0, color=True):
     g.put(t.inputs[0], g.n("CombineXYZ", X=g.m("ADD", g.m("DIVIDE", g.m("ARCTAN2", s[1], s[0]), 2 * math.pi), g.m("ADD", .5, lon)), Y=g.m("ADD", .5, g.m("DIVIDE", g.m("ARCSINE", g.m("MINIMUM", g.m("MAXIMUM", s[2], -1.0), 1.0)), math.pi)), Z=0.0)[0]); return t.outputs[0]
 
 
-def earth(S, R=6.371, loc=(0, 0, 0), lon=0.0, rot=(0, -23, 0), clouds=1.0, air=1.0, night=1.0, spin=0.0, shine=(0, 0, 0)):
+def earth(S, R=6.371, loc=(0, 0, 0), lon=0.0, rot=(0, -23, 0), clouds=1.0, air=1.0, night=1.0, spin=0.0, shine=(0, 0, 0), limb=-1):
     """Day side, city lights, moving cloud with its own shadow, sea glint, and a thin blue shell of air."""
     m = bpy.data.materials.new("earth"); m.node_tree.nodes.clear(); g = NT(m); geo = g.n("NewGeometry"); n_, inc = geo["Normal"], geo["Incoming"]; N = vm(g, "NORMALIZE", g.obj()); L = g.value(lon); key(L, [(0, lon), (1500, lon + spin * 50)]); _lin(m); day = tex_ll(g, "8k_earth_daymap.jpg", N, L); cl = g.n("RGBToBW", Color=tex_ll(g, "8k_earth_clouds.jpg", N, g.m("ADD", L, .013)))[0]; ni = tex_ll(g, "8k_earth_nightmap.jpg", N, L)
     mu0 = vm(g, "DOT_PRODUCT", n_, S); lit = g.m("POWER", g.m("MAXIMUM", g.m("ADD", mu0, .03), 0.0), .8); mu = g.m("MAXIMUM", vm(g, "DOT_PRODUCT", n_, inc), .02); s = g.n("SeparateColor", Color=day); sea = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=g.m("SUBTRACT", s[2], g.m("MULTIPLY", s[0], 1.15)), From_Min=.005, From_Max=.045)[0]
@@ -33,7 +33,7 @@ def earth(S, R=6.371, loc=(0, 0, 0), lon=0.0, rot=(0, -23, 0), clouds=1.0, air=1
     c = vm(g, "ADD", c, vm(g, "SCALE", vm(g, "MULTIPLY", ni, (1.0, .72, .40)), scale=g.m("MULTIPLY", g.m("MULTIPLY", nk, g.m("SUBTRACT", 1.0, g.m("MULTIPLY", ck, .8))), 1.6 * night)))
     if any(shine): c = vm(g, "ADD", c, vm(g, "SCALE", vm(g, "MULTIPLY", base_, (1, .86, .72)), scale=g.m("MULTIPLY", g.m("MAXIMUM", vm(g, "DOT_PRODUCT", n_, V(shine).normalized()), 0.0), V(shine).length)))      # light bounced off Jupiter
     t = g.m("SUBTRACT", 1.0, g.m("EXPONENT", g.m("DIVIDE", -.09 * air, mu))); c = vm(g, "ADD", vm(g, "SCALE", c, scale=g.m("SUBTRACT", 1.0, t)), vm(g, "SCALE", (.28, .52, 1.0), scale=g.m("MULTIPLY", t, g.m("ADD", .006, g.m("MULTIPLY", lit, .85))))); g.n("OutputMaterial", Surface=g.n("Emission", Color=c)[0]); m.cycles.emission_sampling = "NONE"; o = ball("earth", R, loc, m, 320); o.rotation_euler = [math.radians(q) for q in rot]
-    a = bpy.data.materials.new("air"); a.node_tree.nodes.clear(); g = NT(a); geo = g.n("NewGeometry"); mu = g.m("ABSOLUTE", vm(g, "DOT_PRODUCT", geo["Normal"], geo["Incoming"])); k = g.m("MULTIPLY", g.m("POWER", g.m("MULTIPLY", mu, 3.1, clamp=True), 2.6), g.m("MAXIMUM", g.m("ADD", vm(g, "DOT_PRODUCT", geo["Normal"], S), .22), 0.0)); k = g.m("MULTIPLY", k, geo["Backfacing"]); g.n("OutputMaterial", Surface=g.n("AddShader", _0=g.n("BsdfTransparent")[0], _1=g.n("Emission", Color=(.24, .50, 1.0, 1), Strength=g.m("MULTIPLY", k, 1.25 * air))[0])[0]); a.cycles.emission_sampling = "NONE"; q = ball("air", R * 1.045, loc, a, 192); q.visible_shadow = False; return o, q
+    a = bpy.data.materials.new("air"); a.node_tree.nodes.clear(); g = NT(a); geo = g.n("NewGeometry"); mu = g.m("ABSOLUTE", vm(g, "DOT_PRODUCT", geo["Normal"], geo["Incoming"])); k = g.m("MULTIPLY", g.m("POWER", g.m("MULTIPLY", mu, 3.1, clamp=True), 2.6), g.m("MAXIMUM", g.m("ADD", g.m("MULTIPLY", vm(g, "DOT_PRODUCT", geo["Normal"], S), -limb), .22), 0.0)); k = g.m("MULTIPLY", k, geo["Backfacing"]); g.n("OutputMaterial", Surface=g.n("AddShader", _0=g.n("BsdfTransparent")[0], _1=g.n("Emission", Color=(.24, .50, 1.0, 1), Strength=g.m("MULTIPLY", k, 1.25 * air))[0])[0]); a.cycles.emission_sampling = "NONE"; q = ball("air", R * 1.045, loc, a, 192); q.visible_shadow = False; return o, q
 
 
 def io(R=1.8216, loc=(0, 0, 0), lon=0.0, rot=(0, 0, 0), glow=0.0, sat=.95, spin=0.0, bump=.012, S=None):
@@ -44,7 +44,7 @@ def io(R=1.8216, loc=(0, 0, 0), lon=0.0, rot=(0, 0, 0), glow=0.0, sat=.95, spin=
     o = ball("io", R, loc, m, 320); o.rotation_euler = [math.radians(v) for v in rot]; return o
 
 
-def fountain(parent_loc, R, lat, lon, h=.17, wide=1.25, k=1.0, col=(.62, .72, 1.0), eye=(0, -1000, 0)):
+def fountain(parent_loc, R, lat, lon, h=.17, wide=1.25, k=1.0, col=(.62, .72, 1.0), eye=(0, -1000, 0), sink=0.0):
     """An umbrella plume like the ones New Horizons and Galileo saw: gas shot up, spreading, and raining back. Drawn on a card turned to the camera."""
     n = V((math.cos(lat) * math.cos(lon), math.cos(lat) * math.sin(lon), math.sin(lat))).normalized(); H = h * R; m = bpy.data.materials.new("plume"); m.node_tree.nodes.clear(); g = NT(m); s = g.n("SeparateXYZ", _0=g.obj()); M = g.m
     u = M("DIVIDE", s[0], H * wide); v = M("DIVIDE", s[2], H); t = g.value(0.0); key(t, [(0, 0), (1500, 26.0)]); _lin(m); au = M("ABSOLUTE", u); e_ = M("ADD", v, M("MULTIPLY", u, u))           # e_ = 1 on the canopy
@@ -52,6 +52,6 @@ def fountain(parent_loc, R, lat, lon, h=.17, wide=1.25, k=1.0, col=(.62, .72, 1.
     warp = M("MULTIPLY", M("SUBTRACT", tex(1.3, 1.2, .25, 6.0, 1.8), .5), .30); e2 = M("ADD", e_, warp); ss = lambda x, a_, b_: g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=x, From_Min=a_, From_Max=b_)[0]
     edge = ss(e2, 1.06, .70); fil = M("ADD", .55, M("MULTIPLY", tex(1.5, 2.2, .7, 7.0, 1.7), .9)); can = M("MULTIPLY", M("POWER", M("MAXIMUM", e2, 0.0), 4.0), 1.15); colm = M("MULTIPLY", M("EXPONENT", M("MULTIPLY", M("POWER", M("DIVIDE", au, M("ADD", .035, M("MULTIPLY", v, .16))), 2.0), -1.0)), M("MULTIPLY", M("POWER", M("MAXIMUM", M("SUBTRACT", 1.0, v), 0.0), 1.6), .50))
     den = M("MULTIPLY", M("MULTIPLY", edge, fil), M("ADD", M("ADD", can, .07), colm)); den = M("MULTIPLY", den, ss(v, .0, .20)); g.n("OutputMaterial", Surface=g.n("AddShader", _0=g.n("BsdfTransparent")[0], _1=g.n("Emission", Color=(*col, 1), Strength=M("MULTIPLY", den, .50 * k))[0])[0]); m.cycles.emission_sampling = "NONE"
-    c = V(parent_loc) + n * R * .998; y = (V(eye) - c); y = (y - n * y.dot(n)).normalized(); x = n.cross(y) * -1; w = 1.15 * wide * H; me = bpy.data.meshes.new("card"); me.from_pydata([(-w, 0, -.02 * H), (w, 0, -.02 * H), (w, 0, 1.2 * H), (-w, 0, 1.2 * H)], [], [(0, 1, 2, 3)]); me.materials.append(m)
+    c = V(parent_loc) + n * R * (.998 - sink * h); y = (V(eye) - c); y = (y - n * y.dot(n)).normalized(); x = n.cross(y) * -1; w = 1.15 * wide * H; me = bpy.data.meshes.new("card"); me.from_pydata([(-w, 0, -.02 * H), (w, 0, -.02 * H), (w, 0, 1.2 * H), (-w, 0, 1.2 * H)], [], [(0, 1, 2, 3)]); me.materials.append(m)
     e = link(bpy.data.objects.new("vent", me)); from mathutils import Matrix; e.matrix_world = Matrix((( x[0], y[0], n[0], c[0]), (x[1], y[1], n[1], c[1]), (x[2], y[2], n[2], c[2]), (0, 0, 0, 1))); e.visible_shadow = False
     return e
