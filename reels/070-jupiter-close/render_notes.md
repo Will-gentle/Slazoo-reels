@@ -57,3 +57,10 @@ All 11 PC shots (S03 S04 S06 S07 S08 S09 S10 S12 S16 S17 S22) are complete, 33 s
 - S03_0108: very dark apart from the windows and the Moon. Probably intended (ordinary moonlight).
 
 S07, S09 and S22 look fine.
+
+## PC full render, batch 1, collected 31 Dec 2026 17:15 UTC
+S09 (40 frames) and S10 (52 frames) are complete. RTX 3060 Ti (OPTIX), no failed shots in status.json. First, middle and last frames checked: nothing blank or noisy, subjects and framing fine.
+
+- S09 was drawn at 16:29, before commit 807114e (16:42). That commit doesn't change anything S09 uses, so it is current. Looks fine.
+- S10 was drawn after that commit. The lava streams are orange now, but the glow above the crater and the sparks are still pale peach to white, and the sparks are round dots of similar size with no streaks. The bottom third is still very dark; the snowy trees are there but barely visible.
+- Encoding: the sandbox that made these two clips swapped collect.py's x264 settings (slow, crf 12) for veryfast, crf 9. Frame count, size and 30 fps are right; the files are just larger than usual.
