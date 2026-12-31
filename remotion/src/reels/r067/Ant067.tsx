@@ -46,7 +46,22 @@ const Timer: React.FC = () => {
 const Tag: React.FC<{text: string; at: number; until: number; top?: number}> = ({text, at, until, top = 1500}) => {
 	const t = useCurrentFrame() / 30;
 	if (t < at || t > until) return null;
-	return <div style={{position: 'absolute', left: 70, top, opacity: interpolate(t, [at, at + 0.25, until - 0.15, until], [0, 1, 1, 0], c), padding: '10px 18px', background: 'rgba(6,10,20,0.62)', fontFamily: INTER, fontWeight: 800, fontSize: 32, letterSpacing: 1, color: '#fff'}}>{text}</div>;
+	return <div style={{position: 'absolute', left: 70, top, opacity: interpolate(t, [at, at + 0.25, until - 0.15, until], [0, 1, 1, 0], c), padding: '10px 18px', background: 'rgba(6,10,20,0.62)', fontFamily: INTER, fontWeight: 800, fontSize: 42, letterSpacing: 0.5, color: '#fff'}}>{text}</div>;
+};
+
+/** Which way the sound is going. */
+const Arrows: React.FC<{at: number; until: number; dir: 1 | -1; color: string}> = ({at, until, dir, color}) => {
+	const t = useCurrentFrame() / 30;
+	if (t < at || t > until) return null;
+	const op = interpolate(t, [at, at + 0.2, until - 0.12, until], [0, 1, 1, 0], c), H = 720, n = 5;
+	return (
+		<svg width="150" height={H} viewBox={`0 0 150 ${H}`} style={{position: 'absolute', left: 60, top: 420, opacity: op, filter: 'drop-shadow(0 3px 10px rgba(0,0,0,0.8))'}}>
+			{Array.from({length: n}).map((_, i) => {
+				const u = (i / n + (t - at) * 0.55) % 1, y = dir > 0 ? u * H : (1 - u) * H;
+				return <path key={i} d={dir > 0 ? `M20 ${y - 26} L75 ${y + 26} L130 ${y - 26}` : `M20 ${y + 26} L75 ${y - 26} L130 ${y + 26}`} fill="none" stroke={color} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" opacity={Math.sin(Math.PI * u)} />;
+			})}
+		</svg>
+	);
 };
 
 /** Fine noise keeps the glowing blues free of bands. */
@@ -68,7 +83,7 @@ const Plates: React.FC = () => {
 	const f = useCurrentFrame(), t = f / 30;
 	const hit = (at: number, d: number, a: number) => (t >= at && t < at + d ? a * Math.pow(1 - (t - at) / d, 2) : 0);
 	const scream = t < 3.8 ? interpolate(t, [0, 0.4, 3.0, 3.8], [5, 2.6, 1.6, 0], c) : 0;
-	const jet = t >= 10.7667 && t < 12.5 ? interpolate(t, [10.7667, 11.2, 12.5], [16, 7, 11], c) : 0;
+	const jet = t >= 10.7667 && t < 12.5 ? interpolate(t, [10.7667, 11.2, 12.5], [24, 12, 17], c) : 0;
 	const a = scream + jet + hit(17.69, 0.5, 14) + hit(33.98, 0.25, 5) + hit(36.02, 0.4, 12);
 	return (
 		<div style={{position: 'absolute', inset: 0, transform: `translate(${a * Math.sin(f * 2.3)}px, ${a * Math.cos(f * 3.1)}px) scale(${1 + a * 0.0024})`}}>
@@ -77,7 +92,7 @@ const Plates: React.FC = () => {
 					<OffthreadVideo src={staticFile(`reels/067-floating-ant/plates/${id}${EDIT.includes(id) ? '_edit' : ''}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 				</Sequence>
 			))}
-			{t >= 17.6 && t < 18.1 && <div style={{position: 'absolute', inset: 0, background: '#bfe6ff', opacity: interpolate(t, [17.6, 17.69, 18.1], [0, 0.32, 0], c), mixBlendMode: 'screen'}} />}
+			{t >= 17.6 && t < 18.1 && <div style={{position: 'absolute', inset: 0, background: '#bfe6ff', opacity: interpolate(t, [17.6, 17.69, 18.1], [0, 0.18, 0], c), mixBlendMode: 'screen'}} />}
 		</div>
 	);
 };
@@ -95,7 +110,7 @@ export const Ant067: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, mus
 		vignette={0.14}
 		markTop={300}
 		mark={[36.8, 38.7]}
-		captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, shift: [[0, 19.3667, 190], [19.3667, 22.8667, 85], [22.8667, 34.9, 190], [34.9, 36.6667, 335], [36.6667, 60, 190]]}}
+		captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, shift: [[0, 19.0, 190], [19.0, 22.8667, 62], [22.8667, 34.9, 190], [34.9, 36.6667, 302], [36.6667, 60, 190]]}}
 		music={music ? {src: music, bed: 0.16, swell: 0.2} : undefined}
 		sfx={[
 			fx(0, 'scream', 0.30, 3.86), fx(2.2, 'legs', 0.16, 1.6), fx(3.84, 'room', 0.35),
@@ -113,6 +128,9 @@ export const Ant067: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, mus
 				<Timer />
 				<Tag text="SOUND WAVES, SLOWED DOWN" at={7.6} until={9.4} top={1250} />
 				<Tag text="THE REAL SOUND PATTERN, CALCULATED" at={17.75} until={20.4} top={250} />
+				<Arrows at={12.55} until={14.6} dir={1} color="#ffb13b" />
+				<Arrows at={14.65} until={16.4} dir={-1} color="#7fd0ff" />
+				<Tag text="REAL SIZE: UNDER 4 MM" at={22.95} until={26.4} top={262} />
 				<Tag text="CHINA, 2006 (RECREATED)" at={26.6} until={28.2} top={262} />
 			</>
 		}
