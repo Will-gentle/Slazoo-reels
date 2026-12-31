@@ -7,8 +7,10 @@ import type {ReelProps} from '../../lib/reel';
  * Times match blender/r067/timing.json. Sound: 72 voices climb out of hearing by "you can't hear a thing", then the room is dead quiet. */
 const SHOTS: [string, number, number][] = [
 	['S01', 0, 2.2], ['S02', 2.2, 3.8333], ['S03', 3.8333, 5.2], ['S04', 5.2, 7.5], ['S05', 7.5, 9.4667], ['S19', 9.4667, 10.7667], ['S06', 10.7667, 12.5], ['S07', 12.5, 14.6], ['S08', 14.6, 16.4],
-	['S09', 16.4, 18.9667], ['S10', 18.9667, 22.8667], ['S11', 22.8667, 23.9667], ['S12', 23.9667, 25.0667], ['S13', 25.0667, 26.5], ['S14', 26.5, 29.7333], ['S15', 29.7333, 31.6], ['S16', 31.6, 34.9], ['S17', 34.9, 36.6667], ['S18', 36.6667, 60],
+	['S09', 16.4, 19.3667], ['S10', 19.3667, 22.8667], ['S11', 22.8667, 23.9667], ['S12', 23.9667, 25.0667], ['S13', 25.0667, 26.5], ['S14', 26.5, 29.7333], ['S15', 29.7333, 31.6], ['S16', 31.6, 34.9], ['S17', 34.9, 36.6667], ['S18', 36.6667, 60],
 ];
+/** Edited plates: S05 S09 S10 debanded; S09's calm end slowed to cover 12 empty frames cut from the head of S10. */
+const EDIT = ['S05', 'S09', 'S10'];
 const F = (s: number) => Math.round(s * 30);
 const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const INTER = 'Inter, sans-serif';
@@ -18,17 +20,17 @@ const Meter: React.FC = () => {
 	const t = useCurrentFrame() / 30, A = 5.3, B = 9.4;
 	if (t < A || t >= B) return null;
 	const k = interpolate(t, [5.55, 6.85], [0, 1], {...c, easing: (x) => 1 - Math.pow(1 - x, 3)});
-	const hz = Math.round((20 + 39980 * k) / 10) * 10, half = interpolate(t, [7.75, 8.05], [0, 1], c), op = interpolate(t, [A, A + 0.2, B - 0.15, B], [0, 1, 1, 0], c);
+	const hz = Math.round((20 + 39980 * k) / 10) * 10, half = interpolate(t, [7.75, 8.05], [0, 1], c), dim = interpolate(t, [8.35, 8.6], [0, 1], c), op = interpolate(t, [A, A + 0.2, B - 0.15, B], [0, 1, 1, 0], c);
 	const W = 700;
 	return (
 		<div style={{position: 'absolute', left: 70, top: 250, width: W, opacity: op, fontFamily: INTER, color: '#fff', textShadow: '0 3px 16px rgba(0,0,0,0.75)'}}>
-			<div style={{fontWeight: 900, fontSize: 118, letterSpacing: -4, lineHeight: 1, fontVariantNumeric: 'tabular-nums'}}>{hz.toLocaleString('en-GB')}<span style={{fontSize: 54, letterSpacing: 0, marginLeft: 14, fontWeight: 800}}>Hz</span></div>
+			<div style={{fontWeight: 900, fontSize: 118, letterSpacing: -4, lineHeight: 1, opacity: 1 - 0.55 * dim, fontVariantNumeric: 'tabular-nums'}}>{hz.toLocaleString('en-GB')}<span style={{fontSize: 54, letterSpacing: 0, marginLeft: 14, fontWeight: 800}}>Hz</span></div>
 			<div style={{position: 'relative', height: 16, marginTop: 22, background: 'rgba(255,255,255,0.20)', borderRadius: 8}}>
 				<div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: `${Math.min(k, 0.5) * 100}%`, background: '#fff', borderRadius: 8}} />
 				{k > 0.5 && <div style={{position: 'absolute', left: '50%', top: 0, bottom: 0, width: `${(k - 0.5) * 100}%`, background: '#ffb13b', borderRadius: '0 8px 8px 0', boxShadow: '0 0 26px rgba(255,150,40,0.9)'}} />}
 				<div style={{position: 'absolute', left: 'calc(50% - 3px)', top: -13, width: 6, height: 42, background: '#fff', opacity: half}} />
 			</div>
-			<div style={{position: 'absolute', left: W / 2 - 200, width: 400, textAlign: 'center', marginTop: 24, fontWeight: 800, fontSize: 36, opacity: half, transform: `translateY(${(1 - half) * 14}px)`}}>you stop hearing here</div>
+			<div style={{position: 'absolute', left: W / 2 - 350, width: 700, textAlign: 'center', marginTop: 24, fontWeight: 800, fontSize: 52, opacity: half, transform: `translateY(${(1 - half) * 14}px)`}}>20,000: you stop hearing</div>
 		</div>
 	);
 };
@@ -72,7 +74,7 @@ const Plates: React.FC = () => {
 		<div style={{position: 'absolute', inset: 0, transform: `translate(${a * Math.sin(f * 2.3)}px, ${a * Math.cos(f * 3.1)}px) scale(${1 + a * 0.0024})`}}>
 			{SHOTS.map(([id, x, y]) => (
 				<Sequence key={id} from={F(x)} durationInFrames={F(y) - F(x)}>
-					<OffthreadVideo src={staticFile(`reels/067-floating-ant/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+					<OffthreadVideo src={staticFile(`reels/067-floating-ant/plates/${id}${EDIT.includes(id) ? '_edit' : ''}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 				</Sequence>
 			))}
 			{t >= 17.6 && t < 18.1 && <div style={{position: 'absolute', inset: 0, background: '#bfe6ff', opacity: interpolate(t, [17.6, 17.69, 18.1], [0, 0.32, 0], c), mixBlendMode: 'screen'}} />}
@@ -92,22 +94,24 @@ export const Ant067: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, mus
 		grain={0.03}
 		vignette={0.14}
 		markTop={300}
-		captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, shift: [[0, 60, 190]]}}
-		music={music ? {src: music, bed: 0.10, swell: 0.2} : undefined}
+		mark={[36.8, 38.7]}
+		captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, shift: [[0, 19.3667, 190], [19.3667, 22.8667, 85], [22.8667, 34.9, 190], [34.9, 36.6667, 335], [36.6667, 60, 190]]}}
+		music={music ? {src: music, bed: 0.16, swell: 0.2} : undefined}
 		sfx={[
 			fx(0, 'scream', 0.30, 3.86), fx(2.2, 'legs', 0.16, 1.6), fx(3.84, 'room', 0.35),
 			fx(5.45, 'climb', 0.20), fx(5.15, 'whoosh', 0.22), fx(7.5, 'gale', 0.34), fx(9.45, 'whoosh', 0.2),
-			fx(10.74, 'jet', 0.52, 1.78), fx(12.5, 'down', 0.24), fx(14.6, 'up', 0.24), fx(17.66, 'freeze', 0.50),
+			fx(10.74, 'jet', 0.52, 1.78), fx(12.5, 'down', 0.24), fx(14.6, 'up', 0.24), fx(17.66, 'freeze', 0.62),
 			fx(19.85, 'catch0', 0.42), fx(20.75, 'catch1', 0.36), fx(21.42, 'catch2', 0.36), fx(21.95, 'catch3', 0.34),
 			fx(22.86, 'water', 0.46), fx(23.98, 'squelch', 0.5), fx(25.08, 'gem', 0.30),
 			fx(26.45, 'whoosh', 0.2), fx(26.5, 'lab', 0.34, 5.1), fx(29.75, 'legs', 0.14, 1.8),
-			fx(33.93, 'takeoff', 0.46, 1.0), fx(34.9, 'flyin', 0.34), fx(36.0, 'jar', 0.55), fx(36.7, 'legs', 0.17, 2.4), fx(37.55, 'rise', 0.30),
+			fx(33.93, 'takeoff', 0.55, 1.0), fx(34.9, 'flyin', 0.34), fx(36.0, 'jar', 0.68), fx(36.7, 'legs', 0.17, 2.4), fx(37.55, 'rise', 0.30),
 		]}
 		overlays={
 			<>
 				<Dither />
 				<Meter />
 				<Timer />
+				<Tag text="SOUND WAVES, SLOWED DOWN" at={7.6} until={9.4} top={1250} />
 				<Tag text="THE REAL SOUND PATTERN, CALCULATED" at={17.75} until={20.4} top={250} />
 				<Tag text="CHINA, 2006 (RECREATED)" at={26.6} until={28.2} top={262} />
 			</>

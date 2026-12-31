@@ -50,8 +50,9 @@ export const ReelShell2D: React.FC<{
 	grain?: number;
 	vignette?: number;
 	markTop?: number; // moves the slazoo.com mark when its usual spot is too bright
+	mark?: [number, number]; // when the slazoo.com mark shows on a looped reel (default: the last 4 s)
 	captions?: {cuts?: number[]; maxChars?: number; shift?: [number, number, number][]};
-}> = ({words, voiceSrc, voiceEnd, shots, overlays, leaks = [], sfx = [], music: musicIn, background = '#000', grain = 0.08, vignette = 0.6, captions, markTop}) => {
+}> = ({words, voiceSrc, voiceEnd, shots, overlays, leaks = [], sfx = [], music: musicIn, background = '#000', grain = 0.08, vignette = 0.6, captions, markTop, mark}) => {
 	// William, 14 Dec 2026: Instagram gets a trending track attached at publish time, so those renders carry voice + SFX only
 	const music = (getInputProps() as {ig_audio?: boolean}).ig_audio ? undefined : musicIn;
 	const loop = !!(getInputProps() as {loop?: boolean}).loop; // looped reels: corner mark, no end card, no music fade
@@ -69,7 +70,7 @@ export const ReelShell2D: React.FC<{
 			{leaks.map((l, i) => <LeakAt key={i} {...l} />)}
 			{overlays}
 			<Captions words={words} until={end} {...captions} />
-			{loop ? <CornerMark from={Math.max(0, end - 4)} top={markTop} /> : <EndCard at={end} />}
+			{loop ? <CornerMark from={mark?.[0] ?? Math.max(0, end - 4)} until={mark?.[1]} top={markTop} /> : <EndCard at={end} />}
 			<Audio src={staticFile(voiceSrc)} />
 			{music ? <Audio src={staticFile(music.src)} trimBefore={Math.round((music.trimSec ?? 0) * fps)} volume={musicVol} /> : null}
 			{sfx.map((s, i) => (
