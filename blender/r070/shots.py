@@ -382,7 +382,7 @@ def S20(sc, a, b, pv):
     for f in range(a - 2, b + 3):
         t = (f - a) / FPS; th = math.radians(5.5 * math.exp(-1.3 * t) * math.cos(4.2 * t)); B.rotation_euler = (0, th, 0); B.keyframe_insert("rotation_euler", frame=f)
         for s, E in pans: E.location = (s * W * math.cos(th), 1.6, 7.62 - s * W * math.sin(th)); E.keyframe_insert("location", frame=f)
-    area("key", (-7, -7, 11), (0, 1.6, 3), 3.5, 1500, (1, .84, .66)); area("rim", (8, 9, 8), (0, 1.6, 3), 4, 1700, (.62, .80, 1)); area("front", (3, -11, 4), (1.5, 1.6, 2), 5, 330, (.9, .95, 1), glossy=False)
+    area("key", (-7, -7, 11), (0, 1.6, 3), 3.5, 1500, (1, .84, .66)); area("rim", (13.5, 9, 9), (0, 1.6, 3), 5, 4200, (.62, .80, 1)); area("front", (3, -11, 4), (1.5, 1.6, 2), 5, 330, (.9, .95, 1))
     cam(sc, [(a, (-2.4, -19.6, 4.7), (-.05, 1.6, 4.55)), (b, (1.9, -18.4, 5.1), (.05, 1.6, 4.35))], 30, focus=[(a, (-3, .8, 2.6)), (b, (2.6, .4, 2.6))], fstop=60)
 
 
