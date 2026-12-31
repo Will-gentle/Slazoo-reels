@@ -1,5 +1,28 @@
 # Ready for TikTok (newest first)
 
+## 065-lost-eleven-days · Britain deleted 11 days in 1752
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/065-lost-eleven-days/render_yt.mp4)
+
+Caption:
+
+```
+On Wednesday 2 September 1752, Britain went to bed. The next morning was Thursday 14 September. The Calendar (New Style) Act 1750 dropped 11 days to catch up with the Gregorian calendar, which much of Europe had used since 1582. The old Julian year ran about 11 minutes too long, and the error had piled up to 11 days.
+
+The 'give us our eleven days' riots are probably a myth. But the tax year really did move: it started on Lady Day, 25 March, the Treasury added the 11 days to reach 5 April, and one more day in 1800 made it 6 April, where it still starts today.
+
+Would you have noticed the missing days?
+
+Sources: Calendar (New Style) Act 1750; Jane Frecknall-Hughes, The Conversation (2016); History Today.
+
+#history #calendar #uk #taxyear #didyouknow
+3D models, materials and lighting: Poly Haven and ambientCG (CC0). Globe map: NASA Blue Marble. Type: IM Fell English (OFL). Facts: Calendar (New Style) Act 1750; The Conversation (2016).
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 064-octopus-arms · Your arms can't think. An octopus's can.
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/064-octopus-arms/render_yt.mp4)

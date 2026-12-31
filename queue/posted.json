@@ -390,5 +390,22 @@
     "hook": "A",
     "style": "cinematic-blender",
     "idea": 49
+  },
+  {
+    "reel": "065-lost-eleven-days",
+    "variant": "A",
+    "kind": "main",
+    "media_id": "18093673187323205",
+    "permalink": "https://www.instagram.com/reel/Dhl5Gs0NmrJ/",
+    "posted_at": "2026-12-31T00:02:31Z",
+    "voice": "chatterbox_deep",
+    "audio_id": "971225316977687",
+    "audio_title": "Helping Hands",
+    "audio_artist": "Lyle Workman",
+    "method": "remotion-3d",
+    "topic": "History",
+    "hook": "A",
+    "style": "macro-material",
+    "idea": 65
   }
 ]
