@@ -612,5 +612,28 @@
     "audio_lufs": -13.4,
     "yt_credits": "Music: Investigations by Kevin MacLeod (incompetech.com), CC BY 4.0. Facts: WSDOT Tacoma Narrows Bridge history; APS News (2016); Billah & Scanlan, Am. J. Phys. (1991).",
     "first_comment": "Were you taught the resonance version in school? \ud83d\udc47"
+  },
+  {
+    "reel": "067-floating-ant",
+    "title": "72 speakers make this ant float",
+    "caption": "This is a real machine. 72 tiny speakers play a note too high for you to hear, and the sound is strong enough to hold up water, ketchup, a sapphire or an ant.\n\nWhat would you float first?\n\n#physics #science #sound #insects #engineering",
+    "credits": "Made in Blender (Cycles). Levitator based on TinyLev by Asier Marzo et al. (2017). Models, textures and lighting: Poly Haven (CC0). Music (YouTube): Cipher by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+    "variants": [
+      "A"
+    ],
+    "cover_s": 0.8,
+    "voice": "chatterbox_default",
+    "method": "blender",
+    "topic": "Physics, tech",
+    "ai_label": true,
+    "style_family": "cinematic-blender",
+    "idea": 67,
+    "ig_audio": true,
+    "loop": true,
+    "audio_id": "1822151564904328",
+    "audio_title": "Murder Mystery",
+    "audio_artist": "Sam Marshall",
+    "audio_lufs": -18.6,
+    "first_comment": "What would you float first? \ud83d\udc47"
   }
 ]
