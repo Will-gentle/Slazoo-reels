@@ -36,6 +36,12 @@ for m in spec.get("models", []):
 for u in spec.get("urls", []):
     try: get(u["url"], f"{OUT}/{u['name']}")
     except Exception as e: print("FAILED", u["name"], e); continue
+    if u.get("max_w"):  # big science maps: shrink and store as JPEG
+        from PIL import Image; Image.MAX_IMAGE_PIXELS = None
+        src = f"{OUT}/{u['name']}"; im = Image.open(src).convert("RGB"); print("size", im.size)
+        if im.width > u["max_w"]: im = im.resize((u["max_w"], round(im.height * u["max_w"] / im.width)), Image.LANCZOS)
+        im.save(u.get("out") and f"{OUT}/{u['out']}" or src, quality=93)
+        if u.get("out"): os.remove(src)
     log.append(f"{u['name']}: {u['url']} ({u['license']})")
 old = open(f"{OUT}/SOURCES.md").read() if os.path.exists(f"{OUT}/SOURCES.md") else "# Blender asset sources\n"
 open(f"{OUT}/SOURCES.md", "w").write(old + "".join(f"- {l}\n" for l in log if l not in old))
