@@ -194,18 +194,20 @@ def bake_wall():
 
 def S08(sc, a, b, pv):
     """All of it comes back."""
-    K = seabed(sc, a, b, jup=(4, 18.5), lon=.56, sun=(158, 9), jup_k=2.0, sun_lamp=4.2, sky_k=.036); f = lambda x, y: float(K["bed"](np.array(float(x)), np.array(float(y)))); D = np.load(lib.A("jup070", "wall.npz")); P = D["P"]; ns, nx = P.shape[:2]; i = np.arange(ns * nx).reshape(ns, nx); q = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4)
+    K = seabed(sc, a, b, jup=(4, 20.5), lon=.56, sun=(158, 9), jup_k=2.0, sun_lamp=4.2, sky_k=.036); f = lambda x, y: float(K["bed"](np.array(float(x)), np.array(float(y)))); D = np.load(lib.A("jup070", "wall.npz")); P = D["P"]; ns, nx = P.shape[:2]; i = np.arange(ns * nx).reshape(ns, nx); q = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4)
     o = mesh("wall", P.reshape(-1, 3), q, wave_mat())
     for k in ("h", "foam"): at = o.data.attributes.new(k, "FLOAT", "POINT"); at.data.foreach_set("value", D[k].astype(np.float32).ravel())
-    for fr, y, z in ((a - 2, 176, .88), (b + 2, 132, 1.06)): o.location = (0, y, -1.5); o.scale = (1, 1, z); o.keyframe_insert("location", frame=fr); o.keyframe_insert("scale", frame=fr)
+    for fr, y, z in ((a - 2, 236, .50), (b + 2, 118, 1.18)): o.location = (0, y, -1.5); o.scale = (1, 1, z); o.keyframe_insert("location", frame=fr); o.keyframe_insert("scale", frame=fr)
     for fc in [fc for la in o.animation_data.action.layers for st in la.strips for cb in st.channelbags for fc in cb.fcurves]:
         for k_ in fc.keyframe_points: k_.interpolation = "LINEAR"
-    sh = put("dutch_ship_medium", (6.5, 70, f(6.5, 70) + .3), 160, scale=1.0, tilt=(-12, 4)); put("lateral_sea_marker", (-7.5, 34, f(-7.5, 34) - .3), 30, scale=1.0, tilt=(0, 14)); put("coast_rocks_05", (3.6, 14, f(3.6, 14) - .35), 200, scale=1.0)
+    sh = put("dutch_ship_medium", (6.5, 70, f(6.5, 70) + .3), 160, scale=1.0, tilt=(-12, 4)); z0 = sh.location.z
+    for fr in range(a - 2, b + 3): u = sm(fr, a + (b - a) * .45, b + 4); sh.location.z = z0 + 5.5 * u ** 1.5; sh.rotation_euler = (math.radians(-12 - 9 * u), math.radians(4 + 9 * u + .8 * math.sin(fr * .25)), math.radians(160)); sh.keyframe_insert("location", index=2, frame=fr); sh.keyframe_insert("rotation_euler", frame=fr)
+    put("lateral_sea_marker", (-7.5, 34, f(-7.5, 34) - .3), 30, scale=1.0, tilt=(0, 14)); put("coast_rocks_05", (3.6, 14, f(3.6, 14) - .35), 200, scale=1.0)
     # water rushing in ahead of it, spray off the lip
     wm, wg = water(rough=.05, chop=.5, deep=(.012, .03, .032)); s = lib.plane("rush", 700, 900, (0, 470, 0), mat=wm)
     for fr, z in ((a, -.30), (b, .12)): s.location.z = z; s.keyframe_insert("location", frame=fr)
     spray(o, D, a, b)
-    cam(sc, [(a, (0, -2, 1.5), aim((0, -2, 1.5), 12.6, 2.6)), (b, (.2, -3.2, 1.35), aim((.2, -3.2, 1.35), 14.2, 2.6))], 36, shake=.0016)
+    cam(sc, [(a, (0, -2, 1.5), aim((0, -2, 1.5), 12.6, 2.6)), (b, (.2, -4.2, 1.30), aim((.2, -4.2, 1.30), 16.4, 2.6))], 36, shake=.0022)
 
 
 def spray(o, D, a, b, n=26000):
