@@ -45,7 +45,7 @@ def S01(sc, a, b, pv):
 
 def S02(sc, a, b, pv):
     """Same sky, longer lens: the real Moon crosses in front at the same distance."""
-    K = sky(sc, sun=(118, 5), jup=(0, 13.4), sky_k=.030, jup_k=2.1, sun_lamp=0, lon=.60, tilt=-16, cloud=.55, cloud_seed=2.3, moon=(-.235, .035)); wm, wg = water(); ocean(wm, 0, near=60, scale=.34, centre=(0, 40)); key(K["moon_x"], [(a - 5, -.262), (b + 5, -.085)]); key(K["moon_y"], [(a - 5, .050), (b + 5, .012)])
+    K = sky(sc, sun=(118, 5), jup=(0, 13.4), sky_k=.030, jup_k=2.1, sun_lamp=0, lon=.60, tilt=-16, cloud=.55, cloud_seed=2.3, moon=(-.235, .035)); wm, wg = water(); ocean(wm, 0, near=60, scale=.34, centre=(0, 40)); key(K["moon_x"], [(a - 5, -.205), (b + 5, .015)]); key(K["moon_y"], [(a - 5, .052), (b + 5, .010)])
     cam(sc, [(a, (0, 0, 2), aim((0, 0, 2), 12.6, -1.6)), (b, (0, 0, 2), aim((0, 0, 2), 13.6, -2.4))], [(a, 50), (b, 66)])
 
 
@@ -174,7 +174,7 @@ def wave_mat():
     m, g = mat("wall", (.006, .045, .050), .07); g.set(IOR=1.333); p = g.obj(); at = lambda n: g.n("Attribute", {"attribute_name": n})["Fac"]; h, fo = at("h"), at("foam"); t = g.value(0.0); key(t, [(0, 0), (3000, 100.0)]); _lin(m)
     q = g.n("Mapping", Vector=p, Scale=(1, 1, .35))[0]; n1 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=q, W=t, Scale=.30, Detail=9.0, Roughness=.62)[0]; n2 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=q, W=t, Scale=1.6, Detail=7.0, Roughness=.65)[0]; n3 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=p, W=t, Scale=2.6, Detail=10.0, Roughness=.75)[0]
     f = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=g.m("ADD", fo, g.m("MULTIPLY", g.m("SUBTRACT", g.m("ADD", g.m("MULTIPLY", n1, .5), g.m("MULTIPLY", n2, .5)), .5), 1.7)), From_Min=.42, From_Max=.72)[0]
-    glow = g.ramp(h, [(0, (.002, .012, .016)), (.55, (.010, .075, .080)), (.86, (.06, .30, .28)), (1, (.18, .50, .44))]); g.set(Base_Color=g.mix(f, glow, (.84, .88, .90, 1)), Roughness=g.m("ADD", .06, g.m("MULTIPLY", f, .8)), Normal=g.bump(g.m("ADD", g.m("MULTIPLY", n1, 1.0), g.m("ADD", g.m("MULTIPLY", n2, .35), g.m("MULTIPLY", g.m("MULTIPLY", f, n3), 1.1))), .8, 1.5))
+    glow = g.ramp(h, [(0, (.002, .012, .016)), (.55, (.010, .075, .080)), (.86, (.06, .30, .28)), (1, (.18, .50, .44))]); g.set(Emission_Color=(.80, .90, .95, 1), Emission_Strength=g.m("MULTIPLY", f, .10), Base_Color=g.mix(f, glow, (.90, .93, .95, 1)), Roughness=g.m("ADD", .06, g.m("MULTIPLY", f, .8)), Normal=g.bump(g.m("ADD", g.m("MULTIPLY", n1, 1.0), g.m("ADD", g.m("MULTIPLY", n2, .35), g.m("MULTIPLY", g.m("MULTIPLY", f, n3), 1.1))), .8, 1.5))
     tr = g.n("BsdfTranslucent", Color=g.mix(f, glow, (.7, .74, .76, 1)))[0]; k = g.m("MULTIPLY", g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=h, From_Min=.45, From_Max=1.0)[0], .62); mx = g.n("MixShader", _0=k, _1=g.p.outputs[0], _2=tr)[0]; o = next(n for n in g.t.nodes if n.type == "OUTPUT_MATERIAL"); g.t.links.new(mx, o.inputs[0]); return m
 
 
@@ -335,7 +335,7 @@ def S11(sc, a, b, pv):
 def S12(sc, a, b, pv):
     """Two hours of this: a black hole in the sky with a burning rim, and one lamp on the beach."""
     K = beach(sc, a, b, jup=(0, 13.4), sky_k=.0016, jup_k=.6, sun_lamp=0, stars=1.3, sun=(4, 8), jsun=(.02, .97, .24), ring=1.7, cloud=.35, cloud_col=(.9, .30, .14), cloud_k=.045, below=(.002, .003, .005)); H = K["dad"].location; L_ = put("vintage_oil_lamp", (H.x - .55, H.y - .25, H.z), 20, height=.42); l = bpy.data.lights.new("flame", "POINT"); l.color = (1, .50, .18); l.shadow_soft_size = .05; o = link(bpy.data.objects.new("flame", l)); o.location = (H.x - .55, H.y - .25, H.z + .24)
-    for f in range(a - 1, b + 3): l.energy = 34 * (1 + .10 * math.sin(f * .9) + .07 * math.sin(f * 2.3)); l.keyframe_insert("energy", frame=f)
+    for f in range(a - 1, b + 3): l.energy = 17 * (1 + .10 * math.sin(f * .9) + .07 * math.sin(f * 2.3)); l.keyframe_insert("energy", frame=f)
     for q in L_.children:
         if "flame" in q.name or "glass" in q.name: q.visible_shadow = False
     fm, _ = mat("flame", (1, .6, .2), 1, Emission_Color=(1, .55, .2, 1), Emission_Strength=40.0); v, f_ = lathe([(0, 0), (.010, .012), (.012, .026), (.006, .046), (0, .060)], 16); q = mesh("fl", v, f_, fm); q.location = (H.x - .55, H.y - .25, H.z + .20)
@@ -399,7 +399,7 @@ def S22(sc, a, b, pv):
 def S16(sc, a, b, pv):
     """Io itself, sulphur-yellow, with a plume standing off its edge."""
     S = orb.space(sc, (-.86, -.42, .16), stars=.12); orb.jupiter(71.5, (-34, 400, 112), lon=.60, tilt=(4, -16), spin=.0016); R = 1.8216; orb.io(R, (0, 0, 0), lon=.215, spin=.0035, rot=(6, -8, 0), glow=1.2); orb.fountain((0, 0, 0), R, math.radians(40), math.radians(-14), h=.17, k=.7, eye=(.4, -8.6, .5)); orb.fountain((0, 0, 0), R, math.radians(62), math.radians(-150), h=.13, k=.7, eye=(.4, -8.6, .5))
-    cam(sc, [(a, (1.5, -10.2, .4), (.10, 0, 1.75)), ((a + b) // 2, (.5, -8.6, .5), (.10, 0, 1.55)), (b, (-.6, -7.4, .7), (.10, 0, 1.35))], 37)
+    cam(sc, [(a, (1.5, -10.2, .4), (.10, 0, 1.75)), ((a + b) // 2, (.5, -8.6, .5), (.10, 0, 1.55)), (b, (.0, -7.4, .7), (-.10, 0, 1.45))], 36)
 
 
 def S17(sc, a, b, pv):
@@ -412,13 +412,13 @@ def S17(sc, a, b, pv):
 def io_ground(sc, a, b, cam_y=0, **kw):
     kw = {**dict(sun=(118, 9), jup=(0, 13.4), sky_k=0, jup_k=2.1, stars=.10, sun_lamp=4.2, sun_col=(1, .95, .88), lon=.60, tilt=-16, size=.912, air=.0, below=(.05, .04, .015)), **kw}; K = sky(sc, **kw)
     m, g = mat("sulphur", (.7, .6, .2), .92); p = g.n("NewGeometry"); pos = p["Position"]; nz = g.n("SeparateXYZ", _0=p["Normal"])[2]; q = g.n("Mapping", Vector=pos, Scale=(.11,) * 3)[0]; n1 = g.n("TexNoise", Vector=pos, Scale=.045, Detail=9.0, Roughness=.62, Distortion=.6)[0]; n2 = g.n("TexNoise", Vector=pos, Scale=.35, Detail=8.0, Roughness=.65)[0]; t_ = tex(g, "rock_ground_02", "diff", q, True); lum = g.n("RGBToBW", Color=t_)[0]
-    c = g.ramp(g.m("ADD", g.m("MULTIPLY", n1, .8), g.m("MULTIPLY", n2, .2)), [(.30, (.16, .10, .045)), (.42, (.62, .33, .07)), (.50, (.80, .62, .16)), (.58, (.84, .76, .42)), (.70, (.90, .88, .74))]); c = vm(g, "SCALE", c, scale=g.m("ADD", .55, g.m("MULTIPLY", lum, 1.7))); st = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=nz, From_Min=.80, From_Max=.55)[0]; g.set(Base_Color=g.mix(st, c, (.12, .075, .04, 1)), Normal=g.bump(g.m("ADD", tex(g, "rock_ground_02", "disp", q, True), g.m("MULTIPLY", n2, .6)), .9, .16)); K["mat"] = m, g; return K
+    c = g.ramp(g.m("ADD", g.m("MULTIPLY", n1, .8), g.m("MULTIPLY", n2, .2)), [(.30, (.16, .10, .045)), (.42, (.62, .33, .07)), (.50, (.80, .62, .16)), (.58, (.84, .76, .42)), (.70, (.90, .88, .74))]); c = vm(g, "SCALE", c, scale=g.m("ADD", .55, g.m("MULTIPLY", lum, 1.7))); st = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=nz, From_Min=.80, From_Max=.55)[0]; g.set(Base_Color=g.mix(st, c, (.12, .075, .04, 1)), Normal=g.bump(g.m("ADD", tex(g, "rock_ground_02", "disp", q, True), g.m("MULTIPLY", n2, .6)), .9, .16), Emission_Color=c, Emission_Strength=.022); K["mat"] = m, g; return K
 
 
 def io_z(X, Y): return .22 * fbm(X, Y, .10, 3, 6) * np.clip(np.hypot(X, Y - 7) / 6, .15, 1) + 1.6 * fbm(X, Y, .012, 5, 4) * np.clip((Y - 20) / 60, 0, 1) - .9 * np.clip((Y - 12) / 60, 0, 1)
 
 
-def io_far(m): return grid("peaks", np.linspace(-900, 900, 700), np.linspace(420, 1500, 420), lambda X, Y: ridged(X, Y, .0032, 14, 7) ** 1.5 * 190 * np.clip((Y - 420) / 260, 0, 1) * (.10 + .90 * np.clip(np.abs(X + 20) / 260, 0, 1) ** 1.4) - 8, m)
+def io_far(m): return grid("peaks", np.linspace(-900, 900, 700), np.linspace(420, 1500, 420), lambda X, Y: ridged(X, Y, .0032, 14, 7) ** 1.5 * 62 * np.clip((Y - 420) / 260, 0, 1) * (.10 + .90 * np.clip(np.abs(X + 20) / 260, 0, 1) ** 1.4) - 8, m)
 
 
 def lava_mat(k=1.0):
@@ -430,7 +430,7 @@ def lava_mat(k=1.0):
 
 def S18(sc, a, b, pv):
     """'Its solid ground moves up and down': a plain of sulphur breathing around a lava lake."""
-    K = io_ground(sc, a, b, jup=(-3, 17.5), sun=(118, 9)); m = K["mat"][0]; AMP, k, w = 7.5, 2 * math.pi / 210, 2.2; f = lambda X, Y: io_z(X, Y) + 2.0 * np.clip(1 - np.abs(np.hypot((X - 2) / 1.25, Y - 62) - 25) / 7, 0, 1) ** 1.5 - 5.0 * np.clip((25 - np.hypot((X - 2) / 1.25, Y - 62)) / 5, 0, 1)
+    K = io_ground(sc, a, b, jup=(-3, 17.5), sun=(118, 9)); m = K["mat"][0]; AMP, k, w = 6.0, 2 * math.pi / 210, 2.2; f = lambda X, Y: io_z(X, Y) + 2.0 * np.clip(1 - np.abs(np.hypot((X - 2) / 1.25, Y - 62) - 25) / 7, 0, 1) ** 1.5 - 5.0 * np.clip((25 - np.hypot((X - 2) / 1.25, Y - 62)) / 5, 0, 1)
     o = grid("io", np.concatenate([np.linspace(-420, -60, 80)[:-1], np.linspace(-60, 60, 380), np.linspace(60, 420, 80)[1:]]), geo_y(-8, 520, 560, 2.0), f, m); P = verts(o); ev = np.clip((P[:, 1] - 2) / 40, .05, 1); swell(o, P, None, AMP, k, w, a, b, ev); L_ = grid("lake", np.linspace(-34, 38, 60), np.linspace(34, 90, 60), lambda X, Y: 0 * X - 1.9, lava_mat(1.0)); Q = verts(L_); swell(L_, Q, None, AMP, k, w, a, b, np.clip((Q[:, 1] - 2) / 40, .05, 1)); io_far(m)
     for x, y, s, ro in ((-3.2, 9, 1.7, 20), (3.4, 11, 1.2, 100), (-6, 17, 2.6, 200), (7.5, 21, 2.2, 300)): e = put("namaqualand_boulder_05", (x, y, float(f(np.array(x), np.array(y))) - .2), ro, width=s); [setattr(q.data, "x", 1) if False else None for q in e.children]; tint_rock(e, m); ride(e, y, AMP, k, w, a, b)
     fnt(sc, (60, 330, 0), a, b); cam(sc, [(a, (-1.0, -3.5, 14.5), aim((-1.0, -3.5, 14.5), 2.6, .6)), (b, (.6, 1.5, 12.5), aim((.6, 1.5, 12.5), 3.4, .4))], 32)

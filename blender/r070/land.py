@@ -130,6 +130,6 @@ def person(loc, height=1.76, rot=0.0, child=False, shirt=(.10, .12, .16), legs=(
     skin, _ = mat("skin", (.42, .24, .16), .5, Subsurface_Weight=.15, Subsurface_Radius=(.01, .004, .002)); one = np.ones(n)
     def cloth(nm, c):
         m_, g = mat(nm, c, .92, Sheen_Weight=.25); nz = g.n("TexNoise", Vector=g.obj(), Scale=9.0, Detail=6.0)[0]; g.set(Base_Color=g.mix(nz, (*[x * .6 for x in c], 1), (*[min(1, x * 1.35) for x in c], 1)), Normal=g.bump(nz, .4, .02)); return m_
-    part("body", Z > -1, 0 * one, skin); part("shirt", (Z > .445) & (Z < .855) & ((np.abs(X) < .122) | (Z > .535)), .011 + .017 * sm(Z, .74, .50), cloth("shirt", shirt), .007, 2)
-    part("trousers", (Z < .57) & (Z > (.045 if long else .28)) & (np.abs(X) < np.where(Z > .40, .128, .16)), .010 + .010 * sm(Z, .30, .06), cloth("trousers", legs), .006, 3); part("shoes", Z < .052, .006 * one, cloth("shoes", (.03, .03, .035)))
+    part("body", Z > -1, 0 * one, skin); part("shirt", (Z > .445) & (Z < .855) & ((np.abs(X) < .122) | (Z > .535)), .014 + .026 * sm(Z, .76, .47), cloth("shirt", shirt), .012, 2)
+    part("trousers", (Z < .57) & (Z > (.045 if long else .28)) & (np.abs(X) < np.where(Z > .40, .128, .16)), .017 + .012 * sm(Z, .34, .05), cloth("trousers", legs), .010, 3); part("shoes", Z < .052, .006 * one, cloth("shoes", (.03, .03, .035)))
     head = (Z > .875) if not child else (Z > .885); hs = head & (Z > .925 - .0 * Y) | (head & (Y > .012) & (Z > .885)); part("hair", hs, .010 + .004 * fbm(X * 60, Z * 60, 1, 4, 3) * 1.0, cloth("hair", hair), .003, 5); return e
