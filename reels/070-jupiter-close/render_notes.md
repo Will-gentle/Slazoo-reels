@@ -86,3 +86,18 @@ S04 (70 frames) and S12 (64 frames) are complete, drawn on the Mac (METAL) from 
 - S12: the white streak on the sand is gone, the lamp stands on the sand and the hands meet. **Still there, small:** pale notches at the trouser hems of both figures, just above the wet sand (all three frames). A hard diagonal shadow crosses the adult's back, probably the arm or the child blocking the lamp.
 - Encoding: the sandbox swapped x264 slow, crf 12 for veryfast, crf 9, as in the PC batches. Frame counts are right.
 - Not collected: the S14 and S18 zips on the Mac are rev 1, so out of date. Still to draw: S10 (started 19:20), then S06 S17 S22 S07 S18 S14.
+
+## Mac redo after the final critic, part 1, collected 31 Dec 2026 22:25 UTC
+S08 rev 2 (59 frames) and S01 rev 2 (66 frames) are complete, drawn on the Mac (METAL) from 21:54 to 22:23 UTC, after commit e4be610. No failed shots in status.json, no stray frames. Seven frames of S08 and four of S01 checked: nothing blank or noisy.
+
+- S08: the wave now comes over the ship and reaches the lens at the end, and the spray hides most of the hull's edge.
+  - From about 447 to 472 the water in front of the ship is flat grey with vertical streaks, and the foam ends on it in a straight horizontal line.
+  - The crest still has smooth, flat grey patches among the spray, like rock or paper (clearest at 458 to 472).
+  - The underside of the crest is a hard, almost straight edge across the frame, with a dark ragged band under it on the right.
+  - At about 458 to 472 a pale, hard-edged wedge shows under the bow, where the foam looks cut off in a straight diagonal.
+- S01: the hair is now loose strands, the sleeves are whole and the hands meet.
+  - **Still there, small:** pale notches at the trouser hems of both figures, just above the wet sand (0 and 65). S12 rev 3 uses the same `person()` code, so check it there too.
+  - The hems of both jackets have small ragged nicks on the right side.
+  - The shallow water behind them has a net of dark lines that reads a little like cracked mud.
+- Encoding: the sandbox swapped x264 slow, crf 12 for veryfast, crf 9, as before. Frame counts are right.
+- Still to draw: S12 rev 3 (started 22:23), then S09 rev 2, S07 rev 3 and S17 rev 3. The older zips of these in the Mac's finished folder are out of date.
