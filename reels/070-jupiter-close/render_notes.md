@@ -1,4 +1,25 @@
-# 070 render notes
+# 070 "What if Jupiter was as close as the Moon?": render notes
+
+William picked this what-if on 31 Dec 2026. 22 shots, 1,295 frames, both computers.
+
+## How it's built
+- `blender/r070/sky.py`: one world shader with a true-size Jupiter (21.4 degrees wide, ray-traced from the 8k map), Moon at the same distance, stars, cloud, eclipse ring. `disc` dims the air in front of a dark planet so it still reads as a planet.
+- `blender/r070/land.py`: sand, water, ocean, models, `person()` (clothed figures from the CC0 body; `hand`/`up` raise one arm).
+- `blender/r070/orb.py`: space shots, 1 unit = 1,000 km. `fountain()` draws a plume on a card turned to `eye`.
+- `blender/r070/shots.py`: the shots. `mist()` = soft lit spray cards; this is what made the wave look real.
+- The ground swell (S09, S18) is two shape keys, sine and cosine, so it travels.
+- `blender/r070/timing.json`: cuts and cues, shared with `Jupiter070.tsx`.
+
+## Critic
+- Stills, 31 Dec 16:25: **6.4**. Fixed before the full render: wave foam and hull, dark Jupiter in S11, plumes, Io swell framing, clothes/shoes/joined hands, darker eclipse, thinner orbits, orange volcano, water shell, night colour, sand ripples, S22 line-up at true scale, Red Spot moved in S05 and S09.
+
+## Lessons
+- `person()`: the arm rotation once grabbed the outer feet and left a slab between them. Limit it by height as well as distance.
+- Pure red emission turns pink when bright. Add green (1, .3, .02) for fire.
+- Check queue/posted.json before choosing an idea; ideas.json can be out of date.
+
+---
+
 
 ## PC stills round, collected 31 Dec 2026
 All 11 PC shots (S03 S04 S06 S07 S08 S09 S10 S12 S16 S17 S22) are complete, 33 stills. Drawn on the RTX 3060 Ti (OPTIX), about 14:05 to 14:16 UTC. No failed shots in status.json. No blank or noisy frames.
