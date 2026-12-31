@@ -184,7 +184,7 @@ def wall(H=46.0, width=520, nx=760, ns=330, seed=3):
     d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; d /= d[-1]; from scipy.interpolate import PchipInterpolator as PI; w_ = np.interp(s, [0, .62, 1], [0, .50, 1]); Yp, Zp = PI(d, C[:, 0])(w_), PI(d, C[:, 1])(w_)
     X, S = np.meshgrid(np.linspace(-width / 2, width / 2, nx), np.arange(ns)); Y0, Z0 = Yp[S], Zp[S]; var = 1 + .16 * fbm(X, X * 0, .012, seed, 4); adv = 9 * fbm(X, X * 0, .010, seed + 5, 4)
     hgt = np.clip(Z0 / Z0.max(), 0, 1); L = w_[S] * 260; n = 2.6 * fbm(X, L, .045, seed + 1, 6) * (.3 + hgt) + 1.1 * fbm(X * 1.0, L * .35, .17, seed + 2, 5) * hgt; ty = np.gradient(Yp); tz = np.gradient(Zp); q = np.hypot(ty, tz); ny, nz = -tz / q, ty / q
-    Y = Y0 * var + adv + n * ny[S]; Z = Z0 * var + n * nz[S] * .9; lip = np.exp(-((w_[S] - d[7]) / .030) ** 2); foam = 1.05 * lip + .42 * np.clip((w_[S] - d[6]) / .05, 0, 1) * np.exp(-np.clip(w_[S] - d[8], 0, 1) * 7) + .36 * np.exp(-((w_[S] - d[1]) / .035) ** 2) + .16 * hgt
+    Y = Y0 * var + adv + n * ny[S]; Z = Z0 * var + n * nz[S] * .9; lip = np.exp(-((w_[S] - d[7]) / .030) ** 2); foam = 1.05 * lip + .42 * np.clip((w_[S] - d[6]) / .05, 0, 1) * np.exp(-np.clip(w_[S] - d[8], 0, 1) * 7) + .98 * np.exp(-((w_[S] - d[1] - .02) / .050) ** 2) * (.75 + .45 * fbm(X, L, .05, seed + 9, 4)) + .16 * hgt
     return X, Y, Z, hgt, foam
 
 
@@ -201,7 +201,7 @@ def S08(sc, a, b, pv):
     for fc in [fc for la in o.animation_data.action.layers for st in la.strips for cb in st.channelbags for fc in cb.fcurves]:
         for k_ in fc.keyframe_points: k_.interpolation = "LINEAR"
     sh = put("dutch_ship_medium", (6.5, 70, f(6.5, 70) + .3), 160, scale=1.0, tilt=(-12, 4)); z0 = sh.location.z
-    for fr in range(a - 2, b + 3): u = sm(fr, a + (b - a) * .45, b + 4); sh.location.z = z0 + 5.5 * u ** 1.5; sh.rotation_euler = (math.radians(-12 - 9 * u), math.radians(4 + 9 * u + .8 * math.sin(fr * .25)), math.radians(160)); sh.keyframe_insert("location", index=2, frame=fr); sh.keyframe_insert("rotation_euler", frame=fr)
+    for fr in range(a - 2, b + 3): u = sm(fr, a + (b - a) * .45, b + 4); sh.location.z = z0 + 3.6 * u ** 1.5; sh.rotation_euler = (math.radians(-12 - 9 * u), math.radians(4 + 9 * u + .8 * math.sin(fr * .25)), math.radians(160)); sh.keyframe_insert("location", index=2, frame=fr); sh.keyframe_insert("rotation_euler", frame=fr)
     put("lateral_sea_marker", (-7.5, 34, f(-7.5, 34) - .3), 30, scale=1.0, tilt=(0, 14)); put("coast_rocks_05", (3.6, 14, f(3.6, 14) - .35), 200, scale=1.0)
     # water rushing in ahead of it, spray off the lip
     wm, wg = water(rough=.05, chop=.5, deep=(.012, .03, .032)); s = lib.plane("rush", 700, 900, (0, 470, 0), mat=wm)
