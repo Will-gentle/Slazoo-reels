@@ -39,14 +39,14 @@ const DarkClock: React.FC<{at: number; until: number}> = ({at, until}) => {
 	const t = useCurrentFrame() / 30;
 	if (t < at || t >= until) return null;
 	const m = Math.round(120 * interpolate(t, [at + 0.15, until - 0.35], [0, 1], {...c, easing: (x) => x * x * (3 - 2 * x)}));
-	return <div style={{position: 'absolute', left: 70, top: 1010, opacity: interpolate(t, [at, at + 0.2, until - 0.12, until], [0, 1, 1, 0], c), fontFamily: INTER, fontWeight: 900, fontSize: 104, letterSpacing: -3, lineHeight: 1, color: '#ffd9b8', fontVariantNumeric: 'tabular-nums', textShadow: '0 3px 18px rgba(0,0,0,0.8)'}}>{Math.floor(m / 60)}h {String(m % 60).padStart(2, '0')}m</div>;
+	return <div style={{position: 'absolute', left: 0, width: 1080, textAlign: 'center', top: 800, opacity: interpolate(t, [at, at + 0.2, until - 0.12, until], [0, 1, 1, 0], c), fontFamily: INTER, fontWeight: 900, fontSize: 104, letterSpacing: -3, lineHeight: 1, color: '#ffd9b8', fontVariantNumeric: 'tabular-nums', textShadow: '0 3px 18px rgba(0,0,0,0.8)'}}>{Math.floor(m / 60)}h {String(m % 60).padStart(2, '0')}m</div>;
 };
 
 /** The ground's height on Io: a marker riding a 100 m scale, in step with the swell in the shot. */
 const Rise: React.FC = () => {
 	const t = useCurrentFrame() / 30, i = SHOTS.findIndex((s) => s[0] === 'S18'), [, a, b] = SHOTS[i];
 	if (t < a || t >= b) return null;
-	const g = interpolate(t, [a, a + 0.5], [0, 1], c), v = 0.5 + 0.5 * g * Math.sin(((2 * Math.PI) / 210) * 50 + 2.2 * t), H = 560;
+	const TP = 37.95, e = Math.min(1, Math.max(0, (t - (TP - 0.62)) / 0.5)), v = e * e * (3 - 2 * e) * (0.5 + 0.5 * Math.cos(3.6 * (t - TP))), H = 560; // the same lift as heave() in shots.py
 	return (
 		<div style={{position: 'absolute', left: 78, top: 420, opacity: interpolate(t, [a, a + 0.2, b - 0.12, b], [0, 1, 1, 0], c), fontFamily: INTER, color: '#fff', textShadow: '0 3px 14px rgba(0,0,0,0.85)'}}>
 			<div style={{position: 'absolute', left: 0, top: 0, width: 8, height: H, background: 'rgba(255,255,255,0.35)', borderRadius: 4}} />
@@ -83,7 +83,7 @@ const Plates: React.FC = () => {
 		<div style={{position: 'absolute', inset: 0, transform: `translate(${a * Math.sin(f * 2.3)}px, ${a * Math.cos(f * 3.1)}px) scale(${1 + a * 0.0024})`}}>
 			{SHOTS.map(([id, x, y]) => (
 				<Sequence key={id} from={F(x)} durationInFrames={F(y) - F(x)}>
-					<OffthreadVideo src={staticFile(`reels/070-jupiter-close/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+					<OffthreadVideo src={staticFile(`reels/070-jupiter-close/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover', transform: id === 'S19' ? `scale(${interpolate(t, [42.2, 43.13], [1, 1.03], {...c, easing: (q) => q * q * (3 - 2 * q)})})` : undefined, transformOrigin: '64% 40%'}} />
 				</Sequence>
 			))}
 		</div>
@@ -101,9 +101,9 @@ export const Jupiter070: React.FC<ReelProps> = ({reel, variant, words, voiceEnd,
 		background="#000"
 		grain={0.03}
 		vignette={0.14}
-		markTop={300}
+		markTop={120}
 		mark={[41.0, 42.9]}
-		captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, shift: [[at('S04'), end('S04'), -300]]}}
+		captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, shift: [[at('S04'), end('S04'), -300], [at('S20'), end('S20'), -400], [at('S12'), end('S12'), 95], [at('S22'), end('S22'), -960]]}}
 		music={music ? {src: music, bed: 0.16, swell: 0.2} : undefined}
 		sfx={[
 			fx(0, 'jup', 0.42), fx(0, 'shore', 0.20), fx(at('S02'), 'whoosh', 0.16), fx(at('S03') - 0.05, 'night', 0.16, 0.7), fx(4.12, 'light', 0.50),
@@ -116,14 +116,15 @@ export const Jupiter070: React.FC<ReelProps> = ({reel, variant, words, voiceEnd,
 			<>
 				<Dither />
 				<MoonLabel />
-				<Tag text="MIDNIGHT, FULL MOON" at={at('S03')} until={4.15} />
+				<Tag text="MIDNIGHT, OUR MOON" at={at('S03')} until={4.15} />
 				<Tag text="MIDNIGHT, JUPITER" at={4.2} until={end('S03')} />
-				<Tag text="TIDE (EXAGGERATED)" at={at('S06') + 0.25} until={end('S21')} />
+				<Tag text="TIDE (EXAGGERATED)" at={at('S06') + 0.25} until={end('S06')} />
+				<Tag text="TIDE (EXAGGERATED)" at={at('S21')} until={end('S21')} top={540} />
 				<DarkClock at={at('S12')} until={end('S12')} />
 				<Tag text="384,400 KM APART" at={at('S14') + 0.35} until={end('S14')} />
 				<Tag text="IO, A REAL MOON OF JUPITER" at={at('S16') + 0.2} until={end('S16')} />
-				<Tag text="IO: 421,700 KM" at={at('S22') + 0.5} until={end('S22')} top={1530} left={150} />
-				<Tag text="EARTH: 384,400 KM" at={at('S22') + 0.1} until={end('S22')} top={1615} left={530} />
+				<Tag text="IO: 421,700 KM AWAY" at={at('S22') + 0.5} until={end('S22')} top={1612} left={90} />
+				<Tag text="EARTH: 384,400 KM AWAY" at={at('S22') + 0.1} until={end('S22')} top={1545} left={90} />
 				<Rise />
 			</>
 		}
