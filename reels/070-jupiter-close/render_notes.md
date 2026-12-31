@@ -13,6 +13,10 @@ William picked this what-if on 31 Dec 2026. 22 shots, 1,295 frames, both compute
 ## Critic
 - Stills, 31 Dec 16:25: **6.4**. Fixed before the full render: wave foam and hull, dark Jupiter in S11, plumes, Io swell framing, clothes/shoes/joined hands, darker eclipse, thinner orbits, orange volcano, water shell, night colour, sand ripples, S22 line-up at true scale, Red Spot moved in S05 and S09.
 
+- Draft, 19:06: **6.9**. Then S04 S06 S07 S10 S12 S14 S17 S18 S22 were redrawn.
+- Version 1, sent to William 21:37: **6.8**. Then S01 S07 S08 S09 S12 S17 were redrawn (people's hair, hands and shoes; the wave hits the lens; the road starts flat; slower drain; soft plume base), plus edit fixes.
+- **Version 2, 23:12: 7.4.** Still weak, in order: Io's moving ground (S18: lava stretches, boulders look placed); Io doesn't look further away than Earth (S22: show two orbits); the wave's straight foam line (S08); wires lift off the poles (S09); round volcano sparks (S10). Critics disagree on "IO" or "Io" in the captions.
+
 ## Lessons
 - `person()`: the arm rotation once grabbed the outer feet and left a slab between them. Limit it by height as well as distance.
 - Pure red emission turns pink when bright. Add green (1, .3, .02) for fire.
