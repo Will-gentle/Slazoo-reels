@@ -35,7 +35,7 @@ def aim(p, pitch, az=0.0, dist=100): return V(p) + direction(az, pitch) * dist
 def beach(sc, a, b, sun=(118, 5), jup=(0, 13.4), people=True, wet=.50, sea_z=0.0, **kw):
     kw = {**dict(sky_k=.034, jup_k=2.1, sun_lamp=1.1, lon=.60, tilt=-16, cloud=.85), **kw}; K = sky(sc, sun=sun, jup=jup, **kw); m, g = sand(wet); xs = np.linspace(-60, 60, 420); ys = np.concatenate([np.linspace(-20, 12, 560), np.linspace(12.3, 60, 80)]); grid("beach", xs, ys, beach_z, m)
     wm, wg = water(bed=(SLOPE, WL, 0)); K["sea"] = ocean(wm, sea_z, near=60, scale=.34, wind=5.5, rep=4, centre=(0, 0), res=16); K["sand"], K["water"] = g, wg
-    if people: K["dad"] = person((-.45, 6.6, beach_z(np.array(-.4), np.array(6.6)).item()), 1.80, rot=180, hand=-1, up=6, shirt=(.05, .10, .17), stance=.03); K["kid"] = person((.36, 6.6, beach_z(np.array(.4), np.array(6.6)).item()), 1.14, rot=180, child=True, hand=1, up=46, shirt=(.62, .10, .05), legs=(.07, .08, .11), stance=.03)
+    if people: K["dad"] = person((-.45, 6.6, beach_z(np.array(-.4), np.array(6.6)).item()), 1.80, rot=180, hand=-1, up=6, shirt=(.05, .10, .17), stance=.03); K["kid"] = person((.462, 6.640, beach_z(np.array(.46), np.array(6.64)).item()), 1.14, rot=180, child=True, hand=1, up=58, shirt=(.62, .10, .05), legs=(.07, .08, .11), stance=.03)
     return K
 
 
@@ -108,8 +108,8 @@ def valley(pv, cab=(-3.6, 44, 18), near=26):
 
 def S03(sc, a, b, pv):
     """A snowy valley at midnight. First by the light of an ordinary full Moon, then by Jupiter's."""
-    K = sky(sc, sun=(180, -25), jup=(0, 19.0), jsun=(-.50, -.80, .12), sky_k=0, jup_k=0.0, night=0.0, stars=.5, sun_lamp=0, lon=.56, tilt=-16, moon=(.0, .02, .9), jlamp=.01); g_ = CUE.get("bright", a / 30 + .75); f0 = Fr(g_)
-    key(K["jup"], [(f0 - 1, 0.0), (f0 + 5, 2.8), (f0 + 16, 1.75)]); key(K["night"], [(f0 - 1, .0006), (f0 + 5, .020), (f0 + 16, .012)]); [(setattr(K["jlamp"], "energy", v_), K["jlamp"].keyframe_insert("energy", frame=f_)) for f_, v_ in ((f0 - 1, .004), (f0 + 5, 5.0), (f0 + 16, 3.6))]; key(K["moon_k"], [(f0 - 1, .9), (f0 + 1, 0.0)]); key(K["stars"], [(f0 - 1, .5), (f0 + 4, .05)])
+    K = sky(sc, sun=(180, -25), jup=(0, 19.0), jsun=(-.50, -.80, .12), sky_k=0, jup_k=0.0, night=0.0, stars=.5, sun_lamp=0, lon=.56, tilt=-16, moon=(.0, .02, .9), jlamp=.01, jcol=(.84, .91, 1.0)); g_ = CUE.get("bright", a / 30 + .75); f0 = Fr(g_)
+    key(K["jup"], [(f0 - 1, 0.0), (f0 + 5, 2.5), (f0 + 16, 1.55)]); key(K["night"], [(f0 - 1, .0014), (f0 + 5, .012), (f0 + 16, .0062)]); [(setattr(K["jlamp"], "energy", v_), K["jlamp"].keyframe_insert("energy", frame=f_)) for f_, v_ in ((f0 - 1, .035), (f0 + 5, 4.0), (f0 + 16, 2.5))]; key(K["moon_k"], [(f0 - 1, .9), (f0 + 1, 0.0)]); key(K["stars"], [(f0 - 1, .8), (f0 + 4, .30)])
     valley(pv)
     p = (.6, 0, 2.1); cam(sc, [(a, p, aim(p, 10.6)), (b, (.4, 1.6, 1.95), aim((.4, 1.6, 1.95), 10.0))], 40)
 
@@ -126,7 +126,7 @@ CLOCK_HUB, CLOCK_SIGN = np.array([0.0, .0676]), 1
 
 def S04(sc, a, b, pv):
     """Midnight, no lamp, and you can read. The pages are lit by Jupiter alone."""
-    K = sky(sc, sun=(180, -25), jup=(3, 21.5), jsun=(-.50, -.80, .12), sky_k=0, jup_k=1.75, night=.012, stars=.05, sun_lamp=0, lon=.575, tilt=-16, jlamp=5.4)
+    K = sky(sc, sun=(180, -25), jup=(3, 21.5), jsun=(-.50, -.80, .12), sky_k=0, jup_k=1.55, night=.0062, stars=.30, sun_lamp=0, lon=.575, tilt=-16, jlamp=3.9, jcol=(.84, .91, 1.0))
     hz = valley(pv, cab=(5.6, 30, -22)); z0 = float(hz(np.array([[0.]]), np.array([[0.]]))[0, 0]); tb = put("wooden_picnic_table", (0, 0, z0 - .02), 90, height=.75); Z = z0 + .732; sn = snow_mat(); r = np.random.default_rng(1)
     # the open book
     B = empty("book", (0.0, -.10, Z)); B.rotation_euler.z = math.radians(-7); cv, _ = mat("cover", (.09, .018, .020), .55); pe, pg = mat("edges", (.80, .75, .64), .9); ln = pg.n("TexWave", {"bands_direction": "Z"}, Vector=pg.obj(), Scale=700.0, Distortion=1.0)[0]; pg.set(Base_Color=pg.mix(ln, (.60, .55, .45, 1), (.90, .85, .74, 1)))
@@ -146,7 +146,7 @@ def S04(sc, a, b, pv):
 
 def S05(sc, a, b, pv):
     """Low on the wet sand: the sea is already running away from us."""
-    K = beach(sc, a, b, people=False, wet=.62, sea_z=0.0, jup=(1.5, 13.4), jup_k=1.9)
+    K = beach(sc, a, b, people=False, wet=.62, sea_z=0.0, jup=(1.5, 13.4), jup_k=1.9, lon=.22)
     for o in K["sea"]:
         z0 = o.location.z
         for f, dz in ((a, .42), (a + 8, .40), (b, -.10)): o.location.z = z0 + dz; o.keyframe_insert("location", index=2, frame=f)
@@ -163,10 +163,10 @@ def seabed(sc, a, b, **kw):
 def S07(sc, a, b, pv):
     """Where the sea was: a harbour floor with a ship lying on it."""
     K = seabed(sc, a, b); f = lambda x, y: float(K["bed"](np.array(float(x)), np.array(float(y)))); put("dutch_ship_medium", (3.5, 47, f(3.5, 47) - .6), 152, scale=1.0, tilt=(-19, 3)); put("modular_wooden_pier", (-6.3, 21, f(-6, 24) - 1.2), 4, scale=1.0, only=None) if False else None
-    put("lateral_sea_marker", (-7.5, 30, f(-7.5, 30) - .3), 30, scale=1.0, tilt=(0, 14)); put("ocean_buoy", (-1.9, 11.5, f(-1.9, 11.5) - .25), 40, scale=1.0, tilt=(0, 62)); put("coast_rocks_05", (3.9, 13, f(3.9, 13) - .35), 200, scale=1.0); put("coast_rocks_05", (-4.9, 18, f(-4.9, 18) - .4), 20, scale=1.3)
+    put("lateral_sea_marker", (-7.5, 30, f(-7.5, 30) - .3), 30, scale=1.0, tilt=(0, 14)); put("ocean_buoy", (-1.55, 13.5, f(-1.55, 13.5) - .25), 40, scale=1.0, tilt=(0, 62)); put("coast_rocks_05", (3.9, 13, f(3.9, 13) - .35), 200, scale=1.0); put("coast_rocks_05", (-4.9, 18, f(-4.9, 18) - .4), 20, scale=1.3)
     # the last sheet of water draining off
     wm, wg = water(rough=.03, chop=.18, deep=(.010, .022, .026)); s = lib.plane("sheet", 700, 900, (0, 420, 0), mat=wm)
-    for fr, z in ((a - 2, .30), (a + (b - a) * .55, -.20), (b, -.34)): s.location.z = z; s.keyframe_insert("location", frame=fr)
+    for fr, z in ((a - 2, .10), (a + (b - a) * .50, -.62), (b, -1.25)): s.location.z = z; s.keyframe_insert("location", frame=fr)
     cam(sc, [(a, (-.3, -2, 1.35), aim((-.3, -2, 1.35), 9.6, 2.2)), (b, (.4, 1.2, 1.05), aim((.4, 1.2, 1.05), 10.2, 2.6))], 40)
 
 
@@ -174,13 +174,13 @@ def wave_mat():
     m, g = mat("wall", (.006, .045, .050), .07); g.set(IOR=1.333); p = g.obj(); at = lambda n: g.n("Attribute", {"attribute_name": n})["Fac"]; h, fo = at("h"), at("foam"); t = g.value(0.0); key(t, [(0, 0), (3000, 100.0)]); _lin(m)
     q = g.n("Mapping", Vector=p, Scale=(1, 1, .35))[0]; n1 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=q, W=t, Scale=.30, Detail=9.0, Roughness=.62)[0]; n2 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=q, W=t, Scale=1.6, Detail=7.0, Roughness=.65)[0]; n3 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=p, W=t, Scale=2.6, Detail=10.0, Roughness=.75)[0]
     f = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=g.m("ADD", fo, g.m("MULTIPLY", g.m("SUBTRACT", g.m("ADD", g.m("MULTIPLY", n1, .5), g.m("MULTIPLY", n2, .5)), .5), 1.7)), From_Min=.42, From_Max=.72)[0]
-    glow = g.ramp(h, [(0, (.002, .012, .016)), (.55, (.010, .075, .080)), (.86, (.06, .30, .28)), (1, (.18, .50, .44))]); g.set(Emission_Color=(.80, .90, .95, 1), Emission_Strength=g.m("MULTIPLY", f, .10), Base_Color=g.mix(f, glow, (.90, .93, .95, 1)), Roughness=g.m("ADD", .06, g.m("MULTIPLY", f, .8)), Normal=g.bump(g.m("ADD", g.m("MULTIPLY", n1, 1.0), g.m("ADD", g.m("MULTIPLY", n2, .35), g.m("MULTIPLY", g.m("MULTIPLY", f, n3), 1.1))), .8, 1.5))
+    glow = g.ramp(h, [(0, (.002, .012, .016)), (.55, (.010, .075, .080)), (.86, (.06, .30, .28)), (1, (.18, .50, .44))]); g.set(Emission_Color=(.80, .90, .95, 1), Emission_Strength=g.m("MULTIPLY", f, .20), Base_Color=g.mix(f, glow, (.90, .93, .95, 1)), Roughness=g.m("ADD", .06, g.m("MULTIPLY", f, .8)), Normal=g.bump(g.m("ADD", g.m("MULTIPLY", n1, 1.0), g.m("ADD", g.m("MULTIPLY", n2, .35), g.m("MULTIPLY", g.m("MULTIPLY", f, n3), 1.1))), .8, 1.5))
     tr = g.n("BsdfTranslucent", Color=g.mix(f, glow, (.7, .74, .76, 1)))[0]; k = g.m("MULTIPLY", g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=h, From_Min=.45, From_Max=1.0)[0], .62); mx = g.n("MixShader", _0=k, _1=g.p.outputs[0], _2=tr)[0]; o = next(n for n in g.t.nodes if n.type == "OUTPUT_MATERIAL"); g.t.links.new(mx, o.inputs[0]); return m
 
 
 def wall(H=46.0, width=520, nx=760, ns=330, seed=3):
     """A breaking wall of water. s runs from the trough in front, up the face, over the lip and down the back."""
-    s = np.linspace(0, 1, ns); C = np.array([(-46, -1.5), (-26, .5), (-12, 5), (-3.5, 15), (.5, 27), (.0, 37), (-3.8, 43.5), (-8.5, 45.6), (-6.5, 47.6), (1.5, 48.0), (14, 45), (40, 34), (95, 16), (170, 2)], float); C[:, 1] *= H / 46
+    s = np.linspace(0, 1, ns); C = np.array([(-46, -1.5), (-26, .5), (-12, 5), (-3.5, 15), (.5, 27), (.0, 37), (-5.5, 43.0), (-15, 43.6), (-11.5, 47.4), (1.0, 48.4), (14, 45), (40, 34), (95, 16), (170, 2)], float); C[:, 1] *= H / 46
     d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; d /= d[-1]; from scipy.interpolate import PchipInterpolator as PI; w_ = np.interp(s, [0, .62, 1], [0, .50, 1]); Yp, Zp = PI(d, C[:, 0])(w_), PI(d, C[:, 1])(w_)
     X, S = np.meshgrid(np.linspace(-width / 2, width / 2, nx), np.arange(ns)); Y0, Z0 = Yp[S], Zp[S]; var = 1 + .16 * fbm(X, X * 0, .012, seed, 4); adv = 9 * fbm(X, X * 0, .010, seed + 5, 4) + 3.2 * fbm(X, X * 0, .09, seed + 7, 5) * np.clip(Z0 / Z0.max() - .6, 0, 1) * 2.5
     hgt = np.clip(Z0 / Z0.max(), 0, 1); L = w_[S] * 260; n = 2.6 * fbm(X, L, .045, seed + 1, 6) * (.3 + hgt) + 1.5 * np.abs(fbm(X, L, .22, seed + 11, 6)) * np.clip((hgt - .80) / .15, 0, 1) + 1.1 * fbm(X * 1.0, L * .35, .17, seed + 2, 5) * hgt; ty = np.gradient(Yp); tz = np.gradient(Zp); q = np.hypot(ty, tz); ny, nz = -tz / q, ty / q
@@ -201,19 +201,35 @@ def S08(sc, a, b, pv):
     for fc in [fc for la in o.animation_data.action.layers for st in la.strips for cb in st.channelbags for fc in cb.fcurves]:
         for k_ in fc.keyframe_points: k_.interpolation = "LINEAR"
     sh = put("dutch_ship_medium", (6.5, 70, f(6.5, 70) + .3), 160, scale=1.0, tilt=(-12, 4)); z0 = sh.location.z
-    for fr in range(a - 2, b + 3): u = sm(fr, a + (b - a) * .45, b + 4); sh.location.z = z0 + 3.6 * u ** 1.5; sh.rotation_euler = (math.radians(-12 - 9 * u), math.radians(4 + 9 * u + .8 * math.sin(fr * .25)), math.radians(160)); sh.keyframe_insert("location", index=2, frame=fr); sh.keyframe_insert("rotation_euler", frame=fr)
+    for fr in range(a - 2, b + 3): u = sm(fr, a + (b - a) * .45, b + 4); sh.location.z = z0 - .9 + 2.6 * u ** 1.5; sh.rotation_euler = (math.radians(-12 - 9 * u), math.radians(4 + 9 * u + .8 * math.sin(fr * .25)), math.radians(160)); sh.keyframe_insert("location", index=2, frame=fr); sh.keyframe_insert("rotation_euler", frame=fr)
     put("lateral_sea_marker", (-7.5, 34, f(-7.5, 34) - .3), 30, scale=1.0, tilt=(0, 14)); put("coast_rocks_05", (3.6, 14, f(3.6, 14) - .35), 200, scale=1.0)
     # water rushing in ahead of it, spray off the lip
     wm, wg = water(rough=.05, chop=.5, deep=(.012, .03, .032)); s = lib.plane("rush", 700, 900, (0, 470, 0), mat=wm)
     for fr, z in ((a, -.30), (b, .12)): s.location.z = z; s.keyframe_insert("location", frame=fr)
     spray(o, D, a, b)
+    # torn water: soft, lit white cards of mist off the lip, along the foot and round the hull
+    for i_, (y_, z_, h_, k_) in enumerate(((-19, 37.0, 15, .62), (-13, 40.5, 17, .80), (-4, 42.0, 21, .60))): mist(o, (0, y_, z_), 520, h_, k_, 11 + i_, .085, a)
+    for i_, (y_, z_, h_, k_) in enumerate(((-52, -2.5, 9, .72), (-44, -2.0, 14, .60))): mist(o, (0, y_, z_), 520, h_, k_, 21 + i_, .14, a)
+    for i_, (y_, h_, k_) in enumerate(((63.5, 4.6, .62), (59, 3.0, .74))):
+        q_ = mist(None, (0, y_, -6), 150, h_, k_, 31 + i_, .42, a)
+        for fr, z in ((a + (b - a) * .30, -5.5), (a + (b - a) * .62, -2.0), (b + 2, -.7)): q_.location.z = z; q_.keyframe_insert("location", index=2, frame=fr)
     cam(sc, [(a, (0, -2, 1.5), aim((0, -2, 1.5), 12.6, 2.6)), (b, (.2, -4.2, 1.30), aim((.2, -4.2, 1.30), 16.4, 2.6))], 36, shake=.0022)
+
+
+def mist(parent, loc, w, h, k, seed, sc_, a):
+    """A card of flying spray: thick at the bottom, ragged and thin at the top, shaded as if lit from the upper right."""
+    m = bpy.data.materials.new("mist"); m.node_tree.nodes.clear(); g = NT(m); p = g.obj(); s = g.n("SeparateXYZ", _0=p); M = g.m; t = g.value(0.0); key(t, [(0, 0), (1500, 50.0)]); _lin(m); v = M("DIVIDE", s[2], h)
+    q = g.n("CombineXYZ", X=s[0], Y=M("ADD", M("MULTIPLY", t, .8), seed * 7.3), Z=M("SUBTRACT", s[2], M("MULTIPLY", t, h * .30)))[0]; N = lambda off, sc__, dt: g.n("TexNoise", Vector=vm(g, "ADD", q, off), Scale=sc__, Detail=dt, Roughness=.66, Distortion=.35)[0]
+    big = N((0, 0, 0), sc_ * .35, 4.0); n1 = N((0, 0, 0), sc_, 11.0); n2 = N((.9 / sc_ * .12, 0, .9 / sc_ * .16), sc_, 11.0); top = M("ADD", .35, M("MULTIPLY", big, 1.0)); f = M("SUBTRACT", 1.0, M("DIVIDE", v, top))
+    al = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=M("ADD", M("MULTIPLY", f, .85), M("MULTIPLY", M("SUBTRACT", n1, .5), 2.3)), From_Min=.10, From_Max=.85)[0]; al = M("MULTIPLY", al, M("MULTIPLY", v, 9.0, clamp=True)); li = M("ADD", .70, M("MULTIPLY", M("SUBTRACT", n1, n2), 3.4)); li = M("MINIMUM", M("MAXIMUM", li, .34), 1.15)
+    g.n("OutputMaterial", Surface=g.n("MixShader", _0=M("MULTIPLY", al, .92), _1=g.n("BsdfTransparent")[0], _2=g.n("Emission", Color=(.90, .96, 1.0, 1), Strength=M("MULTIPLY", li, k))[0])[0]); m.cycles.emission_sampling = "NONE"
+    o = mesh("mist", [(-w / 2, 0, 0), (w / 2, 0, 0), (w / 2, 0, h), (-w / 2, 0, h)], [(0, 1, 2, 3)], m, parent=parent); o.location = loc; o.visible_shadow = False; return o
 
 
 def spray(o, D, a, b, n=26000):
     """Drops torn off the lip, as one point cloud riding with the wave."""
     r = np.random.default_rng(6); P = D["P"]; f = D["foam"]; ns, nx = f.shape; row = np.argmax(f, 0); j = r.integers(0, nx, n); base_ = P[row[j], j].astype(float); t = r.random(n) ** 1.6; v = np.stack([r.normal(0, 3.0, n), 2 + 26 * t * r.random(n), 1 + 9 * t * r.random(n) - 11 * t * t], -1); Q = base_ + v
-    me = bpy.data.meshes.new("spray"); me.from_pydata(Q.tolist(), [], []); s = link(bpy.data.objects.new("spray", me), o); m, g = mat("drops", (.85, .88, .9), .6); tr = me.attributes.new("radius", "FLOAT", "POINT"); tr.data.foreach_set("value", (r.uniform(.03, .17, n) * (1 - .6 * t)).astype(np.float32)); me.materials.append(m)
+    me = bpy.data.meshes.new("spray"); me.from_pydata(Q.tolist(), [], []); s = link(bpy.data.objects.new("spray", me), o); m, g = mat("drops", (.85, .88, .9), .6); tr = me.attributes.new("radius", "FLOAT", "POINT"); tr.data.foreach_set("value", (r.uniform(.015, .065, n) * (1 - .6 * t)).astype(np.float32)); me.materials.append(m)
     ng = bpy.data.node_groups.new("pts", "GeometryNodeTree"); ng.interface.new_socket("G", in_out="INPUT", socket_type="NodeSocketGeometry"); ng.interface.new_socket("G", in_out="OUTPUT", socket_type="NodeSocketGeometry"); N = ng.nodes; I, O = N.new("NodeGroupInput"), N.new("NodeGroupOutput"); mp = N.new("GeometryNodeMeshToPoints"); at = N.new("GeometryNodeInputNamedAttribute"); at.data_type = "FLOAT"; at.inputs[0].default_value = "radius"; sm_ = N.new("GeometryNodeSetMaterial"); sm_.inputs["Material"].default_value = m
     ng.links.new(I.outputs[0], mp.inputs[0]); ng.links.new(at.outputs[0], mp.inputs["Radius"]); ng.links.new(mp.outputs[0], sm_.inputs[0]); ng.links.new(sm_.outputs[0], O.inputs[0]); s.modifiers.new("p", "NODES").node_group = ng; return s
 
@@ -221,7 +237,7 @@ def spray(o, D, a, b, n=26000):
 def water_shell(R, loc, e0, e1, a, b, f0, f1):
     """The sea as a glass-clear shell over the globe, drawn out into an egg by the pull from above."""
     m, g = mat("tide", (.012, .11, .24), .10, Coat_Weight=1.0, Coat_Roughness=.04); g.set(IOR=1.333); p = g.obj(); t = g.value(0.0); key(t, [(0, 0), (1500, 22)]); _lin(m); q = g.n("Mapping", Vector=p, Scale=(1, 1, .45))[0]; n = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=q, W=t, Scale=11.0, Detail=10.0, Roughness=.66)[0]; n2 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=q, W=t, Scale=2.2, Detail=6.0, Distortion=.8)[0]; z_ = g.m("DIVIDE", g.n("SeparateXYZ", _0=p)[2], R)
-    fo = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=g.m("ADD", g.m("MULTIPLY", n, .6), g.m("ADD", g.m("MULTIPLY", n2, .5), g.m("MULTIPLY", g.m("MAXIMUM", g.m("SUBTRACT", z_, .75), 0.0), .16))), From_Min=.62, From_Max=.74)[0]; g.set(Normal=g.bump(n, .6, .10), Base_Color=g.mix(fo, g.ramp(z_, [(0, (.006, .05, .13)), (.8, (.012, .14, .26)), (1, (.05, .34, .46))]), (.82, .88, .92, 1)), Roughness=g.m("ADD", .08, g.m("MULTIPLY", fo, .7)))
+    fo = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=g.m("ADD", g.m("MULTIPLY", n, .6), g.m("ADD", g.m("MULTIPLY", n2, .5), g.m("MULTIPLY", g.m("MAXIMUM", g.m("SUBTRACT", z_, .75), 0.0), .16))), From_Min=.70, From_Max=.92)[0]; g.set(Normal=g.bump(n, .6, .10), Base_Color=g.mix(fo, g.ramp(z_, [(0, (.006, .05, .13)), (.8, (.012, .14, .26)), (1, (.05, .34, .46))]), (.82, .88, .92, 1)), Roughness=g.m("ADD", .08, g.m("MULTIPLY", fo, .7)))
     fa = g.n("LayerWeight", Blend=.42)["Facing"]; al = g.m("MAXIMUM", g.m("MAXIMUM", g.m("ADD", .16, g.m("MULTIPLY", fa, 1.15)), g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=z_, From_Min=.35, From_Max=1.02)[0]), fo, clamp=True); o_ = next(q_ for q_ in g.t.nodes if q_.type == "OUTPUT_MATERIAL"); tr = g.n("BsdfTranslucent", Color=(.05, .40, .55, 1))[0]; g.t.links.new(g.n("MixShader", _0=al, _1=g.n("BsdfTransparent")[0], _2=g.n("MixShader", _0=.22, _1=g.p.outputs[0], _2=tr)[0])[0], o_.inputs[0])
     o = orb.ball("sea", 1.0, loc, m, 256); me = o.data; P = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", P); P = P.reshape(-1, 3); z = P[:, 2]; n0 = .010 * fbm(P[:, 0] * 3 + 5, P[:, 1] * 3 + z * 2, 1.0, 3, 5)
     def sh(e): r_ = R * (1.012 + n0 + e * (np.clip(z, 0, 1) ** 3 * 1.0 + np.clip(-z, 0, 1) ** 3 * .55 - .0 * (1 - z * z))); return P * r_[:, None]
@@ -286,21 +302,22 @@ def S10(sc, a, b, pv):
     m, g = mat("lava_rock", (.02, .018, .018), .9); geo = g.n("NewGeometry")["Position"]; q = g.n("Mapping", Vector=geo, Scale=(.006,) * 3)[0]; s = g.n("SeparateXYZ", _0=geo); dx, dy = g.m("SUBTRACT", s[0], cx), g.m("SUBTRACT", s[1], cy); R = g.m("SQRT", g.m("ADD", g.m("MULTIPLY", dx, dx), g.m("MULTIPLY", dy, dy))); th = g.m("ARCTAN2", dy, dx); t = g.value(0.0); key(t, [(0, 0), (1500, 50.0)]); _lin(m)
     ch = g.n("TexNoise", Vector=g.n("CombineXYZ", X=g.m("MULTIPLY", g.m("COSINE", th), 5.5), Y=g.m("MULTIPLY", g.m("SINE", th), 5.5), Z=g.m("MULTIPLY", R, .0035))[0], Scale=1.4, Detail=4.0, Distortion=.4)[0]; riv = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=g.m("ABSOLUTE", g.m("SUBTRACT", ch, .5)), From_Min=.026, From_Max=.004)[0]; front = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=g.m("SUBTRACT", g.m("ADD", 260.0, g.m("MULTIPLY", g.m("SUBTRACT", t, a / 30), 190.0)), R), From_Min=0.0, From_Max=90.0)[0]
     cr = g.n("TexNoise", Vector=g.n("CombineXYZ", X=g.m("MULTIPLY", dx, .05), Y=g.m("MULTIPLY", dy, .05), Z=g.m("MULTIPLY", t, .8))[0], Scale=1.0, Detail=5.0)[0]; hot = g.m("MULTIPLY", g.m("MULTIPLY", riv, front), g.m("ADD", .25, g.m("MULTIPLY", cr, 1.5))); pit = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=R, From_Min=74.0, From_Max=48.0)[0]; em = g.m("ADD", hot, g.m("MULTIPLY", pit, 1.3))
-    g.set(Base_Color=g.mix(1.0, tex(g, "volcanic_rock_tiles", "diff", q, True), (.30, .27, .27, 1), "MULTIPLY"), Normal=g.bump(tex(g, "volcanic_rock_tiles", "disp", q, True), 1.0, 9.0), Emission_Color=g.ramp(em, [(0, (.7, .02, .002)), (.6, (1, .11, .010)), (1, (1, .32, .05))]), Emission_Strength=g.m("MULTIPLY", g.m("POWER", em, 1.6), 3.2)); grid("volcano", np.linspace(-1500, 1500, 820), np.linspace(60, 2600, 700), volcano_z, m)
+    g.set(Base_Color=g.mix(1.0, tex(g, "volcanic_rock_tiles", "diff", q, True), (.30, .27, .27, 1), "MULTIPLY"), Normal=g.bump(tex(g, "volcanic_rock_tiles", "disp", q, True), 1.0, 9.0), Emission_Color=g.ramp(em, [(0, (.8, .05, .003)), (.6, (1, .20, .012)), (1, (1, .42, .06))]), Emission_Strength=g.m("MULTIPLY", g.m("POWER", em, 1.6), 3.2)); grid("volcano", np.linspace(-1500, 1500, 820), np.linspace(60, 2600, 700), volcano_z, m)
     # ash column: rising, rolling, lit red from below
     vm_ = bpy.data.materials.new("ash"); vm_.node_tree.nodes.clear(); g = NT(vm_); p = g.obj(); s = g.n("SeparateXYZ", _0=p); t = g.value(0.0); key(t, [(0, 0), (1500, 50.0)]); _lin(vm_); z = s[2]; wob = g.n("TexNoise", Vector=g.n("CombineXYZ", X=0.0, Y=0.0, Z=g.m("SUBTRACT", g.m("MULTIPLY", z, .004), g.m("MULTIPLY", t, .25)))[0], Scale=1.0, Detail=2.0)["Color"]; w_ = vm(g, "SCALE", vm(g, "SUBTRACT", wob, (.5, .5, .5)), scale=g.m("MULTIPLY", z, .30)); ws = g.n("SeparateXYZ", _0=w_)
     x, y = g.m("SUBTRACT", g.m("SUBTRACT", s[0], ws[0]), g.m("MULTIPLY", z, -.12)), g.m("SUBTRACT", s[1], ws[1]); rr = g.m("SQRT", g.m("ADD", g.m("MULTIPLY", x, x), g.m("MULTIPLY", y, y))); wid = g.m("ADD", 42.0, g.m("MULTIPLY", g.m("POWER", g.m("MAXIMUM", z, 0.0), 1.12), .145)); fl = g.n("CombineXYZ", X=x, Y=y, Z=g.m("SUBTRACT", z, g.m("MULTIPLY", t, 95.0)))[0]
     n1 = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=fl, W=g.m("MULTIPLY", t, .30), Scale=.0085, Detail=9.0, Roughness=.60, Distortion=.6)[0]; vo = g.t.nodes.new("ShaderNodeTexVoronoi"); vo.feature = "SMOOTH_F1"; g.put(vo.inputs["Vector"], vm(g, "ADD", fl, vm(g, "SCALE", g.n("TexNoise", Vector=fl, Scale=.02, Detail=4.0)["Color"], scale=40.0))); g.put(vo.inputs["Scale"], .016); bil = g.m("SUBTRACT", 1.0, vo.outputs["Distance"])
-    edge = g.m("SUBTRACT", 1.0, g.m("DIVIDE", rr, wid)); d = g.m("MULTIPLY", g.m("SUBTRACT", g.m("ADD", g.m("MULTIPLY", edge, 1.15), g.m("ADD", g.m("MULTIPLY", g.m("SUBTRACT", n1, .5), 1.7), g.m("MULTIPLY", g.m("SUBTRACT", bil, .55), .55))), .22), 2.4, clamp=True); d = g.m("MULTIPLY", d, g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=z, From_Min=1090.0, From_Max=820.0)[0]); gl = g.m("MULTIPLY", g.m("EXPONENT", g.m("DIVIDE", z, -105.0)), g.m("MULTIPLY", d, .0065))
-    g.n("OutputMaterial", Volume=g.n("AddShader", _0=g.n("VolumeScatter", Color=(.30, .27, .27, 1), Density=g.m("MULTIPLY", d, .034), Anisotropy=.25)[0], _1=g.n("Emission", Color=(1, .20, .035, 1), Strength=gl)[0])[0]); base_z = H - 150
+    edge = g.m("SUBTRACT", 1.0, g.m("DIVIDE", rr, wid)); d = g.m("MULTIPLY", g.m("SUBTRACT", g.m("ADD", g.m("MULTIPLY", edge, 1.15), g.m("ADD", g.m("MULTIPLY", g.m("SUBTRACT", n1, .5), 1.7), g.m("MULTIPLY", g.m("SUBTRACT", bil, .55), .55))), .22), 2.4, clamp=True); d = g.m("MULTIPLY", d, g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=z, From_Min=1090.0, From_Max=820.0)[0]); gl = g.m("MULTIPLY", g.m("EXPONENT", g.m("DIVIDE", z, -105.0)), g.m("MULTIPLY", d, .0030))
+    g.n("OutputMaterial", Volume=g.n("AddShader", _0=g.n("VolumeScatter", Color=(.30, .27, .27, 1), Density=g.m("MULTIPLY", d, .034), Anisotropy=.25)[0], _1=g.n("Emission", Color=(1, .36, .035, 1), Strength=gl)[0])[0]); base_z = H - 150
     v = [(sx * 420, sy * 420, zz) for zz in (0, 1100) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; o = mesh("ash", v, [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], vm_, smooth=False); o.location = (cx, cy, base_z); vm_.cycles.volume_sampling = "MULTIPLE_IMPORTANCE" if hasattr(vm_.cycles, "volume_sampling") else None
     # lava bombs
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "r069")); n = 1500; me = bpy.data.meshes.new("bombs"); lm, g = mat("bomb", (.1, .02, .01), .8, Emission_Color=(1, .13, .012, 1), Emission_Strength=7.0); ob = link(bpy.data.objects.new("bombs", me)); me.from_pydata([(0, 0, 0)] * n, [], []); vx = np.stack([r.normal(0, 20, n), r.normal(0, 20, n), r.uniform(60, 112, n)], -1); ph, lf = r.random(n), r.uniform(5, 9, n)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "r069")); n = 1500; me = bpy.data.meshes.new("bombs"); lm, g = mat("bomb", (.1, .02, .01), .8, Emission_Color=(1, .30, .015, 1), Emission_Strength=2.6); ob = link(bpy.data.objects.new("bombs", me)); me.from_pydata([(0, 0, 0)] * n, [], []); vx = np.stack([r.normal(0, 20, n), r.normal(0, 20, n), r.uniform(60, 112, n)], -1); ph, lf = r.random(n), r.uniform(5, 9, n)
     ng = pts_group(lm, 2.0, 3000); ob.modifiers.new("p", "NODES").node_group = ng; me.attributes.new("radius", "FLOAT", "POINT").data.foreach_set("value", (r.uniform(.4, 2.1, n)).astype(np.float32))
     def step(sc_, *_):
         T_ = (sc_.frame_current_final) / FPS; age = ((T_ / lf + ph) % 1) * lf * .8; P = np.stack([cx + vx[:, 0] * age, cy + vx[:, 1] * age, base_z + 20 + vx[:, 2] * age - .5 * 26 * age ** 2], -1); me.vertices.foreach_set("co", P.astype(np.float32).ravel()); me.update()
     bpy.app.handlers.frame_change_post.append(step); step(sc)
-    l = bpy.data.lights.new("vent", "POINT"); l.energy = 5.0e6; l.color = (1, .22, .05); l.shadow_soft_size = 45; q = link(bpy.data.objects.new("vent", l)); q.location = (cx, cy, base_z + 130)
+    l = bpy.data.lights.new("vent", "POINT"); l.energy = 2.2e6; l.color = (1, .34, .05); l.shadow_soft_size = 45; q = link(bpy.data.objects.new("vent", l)); q.location = (cx, cy, base_z + 130)
+    fl_ = bpy.data.lights.new("fill", "SUN"); fl_.energy = 1.5; fl_.color = (.62, .74, 1); fl_.angle = .5; fo_ = link(bpy.data.objects.new("fill", fl_)); fo_.rotation_mode = "QUATERNION"; fo_.rotation_quaternion = direction(150, 38).to_track_quat("Z", "Y")
     # lightning inside the ash
     lg, g = mat("bolt", (0, 0, 0), 1, Emission_Color=(.72, .80, 1, 1)); st = g.value(0.0); g.set(Emission_Strength=st); L = bpy.data.lights.new("flash", "POINT"); L.color = (.7, .8, 1); L.shadow_soft_size = 30; Lo = link(bpy.data.objects.new("flash", L)); Lo.location = (cx + 40, cy - 90, base_z + 430)
     pth = [np.array([cx - 60., cy - 120, base_z + 610])]
@@ -321,25 +338,25 @@ def pts_group(m, scale=1.0, *_):
 
 def eclipse(sc, a, b, keys, sky_, ring_, **kw):
     """The Sun goes behind Jupiter. keys: [(frame, az, el)]; sky_: [(frame, daylight)]; ring_: [(frame, strength)]."""
-    kw = {**dict(sun=(82, 13), jup=(0, 15.5), jup_k=1.1, night=0, stars=.0, sun_lamp=1.6, lon=.60, tilt=-16, sun_disc=900.0, ring=.01, cloud=.55, cloud_col=(1, .60, .40), cloud_seed=9.4, cloud_k=.20), **kw}; K = sky(sc, sky_k=sky_[0][1], sun_keys=keys, **kw); key(K["sky"], sky_); key(K["ring"], ring_); return K
+    kw = {**dict(sun=(82, 13), jup=(0, 15.5), jup_k=1.1, night=0, stars=.0, sun_lamp=1.6, lon=.60, tilt=-16, sun_disc=900.0, ring=.01, disc=.58, cloud=.55, cloud_col=(1, .60, .40), cloud_seed=9.4, cloud_k=.20), **kw}; K = sky(sc, sky_k=sky_[0][1], sun_keys=keys, **kw); key(K["sky"], sky_); key(K["ring"], ring_); return K
 
 
 def S11(sc, a, b, pv):
     """The Sun slides in behind the edge and the day goes out like a lamp."""
     f = Fr(CUE.get("slides", a / 30 + 1.5)); hid = f + 8
-    keys = [(a - 2, 14.6, 17.6), (hid, 10.2, 16.6), (b + 30, 8.0, 16.2)]; K = eclipse(sc, a, b, keys, [(a, .034), (f - 2, .028), (hid + 4, .0040), (b, .0018)], [(a, .02), (f, .12), (hid + 2, 2.0), (b, 1.5)]); key(K["stars"], [(hid, 0.0), (b, .5)]); key(K["sun"], [(a, 900.0), (hid - 2, 900.0), (hid + 5, 0.0)]); key(K["cloud"], [(hid, .55), (b, .25)])
+    keys = [(a - 2, 14.6, 17.6), (hid, 10.2, 16.6), (b + 30, 8.0, 16.2)]; K = eclipse(sc, a, b, keys, [(a, .034), (f - 2, .028), (hid + 4, .0030), (b, .0007)], [(a, .02), (f, .12), (hid + 2, 2.0), (b, 1.5)]); key(K["stars"], [(hid, 0.0), (b, .5)]); key(K["sun"], [(a, 900.0), (hid - 2, 900.0), (hid + 5, 0.0)]); key(K["cloud"], [(hid, .55), (b, .25)])
     wm, wg = water(rough=.05, chop=.4); ocean(wm, 0, near=60, scale=.30, centre=(0, 30)); [(setattr(K["sun_ob"].data, "energy", v), K["sun_ob"].data.keyframe_insert("energy", frame=f_)) for f_, v in ((a, 1.5), (f, 1.2), (hid + 1, 0.0))]
-    put("lateral_sea_marker", (-6.2, 46, -1.2), 20, scale=1.0, tilt=(1, 3)); p = (0, 0, 2.6); cam(sc, [(a, p, aim(p, 14.0, 7.6)), (hid, p, aim(p, 13.6, 5.2)), (b, p, aim(p, 12.6, .8))], [(a, 58), (b, 44)])
+    put("lateral_sea_marker", (-6.2, 46, -1.2), 20, scale=1.0, tilt=(1, 3)); p = (0, 0, 2.6); cam(sc, [(a, p, aim(p, 9.4, 7.0)), (hid, p, aim(p, 9.4, 5.2)), (b, p, aim(p, 9.6, .8))], [(a, 40), (b, 38)])
 
 
 def S12(sc, a, b, pv):
     """Two hours of this: a black hole in the sky with a burning rim, and one lamp on the beach."""
-    K = beach(sc, a, b, jup=(0, 13.4), sky_k=.0016, jup_k=.6, sun_lamp=0, stars=1.3, sun=(4, 8), jsun=(.02, .97, .24), ring=1.7, cloud=.35, cloud_col=(.9, .30, .14), cloud_k=.045, below=(.002, .003, .005)); H = K["dad"].location; L_ = put("vintage_oil_lamp", (H.x - .55, H.y - .25, H.z), 20, height=.42); l = bpy.data.lights.new("flame", "POINT"); l.color = (1, .50, .18); l.shadow_soft_size = .05; o = link(bpy.data.objects.new("flame", l)); o.location = (H.x - .55, H.y - .25, H.z + .24)
-    for f in range(a - 1, b + 3): l.energy = 17 * (1 + .10 * math.sin(f * .9) + .07 * math.sin(f * 2.3)); l.keyframe_insert("energy", frame=f)
+    K = beach(sc, a, b, jup=(0, 13.4), sky_k=.00085, jup_k=.6, sun_lamp=0, stars=2.4, sun=(4, 8), jsun=(.02, .97, .24), ring=1.7, ring_w=.0055, cloud=.35, cloud_col=(.9, .30, .14), cloud_k=.045, below=(.002, .003, .005)); H = K["dad"].location; L_ = put("vintage_oil_lamp", (H.x - .55, H.y - .25, H.z), 20, height=.42); l = bpy.data.lights.new("flame", "POINT"); l.color = (1, .50, .18); l.shadow_soft_size = .05; o = link(bpy.data.objects.new("flame", l)); o.location = (H.x - .55, H.y - .25, H.z + .24)
+    for f in range(a - 1, b + 3): l.energy = 60 * (1 + .10 * math.sin(f * .9) + .07 * math.sin(f * 2.3)); l.keyframe_insert("energy", frame=f)
     for q in L_.children:
         if "flame" in q.name or "glass" in q.name: q.visible_shadow = False
     fm, _ = mat("flame", (1, .6, .2), 1, Emission_Color=(1, .55, .2, 1), Emission_Strength=40.0); v, f_ = lathe([(0, 0), (.010, .012), (.012, .026), (.006, .046), (0, .060)], 16); q = mesh("fl", v, f_, fm); q.location = (H.x - .55, H.y - .25, H.z + .20)
-    area("sheen", (3, 30, 9), (0, 6, .5), 8, 110, (1, .42, .22), glossy=False); p = (0, -10.5, 2.0); p2 = (0, -8.6, 1.9); cam(sc, [(a, p, aim(p, 8.2)), (b, p2, aim(p2, 7.6))], 44)
+    area("sheen", (3, 30, 9), (0, 6, .5), 8, 170, (1, .42, .22), glossy=False); p = (0, -10.5, 2.0); p2 = (0, -8.6, 1.9); cam(sc, [(a, p, aim(p, 8.2)), (b, p2, aim(p2, 7.6))], 44)
 
 
 def S13(sc, a, b, pv):
@@ -378,21 +395,21 @@ def S14(sc, a, b, pv):
     S = orb.space(sc, (-.80, -.52, .30), stars=.16); J = orb.jupiter(71.5, (0, 0, 0), lon=.55, tilt=(0, -3), spin=.004); R = 384.4; e = empty("orb", (0, 0, 0)); th = lambda f: math.radians(-101 + 17 * (f - a) / (b - a)); q = th(a); E, A = orb.earth(S, 6.371, (0, 0, 0), lon=.45, spin=.002, shine=(0, .3, .02))
     for o in (E, A):
         for f in (a - 2, (a + b) // 2, b + 2): t = th(f); o.location = (R * math.cos(t), R * math.sin(t), 0); o.keyframe_insert("location", frame=f)
-    ring = orbit_ring(R, k=1.6, w=.42); p0 = V((R * math.cos(q), R * math.sin(q), 0)); p1 = V((R * math.cos(th(b)), R * math.sin(th(b)), 0))
+    ring = orbit_ring(R, k=1.1, w=.15); sc.render.motion_blur_shutter = .22; p0 = V((R * math.cos(q), R * math.sin(q), 0)); p1 = V((R * math.cos(th(b)), R * math.sin(th(b)), 0))
     cam(sc, [(a, p0 + V((-9, -30, 8)), p0 + V((6, 60, 10))), (b, p1 + V((-60, -330, 215)), (0, -60, -10))], [(a, 36), (b, 34)])
 
 
 def S15(sc, a, b, pv):
     """'And that spot's taken': Io swings through where we were."""
-    S = orb.space(sc, (-.80, -.52, .30), stars=.16); orb.jupiter(71.5, (0, 0, 0), lon=.58, tilt=(0, -12), spin=.002); R = 421.7; q = math.radians(-92); c = V((R * math.cos(q), R * math.sin(q), 0)); I = orb.io(1.8216, c, lon=.30, spin=.004, glow=0); orbit_ring(R, (1, .80, .42), 1.4, .045, 2400, q - .9, q + .9)
-    for f, x in ((a - 3, 7.5), (a + (b - a) * .5, 1.0), (b + 2, .30)): I.location = c + V((x, -.02 * x * x, 0)); I.keyframe_insert("location", frame=f)
+    S = orb.space(sc, (-.80, -.52, .30), stars=.16); orb.jupiter(71.5, (0, 0, 0), lon=.58, tilt=(0, -12), spin=.002); R = 421.7; q = math.radians(-92); c = V((R * math.cos(q), R * math.sin(q), 0)); I = orb.io(1.8216, c, lon=.30, spin=.004, glow=0); orbit_ring(R, (1, .80, .42), 1.0, .016, 2400, q - .9, q + .9)
+    for f, x in ((a - 3, 4.6), (a + (b - a) * .42, .75), (b + 2, .30)): I.location = c + V((x, -.02 * x * x, 0)); I.keyframe_insert("location", frame=f)
     cam(sc, [(a, c + V((-.6, -15.5, 4.3)), c + V((.3, 0, 1.9))), (b, c + V((-.2, -13.6, 3.9)), c + V((.2, 0, 1.75)))], 48)
 
 
 def S22(sc, a, b, pv):
     """'Only a bit further away.' Io in front, Earth at the Moon's distance, Jupiter behind: real sizes, real gaps."""
-    S = orb.space(sc, (-.80, -.55, .26), stars=.14); orb.jupiter(71.5, (0, 0, 0), lon=.585, tilt=(0, -14), spin=.002); E, A = orb.earth(S, 6.371, (5.2, -384.4, 0), lon=.46, spin=.002, shine=(0, .3, .02)); orb.io(1.8216, (-1.15, -421.7, .35), lon=.23, spin=.004, glow=.8)
-    cam(sc, [(a, (-.6, -434.5, 3.5), (.2, -384, 2.6)), (b, (.5, -432.0, 3.0), (.5, -384, 2.8))], 44)
+    S = orb.space(sc, (-.80, -.55, .26), stars=.14); orb.jupiter(71.5, (0, 0, 0), lon=.585, tilt=(0, -14), spin=.002); E, A = orb.earth(S, 6.371, (5.4, -384.4, -5.2), lon=.46, spin=.002, shine=(0, .3, .02)); orb.io(1.8216, (-2.5, -421.7, -4.1), lon=.23, spin=.004, glow=.8)
+    cam(sc, [(a, (-1.6, -474, 1.2), (-.2, 0, 1.0)), (b, (1.2, -468, .8), (.2, 0, 1.0))], 50)
 
 
 def S16(sc, a, b, pv):
@@ -424,7 +441,7 @@ def lava_mat(k=1.0):
     m, g = mat("lava", (.012, .010, .010), .55); p = g.n("NewGeometry")["Position"]; t = g.value(0.0); key(t, [(0, 0), (1500, 50.0)]); _lin(m); w = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=p, W=g.m("MULTIPLY", t, .12), Scale=.16, Detail=5.0)["Color"]; q = vm(g, "ADD", p, vm(g, "SCALE", w, scale=5.0)); e = None
     for sc_, wd in ((.17, .011), (.62, .010)):
         vo = g.t.nodes.new("ShaderNodeTexVoronoi"); vo.voronoi_dimensions = "4D"; vo.feature = "DISTANCE_TO_EDGE"; g.put(vo.inputs["Vector"], q); g.put(vo.inputs["W"], g.m("MULTIPLY", t, .10)); g.put(vo.inputs["Scale"], sc_); x = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=vo.outputs["Distance"], From_Min=wd * 2.2, From_Max=0.0)[0]; e = x if e is None else g.m("MAXIMUM", e, g.m("MULTIPLY", x, .6))
-    g.set(Emission_Color=g.ramp(e, [(0, (.6, .02, .002)), (.55, (1, .10, .008)), (1, (1, .34, .05))]), Emission_Strength=g.m("ADD", .10, g.m("MULTIPLY", g.m("POWER", e, 1.8), 4.2 * k)), Normal=g.bump(g.n("TexNoise", Vector=q, Scale=1.4, Detail=7.0)[0], .8, .12)); return m
+    g.set(Emission_Color=g.ramp(e, [(0, (.6, .02, .002)), (.55, (1, .10, .008)), (1, (1, .34, .05))]), Emission_Strength=g.m("MULTIPLY", g.m("ADD", .035, g.m("MULTIPLY", g.m("POWER", e, 1.8), 4.6 * k)), g.m("MULTIPLY", g.m("POWER", g.m("MULTIPLY", g.n("TexNoise", Vector=q, Scale=.055, Detail=3.0)[0], 1.9), 3.0), 1.15)), Normal=g.bump(g.m("SUBTRACT", g.n("TexNoise", Vector=q, Scale=.55, Detail=9.0, Roughness=.62)[0], g.m("MULTIPLY", e, .5)), 1.0, .9)); return m
 
 
 def S18(sc, a, b, pv):
@@ -432,7 +449,7 @@ def S18(sc, a, b, pv):
     K = io_ground(sc, a, b, jup=(-3, 17.5), sun=(118, 9)); m = K["mat"][0]; AMP, k, w = 6.0, 2 * math.pi / 210, 2.2; f = lambda X, Y: io_z(X, Y) + 2.0 * np.clip(1 - np.abs(np.hypot((X - 2) / 1.25, Y - 62) - 25) / 7, 0, 1) ** 1.5 - 5.0 * np.clip((25 - np.hypot((X - 2) / 1.25, Y - 62)) / 5, 0, 1)
     o = grid("io", np.concatenate([np.linspace(-420, -60, 80)[:-1], np.linspace(-60, 60, 380), np.linspace(60, 420, 80)[1:]]), geo_y(-8, 520, 560, 2.0), f, m); P = verts(o); ev = np.clip((P[:, 1] - 2) / 40, .05, 1); swell(o, P, None, AMP, k, w, a, b, ev); L_ = grid("lake", np.linspace(-34, 38, 60), np.linspace(34, 90, 60), lambda X, Y: 0 * X - 1.9, lava_mat(1.0)); Q = verts(L_); swell(L_, Q, None, AMP, k, w, a, b, np.clip((Q[:, 1] - 2) / 40, .05, 1)); io_far(m)
     for x, y, s, ro in ((-3.2, 9, 1.7, 20), (3.4, 11, 1.2, 100), (-6, 17, 2.6, 200), (7.5, 21, 2.2, 300)): e = put("namaqualand_boulder_05", (x, y, float(f(np.array(x), np.array(y))) - .2), ro, width=s); [setattr(q.data, "x", 1) if False else None for q in e.children]; tint_rock(e, m); ride(e, y, AMP, k, w, a, b)
-    fnt(sc, (60, 330, 0), a, b); cam(sc, [(a, (-1.0, -3.5, 14.5), aim((-1.0, -3.5, 14.5), 2.6, .6)), (b, (.6, 1.5, 12.5), aim((.6, 1.5, 12.5), 3.4, .4))], 32)
+    fnt(sc, (60, 330, 0), a, b, 70); area("lavaglow", (2, 62, 1), (2, 62, 60), 44, 16000, (1, .26, .05), glossy=False); cam(sc, [(a, (-1.0, -4, 25.0), aim((-1.0, -4, 25.0), -7.0, .6)), (b, (.6, 0, 23.0), aim((.6, 0, 23.0), -6.4, .4))], 28)
 
 
 def tint_rock(e, m):
@@ -451,7 +468,7 @@ def fnt(sc, loc, a, b, H=95.0):
 
 def S19(sc, a, b, pv):
     """Someone standing on Io, looking up. Same view as the first frame, so the reel can start again."""
-    K = io_ground(sc, a, b); m = K["mat"][0]; grid("io", np.concatenate([np.linspace(-420, -40, 80)[:-1], np.linspace(-40, 40, 420), np.linspace(40, 420, 80)[1:]]), np.concatenate([np.linspace(-20, 14, 460), geo_y(14.2, 520, 300, 2.0)]), io_z, m); io_far(m); fnt(sc, (-62, 420, 0), a, b, 88)
+    K = io_ground(sc, a, b); m = K["mat"][0]; grid("io", np.concatenate([np.linspace(-420, -40, 80)[:-1], np.linspace(-40, 40, 420), np.linspace(40, 420, 80)[1:]]), np.concatenate([np.linspace(-20, 14, 460), geo_y(14.2, 520, 300, 2.0)]), io_z, m); io_far(m); fnt(sc, (-72, 420, 0), a, b, 60)
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "r069")); import space as sp69; s = sp69.suit("stand"); r_ = s[0]; z = float(io_z(np.array(-.2), np.array(6.6))); r_.location = (-.30, 6.6, z + .02); r_.rotation_euler = (0, 0, math.radians(180 + 5)); rr = np.random.default_rng(4)
     for i in range(16): x, y = rr.uniform(-7, 7), rr.uniform(-6, 26); e = put("namaqualand_boulder_05", (x if abs(x) > 1.6 else x + 3, y, float(io_z(np.array(x), np.array(y))) - .08), rr.uniform(0, 360), width=rr.uniform(.25, 1.1) * (1 if y < 14 else 2)); tint_rock(e, m)
     lava = grid("crack", np.linspace(3, 60, 40), np.linspace(24, 60, 40), lambda X, Y: 0 * X - .55 - .015 * (Y - 24), lava_mat(.8)); p, t = H0; q = (.0, -17.5, 2.35); cam(sc, [(a, q, aim(q, 2.2)), (a + (b - a) * .55, (0, -15.2, 2.2), aim((0, -15.2, 2.2), 7.6)), (b, p, aim(p, t))], 45)

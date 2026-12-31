@@ -36,7 +36,7 @@ def jupiter_color(g, N, pole, lon=0.0, W=0.0, flow=1.0, img="8k_jupiter.jpg", sa
     return vm(g, "SCALE", c, scale=g.m("ADD", .78, g.m("MULTIPLY", st, .44)))
 
 
-def sky(sc, sun=(60, 8), jup=(0, 13), jsun=None, tilt=-14, lon=0.0, spin=0.0, sky_k=1.0, jup_k=1.0, night=0.0, stars=0.0, moon=None, sun_lamp=3.0, sun_col=(1, .80, .58), size=1.0, air=1.0, haze=(1.0, .0, .0), sun_disc=0.0, dust=1.0, below=(.02, .03, .04), frames=(0, 1500), cloud=0.0, cloud_col=(1.0, .62, .44), cloud_k=.30, cloud_seed=0.0, jlamp=0.0, jcol=(1.0, .93, .84), sun_keys=None, ring=0.0):
+def sky(sc, sun=(60, 8), jup=(0, 13), jsun=None, tilt=-14, lon=0.0, spin=0.0, sky_k=1.0, jup_k=1.0, night=0.0, stars=0.0, moon=None, sun_lamp=3.0, sun_col=(1, .80, .58), size=1.0, air=1.0, haze=(1.0, .0, .0), sun_disc=0.0, dust=1.0, below=(.02, .03, .04), frames=(0, 1500), cloud=0.0, cloud_col=(1.0, .62, .44), cloud_k=.30, cloud_seed=0.0, jlamp=0.0, jcol=(1.0, .93, .84), sun_keys=None, ring=0.0, disc=0.0, ring_w=.0075):
     """sun, jup: (azimuth, elevation) in degrees. jsun: where the Sun is as Jupiter sees it (default: the same Sun).
     Returns the world with sockets to key: K["sky"], K["jup"], K["night"], K["stars"], K["moon_x"], K["moon_y"]."""
     w = bpy.data.worlds.new("sky70"); sc.world = w; w.node_tree.nodes.clear(); g = NT(w); K = {}
@@ -71,9 +71,9 @@ def sky(sc, sun=(60, 8), jup=(0, 13), jsun=None, tilt=-14, lon=0.0, spin=0.0, sk
     rim = g.m("MULTIPLY", g.m("MULTIPLY", hit, g.m("POWER", g.m("SUBTRACT", 1.0, mu), 7.0)), g.m("MULTIPLY", g.m("ADD", mu0, .22), .9, clamp=True)); jc = vm(g, "ADD", jc, vm(g, "SCALE", (.55, .62, .80), scale=g.m("MULTIPLY", rim, g.m("MULTIPLY", K["jup"], .30))))      # its own haze at the lit edge
     if ring:                                                    # with the Sun behind it, every sunset on Jupiter at once: a thin red-gold ring of bent light
         K["ring"] = g.value(ring); aj = g.m("ARCCOSINE", g.m("MINIMUM", vm(g, "DOT_PRODUCT", d, J), .9999999)); ed_ = g.m("SQRT", g.m("MAXIMUM", g.m("SUBTRACT", 1.0, g.m("DIVIDE", D, s * s * .985)), 0.0)); r1 = g.m("SUBTRACT", ed_, 1.0)
-        out_ = g.m("SUBTRACT", g.m("DIVIDE", aj, R_ANG * size), 1.0); th = g.m("EXPONENT", g.m("MULTIPLY", g.m("POWER", g.m("DIVIDE", r1, .0075), 2.0), -1.0)); ha = g.m("MULTIPLY", g.m("EXPONENT", g.m("MULTIPLY", g.m("ABSOLUTE", out_), -9.0)), .045); nz_ = g.n("TexNoise", Vector=N, Scale=5.0, Detail=5.0)[0]
+        out_ = g.m("SUBTRACT", g.m("DIVIDE", aj, R_ANG * size), 1.0); th = g.m("EXPONENT", g.m("MULTIPLY", g.m("POWER", g.m("DIVIDE", r1, ring_w), 2.0), -1.0)); ha = g.m("MULTIPLY", g.m("EXPONENT", g.m("MULTIPLY", g.m("ABSOLUTE", out_), -9.0)), .045); nz_ = g.n("TexNoise", Vector=N, Scale=2.6, Detail=6.0, Roughness=.62)[0]
         toward = g.m("POWER", g.m("MAXIMUM", vm(g, "DOT_PRODUCT", vm(g, "NORMALIZE", vm(g, "SUBTRACT", d, J)), vm(g, "NORMALIZE", vm(g, "SUBTRACT", SJ, J)) if SV is not None else (0, 0, 1)), 0.0), 5.0) if SV is not None else 0.0
-        am = g.m("MULTIPLY", K["ring"], g.m("ADD", g.m("MULTIPLY", g.m("ADD", .45, g.m("MULTIPLY", nz_, .9)), 1.0), g.m("MULTIPLY", toward, 2.6)))
+        am = g.m("MULTIPLY", K["ring"], g.m("ADD", g.m("MULTIPLY", g.m("MULTIPLY", g.m("POWER", g.m("MULTIPLY", nz_, 1.85), 3.2), .80), 1.0), g.m("MULTIPLY", toward, 2.6)))
         ringc = vm(g, "ADD", vm(g, "SCALE", (1.0, .30, .085), scale=g.m("MULTIPLY", th, am)), vm(g, "SCALE", (1.0, .36, .16), scale=g.m("MULTIPLY", ha, am)))
     # the air dims and reddens it low down
     path = g.m("DIVIDE", 1.0, g.m("ADD", up, .06)); T = g.n("CombineXYZ", X=g.m("EXPONENT", g.m("MULTIPLY", path, -.030 * air)), Y=g.m("EXPONENT", g.m("MULTIPLY", path, -.055 * air)), Z=g.m("EXPONENT", g.m("MULTIPLY", path, -.105 * air)))[0]
@@ -82,7 +82,10 @@ def sky(sc, sun=(60, 8), jup=(0, 13), jsun=None, tilt=-14, lon=0.0, spin=0.0, sk
     # stars, hidden behind it
     env = g.t.nodes.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(lib.A("planets", "8k_stars_milky_way.jpg"), check_existing=True); g.put(env.inputs[0], g.n("Mapping", Vector=d, Rotation=(.7, .35, 2.4))[0])
     st = vm(g, "SCALE", vm(g, "MULTIPLY", env.outputs[0], env.outputs[0]), scale=g.m("MULTIPLY", K["stars"], g.m("MULTIPLY", g.m("SUBTRACT", 1.0, hit), g.m("MULTIPLY", up, 5.0, clamp=True))))
-    tot = vm(g, "ADD", vm(g, "ADD", airl, jc), st)
+    if disc:                                                    # a dark planet still has to read as a planet: dim the air in front of it, keep a ghost of the bands
+        K["disc"] = g.value(disc); airl_ = vm(g, "ADD", vm(g, "SCALE", airl, scale=g.m("SUBTRACT", 1.0, g.m("MULTIPLY", hit, K["disc"]))), vm(g, "SCALE", vm(g, "MULTIPLY", airl, c), scale=g.m("MULTIPLY", g.m("MULTIPLY", hit, K["disc"]), .62)))
+    else: airl_ = airl
+    tot = vm(g, "ADD", vm(g, "ADD", airl_, jc), st)
     if moon is not None:                                        # the real Moon at the same distance, crossing in front
         K["moon_x"], K["moon_y"] = g.value(moon[0]), g.value(moon[1]); f_ = J; mx = g.m("DIVIDE", vm(g, "DOT_PRODUCT", d, r_), vm(g, "DOT_PRODUCT", d, f_)); my = g.m("DIVIDE", vm(g, "DOT_PRODUCT", d, u_), vm(g, "DOT_PRODUCT", d, f_)); q = math.tan(MOON_ANG)
         a, b = g.m("DIVIDE", g.m("SUBTRACT", mx, K["moon_x"]), q), g.m("DIVIDE", g.m("SUBTRACT", my, K["moon_y"]), q); rr = g.m("ADD", g.m("MULTIPLY", a, a), g.m("MULTIPLY", b, b)); inn = g.m("MULTIPLY", g.m("SUBTRACT", 1.0, rr), 14.0, clamp=True); h = g.m("SQRT", g.m("MAXIMUM", g.m("SUBTRACT", 1.0, rr), 0.0))
