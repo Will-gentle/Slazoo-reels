@@ -37,5 +37,6 @@
  "audio_artist": "Sam Marshall",
  "audio_lufs": -18.6,
  "credits": "Made in Blender (Cycles). Levitator based on TinyLev by Asier Marzo et al. (2017). Models, textures and lighting: Poly Haven (CC0). Music (YouTube): Cipher by Kevin MacLeod (incompetech.com), CC BY 4.0.",
- "hook_approved": "William, 28 Dec 2026, with the idea"
+ "hook_approved": "William, 28 Dec 2026, with the idea",
+ "william_approved": true
 }
