@@ -140,6 +140,10 @@ def main():
             print("Posted winner:", link); crosspost(item, winner); return
     # One new reel a day (William, 14 Dec 2026). GitHub's 18:37 cron can fire hours late, after a manual run has already
     # posted that day's reel: on 23 Dec 2026 that posted 002 four hours after 047. So skip if anything went out recently.
+    # GitHub's timer has been starting 4 to 5 hours late. If it slips past midnight it would use up the new day's slot and
+    # block that evening's 18:30 post, every day (30 Dec 2026). So a timer run before noon posts nothing new.
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and now().hour < 12:
+        print("Late timer run (after midnight). Leaving today's slot for the evening post."); return
     gap = float(os.environ.get("MIN_GAP_HOURS", "16"))
     recent = [p for p in posted if p.get("posted_at") and (now() - datetime.datetime.fromisoformat(p["posted_at"].rstrip("Z"))).total_seconds() / 3600 < gap]
     # Also at most one new reel per UTC day: a reel posted by hand early in the day means the 18:37 slot skips

@@ -13,7 +13,8 @@ on:
   schedule:
     # 5 slots a day (UTC): 08:07, 11:37, 15:07, 18:37, 21:07
     # one reel a day (William, 14 Dec 2026)
-    - cron: "37 18 * * *"
+    # Backup only (William, 31 Dec 2026): Claude's "slazoo daily post" task starts this at about 18:30 London time.
+    - cron: "7 18 * * *"
 permissions: {contents: write, issues: read}
 concurrency:
   group: queue
