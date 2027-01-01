@@ -93,7 +93,7 @@ def skin_mat(adult=0.0, wet=.3, name="skin", sandy=0.0, fl=False):
     if fl: s = at(g, "span")["Fac"]; tr = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=at(g, "lead")["Fac"], From_Min=.16, From_Max=.02)[0]; c = g.mix(g.m("MULTIPLY", tr, .8), c, lightc)
     c = g.mix(g.m("MULTIPLY", un, .8), c, (.40, .29, .19, 1) if adult < .5 else (.66, .54, .33, 1)); rough = g.m("ADD", .60 - .30 * wet, g.m("MULTIPLY", n, .2)); mi = g.n("TexNoise", Vector=p, Scale=95.0, Detail=8.0, Roughness=.72)[0]; mv = g.n("TexVoronoi", {"feature": "DISTANCE_TO_EDGE"}, Vector=vm(g, "ADD", p, vm(g, "SCALE", g.n("TexNoise", Vector=p, Scale=60.0, Detail=3.0)["Color"], scale=.008)), Scale=170.0)[0]; mv = g.n("MapRange", Value=mv, From_Min=0.0, From_Max=.18)[0]; c = g.mix(1.0, c, g.n("CombineXYZ", X=g.m("ADD", .55, g.m("MULTIPLY", mi, .9)), Y=g.m("ADD", .55, g.m("MULTIPLY", mi, .9)), Z=g.m("ADD", .55, g.m("MULTIPLY", mi, .9)))[0], "MULTIPLY"); rough = g.m("ADD", rough, g.m("MULTIPLY", g.m("SUBTRACT", mi, .5), .5), clamp=True); fine = g.m("ADD", g.m("MULTIPLY", mi, .38), g.m("MULTIPLY", mv, .10))
     if sandy: c, rough = sand_on(g, p, c, rough, sandy)
-    g.set(Base_Color=c, Roughness=rough, Coat_Weight=.10 + .5 * wet, Coat_Roughness=.2, Subsurface_Weight=.12, Subsurface_Radius=(.05, .02, .01), Normal=g.bump(g.m("ADD", g.m("ADD", g.m("MULTIPLY", pl, .7), fine), g.m("MULTIPLY", n, .3)), .6, .0075)); return m
+    g.set(Base_Color=c, Roughness=rough, Coat_Weight=.10 + .5 * wet, Coat_Roughness=.2, Subsurface_Weight=.12, Subsurface_Radius=(.05, .02, .01), Normal=g.bump(g.m("ADD", g.m("ADD", g.m("MULTIPLY", pl, .7), fine), g.m("MULTIPLY", n, .3)), .48, .0065)); return m
 
 
 def eye_mat(adult=0.0):
@@ -120,7 +120,7 @@ def build(key_="hero", adult=0.0, wet=.3, sandy=.5, low=False):
     ev_, ef = lathe([(0, -1)] + [(math.sin(t), -math.cos(t)) for t in np.linspace(.06, math.pi - .06, 18 if low else 44)] + [(0, 1)], 32 if low else 72); K["eye"] = mesh("t_eye", ev_, ef, mats_["eye"]).data; K["hs"] = hs; K["lid"] = None
     if adult > .2 and not low:
         P = []
-        for k, (ra, rr, dx, sq) in enumerate(((1.00, .0062, .0135, .0), (1.20, .0058, .0070, .10), (1.42, .0050, -.0035, .22))): t = np.linspace(0, 2 * np.pi, 90); wv = 1 + .018 * np.sin(t * 9 + k) + .012 * np.sin(t * 23 + 2 * k); v, f = tube(np.stack([dx - .006 * np.cos(t * 2) * (k > 0) - .010 * (np.sin(t) > 0) * np.sin(t) * k * .5, .0372 * ra * np.cos(t) * wv * (1 + sq * .3), .0335 * ra * np.sin(t) * wv * (1 - sq * .4) * np.where(np.sin(t) > 0, .93, .96)], -1), lambda u, rr=rr: rr, 12, cap=False); P.append((v, f, 0))
+        for k, (ra, rr, dx, sq) in enumerate(((1.00, .0062, .0135, .0), (1.22, .0062, .0045, .12))): t = np.linspace(0, 2 * np.pi, 90); wv = 1 + .018 * np.sin(t * 9 + k) + .012 * np.sin(t * 23 + 2 * k); v, f = tube(np.stack([dx - .006 * np.cos(t * 2) * (k > 0) - .010 * (np.sin(t) > 0) * np.sin(t) * k * .5, .0372 * ra * np.cos(t) * wv * (1 + sq * .3), .0335 * ra * np.sin(t) * wv * (1 - sq * .4) * np.where(np.sin(t) > 0, .93, .96)], -1), lambda u, rr=rr: rr, 12, cap=False); P.append((v, f, 0))
         v, f, _ = merge(P); v = np.asarray(v); o = fastmesh("t_lid", v, np.array(f), mats_["skin"]); attrs(o, rest=v + [0, .742, .066], under=np.zeros(len(v))); K["lid"] = o.data
     for o in list(bpy.context.scene.collection.objects):
         if o.name.startswith("t_"): bpy.data.objects.remove(o)
