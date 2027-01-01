@@ -63,6 +63,10 @@ def twist(V_, L, ang): t = ang * np.clip(V_[:, 0] / L, 0, 1) ** 1.3; o = V_.copy
 
 # ---------------------------------------------------------------- materials
 def at(g, n): return g.n("Attribute", {"attribute_name": n})
+def _mixs(a, b, t): return [(pa, tuple((1 - t) * x + t * y for x, y in zip(ca, cb))) for (pa, ca), (_, cb) in zip(a, b)]
+def _mixc(a, b, t): return tuple((1 - t) * x + t * y for x, y in zip(a, b))
+
+
 def shell_mat(adult=0.0, wet=0.3, name="shell", sandy=0.0):
     m, g = mat(name, (.05, .03, .02), .5); p = at(g, "rest")["Vector"]; bd, sid, un, rim = (at(g, k)["Fac"] for k in ("bd", "sid", "under", "rim")); rnd = g.n("TexWhiteNoise", {"noise_dimensions": "1D"}, W=sid)[0]; n = g.n("TexNoise", Vector=p, Scale=9.0, Detail=9.0, Roughness=.62)[0]; n2 = g.n("TexNoise", Vector=g.n("Mapping", Vector=p, Scale=(1, 1, 1))[0], Scale=46.0, Detail=6.0, Roughness=.6)[0]; gr = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=bd, From_Min=.001, From_Max=.010)[0]
     if adult < .5: base = g.ramp(g.m("ADD", g.m("MULTIPLY", n, .75), g.m("MULTIPLY", rnd, .25)), [(.25, (.020, .013, .010)), (.55, (.060, .037, .024)), (.80, (.120, .075, .046))])
@@ -84,16 +88,17 @@ def skin_mat(adult=0.0, wet=.3, name="skin", sandy=0.0, fl=False):
     m, g = mat(name, (.05, .035, .025), .5); p = at(g, "rest")["Vector"]; n = g.n("TexNoise", Vector=p, Scale=7.0, Detail=8.0, Roughness=.6)[0]; un = at(g, "under")["Fac"]
     q = vm(g, "ADD", p, vm(g, "SCALE", vm(g, "SUBTRACT", g.n("TexNoise", Vector=p, Scale=12.0, Detail=2.0)["Color"], (.5, .5, .5)), scale=.020)); S = (26.0, 62.0) if not fl else (30.0, 58.0); de = [g.n("TexVoronoi", {"feature": "DISTANCE_TO_EDGE"}, Vector=q, Scale=s, Randomness=.85)[0] for s in S]; cid = g.n("TexVoronoi", Vector=q, Scale=S[0], Randomness=.85)["Color"]
     big = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=at(g, "lead")["Fac"], From_Min=.55, From_Max=.80)[0] if fl else g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=g.n("SeparateXYZ", _0=p)[1], From_Min=.56, From_Max=.66)[0]
-    e = g.mix(big, g.n("CombineXYZ", X=g.m("MULTIPLY", de[1], 2.2))[0], g.n("CombineXYZ", X=de[0])[0]); e = g.n("SeparateXYZ", _0=e)[0]; pl = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=e, From_Min=.02, From_Max=.16)[0]; cr = g.n("SeparateXYZ", _0=cid)[0]
-    dark = g.ramp(g.m("ADD", g.m("MULTIPLY", n, .7), g.m("MULTIPLY", cr, .3)), [(.25, (.018, .012, .010)), (.55, (.055, .036, .026)), (.85, (.13, .088, .060))] if adult < .5 else [(.25, (.11, .050, .020)), (.55, (.26, .135, .050)), (.85, (.42, .27, .12))]); lightc = (.24, .165, .11, 1) if adult < .5 else (.60, .48, .26, 1); c = g.mix(pl, lightc, dark)
+    e = g.mix(big, g.n("CombineXYZ", X=g.m("MULTIPLY", de[1], 2.2))[0], g.n("CombineXYZ", X=de[0])[0]); e = g.n("SeparateXYZ", _0=e)[0]; pl = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=e, From_Min=.012, From_Max=.10)[0]; cr = g.n("SeparateXYZ", _0=cid)[0]
+    dark = g.ramp(g.m("ADD", g.m("MULTIPLY", n, .7), g.m("MULTIPLY", cr, .3)), _mixs([(.25, (.018, .012, .010)), (.55, (.055, .036, .026)), (.85, (.13, .088, .060))], [(.25, (.085, .038, .016)), (.55, (.21, .105, .040)), (.85, (.36, .22, .095))], adult)); lightc = _mixc((.24, .165, .11, 1), (.52, .40, .21, 1), adult); c = g.mix(pl, lightc, dark)
     if fl: s = at(g, "span")["Fac"]; tr = g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=at(g, "lead")["Fac"], From_Min=.16, From_Max=.02)[0]; c = g.mix(g.m("MULTIPLY", tr, .8), c, lightc)
-    c = g.mix(g.m("MULTIPLY", un, .8), c, (.40, .29, .19, 1) if adult < .5 else (.66, .54, .33, 1)); rough = g.m("ADD", .60 - .30 * wet, g.m("MULTIPLY", n, .2))
+    c = g.mix(g.m("MULTIPLY", un, .8), c, (.40, .29, .19, 1) if adult < .5 else (.66, .54, .33, 1)); rough = g.m("ADD", .60 - .30 * wet, g.m("MULTIPLY", n, .2)); mi = g.n("TexNoise", Vector=p, Scale=95.0, Detail=8.0, Roughness=.72)[0]; mv = g.n("TexVoronoi", {"feature": "DISTANCE_TO_EDGE"}, Vector=vm(g, "ADD", p, vm(g, "SCALE", g.n("TexNoise", Vector=p, Scale=60.0, Detail=3.0)["Color"], scale=.008)), Scale=170.0)[0]; mv = g.n("MapRange", Value=mv, From_Min=0.0, From_Max=.18)[0]; c = g.mix(1.0, c, g.n("CombineXYZ", X=g.m("ADD", .55, g.m("MULTIPLY", mi, .9)), Y=g.m("ADD", .55, g.m("MULTIPLY", mi, .9)), Z=g.m("ADD", .55, g.m("MULTIPLY", mi, .9)))[0], "MULTIPLY"); rough = g.m("ADD", rough, g.m("MULTIPLY", g.m("SUBTRACT", mi, .5), .5), clamp=True); fine = g.m("ADD", g.m("MULTIPLY", mi, .38), g.m("MULTIPLY", mv, .10))
     if sandy: c, rough = sand_on(g, p, c, rough, sandy)
-    g.set(Base_Color=c, Roughness=rough, Coat_Weight=.10 + .5 * wet, Coat_Roughness=.2, Subsurface_Weight=.12, Subsurface_Radius=(.05, .02, .01), Normal=g.bump(g.m("ADD", pl, g.m("MULTIPLY", n, .3)), .6, .008)); return m
+    g.set(Base_Color=c, Roughness=rough, Coat_Weight=.10 + .5 * wet, Coat_Roughness=.2, Subsurface_Weight=.12, Subsurface_Radius=(.05, .02, .01), Normal=g.bump(g.m("ADD", g.m("ADD", g.m("MULTIPLY", pl, .7), fine), g.m("MULTIPLY", n, .3)), .6, .0075)); return m
 
 
-def eye_mat():
-    m, g = mat("eye", (.006, .005, .005), .04, Coat_Weight=1.0, Coat_Roughness=.01, IOR=1.45); return m
+def eye_mat(adult=0.0):
+    """Nearly black, with a brown iris that shows when the light is strong."""
+    m, g = mat("eye%02d" % int(adult * 100), (.006, .005, .005), .04, Coat_Weight=1.0, Coat_Roughness=.01, IOR=1.45); q = g.n("SeparateXYZ", _0=g.obj()); r = vm(g, "LENGTH", g.n("CombineXYZ", X=0.0, Y=q[1], Z=q[2])[0]); an = g.m("ARCTAN2", q[2], q[1]); st = g.n("TexNoise", Vector=g.n("CombineXYZ", X=g.m("MULTIPLY", g.m("SINE", an), 9.0), Y=g.m("MULTIPLY", g.m("COSINE", an), 9.0), Z=g.m("MULTIPLY", r, 1.6))[0], Scale=2.2, Detail=6.0, Roughness=.65)[0]; k = .25 + .75 * adult; ir = g.ramp(st, [(.3, (.030 * k, .014 * k, .006 * k)), (.52, (.15 * k, .072 * k, .024 * k)), (.72, (.36 * k, .20 * k, .07 * k))]); mk = g.m("MULTIPLY", g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=r, From_Min=.47, From_Max=.53)[0], g.n("MapRange", {"interpolation_type": "SMOOTHSTEP"}, Value=r, From_Min=.90, From_Max=.76)[0]); g.set(Base_Color=g.mix(mk, (.004, .0035, .003, 1), ir)); return m
 
 
 # ---------------------------------------------------------------- build and place
@@ -103,7 +108,7 @@ PIV = dict(FL=(-.285, .255, -.012), FR=(.285, .255, -.012), RL=(-.205, -.365, -.
 
 def build(key_="hero", adult=0.0, wet=.3, sandy=.5, low=False):
     """Makes the shared meshes for one kind of turtle."""
-    mats_ = dict(shell=shell_mat(adult, wet, "shell_" + key_, sandy), skin=skin_mat(adult, wet, "skin_" + key_, sandy), fl=skin_mat(adult, wet, "flip_" + key_, sandy, fl=True), eye=eye_mat()); K = {}
+    mats_ = dict(shell=shell_mat(adult, wet, "shell_" + key_, sandy), skin=skin_mat(adult, wet, "skin_" + key_, sandy), fl=skin_mat(adult, wet, "flip_" + key_, sandy, fl=True), eye=eye_mat(adult)); K = {}
     v, f, a = shell((240, 300) if not low else (64, 78), adult); o = fastmesh("t_shell", v, f, mats_["shell"]); attrs(o, **a); K["shell"] = o.data
     hv, hf = npz("head"); sv, sf = npz("stump"); hs = 1.0 - .16 * adult; hv = (hv - [0, .40, 0]) * hs + [0, .40, 0]
     for nm, v, f in (("head", hv, hf), ("stump", sv, sf)):
@@ -112,7 +117,11 @@ def build(key_="hero", adult=0.0, wet=.3, sandy=.5, low=False):
     for nm in ("fore", "hind"):
         v, f, a, L = flipper(nm, (56, 110) if not low else (14, 26), adult)
         for sd in (1, -1): vv = v * [sd, 1, 1]; o = fastmesh(f"t_{nm}{sd}", vv, f if sd > 0 else f[:, ::-1], mats_["fl"]); attrs(o, **{**a, "rest": v}); o.shape_key_add(name="b"); [o.shape_key_add(name=n_).data.foreach_set("co", (q * [sd, 1, 1]).astype(np.float32).ravel()) for n_, q in (("up", flex(v, L, .9)), ("down", flex(v, L, -.9)), ("tw", twist(v, L, .6)))]; [setattr(q, "slider_min", -2) for q in o.data.shape_keys.key_blocks[1:]]; K[f"{nm}{sd}"] = o.data
-    ev_, ef = lathe([(0, -1)] + [(math.sin(t), -math.cos(t)) for t in np.linspace(.1, math.pi - .1, 18)] + [(0, 1)], 32); K["eye"] = mesh("t_eye", ev_, ef, mats_["eye"]).data; K["hs"] = hs
+    ev_, ef = lathe([(0, -1)] + [(math.sin(t), -math.cos(t)) for t in np.linspace(.06, math.pi - .06, 18 if low else 44)] + [(0, 1)], 32 if low else 72); K["eye"] = mesh("t_eye", ev_, ef, mats_["eye"]).data; K["hs"] = hs; K["lid"] = None
+    if adult > .2 and not low:
+        P = []
+        for k, (ra, rr, dx, sq) in enumerate(((1.00, .0062, .0135, .0), (1.20, .0058, .0070, .10), (1.42, .0050, -.0035, .22))): t = np.linspace(0, 2 * np.pi, 90); wv = 1 + .018 * np.sin(t * 9 + k) + .012 * np.sin(t * 23 + 2 * k); v, f = tube(np.stack([dx - .006 * np.cos(t * 2) * (k > 0) - .010 * (np.sin(t) > 0) * np.sin(t) * k * .5, .0372 * ra * np.cos(t) * wv * (1 + sq * .3), .0335 * ra * np.sin(t) * wv * (1 - sq * .4) * np.where(np.sin(t) > 0, .93, .96)], -1), lambda u, rr=rr: rr, 12, cap=False); P.append((v, f, 0))
+        v, f, _ = merge(P); v = np.asarray(v); o = fastmesh("t_lid", v, np.array(f), mats_["skin"]); attrs(o, rest=v + [0, .742, .066], under=np.zeros(len(v))); K["lid"] = o.data
     for o in list(bpy.context.scene.collection.objects):
         if o.name.startswith("t_"): bpy.data.objects.remove(o)
     KIT[key_] = K; return K
@@ -122,6 +131,8 @@ def spawn(key_, loc=(0, 0, 0), yaw=0.0, size=.45, parent=None, keys=True):
     """A turtle: root empty -> body empty -> shell, stump, head (on a neck pivot), eyes, four flippers."""
     K = KIT[key_]; r = empty("turtle", loc, parent); r.rotation_euler = (0, 0, math.radians(yaw)); r.scale = (size,) * 3; b = empty("body", (0, 0, 0), r); T = dict(root=r, body=b, size=size); mk = lambda n, me, pr: link(bpy.data.objects.new(n, me), pr); mk("shell", K["shell"], b); mk("stump", K["stump"], b); h = empty("neck", (0, .40, .0), b); T["neck"] = h; o = mk("head", K["head"], h); o.location = (0, -.40, 0)
     for s in (-1, 1): e = mk("eye", K["eye"], h); e.scale = (.0325, .0375, .0345); e.location = (s * .0850 * K["hs"] - s * .0030, (.742 - .40) * K["hs"], .066 * K["hs"])
+    if K["lid"]:
+        for s in (-1, 1): l = mk("lid", K["lid"], h); l.scale = (s, 1, 1); l.location = (s * (.0850 * K["hs"] + .012), (.742 - .40) * K["hs"], .066 * K["hs"])
     for n_, me in (("FR", "fore1"), ("FL", "fore-1"), ("RR", "hind1"), ("RL", "hind-1")):
         md = K[me].copy() if keys else K[me]; o = mk(n_, md, b); o.location = PIV[n_]; o.rotation_mode = "XYZ"; T[n_] = o
     return T
