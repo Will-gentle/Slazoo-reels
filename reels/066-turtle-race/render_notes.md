@@ -49,3 +49,6 @@ Complete: 99 frames, right length, no stray frames, METAL. I looked at 8 frames.
 
 ## Mac redraw of S01 (rev 4), collected 1 Jan 2027, 23:01 UTC
 Complete: 47 frames, right length, no stray frames, METAL. In the 8 frames I looked at, her face now stays in frame to the end and nothing looks wrong. **All 24 plates are in the repo and the Mac has nothing left to draw.** Still to judge: S23 and S21 above.
+
+## HQ, 1 Jan 23:50
+Version 2: fresh critic 6.3 again (story 8, camera 8; weakest: storm, shark, nest). Redrawing overnight on the Mac only: S20 r2 (a real wave breaks over her), S19 r2 (the shark takes one), S10 r2 (the shark is a dark shape), S01 r5 and S24 r2 (finer sand), S22 r3 (softer eyelids, less gloss), S23 r3 (she digs first, then lays; a female's short tail). Older zips of these are out of date.

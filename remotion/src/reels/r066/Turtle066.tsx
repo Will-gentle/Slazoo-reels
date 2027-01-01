@@ -106,8 +106,8 @@ export const Turtle066: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 				fx(0, 'surf', 0.16), fx(0.02, 'burst', 0.55), fx(at('S02') - 0.15, 'crowd', 0.34, 2.1), fx(at('S02') - 0.2, 'whoosh', 0.18), fx(at('S03'), 'patter', 0.46, 1.45), fx(at('S04') - 0.05, 'dig', 0.5),
 				fx(at('S05') - 0.1, 'glow', 0.34), fx(at('S05'), 'patter', 0.26, 2.0), fx(at('S05'), 'surf', 0.18, 2.0), fx(at('S06'), 'crab', 0.5), fx(at('S07'), 'heron', 0.56), fx(at('S08') - 0.05, 'massacre', 0.44),
 				fx(at('S09') - 0.3, 'wave', 0.4), fx(at('S10') - 0.05, 'plunge', 0.32), fx(at('S10') + 1.0, 'dread', 0.24), fx(at('S11') - 0.1, 'deep', 0.2, 3.6), fx(at('S12') - 0.1, 'chase', 0.4), fx(JAWS - 0.9, 'jaws', 0.74),
-				fx(at('S14') - 0.1, 'day', 0.42), fx(at('S15') - 0.2, 'gold', 0.34), fx(at('S16') - 0.1, 'up', 0.44), fx(at('S17') - 0.1, 'field', 0.38), fx(at('S18') - 0.2, 'road', 0.34),
-				fx(at('S19') - 0.15, 'shark', 0.34), fx(at('S20') - 0.02, 'storm', 0.56), fx(at('S21') - 0.05, 'years', 0.5), fx(at('S22') - 0.2, 'home', 0.46), fx(at('S23') - 0.1, 'nest', 0.42), fx(at('S24') + 0.1, 'still', 0.3),
+				fx(at('S14') - 0.1, 'day', 0.42), fx(at('S15') - 0.2, 'gold', 0.34), fx(at('S16') - 0.1, 'up', 0.34), fx(at('S17') - 0.1, 'field', 0.29), fx(at('S18') - 0.2, 'road', 0.34),
+				fx(at('S19') - 0.15, 'shark', 0.24), fx(at('S20') - 0.02, 'storm', 0.42), fx(at('S21') - 0.05, 'years', 0.5), fx(at('S22') - 0.2, 'home', 0.46), fx(at('S23') - 0.1, 'nest', 0.42), fx(at('S24') + 0.1, 'still', 0.3),
 			]}
 			overlays={
 				<>
