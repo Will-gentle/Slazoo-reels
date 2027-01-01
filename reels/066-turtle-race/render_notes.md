@@ -29,3 +29,14 @@ Smaller: S20 is very dark and she is hard to pick out at 1164 and 1196. S12 is s
 
 ## HQ, 1 Jan 20:00
 Version 1 assembled. Fresh critic: 6.3 (camera 8, loop 8, realism 5, accuracy of on-screen counters 6). Redrawing on the Mac only: S06 (the crab now clearly catches one), S21 (a proper eyelid), S01 (no empty sand at the start), S11 (sunk eye, lips, darker), S22 (new eyelids), S23 (brighter, flippers). In the edit: the counter only shows numbers with a source, the clock matches the sky, captions clear after the word, quieter effects at 14 to 21 s.
+
+## Mac redraws, collected 1 Jan 2027, 22:25 UTC
+S01 (rev 3), S06, S11, S21 and S22 (rev 2) are complete: every frame there, right length, no stray frames. Drawn on METAL, no failed shots. S23 rev 2 was still drawing (68 of 99 frames). I looked at 8 frames of each, plus a few larger ones, not the moving clips.
+
+Seen by eye, nothing changed in the scenes:
+- **S21 (from about 1240 on):** the new eyelid doesn't sit on the eye. There is a pale gap on the left and along the bottom, and the outer folds end in loose tips. (1300 on): the scales at the back of the head have raised, spiky edges.
+- **S21 (1228 to about 1266), worth checking:** the days and nights are written that way, but it is about 6 dark-to-bright swings in 1.3 seconds, over the usual guide of 3 flashes a second for people sensitive to flashing. I only measured average brightness, so this isn't a proper flash test.
+- **S22 (1315 to 1390):** the new eyelids stand out from the head like goggles, clearest on the far eye.
+- **S11 (583 to 611):** the side fin is still a flat panel with a straight front edge, and the surface overhead still looks like clouds. The eye and lips look better.
+- **S01 (about 24 to 46):** her head runs to or past the right edge of the frame.
+- **S06:** the crab clearly reaches her and holds on; her head is mostly hidden behind its claw from about 285.
