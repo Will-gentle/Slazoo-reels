@@ -1,0 +1,13 @@
+## PC stills round, collected 1 Jan 2027
+All 12 PC shots (S10 S11 S12 S14 S15 S16 S17 S18 S19 S20 S21 S23) are complete, 23 stills. Drawn on the RTX 3060 Ti (OPTIX), about 14:17 to 14:31 UTC. No failed shots in status.json. No failed or noisy frames (S16 at 928 is plain pale grey: the clouds closing over, as written).
+
+Looks wrong, seen by eye, nothing changed in the scenes:
+- **S23 (1436):** hard to read. Her silhouette is a smooth dome with one thin upright post behind the eggs, not clearly a turtle. The sky is flat brown-grey with no stars visible, though the shot is meant to show her against the stars. The egg nearest the lens is a large blur.
+- **S11 (590):** the grouper's side fin is a flat, straight-edged panel, and the gill line is a hard ring round the whole head, like a joint between two parts. (632): the eye stands out from the head like a stuck-on ball.
+- **S21 (1312):** the skin round the eye has small spikes, a dark split at the back corner of the eyelid, and folds like stacked rings.
+- **S20 (1175, 1203):** the far wave reads as a snowy hill with a rocky edge, and the lightning seems to strike land. The sky is bright and smeared for a storm.
+- **S10 (579), S19 (1134, 1147):** the shark's fins are flat triangles with straight edges; in S10 they look like pale glass sheets. S10 (496): bubbles are stretched into short cylinders by motion blur, and her head is hard to find.
+- **S12 (644, 656):** very strong blur on nearly everything, including her. May be fine in motion; check it in the clip.
+- **S16 (868):** the nearest weed leaf is a flat, angular shape, and her eye isn't visible, though the pull is meant to start from it.
+
+S14, S15, S17 and S18 look right.
