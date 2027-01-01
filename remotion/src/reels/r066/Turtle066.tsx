@@ -17,7 +17,7 @@ const SHADOW = '0 2px 16px rgba(0,0,0,0.85)';
 const JAWS = at('S13') + 0.53 * (end('S13') - at('S13'));
 const WATER = at('S09') + 0.35;
 
-/** How many are left. Two studies chained, so it says "about" once it stops being the round number. */
+/** How many are left. Two studies chained, so it wears a "~" once it stops being the round number. */
 const Left: React.FC = () => {
 	const t = useCurrentFrame() / 30, s21 = at('S21');
 	const hide = (a: number, b: number) => 1 - interpolate(t, [a, a + 0.2, b - 0.2, b], [0, 1, 1, 0], c);
@@ -26,8 +26,8 @@ const Left: React.FC = () => {
 	const n = Math.round(interpolate(t, [at('S06') + 1.1, at('S07'), at('S07') + 1.1, at('S08'), WATER, JAWS - 0.1, JAWS + 0.5, at('S19'), at('S20'), s21, s21 + 1.45], [1000, 985, 980, 965, 920, 920, 640, 640, 420, 190, 1], c));
 	return (
 		<div style={{position: 'absolute', left: 70, top: 250, opacity: op, fontFamily: INTER, color: '#fff', textShadow: SHADOW, lineHeight: 1}}>
-			<div style={{fontWeight: 900, fontSize: 84, letterSpacing: -3, fontVariantNumeric: 'tabular-nums'}}>{n.toLocaleString('en-GB')}</div>
-			<div style={{fontWeight: 700, fontSize: 34, marginTop: 6, opacity: 0.9}}>{n > 1 && n < 1000 ? 'left, about' : 'left'}</div>
+			<div style={{fontWeight: 900, fontSize: 96, letterSpacing: -3.5, fontVariantNumeric: 'tabular-nums'}}>{n > 1 && n < 1000 ? '~' : ''}{n.toLocaleString('en-GB')}</div>
+			<div style={{fontWeight: 700, fontSize: 42, marginTop: 6, opacity: 0.92}}>left</div>
 		</div>
 	);
 };
@@ -37,8 +37,8 @@ const Note: React.FC<{big: string; small?: string; from: number; until: number; 
 	if (t < from || t >= until) return null;
 	return (
 		<div style={{position: 'absolute', left: 70, top, opacity: interpolate(t, [from, from + 0.25, until - 0.2, until], [0, 1, 1, 0], c), fontFamily: INTER, color: '#fff', textShadow: SHADOW, lineHeight: 1.05}}>
-			<div style={{fontWeight: 900, fontSize: 60, letterSpacing: -1.5, fontVariantNumeric: 'tabular-nums'}}>{big}</div>
-			{small ? <div style={{fontWeight: 700, fontSize: 36, marginTop: 8, opacity: 0.92}}>{small}</div> : null}
+			<div style={{fontWeight: 900, fontSize: 66, letterSpacing: -2, fontVariantNumeric: 'tabular-nums'}}>{big}</div>
+			{small ? <div style={{fontWeight: 700, fontSize: 42, marginTop: 8, opacity: 0.92}}>{small}</div> : null}
 		</div>
 	);
 };
@@ -98,7 +98,7 @@ export const Turtle066: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 			vignette={0.22}
 			markTop={120}
 			mark={[at('S23') + 0.3, end('S23') - 0.5]}
-			captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, film: true, shift: []}}
+			captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, film: true, shift: [[at('S01'), end('S02'), 175], [at('S03'), end('S03'), -380], [at('S05'), end('S05'), 175], [at('S09'), end('S09'), 190], [at('S14'), end('S14'), 120], [at('S22'), end('S22'), 190]]}}
 			music={music ? {src: music, bed: 0.2, swell: 0.24} : undefined}
 			sfx={[
 				fx(0, 'surf', 0.16), fx(0.02, 'burst', 0.55), fx(at('S02') - 0.15, 'crowd', 0.34, 2.1), fx(at('S02') - 0.2, 'whoosh', 0.18), fx(at('S03'), 'patter', 0.46, 1.45), fx(at('S04') - 0.05, 'dig', 0.5),
@@ -112,9 +112,9 @@ export const Turtle066: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 					<Dither />
 					<Left />
 					<Note big={`Hour ${hour}`} from={day[0] + 0.1} until={day[1] - 0.05} />
-					<Note big="Earth's magnetic field" small="she can sense it, we can't" from={at('S17') + 1.5} until={end('S17')} />
-					<Note big="Her road" small="round the North Atlantic" from={at('S18') + 0.3} until={end('S18')} />
-					<Note big={`Year ${yr}`} from={at('S21') + 0.05} until={end('S21') - 0.05} top={392} />
+					<Note big="Earth's magnetic field" small="invisible to us" from={at('S17') + 1.5} until={end('S17')} />
+					<Note big="Her route" small="round the North Atlantic" from={at('S18') + 0.3} until={end('S18')} />
+					<Note big={`Year ${yr}`} from={at('S21') + 0.05} until={end('S21') - 0.05} top={405} />
 				</>
 			}
 		/>
