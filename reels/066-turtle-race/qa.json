@@ -24,19 +24,19 @@
   },
   "variants": {
     "A": {
-      "ok": false,
+      "ok": true,
       "checks": {
         "length": {
           "ok": true,
           "detail": "52.3 s"
         },
         "frames": {
-          "ok": false,
-          "detail": "black [(23.266, 24.066)], frozen from none"
+          "ok": true,
+          "detail": "black none (planned in reel.json: [(23.266, 24.066)]), frozen from none"
         },
         "audio": {
           "ok": true,
-          "detail": "-14.1 LUFS, true peak -1.4 dBTP"
+          "detail": "-14.1 LUFS, true peak -1.5 dBTP"
         },
         "speech": {
           "ok": true,
@@ -47,5 +47,5 @@
     }
   },
   "ok": false,
-  "at": "2027-01-01T19:32:48Z"
+  "at": "2027-01-01T23:20:09Z"
 }
