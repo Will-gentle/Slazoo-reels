@@ -46,3 +46,6 @@ Complete: 99 frames, right length, no stray frames, METAL. I looked at 8 frames.
 - **S23 (about 1402 to 1470), please look before using it:** her tail is a single upright cone with round eggs sitting at its base, one on each side at about 1441. It can easily be read as something rude, and it isn't clear it's a turtle: only the tail and the shell edge are in view, and the flippers are dark shapes at the sides of the hole.
 - The eggs nearest the lens are large blurs that cover much of the frame from about 1441 on.
 - S01 rev 3 is out of date (HQ queued rev 4 at 22:42); the Mac was drawing rev 4 at 22:49.
+
+## Mac redraw of S01 (rev 4), collected 1 Jan 2027, 23:01 UTC
+Complete: 47 frames, right length, no stray frames, METAL. In the 8 frames I looked at, her face now stays in frame to the end and nothing looks wrong. **All 24 plates are in the repo and the Mac has nothing left to draw.** Still to judge: S23 and S21 above.
