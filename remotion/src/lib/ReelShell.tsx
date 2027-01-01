@@ -17,7 +17,7 @@ export type Lens = {focus: number; bokeh: number; range?: number};
 export type Shot = {start: number; end: number; render: (lt: number, d: number) => React.ReactNode; lens?: (lt: number, d: number) => Lens};
 export type Leak = {at: number; hue: number; seed: number; strength?: number; dur?: number};
 export type Sfx = {at: number; src: string; volume?: number; dur?: number};
-export type Music = {src: string; trimSec?: number; bed?: number; swell?: number};
+export type Music = {src: string; trimSec?: number; bed?: number; swell?: number; dips?: [number, number][]};
 export type Grade = {bloom?: number; threshold?: number; saturation?: number; contrast?: number; vignette?: number; grain?: number};
 
 const LeakAt: React.FC<Leak> = ({at, seed, hue, dur = 0.7, strength = 0.5}) => {
