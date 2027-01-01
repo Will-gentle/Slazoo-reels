@@ -1,5 +1,5 @@
 ## PC stills round, collected 1 Jan 2027
-All 12 PC shots (S10 S11 S12 S14 S15 S16 S17 S18 S19 S20 S21 S23) are complete, 23 stills. Drawn on the RTX 3060 Ti (OPTIX), about 14:17 to 14:31 UTC. No failed shots in status.json. No failed or noisy frames (S16 at 928 is plain pale grey: the clouds closing over, as written).
+All 12 PC shots (S10 S11 S12 S14 S15 S16 S17 S18 S19 S20 S21 S23) are complete, 23 stills. Drawn on the RTX 3060 Ti (OPTIX), about 14:17 to 14:25 UTC. No failed shots in status.json. No failed or noisy frames (S16 at 928 is plain pale grey: the clouds closing over, as written).
 
 Looks wrong, seen by eye, nothing changed in the scenes:
 - **S23 (1436):** hard to read. Her silhouette is a smooth dome with one thin upright post behind the eggs, not clearly a turtle. The sky is flat brown-grey with no stars visible, though the shot is meant to show her against the stars. The egg nearest the lens is a large blur.
