@@ -1,0 +1,122 @@
+import React from 'react';
+import {interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {ReelShell2D} from '../../lib/ReelShell2D';
+import type {ReelProps} from '../../lib/reel';
+
+/** 066 "Out of 1,000 baby sea turtles, only one makes it": a short film in Blender Cycles plates.
+ * Times come from blender/r066/timing.json (mktiming.py). The last picture is the first one, so the reel loops. */
+const SHOTS: [string, number, number][] = [['S01', 0.0, 1.5667], ['S02', 1.5667, 3.5], ['S03', 3.5, 4.9333], ['S04', 4.9333, 6.4], ['S05', 6.4, 8.4333], ['S06', 8.4333, 10.5], ['S07', 10.5, 12.1667], ['S08', 12.1667, 13.5333], ['S09', 13.5333, 16.4333], ['S10', 16.4333, 19.4333], ['S11', 19.4333, 21.1333], ['S12', 21.1333, 22.2333], ['S13', 22.2333, 24.0667], ['S14', 24.0667, 27.3333], ['S15', 27.3333, 28.9333], ['S16', 28.9333, 31.0333], ['S17', 31.0333, 34.5333], ['S18', 34.5333, 37.2667], ['S19', 37.2667, 38.8], ['S20', 38.8, 40.9333], ['S21', 40.9333, 43.8333], ['S22', 43.8333, 46.7333], ['S23', 46.7333, 50.0333], ['S24', 50.0333, 60]];
+const F = (s: number) => Math.round(s * 30);
+const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+const ease = (x: number) => x * x * (3 - 2 * x);
+const INTER = 'Inter, sans-serif';
+const at = (id: string) => SHOTS.find((s) => s[0] === id)![1];
+const end = (id: string) => SHOTS.find((s) => s[0] === id)![2];
+const SHADOW = '0 2px 16px rgba(0,0,0,0.85)';
+
+const JAWS = at('S13') + 0.53 * (end('S13') - at('S13'));
+const WATER = at('S09') + 0.35;
+
+/** How many are left. Two studies chained, so it says "about" once it stops being the round number. */
+const Left: React.FC = () => {
+	const t = useCurrentFrame() / 30, s21 = at('S21');
+	const hide = (a: number, b: number) => 1 - interpolate(t, [a, a + 0.2, b - 0.2, b], [0, 1, 1, 0], c);
+	const op = interpolate(t, [0.5, 0.8], [0, 1], c) * interpolate(t, [end('S21') - 0.35, end('S21')], [1, 0], c) * hide(at('S14') - 0.1, at('S15')) * hide(at('S17') - 0.2, at('S19') + 0.1);
+	if (op <= 0) return null;
+	const n = Math.round(interpolate(t, [at('S06') + 1.1, at('S07'), at('S07') + 1.1, at('S08'), WATER, JAWS - 0.1, JAWS + 0.5, at('S19'), at('S20'), s21, s21 + 1.45], [1000, 985, 980, 965, 920, 920, 640, 640, 420, 190, 1], c));
+	return (
+		<div style={{position: 'absolute', left: 70, top: 250, opacity: op, fontFamily: INTER, color: '#fff', textShadow: SHADOW, lineHeight: 1}}>
+			<div style={{fontWeight: 900, fontSize: 84, letterSpacing: -3, fontVariantNumeric: 'tabular-nums'}}>{n.toLocaleString('en-GB')}</div>
+			<div style={{fontWeight: 700, fontSize: 34, marginTop: 6, opacity: 0.9}}>{n > 1 && n < 1000 ? 'left, about' : 'left'}</div>
+		</div>
+	);
+};
+
+const Note: React.FC<{big: string; small?: string; from: number; until: number; top?: number}> = ({big, small, from, until, top = 250}) => {
+	const t = useCurrentFrame() / 30;
+	if (t < from || t >= until) return null;
+	return (
+		<div style={{position: 'absolute', left: 70, top, opacity: interpolate(t, [from, from + 0.25, until - 0.2, until], [0, 1, 1, 0], c), fontFamily: INTER, color: '#fff', textShadow: SHADOW, lineHeight: 1.05}}>
+			<div style={{fontWeight: 900, fontSize: 60, letterSpacing: -1.5, fontVariantNumeric: 'tabular-nums'}}>{big}</div>
+			{small ? <div style={{fontWeight: 700, fontSize: 36, marginTop: 8, opacity: 0.92}}>{small}</div> : null}
+		</div>
+	);
+};
+
+/** Fine noise keeps the dark skies and deep water free of bands. */
+const Dither: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		<svg width="1080" height="1920" style={{position: 'absolute', opacity: 0.05, mixBlendMode: 'screen'}}>
+			<filter id={`dither${f % 5}`}>
+				<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" seed={(f * 37) % 991} />
+				<feColorMatrix type="matrix" values="1.6 0 0 0 -0.3  1.6 0 0 0 -0.3  1.6 0 0 0 -0.3  0 0 0 0 1" />
+			</filter>
+			<rect width="100%" height="100%" filter={`url(#dither${f % 5})`} />
+		</svg>
+	);
+};
+
+const Wash: React.FC<{keys: [number, number][]; color: string}> = ({keys, color}) => {
+	const t = useCurrentFrame() / 30, o = interpolate(t, keys.map((k) => k[0]), keys.map((k) => k[1]), c);
+	return o > 0 ? <div style={{position: 'absolute', inset: 0, background: color, opacity: o}} /> : null;
+};
+
+const Plates: React.FC = () => {
+	const f = useCurrentFrame(), t = f / 30;
+	const hit = (q: number, d: number, a: number) => (t >= q && t < q + d ? a * Math.pow(1 - (t - q) / d, 2) : 0);
+	const roll = (id: string, a0: number, a1: number) => (t >= at(id) && t < end(id) ? interpolate(t, [at(id), end(id)], [a0, a1], c) : 0);
+	const a = hit(0.1, 0.5, 9) + hit(at('S07') + 0.05, 0.3, 9) + hit(at('S07') + 1.16, 0.4, 16) + roll('S09', 0, 9) + hit(JAWS, 0.5, 20) + roll('S20', 4, 7) + hit(at('S20') + 0.34, 0.5, 12) + hit(at('S20') + 1.24, 0.5, 14);
+	return (
+		<div style={{position: 'absolute', inset: 0, transform: `translate(${a * Math.sin(f * 2.3)}px, ${a * Math.cos(f * 3.1)}px) scale(${1 + a * 0.0024})`}}>
+			{SHOTS.map(([id, x, y]) => (
+				<Sequence key={id} from={F(x)} durationInFrames={F(y) - F(x)}>
+					<OffthreadVideo src={staticFile(`reels/066-turtle-race/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+				</Sequence>
+			))}
+			<Wash color="#dff1f4" keys={[[end('S09') - 0.16, 0], [end('S09'), 0.95], [end('S09') + 0.28, 0]]} />
+			<Wash color="#e6eef4" keys={[[end('S16') - 0.3, 0], [end('S16'), 1], [end('S16') + 0.45, 0]]} />
+			<Wash color="#000" keys={[[JAWS - 0.03, 0], [JAWS + 0.05, 1], [end('S13') - 0.001, 1], [end('S13'), 0]]} />
+			<Wash color="#000" keys={[[end('S23') - 0.35, 0], [end('S23') - 0.05, 1], [end('S23') + 0.1, 1], [end('S23') + 0.7, 0]]} />
+		</div>
+	);
+};
+
+const fx = (q: number, name: string, volume = 0.4, dur?: number) => ({at: q, src: `sfx/s066_${name}.wav`, volume, dur});
+
+export const Turtle066: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, music}) => {
+	const t = useCurrentFrame() / 30, day = [at('S14'), end('S14')], hour = Math.round(24 * ease(Math.min(1, Math.max(0, (t - day[0] - 0.15) / (day[1] - day[0] - 0.9)))));
+	const yr = Math.round(1 + 29 * Math.pow(Math.min(1, Math.max(0, (t - at('S21')) / 1.5)), 1.1));
+	return (
+		<ReelShell2D
+			words={words}
+			voiceSrc={`reels/${reel}/voice${variant === 'A' ? '' : '_' + variant}.wav`}
+			voiceEnd={voiceEnd}
+			shots={[{start: 0, end: 999, render: () => <Plates />}]}
+			background="#000"
+			grain={0.045}
+			vignette={0.22}
+			markTop={120}
+			mark={[at('S23') + 0.3, end('S23') - 0.5]}
+			captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, film: true, shift: []}}
+			music={music ? {src: music, bed: 0.2, swell: 0.24} : undefined}
+			sfx={[
+				fx(0, 'surf', 0.16), fx(0.02, 'burst', 0.55), fx(at('S02') - 0.15, 'crowd', 0.34, 2.1), fx(at('S02') - 0.2, 'whoosh', 0.18), fx(at('S03'), 'patter', 0.46, 1.45), fx(at('S04') - 0.05, 'dig', 0.5),
+				fx(at('S05') - 0.1, 'glow', 0.34), fx(at('S05'), 'patter', 0.26, 2.0), fx(at('S05'), 'surf', 0.18, 2.0), fx(at('S06'), 'crab', 0.5), fx(at('S07'), 'heron', 0.56), fx(at('S08') - 0.05, 'massacre', 0.44),
+				fx(at('S09') - 0.3, 'wave', 0.66), fx(at('S10') - 0.05, 'plunge', 0.56), fx(at('S10') + 1.0, 'dread', 0.5), fx(at('S11') - 0.1, 'deep', 0.4, 3.6), fx(at('S12') - 0.1, 'chase', 0.52), fx(JAWS - 0.9, 'jaws', 0.74),
+				fx(at('S14') - 0.1, 'day', 0.42), fx(at('S15') - 0.2, 'gold', 0.34), fx(at('S16') - 0.1, 'up', 0.44), fx(at('S17') - 0.1, 'field', 0.38), fx(at('S18') - 0.2, 'road', 0.34),
+				fx(at('S19') - 0.15, 'shark', 0.58), fx(at('S20') - 0.02, 'storm', 0.56), fx(at('S21') - 0.05, 'years', 0.5), fx(at('S22') - 0.2, 'home', 0.46), fx(at('S23') - 0.1, 'nest', 0.42), fx(at('S24') + 0.1, 'still', 0.3),
+			]}
+			overlays={
+				<>
+					<Dither />
+					<Left />
+					<Note big={`Hour ${hour}`} from={day[0] + 0.1} until={day[1] - 0.05} />
+					<Note big="Earth's magnetic field" small="she can sense it, we can't" from={at('S17') + 1.5} until={end('S17')} />
+					<Note big="Her road" small="round the North Atlantic" from={at('S18') + 0.3} until={end('S18')} />
+					<Note big={`Year ${yr}`} from={at('S21') + 0.05} until={end('S21') - 0.05} top={392} />
+				</>
+			}
+		/>
+	);
+};

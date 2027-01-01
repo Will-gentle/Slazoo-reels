@@ -51,7 +51,7 @@ export const ReelShell2D: React.FC<{
 	vignette?: number;
 	markTop?: number; // moves the slazoo.com mark when its usual spot is too bright
 	mark?: [number, number]; // when the slazoo.com mark shows on a looped reel (default: the last 4 s)
-	captions?: {cuts?: number[]; maxChars?: number; shift?: [number, number, number][]};
+	captions?: {cuts?: number[]; maxChars?: number; shift?: [number, number, number][]; film?: boolean};
 }> = ({words, voiceSrc, voiceEnd, shots, overlays, leaks = [], sfx = [], music: musicIn, background = '#000', grain = 0.08, vignette = 0.6, captions, markTop, mark}) => {
 	// William, 14 Dec 2026: Instagram gets a trending track attached at publish time, so those renders carry voice + SFX only
 	const music = (getInputProps() as {ig_audio?: boolean}).ig_audio ? undefined : musicIn;

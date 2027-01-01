@@ -37,6 +37,7 @@ import {Space028} from './reels/r028/Space028';
 import {Suit069} from './reels/r069/Suit069';
 import {Ant067} from './reels/r067/Ant067';
 import {Jupiter070} from './reels/r070/Jupiter070';
+import {Turtle066} from './reels/r066/Turtle066';
 
 export const RemotionRoot: React.FC = () => (
 	<>
@@ -53,6 +54,9 @@ export const RemotionRoot: React.FC = () => (
 		calculateMetadata={reelMetadata} />
 	<Composition id="Ant067" component={Ant067} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '067-floating-ant', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_dark_times.mp3'} as ReelProps}
+		calculateMetadata={reelMetadata} />
+	<Composition id="Turtle066" component={Turtle066} width={1080} height={1920} fps={30} durationInFrames={300}
+		defaultProps={{reel: '066-turtle-race', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_dark_times.mp3'} as ReelProps}
 		calculateMetadata={reelMetadata} />
 	<Composition id="Jupiter070" component={Jupiter070} width={1080} height={1920} fps={30} durationInFrames={300}
 		defaultProps={{reel: '070-jupiter-close', variant: 'A', words: [], voiceEnd: 10, beats: null, music: 'assets/music_dark_times.mp3'} as ReelProps}
