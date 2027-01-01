@@ -14,6 +14,8 @@ const at = (id: string) => SHOTS.find((s) => s[0] === id)![1];
 const end = (id: string) => SHOTS.find((s) => s[0] === id)![2];
 const SHADOW = '0 2px 16px rgba(0,0,0,0.85)';
 
+/** Small lifts for the darkest shots, so they read on a phone in daylight. */
+const LIFT: Record<string, string> = {S02: 'brightness(1.12)', S06: 'brightness(1.3)', S07: 'brightness(1.12)', S09: 'brightness(1.12)', S10: 'brightness(1.12) contrast(1.05)', S20: 'brightness(1.45)', S21: 'brightness(1.08)', S23: 'brightness(1.3)'};
 const JAWS = at('S13') + 0.53 * (end('S13') - at('S13'));
 const WATER = at('S09') + 0.35;
 
@@ -71,7 +73,7 @@ const Plates: React.FC = () => {
 		<div style={{position: 'absolute', inset: 0, transform: `translate(${a * Math.sin(f * 2.3)}px, ${a * Math.cos(f * 3.1)}px) scale(${1 + a * 0.0024})`}}>
 			{SHOTS.map(([id, x, y]) => (
 				<Sequence key={id} from={F(x)} durationInFrames={F(y) - F(x)}>
-					<OffthreadVideo src={staticFile(`reels/066-turtle-race/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+					<OffthreadVideo src={staticFile(`reels/066-turtle-race/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: LIFT[id]}} />
 				</Sequence>
 			))}
 			<Wash color="#dff1f4" keys={[[end('S09') - 0.16, 0], [end('S09'), 0.95], [end('S09') + 0.28, 0]]} />

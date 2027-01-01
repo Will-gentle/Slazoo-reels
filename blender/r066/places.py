@@ -197,7 +197,7 @@ def seabed(h, xs, ys, name="bed", sandy=.5):
 
 def timesky(sc, E, AZ, a, b, clouds=1.0):
     """A sky that runs through a whole day. E(f), AZ(f): height and bearing of the Sun in degrees. Below the horizon it is the sea, lit to match."""
-    w = bpy.data.worlds.new("day"); sc.world = w; w.node_tree.nodes.clear(); g = NT(w); M = g.m; d = g.n("TexCoord")["Generated"]; s = g.n("SeparateXYZ", _0=d); up = M("MAXIMUM", s[2], 0.0); D, K, N, t = (g.value(v) for v in (0.0, 0.0, 1.0, 0.0)); S = g.n("CombineXYZ"); l = bpy.data.lights.new("sun", "SUN"); l.angle = math.radians(1.5); lo = link(bpy.data.objects.new("sun", l)); lo.rotation_mode = "QUATERNION"; F = range(a - 1, b + 2); ss_ = lambda x, p, q: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, (x - p) / (q - p)))); fac = {}
+    w = bpy.data.worlds.new("day"); sc.world = w; w.node_tree.nodes.clear(); g = NT(w); M = g.m; d = g.n("TexCoord")["Generated"]; s = g.n("SeparateXYZ", _0=d); up = M("MAXIMUM", s[2], 0.0); D, K, N, t = (g.value(v) for v in (0.0, 0.0, 1.0, 0.0)); S = g.n("CombineXYZ"); l = bpy.data.lights.new("sun", "SUN"); l.angle = math.radians(1.5); lo = link(bpy.data.objects.new("sun", l)); lo.visible_glossy = False; lo.rotation_mode = "QUATERNION"; F = range(a - 1, b + 2); ss_ = lambda x, p, q: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, (x - p) / (q - p)))); fac = {}
     for f in F: e = E(f); fac[f] = (ss_(e, -3, 14), math.exp(-((e - 1.5) / 7.0) ** 2), 1 - ss_(e, -11, -1))
     for sock, i in ((D, 0), (K, 1), (N, 2)): key(sock, [(f, fac[f][i]) for f in F])
     key(t, [(a, 0), (b, 1)]); node = next(n for n in g.t.nodes if n.type == "COMBXYZ")
