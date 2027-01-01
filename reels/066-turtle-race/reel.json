@@ -1,0 +1,35 @@
+{
+ "title": "Out of 1,000 baby sea turtles, only one makes it",
+ "idea": 66,
+ "topic": "Biology",
+ "method": "blender",
+ "style_family": "cinematic-blender",
+ "voice": "chatterbox_default",
+ "loop": true,
+ "ig_audio": true,
+ "hooks": {
+  "A": "Out of 1,000 baby sea turtles, only one makes it."
+ },
+ "titles": [],
+ "long_beats_split": true,
+ "comp": "Turtle066",
+ "cover_s": 0.6,
+ "render_concurrency": 2,
+ "render_timeout_ms": 600000,
+ "ai_label": true,
+ "caption": "The scary dash down the beach isn't what gets most of them. In one Florida study, about 92% of hatchlings reached the water. What happens next is the hard part.\n\nDid you think the beach was the dangerous bit?\n\n#seaturtle #ocean #animals #biology #nature",
+ "first_comment": "Be honest, did you think the beach was the dangerous part? 👇",
+ "evolution": "wild card",
+ "hook_approved": "William approved this idea and line, 28 Dec 2026",
+ "genes": {
+  "topic_type": "animals",
+  "format": "race-map countdown",
+  "hook_style": "big number, one survivor",
+  "ending": "premise-flip twist (the beach is the easy part) + exact loop",
+  "loop": true,
+  "first_comment": true,
+  "voice": "chatterbox_default",
+  "length_target_s": 43,
+  "visual_style": "cinematic-blender wildlife film"
+ }
+}
