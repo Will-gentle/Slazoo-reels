@@ -635,5 +635,28 @@
     "audio_artist": "Sam Marshall",
     "audio_lufs": -18.6,
     "first_comment": "What would you float first? \ud83d\udc47"
+  },
+  {
+    "reel": "070-jupiter-close",
+    "title": "What if Jupiter was as close as the Moon?",
+    "caption": "At the Moon's distance, Jupiter would look 40 times wider than the Moon and the sea wouldn't stand a chance. And Io really does live about that close.\n\nWould you want that view?\n\n#space #jupiter #whatif #physics #astronomy",
+    "credits": "Made in Blender (Cycles). Jupiter, Moon, Earth and star maps: Solar System Scope (CC BY 4.0). Io map: NASA/JPL/USGS. Models and textures: Poly Haven (CC0). Body: Blender Studio (CC0). Spacesuit: NASA. Music (YouTube): Truth of the Legend by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+    "variants": [
+      "A"
+    ],
+    "cover_s": 0.6,
+    "voice": "chatterbox_deep",
+    "method": "blender",
+    "topic": "Space",
+    "ai_label": true,
+    "style_family": "cinematic-blender",
+    "idea": 70,
+    "ig_audio": true,
+    "loop": true,
+    "audio_id": "992245886339598",
+    "audio_title": "A New Discovery",
+    "audio_artist": "TRC Orchestral, Vestevent",
+    "audio_lufs": -17.5,
+    "first_comment": "Would you want that view, or no chance? \ud83d\udc47"
   }
 ]
