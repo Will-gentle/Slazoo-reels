@@ -37,5 +37,6 @@
  "audio_title": "A New Discovery",
  "audio_artist": "TRC Orchestral, Vestevent",
  "audio_lufs": -17.5,
- "credits": "Made in Blender (Cycles). Jupiter, Moon, Earth and star maps: Solar System Scope (CC BY 4.0). Io map: NASA/JPL/USGS. Models and textures: Poly Haven (CC0). Body: Blender Studio (CC0). Spacesuit: NASA. Music (YouTube): Truth of the Legend by Kevin MacLeod (incompetech.com), CC BY 4.0."
+ "credits": "Made in Blender (Cycles). Jupiter, Moon, Earth and star maps: Solar System Scope (CC BY 4.0). Io map: NASA/JPL/USGS. Models and textures: Poly Haven (CC0). Body: Blender Studio (CC0). Spacesuit: NASA. Music (YouTube): Truth of the Legend by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+ "william_approved": true
 }
