@@ -108,7 +108,7 @@ def S02(sc, a, b, pv):
     """Crane up: from sand level right behind her, up and back until there are hundreds of them, and a golden Moon on the sea."""
     seaward(sc); f, g = beach(sc, 0, -6.4, near=(2.0, 3.6), res=(620, 1000), tr=dict(n=26, w=.15, seed=3), wet_y=-1.5); surf(scale=.10); breaker(1.5, .55, .30, a=a, b=b, seed=2); breaker(5.5, .6, .45, a=a, b=b, seed=6); build("low", wet=.5, sandy=.35); build("hero", wet=.5, sandy=.4)
     crowd(f, 260, (-1.5, 1.5), (-9.1, -1.2), a, b, 5, (.16, .30), size=H * 1.1, yaws=8); h, P, z = hero_run(f, a, b, 0, -9.0, .20, 0); litter(f, (0, -9.05), .22, .3, 4000)
-    z0 = z(0, -9); n = b - a; area("kick", (-.35, -9.5, z0 + .45), (0, -8.9, z0), .2, 1.1, COOL); area("rimw", (.30, -8.45, z0 + .22), (0, -8.95, z0), .15, 1.0, WARM); view(sc, [(a, (.03, -9.155, z0 + .038), (.0, -8.85, z0 + .030)), (a + n * .30, (.02, -9.16, z0 + .075), (.0, -8.7, z0 + .030)), (a + n * .68, (.0, -9.55, z0 + .62), (.0, -7.0, z0 - .05)), (b, (.0, -10.1, z0 + 1.25), (.0, -5.0, .46))], [(a, 26), (b, 24)], focus=h["root"], fstop=3.0, roll={a: -5, a + n * .5: 1, b: 0})
+    z0 = z(0, -9); n = b - a; area("kick", (-.35, -9.5, z0 + .45), (0, -8.9, z0), .2, 1.1, COOL); area("rimw", (.30, -8.45, z0 + .22), (0, -8.95, z0), .15, 1.0, WARM); [(setattr(bpy.data.lights[q], "energy", e_ * (1 - sm(f_, a + n * .22, a + n * .52))), bpy.data.lights[q].keyframe_insert("energy", frame=f_)) for q, e_ in (("kick", 1.1), ("rimw", 1.0)) for f_ in range(a - 1, b + 2, 2)]; view(sc, [(a, (.03, -9.155, z0 + .038), (.0, -8.85, z0 + .030)), (a + n * .30, (.02, -9.16, z0 + .075), (.0, -8.7, z0 + .030)), (a + n * .68, (.0, -9.55, z0 + .62), (.0, -7.0, z0 - .05)), (b, (.0, -10.1, z0 + 1.25), (.0, -5.0, .46))], [(a, 26), (b, 24)], focus=h["root"], fstop=3.0, roll={a: -5, a + n * .5: 1, b: 0})
 
 
 def S03(sc, a, b, pv):
@@ -176,7 +176,7 @@ def S08(sc, a, b, pv):
 
 def S09(sc, a, b, pv):
     """Wet sand, a wall of water coming, and she runs straight at it. It takes her, and then us."""
-    seaward(sc, moon=(2, 8), stars=1.2, glow=1.6, moon_k=.8); f, g = beach(sc, 0, -.9, near=(.6, .9), res=(420, 640), wet_y=-2.2, tr=dict(n=6, w=.15, seed=9), rough=.3); surf(scale=.08); build("hero", wet=1.0, sandy=.1); build("low", wet=1, sandy=.1); h, P, z = hero_run(f, a, b, 0, -1.12, .19, 0, rate=3.0); [hero_run(f, a, b, x, y, .18, yw, 1, kind="low", ph=x * 20) for x, y, yw in ((-.13, -.95, 3), (.17, -.86, -4), (.08, -.60, 2), (-.3, -.55, 0), (.34, -.45, 0), (-.06, -.4, 0))]; n = b - a; breaker(2.05, 2.75 / (n / 30), .52, a=a, b=b, seed=4, foamy=.9, glow=1.0, curl=.9); breaker(6.0, .8, .4, a=a, b=b, seed=6); zz = z(0, -1.1)
+    seaward(sc, moon=(2, 8), stars=1.2, glow=1.6, moon_k=.8); f, g = beach(sc, 0, -.9, near=(.6, .9), res=(420, 640), wet_y=-2.2, tr=dict(n=6, w=.15, seed=9), rough=.3); surf(scale=.08); build("hero", wet=1.0, sandy=.1); build("low", wet=1, sandy=.1); h, P, z = hero_run(f, a, b, 0, -1.12, .19, 0, rate=3.0); [hero_run(f, a, b, x, y, .18, yw, 1, kind="low", ph=x * 20) for x, y, yw in ((-.13, -.95, 3), (.17, -.86, -4), (.08, -.60, 2), (-.3, -.55, 0), (.34, -.45, 0), (-.06, -.4, 0))]; n = b - a; breaker(2.05, 2.38 / (n / 30), .52, a=a, b=b, seed=4, foamy=.9, glow=1.0, curl=.9); breaker(6.0, .8, .4, a=a, b=b, seed=6); zz = z(0, -1.1)
     r = np.random.default_rng(5); area("cool", (-.5, -1.9, .8), (0, -1, .1), .5, 5.0, COOL); area("warm", (.5, .6, .5), (0, -1, .1), .3, 2.5, WARM); x1, y1 = P(b); view(sc, [(a, (.045, -1.29, zz + .030), (0, -1.0, zz + .036)), (b, (.02, y1 - .20, z(0, y1 - .2) + .034), (0, y1 + .15, z(0, y1) + .055))], [(a, 24), (b, 20)], focus=h["root"], fstop=1.1, shake=.012, roll={a: 3, b: -4})
 
 
@@ -313,7 +313,7 @@ def route(par, R=6.371, rad=.026, **kw): P = curve([geo(*q, R * 1.006) for q in 
 def S17(sc, a, b, pv):
     """Up out of the clouds over the Atlantic, back and back, and the field that only she can feel draws itself round the planet."""
     S = orb.space(sc, tuple(geo(12, 8)), stars=.5, fill=.0012); sc.view_settings.exposure = .25; orb.earth(S, 6.371, (0, 0, 0), lon=0, rot=(0, 0, 0), spin=.0004, clouds=.8); e = empty("gf"); g0 = Fr(CUE.get("field", a / 30 + 1.2)); field(e, k=2.6, grow=[(g0 - 6, 0.0), (g0 + 48, 1.02)], flow=5.0, a=a, b=b); n = b - a; K = []
-    for k in range(0, n + 1, 5): u = sm(k, -4, n * .80); d = 6.371 + .55 * (25.0 / .55) ** u; p = geo(25 - 14 * u, -62 - 16 * u + 10 * sm(k, n * .6, n * 1.3), d); K.append((a + k, tuple(p), tuple(geo(27, -60, 6.2) * (1 - sm(u, .2, .9)))))
+    for k in range(0, n + 1, 5): u = (sm(k, -n * .34, n * .80) - sm(0, -n * .34, n * .80)) / (1 - sm(0, -n * .34, n * .80)); d = 6.371 + .55 * (25.0 / .55) ** u; p = geo(25 - 14 * u, -62 - 16 * u + 10 * sm(k, n * .6, n * 1.3), d); K.append((a + k, tuple(p), tuple(geo(27, -60, 6.2) * (1 - sm(u, .2, .9)))))
     K[-1] = (b, *K[-1][1:]); view(sc, K, [(a, 24), (b, 32)], roll={a: -35, a + n * .6: 6, b: 10})
 
 
