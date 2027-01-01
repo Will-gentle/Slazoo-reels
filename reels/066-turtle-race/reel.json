@@ -38,5 +38,11 @@
  "audio_artist": "Global Genius",
  "audio_lufs": -13.3,
  "audio_note": "From find-audio 1 Jan (query 'hopeful cinematic strings'): sung_words 0, -13.3 LUFS; by title and measurements, not listened to. Alternatives: The Sea (cloud cover, 2988315648184981), Where The Forest Will Take You (Ross Lara, 1801209686924519).",
- "credits": "Made in Blender (Cycles). Animals sculpted in code for this reel. Moon, Earth and star maps: Solar System Scope (CC BY 4.0). Sand textures: Poly Haven (CC0). Music (YouTube): Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0."
+ "credits": "Made in Blender (Cycles). Animals sculpted in code for this reel. Moon, Earth and star maps: Solar System Scope (CC BY 4.0). Sand textures: Poly Haven (CC0). Music (YouTube): Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+ "planned_black": [
+  [
+   23.1,
+   24.2
+  ]
+ ]
 }

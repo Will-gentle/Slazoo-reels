@@ -121,14 +121,24 @@ export const Captions: React.FC<{words: Word[]; until: number; cuts?: number[]; 
 			}
 		});
 		if (cur.length) out.push(cur);
+		// film: no word left alone on screen. A last single word joins the group before it, or takes that group's last word.
+		if (film) {
+			for (let i = out.length - 1; i > 0; i--) {
+				const a = out[i - 1], b = out[i];
+				if (b.length > 1 || /[.,?!:]$/.test(a[a.length - 1].w)) continue;
+				if ([...a, ...b].map((q) => q.w).join(' ').length <= 20) out.splice(i - 1, 2, [...a, ...b]);
+				else if (a.length > 2) b.unshift(a.pop()!);
+			}
+		}
 		return out;
-	}, [words, maxChars]);
+	}, [words, maxChars, film]);
 	if (t > until) return null;
 	const idx = chunks.findIndex((c, i) => t >= c[0].s - 0.05 && (i === chunks.length - 1 || t < chunks[i + 1][0].s - 0.05));
 	if (idx < 0) return null;
 	const c = chunks[idx];
 	const said = c[c.length - 1].e;
 	if (cuts?.some((k) => t >= k - 0.001 && k > c[0].s && (k >= said - 0.12 || t > said + 0.12))) return null;
+	if (film && t > said + 0.5) return null;
 	const pop = interpolate(t, [c[0].s - 0.05, c[0].s + 0.1], [0.85, 1], {...clamp, easing: ease});
 	return (
 		<div

@@ -40,7 +40,7 @@ def grouper(X):
     """Big-mouthed reef fish, length 1, +Y forward."""
     y = X[..., 1]; M = mx(X); w = np.interp(y, [-.5, -.36, -.1, .15, .32, .46, .52], [.008, .035, .085, .115, .100, .066, .045]); hh = np.interp(y, [-.5, -.36, -.1, .15, .32, .46, .52], [.045, .055, .135, .165, .135, .085, .055]); cz = np.interp(y, [-.5, -.1, .2, .5], [.0, .01, .005, -.02])
     q = np.sqrt((X[..., 0] / w) ** 2 + (np.abs((X[..., 2] - cz) / hh)) ** 2); d = (q - 1) * np.minimum(w, hh) * .8; d = smax(smax(d, y - .500, .050), -.49 - y, .01); d = smin(d, ell(X, (0, .420, -.055), (.055, .105, .035)), .03)
-    m = np.maximum(np.abs(X[..., 2] + .030 + .28 * (y - .50)) - .0035, .36 - y); d = smax(d, -np.maximum(m, -(d + .03)), .006); g = np.abs(np.hypot((y - .30) * 1.0, (X[..., 2] - .0) * .75) - .125) - .003; d = smax(d, -np.maximum(np.maximum(np.maximum(g, y - .25), np.abs(X[..., 2] - .010) - .088 + .02 * np.sin(y * 40)), -(d + .007)), .006); d = smin(d, ell(M, (.072, .375, .055), (.022, .026, .024)), .012); return d
+    d = smin(d, ell(X, (0, .445, -.066), (.050, .090, .030)), .03); m = np.maximum(np.abs(X[..., 2] + .026 - .9 * (y - .50) * (y < .5) * np.abs(y - .50) * 2.2) - .0030, .345 - y); d = smax(d, -np.maximum(m, -(d + .03)), .006); d = smin(d, ell(M, (.070, .350, -.052), (.022, .050, .016)), .018); g = np.abs(np.hypot((y - .30) * 1.0, (X[..., 2] - .0) * .75) - .125) - .003; d = smax(d, -np.maximum(np.maximum(np.maximum(g, y - .25), np.abs(X[..., 2] - .010) - .088 + .02 * np.sin(y * 40)), -(d + .007)), .006); d = smin(d, ell(M, (.066, .378, .056), (.022, .034, .031)), .018); return d
 
 
 def shark(X):

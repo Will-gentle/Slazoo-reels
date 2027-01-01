@@ -15,17 +15,18 @@ const end = (id: string) => SHOTS.find((s) => s[0] === id)![2];
 const SHADOW = '0 2px 16px rgba(0,0,0,0.85)';
 
 /** Small lifts for the darkest shots, so they read on a phone in daylight. */
-const LIFT: Record<string, string> = {S02: 'brightness(1.12)', S06: 'brightness(1.3)', S07: 'brightness(1.12)', S09: 'brightness(1.12)', S10: 'brightness(1.12) contrast(1.05)', S20: 'brightness(1.45)', S21: 'brightness(1.08)', S23: 'brightness(1.3)'};
+const LIFT: Record<string, string> = {S02: 'brightness(1.12)', S07: 'brightness(1.12)', S09: 'brightness(1.12)', S10: 'brightness(1.12) contrast(1.05)', S20: 'brightness(1.28)', S21: 'brightness(1.08)', S23: 'brightness(1.15)'};
 const JAWS = at('S13') + 0.53 * (end('S13') - at('S13'));
 const WATER = at('S09') + 0.35;
 
-/** How many are left. Two studies chained, so it wears a "~" once it stops being the round number. */
+/** How many are left. Only numbers with a source: 1,000, about 920 at the water, about 640 past the reef, then 1. */
+const ONE = at('S21') + 1.58;
 const Left: React.FC = () => {
-	const t = useCurrentFrame() / 30, s21 = at('S21');
-	const hide = (a: number, b: number) => 1 - interpolate(t, [a, a + 0.2, b - 0.2, b], [0, 1, 1, 0], c);
-	const op = interpolate(t, [0.5, 0.8], [0, 1], c) * interpolate(t, [end('S21') - 0.35, end('S21')], [1, 0], c) * hide(at('S14') - 0.1, at('S15')) * hide(at('S17') - 0.2, at('S19') + 0.1);
+	const t = useCurrentFrame() / 30;
+	const span = (a: number, b: number) => interpolate(t, [a, a + 0.2, b - 0.2, b], [0, 1, 1, 0], c);
+	const op = Math.max(span(0.5, at('S14') - 0.1), span(at('S15'), at('S17') - 0.3), interpolate(t, [ONE - 0.04, ONE + 0.04, end('S21') - 0.35, end('S21')], [0, 1, 1, 0], c));
 	if (op <= 0) return null;
-	const n = Math.round(interpolate(t, [at('S06') + 1.1, at('S07'), at('S07') + 1.1, at('S08'), WATER, JAWS - 0.1, JAWS + 0.5, at('S19'), at('S20'), s21, s21 + 1.45], [1000, 985, 980, 965, 920, 920, 640, 640, 420, 190, 1], c));
+	const n = t >= ONE - 0.05 ? 1 : Math.round(interpolate(t, [at('S06') + 1.0, at('S07'), at('S07') + 1.1, at('S08'), WATER, JAWS - 0.1, JAWS + 0.5], [1000, 985, 980, 965, 920, 920, 640], c));
 	return (
 		<div style={{position: 'absolute', left: 70, top: 250, opacity: op, fontFamily: INTER, color: '#fff', textShadow: SHADOW, lineHeight: 1}}>
 			<div style={{fontWeight: 900, fontSize: 96, letterSpacing: -3.5, fontVariantNumeric: 'tabular-nums'}}>{n > 1 && n < 1000 ? '~' : ''}{n.toLocaleString('en-GB')}</div>
@@ -87,7 +88,7 @@ const Plates: React.FC = () => {
 const fx = (q: number, name: string, volume = 0.4, dur?: number) => ({at: q, src: `sfx/s066_${name}.wav`, volume, dur});
 
 export const Turtle066: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, music}) => {
-	const t = useCurrentFrame() / 30, day = [at('S14'), end('S14')], hour = Math.round(24 * ease(Math.min(1, Math.max(0, (t - day[0] - 0.15) / (day[1] - day[0] - 0.9)))));
+	const t = useCurrentFrame() / 30, day = [at('S14'), end('S14')], u14 = (t - day[0]) / (day[1] - day[0]), hour = Math.round(interpolate(u14, [0.02, 0.12, 0.5, 0.88, 0.97], [1, 9, 15, 21, 24], c));
 	const yr = Math.round(1 + 29 * Math.pow(Math.min(1, Math.max(0, (t - at('S21')) / 1.5)), 1.1));
 	return (
 		<ReelShell2D
@@ -100,14 +101,14 @@ export const Turtle066: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 			vignette={0.22}
 			markTop={120}
 			mark={[at('S23') + 0.3, end('S23') - 0.5]}
-			captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, film: true, shift: [[at('S01'), end('S02'), 175], [at('S03'), end('S03'), -380], [at('S05'), end('S05'), 175], [at('S09'), end('S09'), 190], [at('S14'), end('S14'), 120], [at('S22'), end('S22'), 190]]}}
+			captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, film: true, shift: [[at('S01'), end('S02'), 175], [at('S03'), end('S03'), -380], [at('S05'), end('S05'), 175], [at('S09'), end('S09'), 190], [at('S14'), end('S14'), 120], [at('S22'), end('S22'), 190], [at('S06'), end('S06'), 215]]}}
 			music={music ? {src: music, bed: 0.2, swell: 0.24} : undefined}
 			sfx={[
 				fx(0, 'surf', 0.16), fx(0.02, 'burst', 0.55), fx(at('S02') - 0.15, 'crowd', 0.34, 2.1), fx(at('S02') - 0.2, 'whoosh', 0.18), fx(at('S03'), 'patter', 0.46, 1.45), fx(at('S04') - 0.05, 'dig', 0.5),
 				fx(at('S05') - 0.1, 'glow', 0.34), fx(at('S05'), 'patter', 0.26, 2.0), fx(at('S05'), 'surf', 0.18, 2.0), fx(at('S06'), 'crab', 0.5), fx(at('S07'), 'heron', 0.56), fx(at('S08') - 0.05, 'massacre', 0.44),
-				fx(at('S09') - 0.3, 'wave', 0.66), fx(at('S10') - 0.05, 'plunge', 0.56), fx(at('S10') + 1.0, 'dread', 0.5), fx(at('S11') - 0.1, 'deep', 0.4, 3.6), fx(at('S12') - 0.1, 'chase', 0.52), fx(JAWS - 0.9, 'jaws', 0.74),
+				fx(at('S09') - 0.3, 'wave', 0.4), fx(at('S10') - 0.05, 'plunge', 0.32), fx(at('S10') + 1.0, 'dread', 0.24), fx(at('S11') - 0.1, 'deep', 0.2, 3.6), fx(at('S12') - 0.1, 'chase', 0.4), fx(JAWS - 0.9, 'jaws', 0.74),
 				fx(at('S14') - 0.1, 'day', 0.42), fx(at('S15') - 0.2, 'gold', 0.34), fx(at('S16') - 0.1, 'up', 0.44), fx(at('S17') - 0.1, 'field', 0.38), fx(at('S18') - 0.2, 'road', 0.34),
-				fx(at('S19') - 0.15, 'shark', 0.58), fx(at('S20') - 0.02, 'storm', 0.56), fx(at('S21') - 0.05, 'years', 0.5), fx(at('S22') - 0.2, 'home', 0.46), fx(at('S23') - 0.1, 'nest', 0.42), fx(at('S24') + 0.1, 'still', 0.3),
+				fx(at('S19') - 0.15, 'shark', 0.34), fx(at('S20') - 0.02, 'storm', 0.56), fx(at('S21') - 0.05, 'years', 0.5), fx(at('S22') - 0.2, 'home', 0.46), fx(at('S23') - 0.1, 'nest', 0.42), fx(at('S24') + 0.1, 'still', 0.3),
 			]}
 			overlays={
 				<>
@@ -116,7 +117,7 @@ export const Turtle066: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 					<Note big={`Hour ${hour}`} from={day[0] + 0.1} until={day[1] - 0.05} />
 					<Note big="Earth's magnetic field" small="invisible to us" from={at('S17') + 1.5} until={end('S17')} />
 					<Note big="Her route" small="round the North Atlantic" from={at('S18') + 0.3} until={end('S18')} />
-					<Note big={`Year ${yr}`} from={at('S21') + 0.05} until={end('S21') - 0.05} top={405} />
+					<Note big={`Year ${yr}`} from={at('S21') + 0.05} until={ONE - 0.02} />
 				</>
 			}
 		/>
