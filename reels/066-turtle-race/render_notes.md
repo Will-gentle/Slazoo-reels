@@ -40,3 +40,9 @@ Seen by eye, nothing changed in the scenes:
 - **S11 (583 to 611):** the side fin is still a flat panel with a straight front edge, and the surface overhead still looks like clouds. The eye and lips look better.
 - **S01 (about 24 to 46):** her head runs to or past the right edge of the frame.
 - **S06:** the crab clearly reaches her and holds on; her head is mostly hidden behind its claw from about 285.
+
+## Mac redraw of S23 (rev 2), collected 1 Jan 2027, 22:52 UTC
+Complete: 99 frames, right length, no stray frames, METAL. I looked at 8 frames. The stars show now and it ends in black as planned.
+- **S23 (about 1402 to 1470), please look before using it:** her tail is a single upright cone with round eggs sitting at its base, one on each side at about 1441. It can easily be read as something rude, and it isn't clear it's a turtle: only the tail and the shell edge are in view, and the flippers are dark shapes at the sides of the hole.
+- The eggs nearest the lens are large blurs that cover much of the frame from about 1441 on.
+- S01 rev 3 is out of date (HQ queued rev 4 at 22:42); the Mac was drawing rev 4 at 22:49.
