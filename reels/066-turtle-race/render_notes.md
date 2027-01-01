@@ -11,3 +11,6 @@ Looks wrong, seen by eye, nothing changed in the scenes:
 - **S16 (868):** the nearest weed leaf is a flat, angular shape, and her eye isn't visible, though the pull is meant to start from it.
 
 S14, S15, S17 and S18 look right.
+
+## HQ, 1 Jan 15:35
+Everything in the PC's stills notes above has been fixed in the scenes, except that S12 stays deliberately blurred in motion. All 24 shots are queued at full quality: Mac S01-S09, S13, S22, S24; PC S10-S12, S14-S21, S23. Only S01, S02 and S17 need rev 2 (older zips are out of date). S23 is meant to end in black, and S16 in plain cloud.
