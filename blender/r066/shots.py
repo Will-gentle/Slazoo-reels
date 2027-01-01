@@ -25,7 +25,7 @@ def post(sc, bloom=.32, threshold=1.2, gain=(1.03, 1.0, .98), lift=(.985, 1.0, 1
 
 
 def base(sc, pv, **kw):
-    lib.setup_render(sc, samples=112, preview=pv); c = sc.cycles; c.max_bounces = 10; c.transparent_max_bounces = 40; c.sample_clamp_indirect = 4; c.use_light_tree = True; post(sc, **kw); sc.view_settings.exposure = .55
+    lib.setup_render(sc, samples=112, preview=pv); c = sc.cycles; c.max_bounces = 10; c.transparent_max_bounces = 40; c.sample_clamp_indirect = 4; c.use_light_tree = True; post(sc, **kw); sc.view_settings.exposure = .78
 
 
 def fit():
@@ -90,7 +90,7 @@ def S01(sc, a, b, pv):
     for i, (x, y, yaw, t0) in enumerate(((-.052, -.035, 14, 13), (.050, -.045, -12, 18), (-.006, -.085, 3, 25), (-.095, -.09, 24, 27), (.095, -.11, -20, 31), (.02, -.15, 6, 37), (-.055, -.16, 8, 41), (.06, -.17, -8, 45))): q = spawn("hero" if i < 2 else "low", size=H * r.uniform(.94, 1.05)); emerge(q, f, a, NEST[0] + x, NEST[1] + y, yaw, a + t0, 15, ph=i * 1.3, end=b + 2)
     for (x, y, n, t0, s) in ((0, .008, 9000, 1, 1), (-.052, -.03, 3000, 12, 2), (.05, -.04, 3000, 17, 3), (0, -.08, 1500, 24, 4)): spray_sand((NEST[0] + x, NEST[1] + y, z(*NEST)), n, (.085, .40 if s == 1 else .30, .05), a + t0, s, f)
     zz = z(*NEST); area("glow", (.30, NEST[1] + .60, .28 + zz), (NEST[0], NEST[1] + .05, zz), .30, 2.6, WARM); area("rim", (-.35, NEST[1] - .55, .55 + zz), (NEST[0], NEST[1], zz), .5, 3.0, COOL)
-    e = empty("fp"); e.parent = h["neck"]; e.location = (0, .30, .08); n = b - a; hz = lambda y: z(0, y); view(sc, [(a, c, t), (a + 6, c, t), (a + n * .45, V((.010, NEST[1] + .215, hz(NEST[1] + .2) + .036)), V((.0, NEST[1] + .01, zz + .036))), (a + n * .75, V((.004, NEST[1] + .225, hz(NEST[1] + .2) + .024)), V((.0, NEST[1] + .05, zz + .020))), (b, V((.001, NEST[1] + .240, hz(NEST[1] + .24) + .018)), V((-.002, NEST[1] + .11, zz + .016)))], [(a, 32), (b, 30)], focus=e, fstop=1.6, shake=.006, roll={a: 0, a + 6: 0, a + 12: 2.5, a + 18: -1.5, b: 1})
+    e = empty("fp"); e.parent = h["neck"]; e.location = (0, .30, .08); n = b - a; hz = lambda y: z(0, y); view(sc, [(a, c, t), (a + 6, c, t), (a + n * .45, V((.010, NEST[1] + .215, hz(NEST[1] + .2) + .036)), V((.0, NEST[1] + .01, zz + .036))), (a + n * .75, V((.004, NEST[1] + .225, hz(NEST[1] + .2) + .024)), V((.0, NEST[1] + .05, zz + .020))), (b, V((.001, NEST[1] + .240, hz(NEST[1] + .24) + .018)), V((-.002, NEST[1] + .11, zz + .016)))], [(a, 32), (b, 30)], focus=e, fstop=2.4, shake=.006, roll={a: 0, a + 6: 0, a + 12: 2.5, a + 18: -1.5, b: 1}); sc.render.motion_blur_shutter = .14; area("face", (.07, NEST[1] + .36, zz + .10), (0, NEST[1] + .10, zz + .01), .10, .12, (1.0, .86, .68))
 
 
 def crowd(f, n, xr, yr, a, b, seed=1, speed=(.10, .22), size=H * 1.0, yaws=7, kind="low"):
@@ -108,7 +108,7 @@ def S02(sc, a, b, pv):
     """Crane up: from sand level right behind her, up and back until there are hundreds of them, and a golden Moon on the sea."""
     seaward(sc); f, g = beach(sc, 0, -6.4, near=(2.0, 3.6), res=(620, 1000), tr=dict(n=26, w=.15, seed=3), wet_y=-1.5); surf(scale=.10); breaker(1.5, .55, .30, a=a, b=b, seed=2); breaker(5.5, .6, .45, a=a, b=b, seed=6); build("low", wet=.5, sandy=.35); build("hero", wet=.5, sandy=.4)
     crowd(f, 260, (-1.5, 1.5), (-9.1, -1.2), a, b, 5, (.16, .30), size=H * 1.1, yaws=8); h, P, z = hero_run(f, a, b, 0, -9.0, .20, 0); litter(f, (0, -9.05), .22, .3, 4000)
-    z0 = z(0, -9); n = b - a; view(sc, [(a, (.03, -9.155, z0 + .038), (.0, -8.85, z0 + .030)), (a + n * .30, (.02, -9.16, z0 + .075), (.0, -8.7, z0 + .030)), (a + n * .68, (.0, -9.55, z0 + .62), (.0, -7.0, z0 - .05)), (b, (.0, -10.1, z0 + 1.25), (.0, -5.0, .46))], [(a, 26), (b, 24)], focus=h["root"], fstop=2.0, roll={a: -5, a + n * .5: 1, b: 0})
+    z0 = z(0, -9); n = b - a; area("kick", (-.35, -9.5, z0 + .45), (0, -8.9, z0), .2, 1.1, COOL); area("rimw", (.30, -8.45, z0 + .22), (0, -8.95, z0), .15, 1.0, WARM); view(sc, [(a, (.03, -9.155, z0 + .038), (.0, -8.85, z0 + .030)), (a + n * .30, (.02, -9.16, z0 + .075), (.0, -8.7, z0 + .030)), (a + n * .68, (.0, -9.55, z0 + .62), (.0, -7.0, z0 - .05)), (b, (.0, -10.1, z0 + 1.25), (.0, -5.0, .46))], [(a, 26), (b, 24)], focus=h["root"], fstop=3.0, roll={a: -5, a + n * .5: 1, b: 0})
 
 
 def S03(sc, a, b, pv):
@@ -116,7 +116,7 @@ def S03(sc, a, b, pv):
     seaward(sc, moon=(2, 7)); f, g = beach(sc, 0, -6.2, near=(.55, .8), res=(480, 760), tr=dict(n=8, w=.15, seed=8)); litter(f, (0, -6.1), .5, .9, 12000); surf(scale=.10); breaker(1.2, .5, .26, a=a, b=b, seed=2); build("hero", wet=.6, sandy=.55); build("low", wet=.5, sandy=.5); h, P, z = hero_run(f, a, b, 0, -6.4, .26, 0, rate=3.1); r = np.random.default_rng(3)
     for x, y, v in ((-.075, -6.28, .25), (.085, -6.22, .23), (-.13, -6.10, .24), (.16, -6.02, .22), (.03, -6.05, .24), (-.05, -5.9, .22), (.24, -5.8, .2), (-.26, -5.85, .2), (.10, -5.7, .2), (-.14, -5.6, .2)): hero_run(f, a, b, x, y, v, r.normal(0, 4), r.uniform(0, 6), kind="low", rate=2.9, ph=r.uniform(0, 6))
     for i in range(6): fr = a + i * 9 - 4; x, y = P(fr); s = 1 if i % 2 else -1; spray_sand((x + s * .032, y + .012, z(x, y)), 700, (.05, .17, -.06), fr, 20 + i, f, dur=18, sp=.006, spread=.1)
-    area("kick", (.35, -6.8, .95), (0, -6.25, .35), .3, 2.6, COOL); c = sc.camera = link(bpy.data.objects.new("cam", bpy.data.cameras.new("cam")), h["body"]); d = c.data; d.sensor_width = 36; d.sensor_fit = "VERTICAL"; d.lens = 21; d.clip_start = .002; d.clip_end = 5000; c.location = (.16, -1.35, 1.05); c.rotation_mode = "QUATERNION"; c.rotation_quaternion = (V((0, .9, .12)) - c.location).to_track_quat("-Z", "Y"); d.dof.use_dof = True; d.dof.focus_object = h["neck"]; d.dof.aperture_fstop = 45; sc.render.motion_blur_shutter = .32
+    area("kick", (.35, -6.8, .95), (0, -6.25, .35), .3, 4.5, COOL); area("rimw", (-.4, -5.3, .75), (0, -6.2, .35), .3, 2.0, WARM); c = sc.camera = link(bpy.data.objects.new("cam", bpy.data.cameras.new("cam")), h["body"]); d = c.data; d.sensor_width = 36; d.sensor_fit = "VERTICAL"; d.lens = 21; d.clip_start = .002; d.clip_end = 5000; c.location = (.16, -1.35, 1.05); c.rotation_mode = "QUATERNION"; c.rotation_quaternion = (V((0, .9, .12)) - c.location).to_track_quat("-Z", "Y"); d.dof.use_dof = True; d.dof.focus_object = h["neck"]; d.dof.aperture_fstop = 45; sc.render.motion_blur_shutter = .32
 
 
 def S04(sc, a, b, pv):
@@ -131,13 +131,13 @@ def S04(sc, a, b, pv):
         for fr in F: u = (fr - a) / n; rt.location = (x + .004 * math.sin(fr * .5 + q), yc + .030 - .004 * math.sin(fr * .3), z0 + zz + .030 * u + .004 * math.sin(fr * .62 + q * 2)); rt.rotation_euler = (math.radians(84 + 5 * math.sin(fr * .5 + q)), math.radians(rl + 8 * math.sin(fr * .42 + q)), math.radians(0)); rt.keyframe_insert("location", frame=fr); rt.keyframe_insert("rotation_euler", frame=fr)
         if q < 7: spray_sand((x, yc + .018, z0 + zz + .03), 700, (.02, .02, -.03), a - 6, 30 + q, None, g_=1.1, dur=54, sp=.02, spread=1.5)
     spray_sand((0, yc + .03, z0), 2500, (.08, .34, .0), a + int(n * .60), 50, None, dur=24)
-    e = empty("tr"); [(setattr(e, "location", (0, yc + .01, z0 - .46 + .62 * sm(fr, a - 6, b) )), e.keyframe_insert("location", frame=fr)) for fr in (a, (a + b) // 2, b)]; area("warm", (.26, yc - .12, z0 - .30), (0, yc, z0 - .25), .10, 1.0, WARM, size_y=.5); area("cool", (-.22, yc - .20, z0 - .1), (0, yc, z0 - .2), .12, .8, COOL, size_y=.6)
+    e = empty("tr"); [(setattr(e, "location", (0, yc + .01, z0 - .46 + .62 * sm(fr, a - 6, b) )), e.keyframe_insert("location", frame=fr)) for fr in (a, (a + b) // 2, b)]; area("warm", (.26, yc - .12, z0 - .30), (0, yc, z0 - .25), .10, 1.7, WARM, size_y=.5); area("cool", (-.22, yc - .20, z0 - .1), (0, yc, z0 - .2), .12, 1.4, COOL, size_y=.6)
     view(sc, [(a, (.05, yc - .225, z0 - .43), (.0, yc + .03, z0 - .40)), (a + n * .5, (-.03, yc - .215, z0 - .17), (.0, yc + .03, z0 - .13)), (b, (.02, yc - .20, z0 + .085), (.0, yc + .05, z0 + .100))], 30, focus=[(a, (0, yc + .02, z0 - .4)), (b, (0, yc + .02, z0))], fstop=.9, roll={a: -7, a + n * .5: 5, b: 0}); sc.render.motion_blur_shutter = .12
 
 
 def S05(sc, a, b, pv):
     """A dolly zoom behind her: she stays the same size while the Moon and its path on the sea swell up in front of her."""
-    seaward(sc, moon=(.10, 3.3), stars=3.0, glow=1.3, moon_k=.48, size=2.5, cloud=.15); f, g = beach(sc, 0, -4.2, near=(.9, 1.6), res=(460, 900), tr=dict(n=12, w=.15, seed=5), wet_y=-1.2); litter(f, (0, -4.9), .4, .9, 9000); surf(scale=.10); breaker(1.6, .5, .30, a=a, b=b, seed=2); breaker(4.5, .6, .36, a=a, b=b, seed=6); build("hero", wet=.5, sandy=.45); build("low", wet=.5, sandy=.4); crowd(f, 60, (-.8, .8), (-4.5, -1.3), a, b, 8, (.14, .26)); h, P, z = hero_run(f, a, b, 0, -4.95, .20, 0); n = b - a; K, L = [], []
+    seaward(sc, moon=(.10, 3.3), stars=3.0, glow=1.3, moon_k=.48, size=2.5, cloud=.15); sc.view_settings.exposure = .62; f, g = beach(sc, 0, -4.2, near=(.9, 1.6), res=(460, 900), tr=dict(n=12, w=.15, seed=5), wet_y=-1.2); litter(f, (0, -4.9), .4, .9, 9000); surf(scale=.10); breaker(1.6, .5, .30, a=a, b=b, seed=2); breaker(4.5, .6, .36, a=a, b=b, seed=6); build("hero", wet=.5, sandy=.45); build("low", wet=.5, sandy=.4); crowd(f, 60, (-.8, .8), (-4.5, -1.3), a, b, 8, (.14, .26)); h, P, z = hero_run(f, a, b, 0, -4.95, .20, 0); n = b - a; K, L = [], []
     for k in range(0, n + 1, 4): u = sm(k, 0, n); ln = 17 * (110 / 17) ** u; d = .135 * ln / 17; x, y = P(a + k); gz = z(0, y); K.append((a + k, (.012 * (1 - u), y - d, max(gz + .034 - .012 * u, z(0, y - d) + .020)), (0, y + .02, gz + .026 + .037 * u))); L.append((a + k, ln))
     K[-1] = (b, *K[-1][1:]); L[-1] = (b, L[-1][1]); area("rim", (-.5, -5.6, 1.0), (0, -4.7, .26), .4, 9.0, COOL); area("rimw", (.5, -3.9, .75), (0, -4.7, .26), .3, 3.5, WARM); view(sc, K, L, focus=h["root"], fstop=4.0)
 
@@ -149,9 +149,9 @@ def S06(sc, a, b, pv):
     wall = np.linspace(.09, 3, 30); W, T2 = np.meshgrid(wall, th, indexing="ij"); fastmesh("bank", np.stack([np.cos(T2) * W, y0 - .002 - (W - .09) * .15, z0 + .034 + np.sin(T2) * W], -1).reshape(-1, 3), np.stack([i[:29, :-1], i[:29, 1:], i[1:30, 1:], i[1:30, :-1]], -1).reshape(-1, 4), m)
     F = np.arange(a - 2, b + 3); h = spawn("hero", size=H); crawl(h, F, 3.0, .4, path=lambda fr: (-.13 + .24 * (fr - a) / 30, y0 + .055 + .03 * (fr - a) / 30, -80), zfn=lambda x, y: z(x, y))
     v_ = spawn("hero", size=H); gr = a + n * .52; X0 = lambda fr: -.20 + .245 * (min(fr, gr) - a) / 30
-    def vp(fr): p = sm(fr, gr + 3, b); return (X0(fr) * (1 - p * .9), y0 + .040 - .235 * p, -80 - 70 * p)
+    def vp(fr): p = sm(fr, gr + 3, b); return (X0(fr) * (1 - p) + .030 * p, y0 + .040 - .225 * p, -80 - 50 * p)
     crawl(v_, F, 3.6, 1.0, path=vp, zfn=lambda x, y: z(x, max(y, y0)))
-    c = crab((0, 0, 0), 0, .052); reach = lambda fr: sm(fr, gr - 9, gr + 1); crab_walk(c, F, 3.6, 0, path=lambda fr: (.012 + .1 * (1 - sm(fr, a + 2, gr - 6)) * 0, y0 - .125 + .060 * sm(fr, gr - 10, gr) - .215 * sm(fr, gr + 3, b), 0), zfn=lambda x, y: z0 - .012, grab=lambda fr: .15 + .85 * reach(fr)); area("in", (.03, y0 - .33, z0 + .07), (0, y0 - .1, z0 + .03), .04, .035, COOL); spray_sand((.02, y0 + .03, z0), 1500, (.05, .15, -.10), int(gr), 7, None, dur=24)
+    c = crab((0, 0, 0), 0, .052); reach = lambda fr: sm(fr, gr - 9, gr + 1); crab_walk(c, F, 3.6, 0, path=lambda fr: (.012 - .052 * sm(fr, gr + 2, b), y0 - .125 + .060 * sm(fr, gr - 10, gr) - .215 * sm(fr, gr + 3, b), 0), zfn=lambda x, y: z0 - .012, grab=lambda fr: .15 + .85 * reach(fr)); area("in", (.03, y0 - .33, z0 + .07), (0, y0 - .1, z0 + .03), .04, .016, COOL); area("in3", (.07, y0 - .10, z0 + .085), (.03, y0 - .15, z0 + .02), .03, .035, WARM); spray_sand((.02, y0 + .03, z0), 1500, (.05, .15, -.10), int(gr), 7, None, dur=24)
     view(sc, [(a, (-.014, y0 - .300, z0 + .040), (.0, y0 + .1, z0 + .036)), (gr, (-.006, y0 - .262, z0 + .038), (.0, y0 + .1, z0 + .034)), (b, (.0, y0 - .345, z0 + .046), (.0, y0, z0 + .028))], 21, focus=[(a, (0, y0 + .05, z0)), (gr, (0, y0 - .03, z0)), (b, (0, y0 - .18, z0))], fstop=.5, shake=.01, roll={a: 3, gr: -2, b: -8})
 
 
