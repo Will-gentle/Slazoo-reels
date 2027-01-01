@@ -1,5 +1,24 @@
 # Ready for TikTok (newest first)
 
+## 069-spacesuit-leak · 15 seconds in a leaking spacesuit
+
+[Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/069-spacesuit-leak/render_yt.mp4)
+
+Caption:
+
+```
+In December 1966, a hose popped off a man's moon suit inside a NASA vacuum chamber in Houston. He stayed conscious for about 14 seconds, and the last thing he remembered was the saliva on his tongue starting to bubble. They got the air back on, he woke up, and he went home for lunch.
+
+Would you have gone back to work the next day?
+
+#space #science #nasa #astronaut #history
+Made in Blender (Cycles). Spacesuit and space station: NASA 3D Resources. Earth: NASA Worldview (Hurricane Sam, 30 Sep 2021). Anatomy: Blender Studio (CC0). Textures: Poly Haven (CC0). Music (YouTube): Dark Times by Kevin MacLeod (incompetech.com), CC BY 4.0.
+```
+
+Tip: add a trending sound at low volume in the TikTok editor.
+
+---
+
 ## 028-space-bomb · The night a nuke went off in space
 
 [Download video](https://raw.githubusercontent.com/Will-gentle/Slazoo-reels/main/reels/028-space-bomb/render_yt.mp4)

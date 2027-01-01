@@ -424,5 +424,22 @@
     "hook": "A",
     "style": "cinematic-blender",
     "idea": 28
+  },
+  {
+    "reel": "069-spacesuit-leak",
+    "variant": "A",
+    "kind": "main",
+    "media_id": "18176198608467436",
+    "permalink": "https://www.instagram.com/reel/DhqdE3IAJR3/",
+    "posted_at": "2027-01-01T18:33:47Z",
+    "voice": "chatterbox_deep",
+    "audio_id": "1135705503282477",
+    "audio_title": "Dystopia",
+    "audio_artist": "Brent Bourgeois",
+    "method": "blender",
+    "topic": "Space / human body",
+    "hook": "A",
+    "style": "cinematic-blender",
+    "idea": 69
   }
 ]
