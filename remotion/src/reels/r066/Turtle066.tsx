@@ -8,7 +8,6 @@ import type {ReelProps} from '../../lib/reel';
 const SHOTS: [string, number, number][] = [['S01', 0.0, 1.5667], ['S02', 1.5667, 3.5], ['S03', 3.5, 4.9333], ['S04', 4.9333, 6.4], ['S05', 6.4, 8.4333], ['S06', 8.4333, 10.5], ['S07', 10.5, 12.1667], ['S08', 12.1667, 13.5333], ['S09', 13.5333, 16.4333], ['S10', 16.4333, 19.4333], ['S11', 19.4333, 21.1333], ['S12', 21.1333, 22.2333], ['S13', 22.2333, 24.0667], ['S14', 24.0667, 27.3333], ['S15', 27.3333, 28.9333], ['S16', 28.9333, 31.0333], ['S17', 31.0333, 34.5333], ['S18', 34.5333, 37.2667], ['S19', 37.2667, 38.8], ['S20', 38.8, 40.9333], ['S21', 40.9333, 43.8333], ['S22', 43.8333, 46.7333], ['S23', 46.7333, 50.0333], ['S24', 50.0333, 60]];
 const F = (s: number) => Math.round(s * 30);
 const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const ease = (x: number) => x * x * (3 - 2 * x);
 const INTER = 'Inter, sans-serif';
 const at = (id: string) => SHOTS.find((s) => s[0] === id)![1];
 const end = (id: string) => SHOTS.find((s) => s[0] === id)![2];
@@ -20,7 +19,7 @@ const JAWS = at('S13') + 0.53 * (end('S13') - at('S13'));
 const WATER = at('S09') + 0.35;
 
 /** How many are left. Only numbers with a source: 1,000, about 920 at the water, about 640 past the reef, then 1. */
-const ONE = at('S21') + 1.58;
+const ONE = at('S21') + 1.15;
 const Left: React.FC = () => {
 	const t = useCurrentFrame() / 30;
 	const span = (a: number, b: number) => interpolate(t, [a, a + 0.2, b - 0.2, b], [0, 1, 1, 0], c);
@@ -89,7 +88,7 @@ const fx = (q: number, name: string, volume = 0.4, dur?: number) => ({at: q, src
 
 export const Turtle066: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, music}) => {
 	const t = useCurrentFrame() / 30, day = [at('S14'), end('S14')], u14 = (t - day[0]) / (day[1] - day[0]), hour = Math.round(interpolate(u14, [0.02, 0.12, 0.5, 0.88, 0.97], [1, 9, 15, 21, 24], c));
-	const yr = Math.round(1 + 29 * Math.pow(Math.min(1, Math.max(0, (t - at('S21')) / 1.5)), 1.1));
+	const yr = Math.round(1 + 29 * Math.pow(Math.min(1, Math.max(0, (t - at('S21')) / 1.0)), 1.1));
 	return (
 		<ReelShell2D
 			words={words}

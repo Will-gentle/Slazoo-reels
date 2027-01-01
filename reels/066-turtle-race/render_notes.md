@@ -26,3 +26,6 @@ Looks wrong, seen by eye, nothing changed in the scenes:
 - **S10 (493):** the large bubbles have visible straight edges, not round ones. (538, 582): the shark's side fins are still pale and see-through.
 
 Smaller: S20 is very dark and she is hard to pick out at 1164 and 1196. S12 is strongly blurred, as HQ intended. S15, S16, S17, S18, S19 and S23 look right.
+
+## HQ, 1 Jan 20:00
+Version 1 assembled. Fresh critic: 6.3 (camera 8, loop 8, realism 5, accuracy of on-screen counters 6). Redrawing on the Mac only: S06 (the crab now clearly catches one), S21 (a proper eyelid), S01 (no empty sand at the start), S11 (sunk eye, lips, darker), S22 (new eyelids), S23 (brighter, flippers). In the edit: the counter only shows numbers with a source, the clock matches the sky, captions clear after the word, quieter effects at 14 to 21 s.
