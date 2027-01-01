@@ -61,7 +61,9 @@ export const ReelShell2D: React.FC<{
 	const end = voiceEnd + 0.35;
 	const active = shots.find((s) => t >= s.start && t < s.end) ?? shots[shots.length - 1];
 	const bed = music?.bed ?? 0.5, swell = music?.swell ?? 0.95;
-	const musicVol = (f: number) => loop ? interpolate(f / fps, [0, 0.3], [bed, bed], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : interpolate(f / fps, [0, 0.8, end - 0.3, end + 0.4, end + 1.6], [0, bed, bed, swell, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+	/** dips: [from, to] stretches where the music drops to almost nothing, for a real silence. */
+	const dip = (t: number) => (music?.dips ?? []).reduce((v, [a, b]) => v * interpolate(t, [a, a + 0.08, b, b + 0.5], [1, 0.06, 0.06, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), 1);
+	const musicVol = (f: number) => dip(f / fps) * (loop ? interpolate(f / fps, [0, 0.3], [bed, bed], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : interpolate(f / fps, [0, 0.8, end - 0.3, end + 0.4, end + 1.6], [0, bed, bed, swell, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
 	return (
 		<AbsoluteFill style={{background, overflow: 'hidden'}}>
 			<AbsoluteFill>{active.render(t - active.start, active.end - active.start)}</AbsoluteFill>

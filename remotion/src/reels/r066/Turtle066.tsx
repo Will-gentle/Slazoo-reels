@@ -14,7 +14,7 @@ const end = (id: string) => SHOTS.find((s) => s[0] === id)![2];
 const SHADOW = '0 2px 16px rgba(0,0,0,0.85)';
 
 /** Small lifts for the darkest shots, so they read on a phone in daylight. */
-const LIFT: Record<string, string> = {S02: 'brightness(1.12)', S07: 'brightness(1.12)', S09: 'brightness(1.12)', S10: 'brightness(1.12) contrast(1.05)', S20: 'brightness(1.28)', S21: 'brightness(1.08)', S23: 'brightness(1.15)'};
+const LIFT: Record<string, string> = {S02: 'brightness(1.12)', S07: 'brightness(1.12)', S09: 'brightness(1.12)', S10: 'brightness(1.1)', S11: 'brightness(0.84) saturate(0.85)', S12: 'brightness(0.88) saturate(0.85)', S13: 'brightness(0.92) saturate(0.9)', S20: 'brightness(1.3)', S21: 'brightness(1.08)', S23: 'brightness(1.05)'};
 const JAWS = at('S13') + 0.53 * (end('S13') - at('S13'));
 const WATER = at('S09') + 0.35;
 
@@ -23,12 +23,12 @@ const ONE = at('S21') + 1.15;
 const Left: React.FC = () => {
 	const t = useCurrentFrame() / 30;
 	const span = (a: number, b: number) => interpolate(t, [a, a + 0.2, b - 0.2, b], [0, 1, 1, 0], c);
-	const op = Math.max(span(0.5, at('S14') - 0.1), span(at('S15'), at('S17') - 0.3), interpolate(t, [ONE - 0.04, ONE + 0.04, end('S21') - 0.35, end('S21')], [0, 1, 1, 0], c));
+	const op = Math.max(span(0.5, at('S14') - 0.1), span(at('S15'), at('S17') - 0.3), span(at('S19'), end('S20')), interpolate(t, [ONE - 0.04, ONE + 0.04, end('S21') - 0.35, end('S21')], [0, 1, 1, 0], c));
 	if (op <= 0) return null;
 	const n = t >= ONE - 0.05 ? 1 : Math.round(interpolate(t, [at('S06') + 1.0, at('S07'), at('S07') + 1.1, at('S08'), WATER, JAWS - 0.1, JAWS + 0.5], [1000, 985, 980, 965, 920, 920, 640], c));
 	return (
 		<div style={{position: 'absolute', left: 70, top: 250, opacity: op, fontFamily: INTER, color: '#fff', textShadow: SHADOW, lineHeight: 1}}>
-			<div style={{fontWeight: 900, fontSize: 96, letterSpacing: -3.5, fontVariantNumeric: 'tabular-nums'}}>{n > 1 && n < 1000 ? '~' : ''}{n.toLocaleString('en-GB')}</div>
+			<div style={{fontWeight: 900, fontSize: 96, letterSpacing: -3.5, fontVariantNumeric: 'tabular-nums'}}>{t > at('S19') && n > 1 ? '<' : n > 1 && n < 1000 ? '~' : ''}{n.toLocaleString('en-GB')}</div>
 			<div style={{fontWeight: 700, fontSize: 42, marginTop: 6, opacity: 0.92}}>left</div>
 		</div>
 	);
@@ -100,8 +100,8 @@ export const Turtle066: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 			vignette={0.22}
 			markTop={120}
 			mark={[at('S23') + 0.3, end('S23') - 0.5]}
-			captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, film: true, shift: [[at('S01'), end('S02'), 175], [at('S03'), end('S03'), -380], [at('S05'), end('S05'), 175], [at('S09'), end('S09'), 190], [at('S14'), end('S14'), 120], [at('S22'), end('S22'), 190], [at('S06'), end('S06'), 215]]}}
-			music={music ? {src: music, bed: 0.2, swell: 0.24} : undefined}
+			captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, film: true, shift: [[at('S01'), end('S02'), 245], [at('S03'), end('S03'), -380], [at('S05'), end('S05'), 175], [at('S09'), end('S09'), 190], [at('S14'), end('S14'), 120], [at('S22'), end('S22'), 190], [at('S06'), end('S06'), 215]]}}
+			music={music ? {src: music, bed: 0.2, swell: 0.24, dips: [[JAWS + 0.05, end('S13') - 0.05], [end('S23') - 0.6, end('S23') - 0.05]]} : undefined}
 			sfx={[
 				fx(0, 'surf', 0.16), fx(0.02, 'burst', 0.55), fx(at('S02') - 0.15, 'crowd', 0.34, 2.1), fx(at('S02') - 0.2, 'whoosh', 0.18), fx(at('S03'), 'patter', 0.46, 1.45), fx(at('S04') - 0.05, 'dig', 0.5),
 				fx(at('S05') - 0.1, 'glow', 0.34), fx(at('S05'), 'patter', 0.26, 2.0), fx(at('S05'), 'surf', 0.18, 2.0), fx(at('S06'), 'crab', 0.5), fx(at('S07'), 'heron', 0.56), fx(at('S08') - 0.05, 'massacre', 0.44),
