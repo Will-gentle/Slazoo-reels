@@ -57,3 +57,6 @@ Version 2: fresh critic 6.3 again (story 8, camera 8; weakest: storm, shark, nes
 Version 3 critic: 6.3 (kept at /tmp/p66/v3.mp4, commit 895ccd4). Seven shots redrawn on the Mac, in this order: S22 landing (head up, heaving, brighter), S23 nest cut open from the side with a settled pile of eggs, S19 dark tiger shark silhouette, S13 pink gums and a different hatchling eaten while she darts past, S12 less haze, S20 waves sit in the sea, S24 sand starts to move on "because".
 Edit: shorter black before the last shot, count drops on "ate", captions moved off her, magnetic field label gone, sea and digging sounds carry over the loop.
 Next: collect plates, render-reel (A), fresh critic, send William with the honest score. Not queued until he says yes.
+
+## HQ, 2 Jan 08:05: version 4 sent to William (critic 7.3), version 5 being drawn
+Version 4: commit 63854ea, render_yt.mp4 sent at 08:02. Below 7: materials 6.5, accuracy 6.5, ending 6.5. Version 5 redraws on the Mac: S19 rev 4 (tail fin upright), S24 rev 4 (no sliding shadow, sand stirs sooner), S22 rev 5 (chin clear of the sand), S23 rev 5 (hole empty until she lays, short digging flipper). Edit: underwater shots darker and cooler, captions lower at 5 to 8 s and 29 s, stronger shadow behind the counter. Version 4's plates are in the git history. Not queued until William says yes.
