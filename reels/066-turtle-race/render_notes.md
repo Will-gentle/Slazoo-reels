@@ -77,3 +77,7 @@ Complete: 87 frames, right length, no stray frames, METAL. I looked at 14 frames
 Version 6: commit f0c6c07. Fresh critic 7.2 (version 5 got 7.4, version 4 got 7.3: different critics, so treat it as about 7.3 and level). Below 7: materials 6.5, motion 6.5, finish 6.5, ending 6.5. Nothing is being drawn.
 If he wants another round, in this order: S23 (close the dark gap between the upper and lower shell, which can look like an open mouth; eggs leave from under a tail), S22 (slower, heavier heaves), S07 (a hatchling in the heron's beak), S12 (darker fish, one clear bite), S24 (sand trembles sooner). Edit: last caption at the same height as the first.
 Not queued until he says yes, and the script check (60.2 REVIEW) needs his OK on the wording.
+
+## William, 2 Jan 13:29 on version 6: "i dont like how it sounds, the voice doesnt sound good and its unhuman"
+Likely causes: chatterbox_default sped up 6%, silences cut in afterwards (pace.py), every sentence recorded on its own, and a script where nearly every sentence had the same short shape. Don't speed up a voice or record sentence by sentence again for a film like this.
+New: audition/text.txt (rewritten, warmer) recorded a paragraph at a time in four approved voices on GitHub's CPU (voice-audition.yml, voice/audition.py, no Kaggle). Samples sent to William at 14:30. When he picks: retime the plates to the new voice (blender/farm/retime.py), new words.json, script.txt and voice.json, re-run detect.py (65.9 with digits, wants 70), keep it under 60 s, render, send again.
