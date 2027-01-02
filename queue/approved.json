@@ -658,5 +658,28 @@
     "audio_artist": "TRC Orchestral, Vestevent",
     "audio_lufs": -17.5,
     "first_comment": "Would you want that view, or no chance? \ud83d\udc47"
+  },
+  {
+    "reel": "066-turtle-race",
+    "title": "Out of 1,000 baby sea turtles, only one makes it",
+    "caption": "The scary dash down the beach isn't what gets most of them. In one Florida study, about 92% of hatchlings reached the water. What happens next is the hard part.\n\nDid you think the beach was the dangerous bit?\n\n#seaturtle #ocean #animals #biology #nature",
+    "credits": "Made in Blender (Cycles). Animals sculpted in code for this reel. Moon, Earth and star maps: Solar System Scope (CC BY 4.0). Sand textures: Poly Haven (CC0). Music (YouTube): Crossing the Chasm by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+    "variants": [
+      "A"
+    ],
+    "cover_s": 0.6,
+    "voice": "chatterbox_default",
+    "method": "blender",
+    "topic": "Biology",
+    "ai_label": true,
+    "style_family": "cinematic-blender",
+    "idea": 66,
+    "ig_audio": true,
+    "loop": true,
+    "audio_id": "662362037577330",
+    "audio_title": "Arc Of The Story",
+    "audio_artist": "Global Genius",
+    "audio_lufs": -13.3,
+    "first_comment": "Be honest, did you think the beach was the dangerous part? \ud83d\udc47"
   }
 ]
