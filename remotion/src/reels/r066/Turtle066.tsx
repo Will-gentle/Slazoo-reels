@@ -14,7 +14,7 @@ const end = (id: string) => SHOTS.find((s) => s[0] === id)![2];
 const SHADOW = '0 2px 16px rgba(0,0,0,0.85), 0 0 46px rgba(0,0,0,0.5)';
 
 /** Small lifts for the darkest shots, so they read on a phone in daylight. */
-const LIFT: Record<string, string> = {S02: 'brightness(1.12)', S07: 'brightness(1.12)', S09: 'brightness(1.12)', S10: 'brightness(1.2) saturate(0.9) hue-rotate(6deg)', S11: 'brightness(0.72) saturate(0.85) hue-rotate(8deg)', S12: 'brightness(0.84) saturate(0.88) hue-rotate(4deg)', S13: 'brightness(0.94)', S20: 'brightness(1.3)', S21: 'brightness(1.08)', S23: 'brightness(1.05)'};
+const LIFT: Record<string, string> = {S02: 'brightness(1.12)', S06: 'brightness(1.28)', S07: 'brightness(1.12)', S09: 'brightness(1.12)', S10: 'brightness(1.2) saturate(0.9) hue-rotate(6deg)', S11: 'brightness(0.72) saturate(0.85) hue-rotate(8deg)', S12: 'brightness(0.84) saturate(0.88) hue-rotate(4deg)', S13: 'brightness(0.94)', S20: 'brightness(1.3)', S21: 'brightness(1.08)', S23: 'brightness(1.05)'};
 const JAWS = at('S13') + 0.53 * (end('S13') - at('S13'));
 const WATER = at('S09') + 0.35;
 
@@ -23,7 +23,7 @@ const ONE = at('S21') + 1.15;
 const Left: React.FC = () => {
 	const t = useCurrentFrame() / 30;
 	const span = (a: number, b: number) => interpolate(t, [a, a + 0.2, b - 0.2, b], [0, 1, 1, 0], c);
-	const op = Math.max(span(0.5, at('S14') - 0.1), span(at('S15'), at('S17') - 0.3), span(at('S19'), end('S20')), interpolate(t, [ONE - 0.04, ONE + 0.04, end('S21') - 0.35, end('S21')], [0, 1, 1, 0], c));
+	const op = Math.max(span(0.5, at('S14') - 0.1) * interpolate(t, [7.5, 7.75, 8.43, 8.5], [1, 0, 0, 1], c), span(at('S15'), at('S17') - 0.3), span(at('S19'), end('S20')), interpolate(t, [ONE - 0.04, ONE + 0.04, end('S21') - 0.35, end('S21')], [0, 1, 1, 0], c));
 	if (op <= 0) return null;
 	const n = t >= ONE - 0.05 ? 1 : Math.round(interpolate(t, [at('S06') + 1.0, at('S07'), at('S07') + 1.1, at('S08'), WATER, at('S13') + 0.1, JAWS + 0.3], [1000, 985, 980, 965, 920, 920, 640], c));
 	return (
@@ -73,11 +73,11 @@ const Plates: React.FC = () => {
 		<div style={{position: 'absolute', inset: 0, transform: `translate(${a * Math.sin(f * 2.3)}px, ${a * Math.cos(f * 3.1)}px) scale(${1 + a * 0.0024})`}}>
 			{SHOTS.map(([id, x, y]) => (
 				<Sequence key={id} from={F(x)} durationInFrames={F(y) - F(x)}>
-					<OffthreadVideo src={staticFile(`reels/066-turtle-race/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: LIFT[id]}} />
+					<OffthreadVideo src={staticFile(`reels/066-turtle-race/plates/${id}.mp4`)} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: id === 'S19' ? `brightness(${interpolate(t, [x, x + 0.3], [0.5, 1], c)})` : LIFT[id]}} />
 				</Sequence>
 			))}
 			<Wash color="#dff1f4" keys={[[end('S09') - 0.16, 0], [end('S09'), 0.95], [end('S09') + 0.28, 0]]} />
-			<Wash color="#e6eef4" keys={[[end('S16') - 0.3, 0], [end('S16'), 1], [end('S16') + 0.45, 0]]} />
+			<Wash color="#e6eef4" keys={[[end('S16') - 0.48, 0], [end('S16') - 0.26, 0.9], [end('S16'), 1], [end('S16') + 0.45, 0]]} />
 			<Wash color="#000" keys={[[JAWS - 0.03, 0], [JAWS + 0.05, 1], [end('S13') - 0.001, 1], [end('S13'), 0]]} />
 			<Wash color="#000" keys={[[end('S23') - 0.2, 0], [end('S23') - 0.05, 1], [end('S23') + 0.05, 1], [end('S23') + 0.35, 0]]} />
 		</div>

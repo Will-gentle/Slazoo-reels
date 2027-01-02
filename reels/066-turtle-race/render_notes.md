@@ -60,3 +60,7 @@ Next: collect plates, render-reel (A), fresh critic, send William with the hones
 
 ## HQ, 2 Jan 08:05: version 4 sent to William (critic 7.3), version 5 being drawn
 Version 4: commit 63854ea, render_yt.mp4 sent at 08:02. Below 7: materials 6.5, accuracy 6.5, ending 6.5. Version 5 redraws on the Mac: S19 rev 4 (tail fin upright), S24 rev 4 (no sliding shadow, sand stirs sooner), S22 rev 5 (chin clear of the sand), S23 rev 5 (hole empty until she lays, short digging flipper). Edit: underwater shots darker and cooler, captions lower at 5 to 8 s and 29 s, stronger shadow behind the counter. Version 4's plates are in the git history. Not queued until William says yes.
+
+## HQ, 2 Jan 11:05: version 5 sent to William (critic 7.4), version 6 being drawn
+Version 5: commit 6e3501b, sent about 10:50. Only materials (6.5) is below 7. Version 6 redraws on the Mac: S21 (three slow days instead of seven fast ones: the old shot flashed about 5 times a second, don't post it like that) and S23 (eggs fall one at a time and no longer merge, short paddle flipper). Edit: crab shot brighter, softer jumps in brightness at 30.8 and 37.3 s, counter fades while the moon passes behind it.
+qa.json says ok=false only because of the "human" script check (60.2 REVIEW), and review.py skips any reel whose qa isn't ok. So even after William approves, that check needs his explicit OK on the wording (as with hook_approved) before review.yml can queue it.
