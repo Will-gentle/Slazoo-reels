@@ -1,1333 +1,1333 @@
 {
- "taken_at": "2027-01-01T12:46Z",
+ "taken_at": "2027-01-02T11:29Z",
  "tests": 168,
  "results": [
   {
    "outcome": "ig_views",
    "factor": "ig_skip_rate",
-   "n": 30,
+   "n": 31,
    "rho": -0.71,
    "p": 0.0,
    "q": 0.0
   },
   {
    "outcome": "ig_views",
-   "factor": "ig_watch_share_pct",
-   "n": 30,
-   "rho": 0.75,
+   "factor": "ig_avg_watch_s",
+   "n": 31,
+   "rho": 0.7,
    "p": 0.0,
    "q": 0.0
   },
   {
    "outcome": "ig_views",
-   "factor": "ig_avg_watch_s",
-   "n": 30,
-   "rho": 0.7,
+   "factor": "ig_watch_share_pct",
+   "n": 31,
+   "rho": 0.74,
    "p": 0.0001,
    "q": 0.006
   },
   {
    "outcome": "ig_watch_share_pct",
    "factor": "first_number_s",
-   "n": 29,
-   "rho": 0.49,
-   "p": 0.0091,
-   "q": 0.382
+   "n": 30,
+   "rho": 0.45,
+   "p": 0.0117,
+   "q": 0.449
   },
   {
    "outcome": "ig_skip_rate",
    "factor": "nth_post_of_day",
-   "n": 30,
-   "rho": -0.43,
-   "p": 0.0184,
-   "q": 0.463
+   "n": 31,
+   "rho": -0.44,
+   "p": 0.0139,
+   "q": 0.449
   },
   {
    "outcome": "ig_watch_share_pct",
    "factor": "caption_question",
-   "n": 30,
-   "rho": -0.43,
-   "p": 0.0194,
-   "q": 0.463
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "cuts",
-   "n": 25,
-   "rho": -0.46,
-   "p": 0.0223,
-   "q": 0.463
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "cuts",
-   "n": 30,
-   "rho": -0.41,
-   "p": 0.0256,
-   "q": 0.463
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "first_number_s",
-   "n": 29,
-   "rho": 0.41,
-   "p": 0.0274,
-   "q": 0.463
+   "n": 31,
+   "rho": -0.42,
+   "p": 0.0187,
+   "q": 0.449
   },
   {
    "outcome": "ig_skip_rate",
    "factor": "rated_everyday",
    "n": 26,
-   "rho": -0.43,
-   "p": 0.028,
-   "q": 0.463
+   "rho": -0.45,
+   "p": 0.0221,
+   "q": 0.449
   },
   {
    "outcome": "ig_skip_rate",
    "factor": "rated_tryable",
    "n": 26,
-   "rho": -0.43,
-   "p": 0.0307,
-   "q": 0.463
+   "rho": -0.44,
+   "p": 0.0258,
+   "q": 0.449
   },
   {
    "outcome": "yt_views",
-   "factor": "hook_number",
+   "factor": "cuts",
    "n": 25,
-   "rho": -0.43,
+   "rho": -0.44,
+   "p": 0.0279,
+   "q": 0.449
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "first_number_s",
+   "n": 30,
+   "rho": 0.4,
+   "p": 0.0281,
+   "q": 0.449
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "cuts",
+   "n": 31,
+   "rho": -0.39,
+   "p": 0.0294,
+   "q": 0.449
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "cuts",
+   "n": 31,
+   "rho": -0.38,
    "p": 0.0331,
    "q": 0.463
   },
   {
    "outcome": "ig_views",
    "factor": "sec_per_shot",
-   "n": 30,
-   "rho": 0.38,
-   "p": 0.0369,
-   "q": 0.467
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "cuts",
-   "n": 30,
-   "rho": -0.38,
-   "p": 0.0389,
-   "q": 0.467
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "sec_per_shot",
-   "n": 30,
+   "n": 31,
    "rho": 0.37,
-   "p": 0.0435,
-   "q": 0.478
+   "p": 0.0405,
+   "q": 0.515
   },
   {
    "outcome": "ig_skip_rate",
    "factor": "hours_since_last_post",
-   "n": 29,
-   "rho": 0.37,
-   "p": 0.0455,
-   "q": 0.478
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "hook_number",
    "n": 30,
-   "rho": -0.36,
-   "p": 0.0543,
-   "q": 0.537
+   "rho": 0.37,
+   "p": 0.0429,
+   "q": 0.515
   },
   {
    "outcome": "ig_watch_share_pct",
    "factor": "longest_pause",
-   "n": 30,
+   "n": 31,
+   "rho": 0.34,
+   "p": 0.0611,
+   "q": 0.647
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "sec_per_shot",
+   "n": 31,
+   "rho": 0.34,
+   "p": 0.0616,
+   "q": 0.647
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "hook_words",
+   "n": 31,
    "rho": 0.33,
-   "p": 0.0713,
-   "q": 0.665
+   "p": 0.0702,
+   "q": 0.658
   },
   {
    "outcome": "ig_skip_rate",
    "factor": "cuts",
-   "n": 30,
+   "n": 31,
    "rho": 0.32,
-   "p": 0.0828,
-   "q": 0.677
+   "p": 0.0757,
+   "q": 0.658
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "hook_number",
+   "n": 31,
+   "rho": -0.32,
+   "p": 0.0767,
+   "q": 0.658
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "hook_number",
+   "n": 25,
+   "rho": -0.36,
+   "p": 0.0783,
+   "q": 0.658
   },
   {
    "outcome": "ig_watch_share_pct",
    "factor": "rated_surprise",
    "n": 26,
    "rho": -0.35,
-   "p": 0.0834,
-   "q": 0.677
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "first_number_s",
-   "n": 24,
-   "rho": 0.36,
-   "p": 0.0846,
-   "q": 0.677
+   "p": 0.0833,
+   "q": 0.666
   },
   {
    "outcome": "ig_watch_share_pct",
    "factor": "rated_hook_clarity",
    "n": 26,
    "rho": 0.34,
-   "p": 0.0908,
-   "q": 0.682
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "hook_words",
-   "n": 30,
-   "rho": 0.32,
-   "p": 0.0934,
-   "q": 0.682
-  },
-  {
-   "outcome": "ig_skip_rate",
-   "factor": "sec_per_shot",
-   "n": 30,
-   "rho": -0.31,
-   "p": 0.0988,
-   "q": 0.692
+   "p": 0.0886,
+   "q": 0.677
   },
   {
    "outcome": "yt_views",
    "factor": "seconds",
    "n": 25,
-   "rho": -0.32,
-   "p": 0.1263,
-   "q": 0.807
+   "rho": -0.34,
+   "p": 0.093,
+   "q": 0.679
   },
   {
-   "outcome": "ig_watch_share_pct",
-   "factor": "seconds",
-   "n": 30,
-   "rho": -0.28,
-   "p": 0.1285,
-   "q": 0.807
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "cuts_first_5s",
-   "n": 30,
-   "rho": -0.28,
-   "p": 0.1337,
-   "q": 0.807
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "hashtags",
-   "n": 30,
-   "rho": 0.28,
-   "p": 0.1345,
-   "q": 0.807
+   "outcome": "ig_skip_rate",
+   "factor": "sec_per_shot",
+   "n": 31,
+   "rho": -0.29,
+   "p": 0.1097,
+   "q": 0.768
   },
   {
    "outcome": "ig_watch_share_pct",
    "factor": "words_first_3s",
-   "n": 30,
-   "rho": 0.27,
-   "p": 0.1424,
-   "q": 0.81
+   "n": 31,
+   "rho": 0.28,
+   "p": 0.13,
+   "q": 0.819
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "hashtags",
+   "n": 31,
+   "rho": 0.28,
+   "p": 0.131,
+   "q": 0.819
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "seconds",
+   "n": 31,
+   "rho": -0.28,
+   "p": 0.1316,
+   "q": 0.819
   },
   {
    "outcome": "ig_views",
    "factor": "brightness_voice_hz",
-   "n": 30,
+   "n": 31,
+   "rho": 0.26,
+   "p": 0.1564,
+   "q": 0.877
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "you_count",
+   "n": 31,
+   "rho": 0.26,
+   "p": 0.159,
+   "q": 0.877
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "wpm",
+   "n": 31,
+   "rho": -0.25,
+   "p": 0.1655,
+   "q": 0.877
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "brightness",
+   "n": 31,
+   "rho": -0.25,
+   "p": 0.1742,
+   "q": 0.877
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "first_number_s",
+   "n": 24,
+   "rho": 0.29,
+   "p": 0.1762,
+   "q": 0.877
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "cuts_first_5s",
+   "n": 25,
    "rho": 0.27,
-   "p": 0.1446,
-   "q": 0.81
+   "p": 0.1791,
+   "q": 0.877
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "cuts_first_5s",
+   "n": 31,
+   "rho": -0.25,
+   "p": 0.1803,
+   "q": 0.877
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "motion",
+   "n": 31,
+   "rho": -0.24,
+   "p": 0.1885,
+   "q": 0.877
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "wpm",
+   "n": 31,
+   "rho": -0.24,
+   "p": 0.192,
+   "q": 0.877
   },
   {
    "outcome": "yt_views",
    "factor": "hook_you",
    "n": 25,
-   "rho": -0.29,
-   "p": 0.1542,
-   "q": 0.836
+   "rho": -0.27,
+   "p": 0.1931,
+   "q": 0.877
   },
   {
    "outcome": "ig_watch_share_pct",
-   "factor": "wpm",
-   "n": 30,
-   "rho": -0.26,
-   "p": 0.1593,
-   "q": 0.836
+   "factor": "hook_s",
+   "n": 31,
+   "rho": 0.24,
+   "p": 0.1999,
+   "q": 0.884
   },
   {
-   "outcome": "ig_watch_share_pct",
-   "factor": "motion",
-   "n": 30,
-   "rho": -0.26,
-   "p": 0.1745,
-   "q": 0.868
-  },
-  {
-   "outcome": "ig_skip_rate",
-   "factor": "you_count",
-   "n": 30,
-   "rho": 0.25,
-   "p": 0.1756,
-   "q": 0.868
-  },
-  {
-   "outcome": "ig_skip_rate",
-   "factor": "hook_number",
-   "n": 30,
-   "rho": 0.25,
-   "p": 0.1846,
-   "q": 0.88
-  },
-  {
-   "outcome": "ig_skip_rate",
-   "factor": "brightness",
-   "n": 30,
-   "rho": -0.25,
-   "p": 0.1908,
-   "q": 0.88
-  },
-  {
-   "outcome": "ig_skip_rate",
+   "outcome": "yt_views",
    "factor": "brightness_first_s",
-   "n": 30,
-   "rho": -0.24,
-   "p": 0.1937,
-   "q": 0.88
+   "n": 25,
+   "rho": -0.25,
+   "p": 0.216,
+   "q": 0.912
   },
   {
    "outcome": "ig_views",
-   "factor": "wpm",
-   "n": 30,
-   "rho": -0.24,
-   "p": 0.2044,
-   "q": 0.887
+   "factor": "nth_post_of_day",
+   "n": 31,
+   "rho": 0.23,
+   "p": 0.2193,
+   "q": 0.912
   },
   {
    "outcome": "ig_views",
    "factor": "motion_first_3s",
-   "n": 30,
-   "rho": -0.23,
-   "p": 0.2143,
-   "q": 0.887
+   "n": 31,
+   "rho": -0.22,
+   "p": 0.2249,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "brightness_first_s",
+   "n": 31,
+   "rho": -0.22,
+   "p": 0.2417,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "cuts_first_5s",
+   "n": 31,
+   "rho": -0.21,
+   "p": 0.2443,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "hook_number",
+   "n": 31,
+   "rho": 0.21,
+   "p": 0.2479,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "motion",
+   "n": 31,
+   "rho": -0.21,
+   "p": 0.2522,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "hook_number",
+   "n": 31,
+   "rho": -0.21,
+   "p": 0.2548,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "brightness",
+   "n": 31,
+   "rho": 0.21,
+   "p": 0.2626,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "rated_personal",
+   "n": 26,
+   "rho": 0.22,
+   "p": 0.2725,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "caption_question",
+   "n": 31,
+   "rho": 0.21,
+   "p": 0.2814,
+   "q": 0.912
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "sec_per_shot",
+   "n": 25,
+   "rho": 0.22,
+   "p": 0.2821,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "rated_early_payoff",
+   "n": 26,
+   "rho": 0.22,
+   "p": 0.2832,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "rated_surprise",
+   "n": 26,
+   "rho": -0.22,
+   "p": 0.2847,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "words_first_10s",
+   "n": 31,
+   "rho": 0.2,
+   "p": 0.2884,
+   "q": 0.912
   },
   {
    "outcome": "yt_views",
    "factor": "yt_nth_upload_of_day",
    "n": 25,
-   "rho": -0.25,
-   "p": 0.2232,
-   "q": 0.887
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "nth_post_of_day",
-   "n": 30,
-   "rho": 0.23,
-   "p": 0.2288,
-   "q": 0.887
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "cuts_first_5s",
-   "n": 30,
    "rho": -0.22,
-   "p": 0.2342,
-   "q": 0.887
+   "p": 0.294,
+   "q": 0.912
   },
   {
    "outcome": "ig_views",
-   "factor": "motion",
-   "n": 30,
-   "rho": -0.22,
-   "p": 0.2353,
-   "q": 0.887
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "hook_number",
-   "n": 30,
-   "rho": -0.22,
-   "p": 0.2494,
-   "q": 0.887
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "sec_per_shot",
-   "n": 25,
-   "rho": 0.24,
-   "p": 0.2528,
-   "q": 0.887
-  },
-  {
-   "outcome": "ig_skip_rate",
-   "factor": "caption_question",
-   "n": 30,
-   "rho": 0.22,
-   "p": 0.2554,
-   "q": 0.887
+   "factor": "rated_everyday",
+   "n": 26,
+   "rho": 0.21,
+   "p": 0.3031,
+   "q": 0.912
   },
   {
    "outcome": "ig_skip_rate",
    "factor": "caption_chars",
-   "n": 30,
-   "rho": 0.21,
-   "p": 0.2559,
-   "q": 0.887
+   "n": 31,
+   "rho": 0.19,
+   "p": 0.3094,
+   "q": 0.912
   },
   {
-   "outcome": "ig_watch_share_pct",
-   "factor": "hook_s",
-   "n": 30,
-   "rho": 0.21,
-   "p": 0.2577,
-   "q": 0.887
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "rated_personal",
+   "outcome": "ig_skip_rate",
+   "factor": "rated_early_payoff",
    "n": 26,
-   "rho": 0.22,
-   "p": 0.2746,
-   "q": 0.887
+   "rho": -0.21,
+   "p": 0.3101,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "brightness",
+   "n": 31,
+   "rho": 0.18,
+   "p": 0.3195,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "longest_pause_first_10s",
+   "n": 31,
+   "rho": -0.18,
+   "p": 0.325,
+   "q": 0.912
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "rated_density",
+   "n": 20,
+   "rho": 0.23,
+   "p": 0.3284,
+   "q": 0.912
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "pause_share",
+   "n": 25,
+   "rho": 0.2,
+   "p": 0.3351,
+   "q": 0.912
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "rated_tryable",
+   "n": 20,
+   "rho": -0.22,
+   "p": 0.3463,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "caption_question",
+   "n": 31,
+   "rho": -0.18,
+   "p": 0.3583,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "rated_early_payoff",
+   "n": 26,
+   "rho": 0.19,
+   "p": 0.359,
+   "q": 0.912
   },
   {
    "outcome": "ig_skip_rate",
    "factor": "first_number_s",
-   "n": 29,
-   "rho": -0.21,
-   "p": 0.2788,
-   "q": 0.887
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "rated_surprise",
-   "n": 26,
-   "rho": -0.22,
-   "p": 0.2823,
-   "q": 0.887
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "rated_early_payoff",
-   "n": 26,
-   "rho": 0.22,
-   "p": 0.2836,
-   "q": 0.887
-  },
-  {
-   "outcome": "ig_skip_rate",
-   "factor": "rated_early_payoff",
-   "n": 26,
-   "rho": -0.22,
-   "p": 0.2859,
-   "q": 0.887
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "brightness",
-   "n": 30,
-   "rho": 0.2,
-   "p": 0.2876,
-   "q": 0.887
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "brightness_first_s",
-   "n": 25,
-   "rho": -0.22,
-   "p": 0.2924,
-   "q": 0.887
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "rated_everyday",
-   "n": 26,
-   "rho": 0.21,
-   "p": 0.3043,
-   "q": 0.887
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "cuts_first_5s",
-   "n": 25,
-   "rho": 0.21,
-   "p": 0.3057,
-   "q": 0.887
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "words_first_10s",
-   "n": 30,
-   "rho": 0.19,
-   "p": 0.3061,
-   "q": 0.887
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "rated_density",
-   "n": 20,
-   "rho": 0.23,
-   "p": 0.3243,
-   "q": 0.905
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "caption_question",
-   "n": 25,
-   "rho": -0.2,
-   "p": 0.3328,
-   "q": 0.905
-  },
-  {
-   "outcome": "ig_skip_rate",
-   "factor": "longest_pause_first_10s",
-   "n": 30,
-   "rho": -0.18,
-   "p": 0.3389,
-   "q": 0.905
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "caption_chars",
-   "n": 30,
-   "rho": -0.18,
-   "p": 0.3461,
-   "q": 0.905
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "rated_tryable",
-   "n": 20,
-   "rho": -0.22,
-   "p": 0.3466,
-   "q": 0.905
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "caption_question",
-   "n": 30,
-   "rho": -0.18,
-   "p": 0.357,
-   "q": 0.905
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "brightness",
-   "n": 30,
-   "rho": 0.17,
-   "p": 0.3598,
-   "q": 0.905
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "rated_early_payoff",
-   "n": 26,
-   "rho": 0.19,
-   "p": 0.361,
-   "q": 0.905
-  },
-  {
-   "outcome": "ig_skip_rate",
-   "factor": "pause_share",
    "n": 30,
    "rho": -0.17,
-   "p": 0.3632,
-   "q": 0.905
-  },
-  {
-   "outcome": "ig_skip_rate",
-   "factor": "words_first_3s",
-   "n": 30,
-   "rho": -0.17,
-   "p": 0.3715,
-   "q": 0.905
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "pause_share",
-   "n": 25,
-   "rho": 0.19,
-   "p": 0.3717,
-   "q": 0.905
+   "p": 0.3634,
+   "q": 0.912
   },
   {
    "outcome": "ig_views",
    "factor": "hour_utc",
-   "n": 30,
-   "rho": 0.16,
-   "p": 0.4014,
-   "q": 0.959
+   "n": 31,
+   "rho": 0.17,
+   "p": 0.3658,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "words_first_3s",
+   "n": 31,
+   "rho": -0.17,
+   "p": 0.3665,
+   "q": 0.912
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "caption_question",
+   "n": 25,
+   "rho": -0.19,
+   "p": 0.3709,
+   "q": 0.912
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "caption_chars",
+   "n": 31,
+   "rho": -0.17,
+   "p": 0.3745,
+   "q": 0.912
   },
   {
    "outcome": "ig_skip_rate",
    "factor": "seconds",
-   "n": 30,
+   "n": 31,
+   "rho": 0.16,
+   "p": 0.3979,
+   "q": 0.93
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "pause_share",
+   "n": 31,
+   "rho": -0.16,
+   "p": 0.4015,
+   "q": 0.93
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "hook_you",
+   "n": 31,
    "rho": 0.15,
-   "p": 0.4124,
-   "q": 0.959
+   "p": 0.41,
+   "q": 0.93
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "saturation",
+   "n": 31,
+   "rho": -0.15,
+   "p": 0.4188,
+   "q": 0.93
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "hook_you",
+   "n": 31,
+   "rho": -0.15,
+   "p": 0.4204,
+   "q": 0.93
   },
   {
    "outcome": "yt_views",
    "factor": "brightness",
    "n": 25,
    "rho": -0.17,
-   "p": 0.4162,
-   "q": 0.959
+   "p": 0.4204,
+   "q": 0.93
   },
   {
-   "outcome": "ig_watch_share_pct",
+   "outcome": "ig_views",
    "factor": "hook_you",
-   "n": 30,
+   "n": 31,
    "rho": 0.15,
-   "p": 0.4269,
-   "q": 0.959
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "saturation",
-   "n": 30,
-   "rho": -0.15,
-   "p": 0.4317,
-   "q": 0.959
-  },
-  {
-   "outcome": "ig_skip_rate",
-   "factor": "pitch_range_semitones",
-   "n": 30,
-   "rho": -0.15,
-   "p": 0.4375,
-   "q": 0.959
+   "p": 0.4242,
+   "q": 0.93
   },
   {
    "outcome": "yt_views",
-   "factor": "brightness_voice_hz",
+   "factor": "motion",
    "n": 25,
-   "rho": 0.16,
-   "p": 0.4387,
-   "q": 0.959
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "longest_pause_first_10s",
-   "n": 30,
-   "rho": -0.14,
-   "p": 0.4545,
-   "q": 0.959
+   "rho": 0.17,
+   "p": 0.4261,
+   "q": 0.93
   },
   {
    "outcome": "ig_views",
    "factor": "warmth",
-   "n": 30,
+   "n": 31,
    "rho": -0.14,
-   "p": 0.4565,
-   "q": 0.959
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "pitch_range_semitones",
-   "n": 30,
-   "rho": -0.14,
-   "p": 0.4712,
-   "q": 0.959
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "hook_you",
-   "n": 30,
-   "rho": 0.14,
-   "p": 0.4729,
-   "q": 0.959
+   "p": 0.4457,
+   "q": 0.939
   },
   {
    "outcome": "ig_views",
    "factor": "seconds",
-   "n": 30,
+   "n": 31,
    "rho": -0.14,
-   "p": 0.4805,
-   "q": 0.959
+   "p": 0.4515,
+   "q": 0.939
   },
   {
-   "outcome": "ig_views",
-   "factor": "saturation",
-   "n": 30,
-   "rho": 0.13,
-   "p": 0.4859,
-   "q": 0.959
+   "outcome": "ig_watch_share_pct",
+   "factor": "longest_pause_first_10s",
+   "n": 31,
+   "rho": -0.14,
+   "p": 0.4557,
+   "q": 0.939
   },
   {
-   "outcome": "ig_skip_rate",
-   "factor": "rated_hook_clarity",
-   "n": 26,
-   "rho": 0.14,
-   "p": 0.4867,
-   "q": 0.959
+   "outcome": "yt_views",
+   "factor": "hook_question",
+   "n": 25,
+   "rho": -0.16,
+   "p": 0.4558,
+   "q": 0.939
   },
   {
    "outcome": "yt_views",
    "factor": "longest_pause_first_10s",
    "n": 25,
-   "rho": 0.14,
-   "p": 0.4881,
-   "q": 0.959
-  },
-  {
-   "outcome": "ig_skip_rate",
-   "factor": "brightness_voice_hz",
-   "n": 30,
-   "rho": -0.13,
-   "p": 0.4942,
-   "q": 0.959
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "caption_chars",
-   "n": 30,
-   "rho": -0.12,
-   "p": 0.5074,
-   "q": 0.959
-  },
-  {
-   "outcome": "ig_skip_rate",
-   "factor": "pitch_hz",
-   "n": 30,
-   "rho": -0.12,
-   "p": 0.5174,
-   "q": 0.959
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "hook_s",
-   "n": 25,
-   "rho": -0.13,
-   "p": 0.5189,
-   "q": 0.959
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "hook_question",
-   "n": 25,
-   "rho": -0.14,
-   "p": 0.5224,
-   "q": 0.959
-  },
-  {
-   "outcome": "ig_skip_rate",
-   "factor": "hook_you",
-   "n": 30,
-   "rho": -0.12,
-   "p": 0.5293,
-   "q": 0.959
-  },
-  {
-   "outcome": "ig_skip_rate",
-   "factor": "hook_question",
-   "n": 30,
-   "rho": 0.12,
-   "p": 0.5306,
-   "q": 0.959
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "pitch_hz",
-   "n": 25,
-   "rho": -0.13,
-   "p": 0.5309,
-   "q": 0.959
+   "rho": 0.15,
+   "p": 0.4673,
+   "q": 0.939
   },
   {
    "outcome": "ig_watch_share_pct",
-   "factor": "numbers",
-   "n": 30,
-   "rho": -0.12,
-   "p": 0.5312,
-   "q": 0.959
+   "factor": "pitch_range_semitones",
+   "n": 31,
+   "rho": -0.14,
+   "p": 0.4705,
+   "q": 0.939
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "warmth",
+   "n": 31,
+   "rho": 0.13,
+   "p": 0.4832,
+   "q": 0.939
   },
   {
    "outcome": "ig_views",
    "factor": "longest_pause",
-   "n": 30,
-   "rho": 0.11,
-   "p": 0.5426,
-   "q": 0.959
+   "n": 31,
+   "rho": 0.13,
+   "p": 0.4839,
+   "q": 0.939
   },
   {
    "outcome": "ig_skip_rate",
-   "factor": "wpm",
-   "n": 30,
-   "rho": 0.11,
-   "p": 0.5464,
-   "q": 0.959
+   "factor": "rated_hook_clarity",
+   "n": 26,
+   "rho": 0.14,
+   "p": 0.4879,
+   "q": 0.939
   },
   {
    "outcome": "ig_skip_rate",
-   "factor": "warmth",
-   "n": 30,
-   "rho": 0.11,
-   "p": 0.5589,
-   "q": 0.959
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "hours_since_last_post",
-   "n": 29,
-   "rho": -0.11,
-   "p": 0.5627,
-   "q": 0.959
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "hook_question",
-   "n": 30,
-   "rho": 0.11,
-   "p": 0.5697,
-   "q": 0.959
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "motion",
-   "n": 25,
-   "rho": 0.12,
-   "p": 0.5701,
-   "q": 0.959
+   "factor": "pitch_range_semitones",
+   "n": 31,
+   "rho": -0.13,
+   "p": 0.4946,
+   "q": 0.939
   },
   {
    "outcome": "ig_skip_rate",
    "factor": "saturation",
-   "n": 30,
+   "n": 31,
+   "rho": -0.13,
+   "p": 0.5,
+   "q": 0.939
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "pitch_hz",
+   "n": 31,
+   "rho": -0.13,
+   "p": 0.5026,
+   "q": 0.939
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "hook_question",
+   "n": 31,
+   "rho": 0.13,
+   "p": 0.5031,
+   "q": 0.939
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "pitch_hz",
+   "n": 25,
+   "rho": -0.13,
+   "p": 0.5172,
+   "q": 0.955
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "numbers",
+   "n": 31,
+   "rho": -0.12,
+   "p": 0.5298,
+   "q": 0.963
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "saturation",
+   "n": 31,
+   "rho": 0.12,
+   "p": 0.5364,
+   "q": 0.963
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "caption_chars",
+   "n": 31,
    "rho": -0.11,
-   "p": 0.5706,
-   "q": 0.959
+   "p": 0.539,
+   "q": 0.963
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "hook_question",
+   "n": 31,
+   "rho": 0.11,
+   "p": 0.5694,
+   "q": 0.979
   },
   {
    "outcome": "ig_watch_share_pct",
    "factor": "rated_everyday",
    "n": 26,
    "rho": 0.11,
-   "p": 0.5786,
-   "q": 0.961
+   "p": 0.5766,
+   "q": 0.979
   },
   {
-   "outcome": "ig_skip_rate",
-   "factor": "hook_s",
+   "outcome": "ig_views",
+   "factor": "hours_since_last_post",
    "n": 30,
-   "rho": 0.1,
-   "p": 0.5865,
-   "q": 0.961
+   "rho": -0.1,
+   "p": 0.5901,
+   "q": 0.979
   },
   {
    "outcome": "ig_skip_rate",
    "factor": "rated_surprise",
    "n": 26,
    "rho": -0.11,
-   "p": 0.5929,
-   "q": 0.961
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "pitch_hz",
-   "n": 30,
-   "rho": -0.1,
-   "p": 0.5948,
-   "q": 0.961
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "motion_first_3s",
-   "n": 30,
-   "rho": -0.1,
-   "p": 0.6014,
-   "q": 0.962
+   "p": 0.5926,
+   "q": 0.979
   },
   {
    "outcome": "ig_skip_rate",
-   "factor": "cuts_first_5s",
-   "n": 30,
+   "factor": "brightness_voice_hz",
+   "n": 31,
+   "rho": -0.1,
+   "p": 0.5948,
+   "q": 0.979
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "hook_words",
+   "n": 31,
    "rho": 0.1,
-   "p": 0.6127,
-   "q": 0.963
+   "p": 0.6018,
+   "q": 0.979
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "wpm",
+   "n": 31,
+   "rho": 0.1,
+   "p": 0.6023,
+   "q": 0.979
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "hour_utc",
+   "n": 31,
+   "rho": -0.1,
+   "p": 0.6083,
+   "q": 0.979
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "pitch_hz",
+   "n": 31,
+   "rho": -0.09,
+   "p": 0.6113,
+   "q": 0.979
   },
   {
    "outcome": "ig_views",
    "factor": "rated_personal",
    "n": 26,
    "rho": 0.1,
-   "p": 0.6183,
-   "q": 0.963
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "hook_words",
-   "n": 30,
-   "rho": 0.09,
-   "p": 0.6222,
-   "q": 0.963
+   "p": 0.6221,
+   "q": 0.979
   },
   {
    "outcome": "ig_views",
    "factor": "rated_story",
    "n": 26,
    "rho": 0.1,
-   "p": 0.634,
-   "q": 0.963
+   "p": 0.6274,
+   "q": 0.979
   },
   {
-   "outcome": "ig_skip_rate",
-   "factor": "motion",
-   "n": 30,
+   "outcome": "ig_views",
+   "factor": "contrast",
+   "n": 31,
    "rho": 0.09,
-   "p": 0.6428,
-   "q": 0.963
+   "p": 0.6292,
+   "q": 0.979
   },
   {
-   "outcome": "ig_skip_rate",
-   "factor": "hour_utc",
-   "n": 30,
-   "rho": -0.09,
-   "p": 0.65,
-   "q": 0.963
+   "outcome": "yt_views",
+   "factor": "brightness_voice_hz",
+   "n": 25,
+   "rho": 0.1,
+   "p": 0.6316,
+   "q": 0.979
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "contrast",
+   "n": 31,
+   "rho": 0.08,
+   "p": 0.6523,
+   "q": 0.979
   },
   {
    "outcome": "ig_watch_share_pct",
    "factor": "rated_story",
    "n": 26,
    "rho": 0.09,
-   "p": 0.652,
-   "q": 0.963
+   "p": 0.6527,
+   "q": 0.979
   },
   {
-   "outcome": "yt_views",
-   "factor": "saturation",
-   "n": 25,
-   "rho": -0.09,
-   "p": 0.6558,
-   "q": 0.963
+   "outcome": "ig_watch_share_pct",
+   "factor": "motion_first_3s",
+   "n": 31,
+   "rho": -0.08,
+   "p": 0.6569,
+   "q": 0.979
   },
   {
    "outcome": "yt_views",
    "factor": "rated_everyday",
    "n": 20,
    "rho": 0.1,
-   "p": 0.657,
-   "q": 0.963
+   "p": 0.6647,
+   "q": 0.979
   },
   {
-   "outcome": "ig_views",
-   "factor": "contrast",
-   "n": 30,
-   "rho": 0.08,
-   "p": 0.659,
-   "q": 0.963
+   "outcome": "yt_views",
+   "factor": "hook_s",
+   "n": 25,
+   "rho": -0.09,
+   "p": 0.6759,
+   "q": 0.979
   },
   {
    "outcome": "ig_views",
    "factor": "rated_tryable",
    "n": 26,
    "rho": 0.09,
-   "p": 0.6759,
-   "q": 0.971
+   "p": 0.6768,
+   "q": 0.979
   },
   {
    "outcome": "ig_views",
    "factor": "rated_hook_clarity",
    "n": 26,
    "rho": -0.08,
-   "p": 0.6772,
-   "q": 0.971
+   "p": 0.6778,
+   "q": 0.979
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "warmth",
+   "n": 25,
+   "rho": -0.09,
+   "p": 0.6825,
+   "q": 0.979
   },
   {
    "outcome": "ig_skip_rate",
    "factor": "numbers",
-   "n": 30,
+   "n": 31,
    "rho": -0.07,
-   "p": 0.6889,
-   "q": 0.971
+   "p": 0.6931,
+   "q": 0.979
   },
   {
    "outcome": "ig_skip_rate",
-   "factor": "rated_story",
-   "n": 26,
-   "rho": -0.08,
-   "p": 0.6986,
-   "q": 0.971
+   "factor": "motion",
+   "n": 31,
+   "rho": 0.07,
+   "p": 0.6934,
+   "q": 0.979
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "words_first_3s",
+   "n": 31,
+   "rho": 0.07,
+   "p": 0.6999,
+   "q": 0.979
   },
   {
    "outcome": "ig_watch_share_pct",
    "factor": "rated_density",
    "n": 26,
    "rho": 0.08,
-   "p": 0.6993,
-   "q": 0.971
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "contrast",
-   "n": 30,
-   "rho": 0.07,
-   "p": 0.7042,
-   "q": 0.971
+   "p": 0.7007,
+   "q": 0.979
   },
   {
    "outcome": "yt_views",
    "factor": "rated_hook_clarity",
    "n": 20,
    "rho": 0.09,
-   "p": 0.7128,
-   "q": 0.971
+   "p": 0.7074,
+   "q": 0.979
   },
   {
    "outcome": "yt_views",
-   "factor": "wpm",
+   "factor": "words_first_3s",
    "n": 25,
-   "rho": -0.07,
-   "p": 0.7164,
-   "q": 0.971
+   "rho": 0.07,
+   "p": 0.7221,
+   "q": 0.979
   },
   {
-   "outcome": "ig_views",
-   "factor": "pitch_hz",
-   "n": 30,
-   "rho": 0.07,
-   "p": 0.7196,
-   "q": 0.971
+   "outcome": "ig_skip_rate",
+   "factor": "cuts_first_5s",
+   "n": 31,
+   "rho": 0.06,
+   "p": 0.7292,
+   "q": 0.979
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "hook_s",
+   "n": 31,
+   "rho": 0.06,
+   "p": 0.7358,
+   "q": 0.979
   },
   {
    "outcome": "ig_skip_rate",
    "factor": "rated_personal",
    "n": 26,
    "rho": 0.07,
-   "p": 0.7221,
-   "q": 0.971
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "words_first_3s",
-   "n": 30,
-   "rho": 0.07,
-   "p": 0.7289,
-   "q": 0.972
+   "p": 0.7409,
+   "q": 0.979
   },
   {
    "outcome": "ig_skip_rate",
-   "factor": "words_first_10s",
-   "n": 30,
-   "rho": 0.06,
-   "p": 0.7356,
-   "q": 0.972
+   "factor": "rated_story",
+   "n": 26,
+   "rho": -0.07,
+   "p": 0.7412,
+   "q": 0.979
   },
   {
    "outcome": "ig_watch_share_pct",
    "factor": "brightness_voice_hz",
-   "n": 30,
+   "n": 31,
    "rho": 0.06,
-   "p": 0.743,
-   "q": 0.972
+   "p": 0.7461,
+   "q": 0.979
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "longest_pause_first_10s",
+   "n": 31,
+   "rho": 0.06,
+   "p": 0.7542,
+   "q": 0.979
   },
   {
    "outcome": "yt_views",
-   "factor": "words_first_10s",
+   "factor": "you_count",
    "n": 25,
-   "rho": -0.07,
-   "p": 0.7476,
-   "q": 0.972
+   "rho": -0.06,
+   "p": 0.7584,
+   "q": 0.979
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "pitch_hz",
+   "n": 31,
+   "rho": 0.06,
+   "p": 0.7588,
+   "q": 0.979
   },
   {
    "outcome": "ig_views",
    "factor": "brightness_first_s",
-   "n": 30,
+   "n": 31,
    "rho": -0.06,
-   "p": 0.752,
-   "q": 0.972
+   "p": 0.7651,
+   "q": 0.979
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "words_first_10s",
+   "n": 31,
+   "rho": 0.05,
+   "p": 0.7686,
+   "q": 0.979
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "contrast",
+   "n": 25,
+   "rho": -0.06,
+   "p": 0.7888,
+   "q": 0.979
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "saturation",
+   "n": 25,
+   "rho": -0.05,
+   "p": 0.7903,
+   "q": 0.979
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "numbers",
+   "n": 31,
+   "rho": -0.05,
+   "p": 0.7925,
+   "q": 0.979
   },
   {
    "outcome": "ig_views",
    "factor": "pitch_range_semitones",
-   "n": 30,
+   "n": 31,
    "rho": 0.05,
-   "p": 0.7991,
-   "q": 0.999
+   "p": 0.7947,
+   "q": 0.979
   },
   {
-   "outcome": "yt_views",
-   "factor": "motion_first_3s",
-   "n": 25,
+   "outcome": "ig_views",
+   "factor": "hook_s",
+   "n": 31,
+   "rho": 0.05,
+   "p": 0.7964,
+   "q": 0.979
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "warmth",
+   "n": 31,
    "rho": -0.05,
-   "p": 0.8016,
-   "q": 0.999
+   "p": 0.8061,
+   "q": 0.979
   },
   {
    "outcome": "ig_watch_share_pct",
    "factor": "rated_tryable",
    "n": 26,
    "rho": -0.05,
-   "p": 0.8024,
-   "q": 0.999
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "contrast",
-   "n": 25,
-   "rho": -0.05,
-   "p": 0.823,
-   "q": 0.999
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "warmth",
-   "n": 30,
-   "rho": -0.04,
-   "p": 0.8231,
-   "q": 0.999
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "longest_pause_first_10s",
-   "n": 30,
-   "rho": 0.04,
-   "p": 0.8296,
-   "q": 0.999
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "hook_s",
-   "n": 30,
-   "rho": 0.04,
-   "p": 0.8299,
-   "q": 0.999
+   "p": 0.8063,
+   "q": 0.979
   },
   {
    "outcome": "ig_views",
    "factor": "you_count",
-   "n": 30,
+   "n": 31,
    "rho": -0.04,
-   "p": 0.8309,
-   "q": 0.999
+   "p": 0.8144,
+   "q": 0.979
   },
   {
-   "outcome": "ig_views",
-   "factor": "numbers",
-   "n": 30,
+   "outcome": "ig_skip_rate",
+   "factor": "hook_words",
+   "n": 31,
    "rho": -0.04,
-   "p": 0.8426,
-   "q": 0.999
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "hook_question",
-   "n": 30,
-   "rho": -0.04,
-   "p": 0.8461,
-   "q": 0.999
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "words_first_3s",
-   "n": 25,
-   "rho": 0.04,
-   "p": 0.8469,
-   "q": 0.999
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "hour_utc",
-   "n": 30,
-   "rho": 0.03,
-   "p": 0.8602,
-   "q": 0.999
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "caption_chars",
-   "n": 25,
-   "rho": -0.04,
-   "p": 0.8654,
-   "q": 0.999
+   "p": 0.821,
+   "q": 0.979
   },
   {
    "outcome": "ig_views",
    "factor": "words_first_10s",
-   "n": 30,
-   "rho": 0.03,
-   "p": 0.8659,
-   "q": 0.999
+   "n": 31,
+   "rho": 0.04,
+   "p": 0.822,
+   "q": 0.979
   },
   {
    "outcome": "yt_views",
-   "factor": "warmth",
+   "factor": "longest_pause",
+   "n": 25,
+   "rho": -0.05,
+   "p": 0.8281,
+   "q": 0.98
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "hour_utc",
+   "n": 31,
+   "rho": 0.04,
+   "p": 0.8477,
+   "q": 0.99
+  },
+  {
+   "outcome": "ig_skip_rate",
+   "factor": "longest_pause",
+   "n": 31,
+   "rho": 0.04,
+   "p": 0.8489,
+   "q": 0.99
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "brightness_first_s",
+   "n": 31,
+   "rho": -0.03,
+   "p": 0.8661,
+   "q": 0.99
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "words_first_10s",
    "n": 25,
    "rho": -0.03,
-   "p": 0.8672,
-   "q": 0.999
+   "p": 0.8718,
+   "q": 0.99
   },
   {
    "outcome": "yt_views",
    "factor": "rated_surprise",
    "n": 20,
    "rho": -0.04,
-   "p": 0.8765,
-   "q": 0.999
+   "p": 0.8751,
+   "q": 0.99
   },
   {
-   "outcome": "ig_watch_share_pct",
-   "factor": "hours_since_last_post",
-   "n": 29,
+   "outcome": "ig_views",
+   "factor": "hook_question",
+   "n": 31,
    "rho": -0.03,
-   "p": 0.8785,
-   "q": 0.999
+   "p": 0.8759,
+   "q": 0.99
   },
   {
    "outcome": "yt_views",
    "factor": "rated_early_payoff",
    "n": 20,
    "rho": -0.04,
-   "p": 0.8805,
-   "q": 0.999
+   "p": 0.8782,
+   "q": 0.99
   },
   {
-   "outcome": "ig_skip_rate",
-   "factor": "motion_first_3s",
+   "outcome": "ig_views",
+   "factor": "pause_share",
+   "n": 31,
+   "rho": 0.02,
+   "p": 0.904,
+   "q": 1.0
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "hours_since_last_post",
    "n": 30,
-   "rho": 0.03,
-   "p": 0.8942,
-   "q": 1
+   "rho": -0.02,
+   "p": 0.907,
+   "q": 1.0
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "hook_words",
+   "n": 25,
+   "rho": 0.02,
+   "p": 0.9295,
+   "q": 1.0
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "wpm",
+   "n": 25,
+   "rho": -0.02,
+   "p": 0.9297,
+   "q": 1.0
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "caption_chars",
+   "n": 25,
+   "rho": -0.02,
+   "p": 0.9339,
+   "q": 1.0
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "hashtags",
+   "n": 31,
+   "rho": 0.01,
+   "p": 0.9544,
+   "q": 1.0
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "pitch_range_semitones",
+   "n": 25,
+   "rho": -0.01,
+   "p": 0.9545,
+   "q": 1.0
   },
   {
    "outcome": "ig_skip_rate",
    "factor": "hashtags",
-   "n": 30,
-   "rho": 0.02,
-   "p": 0.9005,
-   "q": 1
-  },
-  {
-   "outcome": "ig_skip_rate",
-   "factor": "longest_pause",
-   "n": 30,
-   "rho": 0.02,
-   "p": 0.9021,
-   "q": 1
-  },
-  {
-   "outcome": "ig_skip_rate",
-   "factor": "hook_words",
-   "n": 30,
-   "rho": -0.02,
-   "p": 0.9101,
-   "q": 1
+   "n": 31,
+   "rho": 0.01,
+   "p": 0.959,
+   "q": 1.0
   },
   {
    "outcome": "yt_views",
-   "factor": "numbers",
+   "factor": "motion_first_3s",
    "n": 25,
-   "rho": -0.02,
-   "p": 0.9162,
-   "q": 1
+   "rho": -0.01,
+   "p": 0.9724,
+   "q": 1.0
+  },
+  {
+   "outcome": "ig_views",
+   "factor": "rated_density",
+   "n": 26,
+   "rho": -0.01,
+   "p": 0.9734,
+   "q": 1.0
+  },
+  {
+   "outcome": "ig_watch_share_pct",
+   "factor": "pause_share",
+   "n": 31,
+   "rho": -0.01,
+   "p": 0.9757,
+   "q": 1.0
   },
   {
    "outcome": "ig_watch_share_pct",
    "factor": "nth_post_of_day",
-   "n": 30,
-   "rho": -0.02,
-   "p": 0.9312,
-   "q": 1
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "pause_share",
-   "n": 30,
-   "rho": 0.02,
-   "p": 0.9318,
-   "q": 1
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "you_count",
-   "n": 25,
-   "rho": -0.02,
-   "p": 0.9321,
-   "q": 1
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "hook_words",
-   "n": 25,
-   "rho": -0.02,
-   "p": 0.938,
-   "q": 1
-  },
-  {
-   "outcome": "ig_watch_share_pct",
-   "factor": "you_count",
-   "n": 30,
+   "n": 31,
    "rho": -0.01,
-   "p": 0.9546,
-   "q": 1
+   "p": 0.9771,
+   "q": 1.0
   },
   {
-   "outcome": "ig_watch_share_pct",
-   "factor": "brightness_first_s",
-   "n": 30,
-   "rho": -0.01,
-   "p": 0.9617,
-   "q": 1
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "hashtags",
-   "n": 30,
-   "rho": 0.01,
-   "p": 0.9715,
-   "q": 1
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "longest_pause",
-   "n": 25,
-   "rho": -0.01,
-   "p": 0.9716,
-   "q": 1
-  },
-  {
-   "outcome": "ig_views",
-   "factor": "rated_density",
-   "n": 26,
-   "rho": -0.01,
-   "p": 0.975,
-   "q": 1
+   "outcome": "ig_skip_rate",
+   "factor": "motion_first_3s",
+   "n": 31,
+   "rho": 0.0,
+   "p": 0.9788,
+   "q": 1.0
   },
   {
    "outcome": "ig_skip_rate",
    "factor": "contrast",
-   "n": 30,
-   "rho": -0.01,
-   "p": 0.9759,
-   "q": 1
+   "n": 31,
+   "rho": 0.0,
+   "p": 0.9794,
+   "q": 1.0
   },
   {
    "outcome": "ig_watch_share_pct",
-   "factor": "pause_share",
-   "n": 30,
+   "factor": "you_count",
+   "n": 31,
    "rho": -0.0,
-   "p": 0.9799,
-   "q": 1
+   "p": 0.9797,
+   "q": 1.0
+  },
+  {
+   "outcome": "yt_views",
+   "factor": "numbers",
+   "n": 25,
+   "rho": 0.0,
+   "p": 0.9821,
+   "q": 1.0
   },
   {
    "outcome": "yt_views",
    "factor": "rated_personal",
    "n": 20,
    "rho": 0.0,
-   "p": 0.9937,
-   "q": 1
-  },
-  {
-   "outcome": "yt_views",
-   "factor": "pitch_range_semitones",
-   "n": 25,
-   "rho": -0.0,
-   "p": 0.9971,
+   "p": 0.9929,
    "q": 1
   },
   {
@@ -1335,7 +1335,7 @@
    "factor": "rated_density",
    "n": 26,
    "rho": 0.0,
-   "p": 0.9978,
+   "p": 0.9981,
    "q": 1
   },
   {
