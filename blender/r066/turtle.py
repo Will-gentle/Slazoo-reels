@@ -132,7 +132,7 @@ def spawn(key_, loc=(0, 0, 0), yaw=0.0, size=.45, parent=None, keys=True):
     K = KIT[key_]; r = empty("turtle", loc, parent); r.rotation_euler = (0, 0, math.radians(yaw)); r.scale = (size,) * 3; b = empty("body", (0, 0, 0), r); T = dict(root=r, body=b, size=size); mk = lambda n, me, pr: link(bpy.data.objects.new(n, me), pr); mk("shell", K["shell"], b); mk("stump", K["stump"], b); h = empty("neck", (0, .40, .0), b); T["neck"] = h; o = mk("head", K["head"], h); o.location = (0, -.40, 0)
     for s in (-1, 1): e = mk("eye", K["eye"], h); e.scale = (.0325, .0375, .0345); e.location = (s * .0850 * K["hs"] - s * .0030, (.742 - .40) * K["hs"], .066 * K["hs"])
     if K["lid"]:
-        for s in (-1, 1): l = mk("lid", K["lid"], h); l.scale = (s, 1, 1); l.location = (s * (.0850 * K["hs"] + .012), (.742 - .40) * K["hs"], .066 * K["hs"])
+        for s in (-1, 1): l = mk("lid", K["lid"], h); l.scale = (s, .90, .85); l.location = (s * (.0850 * K["hs"] + .012), (.742 - .40) * K["hs"], .066 * K["hs"])
     for n_, me in (("FR", "fore1"), ("FL", "fore-1"), ("RR", "hind1"), ("RL", "hind-1")):
         md = K[me].copy() if keys else K[me]; o = mk(n_, md, b); o.location = PIV[n_]; o.rotation_mode = "XYZ"; T[n_] = o
     return T

@@ -13,5 +13,7 @@
 | 30 when she comes back | Loggerhead females mature at about 30 or later (USFWS: about 32 to 35) | USFWS loggerhead species page; NOAA Fisheries |
 | the beach she hatched on | Females return to the same stretch of coast, guided by its magnetic signature | Brothers & Lohmann 2015, Current Biology 25:392 |
 | 100 eggs, again and again | About 100 eggs a nest, about 4 nests a season, every 2 to 3 years | NOAA Fisheries; USFWS |
+| sharks find some | Juvenile loggerheads in the Northwest Atlantic eaten whole, shown by their own tags; tiger sharks are a main predator of sea turtles | Hall & James 2021, Endangered Species Research (doaj 670455e95c0044bcba0f651184f1b80c); Witzell 1987, Jpn. J. Herpetology 12:22 (68 of 327 tiger sharks with food had turtle remains) |
+| storms take more | Young turtles are thrown off course or washed ashore by storms, often too weak to get back | Monzon-Arguello et al. 2012, "Lost at sea" (eprints.soton.ac.uk/341930); Florida Fish and Wildlife Conservation Commission, 25 Sept 2026 |
 
 The counter on screen (1,000, then 920, then about 640) chains two studies of different species and places, so it says "about".

@@ -114,7 +114,6 @@ export const Turtle066: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 					<Dither />
 					<Left />
 					<Note big={`Hour ${hour}`} from={day[0] + 0.1} until={day[1] - 0.05} />
-					<Note big="Earth's magnetic field" small="invisible to us" from={at('S17') + 1.5} until={end('S17')} />
 					<Note big="Her route" small="round the North Atlantic" from={at('S18') + 0.3} until={end('S18')} />
 					<Note big={`Year ${yr}`} from={at('S21') + 0.05} until={ONE - 0.02} />
 				</>
