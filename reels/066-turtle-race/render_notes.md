@@ -52,3 +52,8 @@ Complete: 47 frames, right length, no stray frames, METAL. In the 8 frames I loo
 
 ## HQ, 1 Jan 23:50
 Version 2: fresh critic 6.3 again (story 8, camera 8; weakest: storm, shark, nest). Redrawing overnight on the Mac only: S20 r2 (a real wave breaks over her), S19 r2 (the shark takes one), S10 r2 (the shark is a dark shape), S01 r5 and S24 r2 (finer sand), S22 r3 (softer eyelids, less gloss), S23 r3 (she digs first, then lays; a female's short tail). Older zips of these are out of date.
+
+## HQ, 2 Jan 04:30: version 4
+Version 3 critic: 6.3 (kept at /tmp/p66/v3.mp4, commit 895ccd4). Seven shots redrawn on the Mac, in this order: S22 landing (head up, heaving, brighter), S23 nest cut open from the side with a settled pile of eggs, S19 dark tiger shark silhouette, S13 pink gums and a different hatchling eaten while she darts past, S12 less haze, S20 waves sit in the sea, S24 sand starts to move on "because".
+Edit: shorter black before the last shot, count drops on "ate", captions moved off her, magnetic field label gone, sea and digging sounds carry over the loop.
+Next: collect plates, render-reel (A), fresh critic, send William with the honest score. Not queued until he says yes.

@@ -14,7 +14,7 @@ const end = (id: string) => SHOTS.find((s) => s[0] === id)![2];
 const SHADOW = '0 2px 16px rgba(0,0,0,0.85)';
 
 /** Small lifts for the darkest shots, so they read on a phone in daylight. */
-const LIFT: Record<string, string> = {S02: 'brightness(1.12)', S07: 'brightness(1.12)', S09: 'brightness(1.12)', S10: 'brightness(1.35)', S11: 'brightness(0.84) saturate(0.85)', S12: 'brightness(0.88) saturate(0.85)', S13: 'brightness(0.92) saturate(0.9)', S20: 'brightness(1.3)', S21: 'brightness(1.08)', S23: 'brightness(1.05)'};
+const LIFT: Record<string, string> = {S02: 'brightness(1.12)', S07: 'brightness(1.12)', S09: 'brightness(1.12)', S10: 'brightness(1.35)', S11: 'brightness(0.84) saturate(0.85)', S12: 'brightness(0.96) saturate(0.95)', S20: 'brightness(1.3)', S21: 'brightness(1.08)', S23: 'brightness(1.05)'};
 const JAWS = at('S13') + 0.53 * (end('S13') - at('S13'));
 const WATER = at('S09') + 0.35;
 
@@ -25,7 +25,7 @@ const Left: React.FC = () => {
 	const span = (a: number, b: number) => interpolate(t, [a, a + 0.2, b - 0.2, b], [0, 1, 1, 0], c);
 	const op = Math.max(span(0.5, at('S14') - 0.1), span(at('S15'), at('S17') - 0.3), span(at('S19'), end('S20')), interpolate(t, [ONE - 0.04, ONE + 0.04, end('S21') - 0.35, end('S21')], [0, 1, 1, 0], c));
 	if (op <= 0) return null;
-	const n = t >= ONE - 0.05 ? 1 : Math.round(interpolate(t, [at('S06') + 1.0, at('S07'), at('S07') + 1.1, at('S08'), WATER, JAWS - 0.1, JAWS + 0.5], [1000, 985, 980, 965, 920, 920, 640], c));
+	const n = t >= ONE - 0.05 ? 1 : Math.round(interpolate(t, [at('S06') + 1.0, at('S07'), at('S07') + 1.1, at('S08'), WATER, at('S13') + 0.1, JAWS + 0.3], [1000, 985, 980, 965, 920, 920, 640], c));
 	return (
 		<div style={{position: 'absolute', left: 70, top: 250, opacity: op, fontFamily: INTER, color: '#fff', textShadow: SHADOW, lineHeight: 1}}>
 			<div style={{fontWeight: 900, fontSize: 96, letterSpacing: -3.5, fontVariantNumeric: 'tabular-nums'}}>{t > at('S19') && n > 1 ? '<' : n > 1 && n < 1000 ? '~' : ''}{n.toLocaleString('en-GB')}</div>
@@ -79,7 +79,7 @@ const Plates: React.FC = () => {
 			<Wash color="#dff1f4" keys={[[end('S09') - 0.16, 0], [end('S09'), 0.95], [end('S09') + 0.28, 0]]} />
 			<Wash color="#e6eef4" keys={[[end('S16') - 0.3, 0], [end('S16'), 1], [end('S16') + 0.45, 0]]} />
 			<Wash color="#000" keys={[[JAWS - 0.03, 0], [JAWS + 0.05, 1], [end('S13') - 0.001, 1], [end('S13'), 0]]} />
-			<Wash color="#000" keys={[[end('S23') - 0.35, 0], [end('S23') - 0.05, 1], [end('S23') + 0.1, 1], [end('S23') + 0.7, 0]]} />
+			<Wash color="#000" keys={[[end('S23') - 0.2, 0], [end('S23') - 0.05, 1], [end('S23') + 0.05, 1], [end('S23') + 0.35, 0]]} />
 		</div>
 	);
 };
@@ -99,15 +99,15 @@ export const Turtle066: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 			grain={0.045}
 			vignette={0.22}
 			markTop={120}
-			mark={[at('S23') + 0.3, end('S23') - 0.5]}
-			captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, film: true, shift: [[at('S01'), end('S02'), 245], [at('S03'), end('S03'), -380], [at('S05'), end('S05'), 175], [at('S09'), end('S09'), 190], [at('S14'), end('S14'), 120], [at('S22'), end('S22'), 190], [at('S06'), end('S06'), 215]]}}
+			mark={[at('S10') + 0.4, end('S11') - 0.3]}
+			captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, film: true, shift: [[at('S04'), end('S04'), 175], [at('S01'), end('S02'), 245], [at('S03'), end('S03'), -380], [at('S05'), end('S05'), 175], [at('S09'), end('S09'), 290], [at('S14'), end('S14'), 250], [at('S22'), end('S22'), 190], [at('S06'), end('S06'), 215]]}}
 			music={music ? {src: music, bed: 0.2, swell: 0.24, dips: [[JAWS + 0.05, end('S13') - 0.05], [end('S23') - 0.6, end('S23') - 0.05]]} : undefined}
 			sfx={[
 				fx(0, 'surf', 0.16), fx(0.02, 'burst', 0.55), fx(at('S02') - 0.15, 'crowd', 0.34, 2.1), fx(at('S02') - 0.2, 'whoosh', 0.18), fx(at('S03'), 'patter', 0.46, 1.45), fx(at('S04') - 0.05, 'dig', 0.5),
 				fx(at('S05') - 0.1, 'glow', 0.34), fx(at('S05'), 'patter', 0.26, 2.0), fx(at('S05'), 'surf', 0.18, 2.0), fx(at('S06'), 'crab', 0.5), fx(at('S07'), 'heron', 0.56), fx(at('S08') - 0.05, 'massacre', 0.44),
-				fx(at('S09') - 0.3, 'wave', 0.4), fx(at('S10') - 0.05, 'plunge', 0.32), fx(at('S10') + 1.0, 'dread', 0.24), fx(at('S11') - 0.1, 'deep', 0.2, 3.6), fx(at('S12') - 0.1, 'chase', 0.4), fx(JAWS - 0.9, 'jaws', 0.74),
+				fx(at('S09') - 0.3, 'wave', 0.55), fx(at('S10') - 0.05, 'plunge', 0.44), fx(at('S10') + 1.0, 'dread', 0.24), fx(at('S11') - 0.1, 'deep', 0.28, 3.6), fx(at('S12') - 0.1, 'chase', 0.4), fx(JAWS - 0.9, 'jaws', 0.74),
 				fx(at('S14') - 0.1, 'day', 0.42), fx(at('S15') - 0.2, 'gold', 0.34), fx(at('S16') - 0.1, 'up', 0.34), fx(at('S17') - 0.1, 'field', 0.29), fx(at('S18') - 0.2, 'road', 0.34),
-				fx(at('S19') - 0.15, 'shark', 0.24), fx(at('S20') - 0.02, 'storm', 0.42), fx(at('S21') - 0.05, 'years', 0.5), fx(at('S22') - 0.2, 'home', 0.46), fx(at('S23') - 0.1, 'nest', 0.42), fx(at('S24') + 0.1, 'still', 0.3),
+				fx(at('S19') - 0.15, 'shark', 0.24), fx(at('S20') - 0.02, 'storm', 0.42), fx(at('S21') - 0.05, 'years', 0.5), fx(at('S22') - 0.2, 'home', 0.46), fx(at('S23') - 0.1, 'nest', 0.42), fx(at('S24') + 0.1, 'still', 0.3), fx(end('S24') - 1.5, 'surf', 0.16), fx(end('S24') - 0.95, 'dig', 0.2),
 			]}
 			overlays={
 				<>
