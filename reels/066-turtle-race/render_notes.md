@@ -64,3 +64,11 @@ Version 4: commit 63854ea, render_yt.mp4 sent at 08:02. Below 7: materials 6.5, 
 ## HQ, 2 Jan 11:05: version 5 sent to William (critic 7.4), version 6 being drawn
 Version 5: commit 6e3501b, sent about 10:50. Only materials (6.5) is below 7. Version 6 redraws on the Mac: S21 (three slow days instead of seven fast ones: the old shot flashed about 5 times a second, don't post it like that) and S23 (eggs fall one at a time and no longer merge, short paddle flipper). Edit: crab shot brighter, softer jumps in brightness at 30.8 and 37.3 s, counter fades while the moon passes behind it.
 qa.json says ok=false only because of the "human" script check (60.2 REVIEW), and review.py skips any reel whose qa isn't ok. So even after William approves, that check needs his explicit OK on the wording (as with hook_approved) before review.yml can queue it.
+
+## Mac redraw of S21 (rev 3), collected 2 Jan 2027, about 11:30 UTC
+Complete: 87 frames, right length, no stray frames, METAL. I looked at 14 frames, not the moving clip. S23 rev 6 was still drawing (4 of 99 frames at 11:26, about 14 s a frame, so roughly 11:50).
+- **Flashing is much better:** three dips in average brightness in the first 1.2 s (darkest at about 1234, 1248 and 1262), about 2 a second, then steady. That's right at the "twice a second" limit. I only measured average brightness, so it isn't a proper flash test.
+- **S21 (1232 to 1236), worth checking in motion:** the scaly eyelid isn't there at 1232 and is fully there at 1236, on the front side of the eye. It may look like a jump as she grows.
+- **S21 (about 1236 to 1261):** the outer eyelid folds end in loose dark tips, with small separate flecks above the eye at 1250 to 1261. From about 1272 the folds close up and look right.
+- **S21 (1314):** the pale lines on the back of the head and neck are still raised, thin and spiky.
+- **Encoding:** the cloud sandbox's ffmpeg replaced collect.py's settings (preset slow, crf 12) with veryfast, crf 9, and said so. Same look, larger file (15 MB). S22 and S24 in the repo carry the same veryfast, crf 9 stamp, so this plate matches them, but collect.py's "same settings" comment isn't true for plates made there.
