@@ -9,6 +9,11 @@ from gh import api, REPO
 def load(p, d):
     return json.load(open(p)) if os.path.exists(p) else d
 
+def passed(qa, d):
+    """QA passed, or the script-style score is the only miss and William approved this reel's script himself (script_approved in reel.json)."""
+    miss = [k for k, c in qa.get("checks", {}).items() if not c.get("ok")]
+    return bool(qa.get("ok")) or (miss == ["human"] and bool(qa.get("variants")) and all(v.get("ok") for v in qa["variants"].values()) and bool(json.load(open(f"{d}/reel.json")).get("script_approved")))
+
 decisions = load("queue/decisions.json", {})
 state = load("queue/review_state.json", {})
 todo = []
@@ -17,7 +22,7 @@ for q in sorted(glob.glob("reels/*/qa.json")):
     qa = json.load(open(q))
     dec = decisions.get(rid, {})
     redo = dec.get("decision") == "change" and qa.get("at", "") > dec.get("at", "")  # re-made after William asked for changes
-    if not qa.get("ok") or ((rid in decisions or rid in state) and not redo): continue
+    if not passed(qa, d) or ((rid in decisions or rid in state) and not redo): continue
     if json.load(open(f"{d}/reel.json")).get("test"): continue  # pipeline tests never go to review
     todo.append((rid, d, qa))
 import autonomy
@@ -29,7 +34,7 @@ if autonomy.auto():
     pending = [(rid, f"reels/{rid}") for rid in state if rid not in decisions and os.path.exists(f"reels/{rid}/qa.json")]
     for rid, d in [(r, d) for r, d, _ in todo] + pending:
         qa = json.load(open(f"{d}/qa.json")); spec = json.load(open(f"{d}/reel.json"))
-        if not qa.get("ok") or any(a["reel"] == rid for a in approved): continue
+        if not passed(qa, d) or any(a["reel"] == rid for a in approved): continue
         # William, 27 Dec 2026: he watches every Blender reel before it's queued. Switch off with "blender_needs_ok": false in autonomy.json
         if spec.get("method") == "blender" and autonomy.settings().get("blender_needs_ok", True) and not spec.get("william_approved"):
             print("Blender reel, waiting for William to watch it:", rid); continue
