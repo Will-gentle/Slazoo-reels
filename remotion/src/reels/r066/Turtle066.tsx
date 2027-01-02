@@ -11,10 +11,10 @@ const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const INTER = 'Inter, sans-serif';
 const at = (id: string) => SHOTS.find((s) => s[0] === id)![1];
 const end = (id: string) => SHOTS.find((s) => s[0] === id)![2];
-const SHADOW = '0 2px 16px rgba(0,0,0,0.85)';
+const SHADOW = '0 2px 16px rgba(0,0,0,0.85), 0 0 46px rgba(0,0,0,0.5)';
 
 /** Small lifts for the darkest shots, so they read on a phone in daylight. */
-const LIFT: Record<string, string> = {S02: 'brightness(1.12)', S07: 'brightness(1.12)', S09: 'brightness(1.12)', S10: 'brightness(1.35)', S11: 'brightness(0.84) saturate(0.85)', S12: 'brightness(0.96) saturate(0.95)', S20: 'brightness(1.3)', S21: 'brightness(1.08)', S23: 'brightness(1.05)'};
+const LIFT: Record<string, string> = {S02: 'brightness(1.12)', S07: 'brightness(1.12)', S09: 'brightness(1.12)', S10: 'brightness(1.2) saturate(0.9) hue-rotate(6deg)', S11: 'brightness(0.72) saturate(0.85) hue-rotate(8deg)', S12: 'brightness(0.84) saturate(0.88) hue-rotate(4deg)', S13: 'brightness(0.94)', S20: 'brightness(1.3)', S21: 'brightness(1.08)', S23: 'brightness(1.05)'};
 const JAWS = at('S13') + 0.53 * (end('S13') - at('S13'));
 const WATER = at('S09') + 0.35;
 
@@ -100,7 +100,7 @@ export const Turtle066: React.FC<ReelProps> = ({reel, variant, words, voiceEnd, 
 			vignette={0.22}
 			markTop={120}
 			mark={[at('S10') + 0.4, end('S11') - 0.3]}
-			captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, film: true, shift: [[at('S04'), end('S04'), 175], [at('S01'), end('S02'), 245], [at('S03'), end('S03'), -380], [at('S05'), end('S05'), 175], [at('S09'), end('S09'), 290], [at('S14'), end('S14'), 250], [at('S22'), end('S22'), 190], [at('S06'), end('S06'), 215]]}}
+			captions={{cuts: SHOTS.slice(1).map((s) => s[1]), maxChars: 21, film: true, shift: [[at('S04'), end('S04'), 265], [at('S01'), end('S02'), 245], [at('S03'), end('S03'), -380], [at('S05'), end('S05'), 265], [at('S09'), end('S09'), 290], [at('S14'), end('S14'), 250], [at('S22'), end('S22'), 190], [at('S15'), end('S16'), 130], [at('S06'), end('S06'), 215]]}}
 			music={music ? {src: music, bed: 0.2, swell: 0.24, dips: [[JAWS + 0.05, end('S13') - 0.05], [end('S23') - 0.6, end('S23') - 0.05]]} : undefined}
 			sfx={[
 				fx(0, 'surf', 0.16), fx(0.02, 'burst', 0.55), fx(at('S02') - 0.15, 'crowd', 0.34, 2.1), fx(at('S02') - 0.2, 'whoosh', 0.18), fx(at('S03'), 'patter', 0.46, 1.45), fx(at('S04') - 0.05, 'dig', 0.5),
